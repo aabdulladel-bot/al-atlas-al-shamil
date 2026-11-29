@@ -198,12 +198,11 @@ function soloScenes() {
         return "الخرائط مكدّسة فوق بعضها عبر الزمن، والخيوط تصل كل كيان بما خلفه.";
       },
     },
+    anatomyScene(),
   ];
 }
 
 // ---------- المشاهد: صهر الطبقات ----------
-const FUSION_CAM = { center: [35, 32], zoom: 3.3, pitch: 50, bearing: -10 };
-const DEMO_FOR_ERA = { 1: "r1", 2: "r2", 3: "r3", 4: "r4", 5: "r5", 6: "r6", 7: "r7", 8: "c8" };
 const ALL_GROUPS = ["hillshade", "water", "borders", "labels", "peoples", "places", "claims", "demography"];
 // ادعاءات كل حقبة كما يولّدها scripts/build_claims.mjs
 const eraClaimsCache = new Map();
@@ -231,57 +230,203 @@ async function eraFacts(era) {
     claims != null ? `ادعاءات الحقبة: ${scNum(claims)}` : "",
   ].filter(Boolean);
 }
-function fusionScenes() {
-  const build = [
-    { title: "الأرض", groups: ["hillshade"], text: "تبدأ من الأرض وحدها: الصور والتضاريس." },
-    { title: "+ الماء", groups: ["hillshade", "water"], text: "تُضاف الأنهار والبحيرات." },
-    { title: "+ الحدود", groups: ["hillshade", "water", "borders"], text: "تُضاف حدود سنة 1200م، كل كيان بلونه، والتقريبي منها متقطع." },
-    { title: "+ الأسماء", groups: ["hillshade", "water", "borders", "labels"], text: "تُضاف الأسماء العربية للكيانات." },
-    { title: "+ الشعوب", groups: ["hillshade", "water", "borders", "labels", "peoples"], text: "تُضاف طبقة الشعوب والقبائل بتهشير، لأنها انتماء لا سيادة." },
-    { title: "+ المواقع", groups: ["hillshade", "water", "borders", "labels", "peoples", "places"], text: "تُضاف مواقع الحقبة." },
-    { title: "+ الادعاءات", groups: ["hillshade", "water", "borders", "labels", "peoples", "places", "claims"], text: "تُضاف أماكن الادعاءات الموثّقة." },
-    { title: "+ السكان", groups: ALL_GROUPS, text: "ويُضاف السكان: الطبقات كلها معاً." },
-  ].map((b, i) => ({
-    title: b.title,
-    duration: 5200,
+// ---------- العرض السينمائي: الحقب الثماني حكايةً ----------
+// على نمط المقاطع الخرائطية: صور أقمار هادئة، وإقليم واحد ملوّن في كل حقبة (الكيان الذي يقع فيه شاهدها الموثّق)،
+// وعنوان كبير في الأعلى، وسطر ترجمة في الأسفل، ودبوس الشاهد في مكانه. لا تهشير ولا تسميات كثيرة ولا تضاريس، فيخفّ ويسلس.
+const STORY_MS = 10000;
+const STORY_EMPTY = { type: "FeatureCollection", features: [] };
+const STORY_LAYERS = ["story-outline", "story-focus-fill", "story-focus-line", "story-places"];
+const story = { markers: [] };
+const storyEase = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function storyEnsure() {
+  if (!map.getSource("story-outline")) map.addSource("story-outline", { type: "geojson", data: STORY_EMPTY });
+  if (!map.getSource("story-focus")) map.addSource("story-focus", { type: "geojson", data: STORY_EMPTY });
+  if (!map.getSource("story-places")) map.addSource("story-places", { type: "geojson", data: STORY_EMPTY });
+  if (!map.getLayer("story-outline")) map.addLayer({ id: "story-outline", type: "line", source: "story-outline", paint: { "line-color": "#ffffff", "line-width": 0.7, "line-opacity": 0.2 } });
+  if (!map.getLayer("story-focus-fill")) map.addLayer({ id: "story-focus-fill", type: "fill", source: "story-focus", paint: { "fill-color": "#2f9e62", "fill-opacity": 0, "fill-opacity-transition": { duration: 1600, delay: 0 } } });
+  if (!map.getLayer("story-places")) map.addLayer({ id: "story-places", type: "circle", source: "story-places", paint: { "circle-radius": 4, "circle-color": "#fff4dc", "circle-opacity": 0.9, "circle-stroke-color": "rgba(243, 214, 164, 0.45)", "circle-stroke-width": 5 } });
+  if (!map.getLayer("story-focus-line")) map.addLayer({ id: "story-focus-line", type: "line", source: "story-focus", paint: { "line-color": "#c9ffd9", "line-width": 1.6, "line-opacity": 0, "line-opacity-transition": { duration: 1600, delay: 0 } } });
+  for (const id of STORY_LAYERS) map.moveLayer(id);
+}
+function storyClearMarkers() { for (const m of story.markers) m.remove(); story.markers = []; }
+function storyClear() {
+  storyClearMarkers();
+  for (const id of STORY_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
+  for (const id of ["story-outline", "story-focus", "story-places"]) if (map.getSource(id)) map.removeSource(id);
+}
+// صور الأقمار أهدأ أثناء الحكاية، فيبرز الإقليم الملوّن وحده
+function storyLook(on) {
+  if (!map.getLayer("satellite")) return;
+  map.setPaintProperty("satellite", "raster-saturation", on ? -0.3 : 0);
+  map.setPaintProperty("satellite", "raster-brightness-max", on ? 0.8 : 1);
+}
+function storyMarker(el, lngLat) {
+  const m = new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat(lngLat).addTo(map);
+  story.markers.push(m);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("in")));
+  return m;
+}
+function storyBounds(feature) {
+  const b = new maplibregl.LngLatBounds();
+  const g = feature.geometry;
+  const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  for (const poly of polys) for (const [x, y] of poly[0]) b.extend([x, y]);
+  return b;
+}
+// الكاميرا من فوق (بلا ميل ولا دوران)، ثم انجراف بطيء جداً في التقريب طوال المشهد
+function storyCamera(target, ms) {
+  const token = show.token;
+  const opts = { pitch: 0, bearing: 0, duration: reduceMotion ? 0 : 3000, easing: storyEase, essential: true };
+  if (target?.bounds) map.fitBounds(target.bounds, { ...opts, padding: fitPadding(), maxZoom: 4.4 });
+  else map.easeTo({ ...opts, center: target?.center ?? [30, 24], zoom: target?.zoom ?? globeFitZoom() });
+  if (reduceMotion) return;
+  map.once("moveend", () => {
+    if (token !== show.token || show.paused) return;
+    map.easeTo({ zoom: map.getZoom() + 0.22, duration: Math.max(2000, ms - 3200), easing: (t) => t, essential: true });
+  });
+}
+function bordersUrl(key) { return String(key) === "modern" ? "data/borders/modern_countries.geojson" : `data/borders/borders_${key}.geojson`; }
+// الكيان الذي تقع فيه النقطة في ملف الحدود (حساب هندسي: نقطة داخل مضلع، مع الثقوب)
+function storyInRing([x, y], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function storyContaining(fc, pt) {
+  for (const f of fc?.features ?? []) {
+    // مضلع بلا اسم في المصدر أرض غير مسمّاة، لا كيان يُلوَّن ويُسمّى
+    if (!f.properties?.NAME && !f.properties?.NAME_AR) continue;
+    const g = f.geometry;
+    const polys = g?.type === "Polygon" ? [g.coordinates] : g?.type === "MultiPolygon" ? g.coordinates : [];
+    if (polys.some((poly) => storyInRing(pt, poly[0]) && !poly.slice(1).some((h) => storyInRing(pt, h)))) return f;
+  }
+  return null;
+}
+// حدود المصدر تقريبية عند السواحل، فقد تقع مدينة ساحلية خارج مضلعها بقليل: يُبحث في جوار ضيق جداً (عُشر درجة، نحو 10 كم).
+// والجوار الأوسع يُلحق المدينة بكيان مجاور لم يحكمها (صور بمملكة داود، ودمشق بالبيزنطيين)، فلا يُستعمل
+function storyNear(fc, pt) {
+  const hit = storyContaining(fc, pt);
+  if (hit) return hit;
+  for (const r of [0.05, 0.1]) {
+    for (let k = 0; k < 12; k++) {
+      const a = (k / 12) * 2 * Math.PI;
+      const f = storyContaining(fc, [pt[0] + r * Math.cos(a), pt[1] + r * Math.sin(a)]);
+      if (f) return f;
+    }
+  }
+  return null;
+}
+// شاهد المشهد: أول شاهد من الحقبة، باقتباس متوسط الطول، يقع مكانه في إقليم مرسوم في سنة حدودها.
+// فإن لم يوجد فشاهد الحقبة المعتاد (eraQuote) بلا إقليم ملوّن: لا يُلوَّن إقليم لم يقع فيه الشاهد
+async function storyPick(era, borders) {
+  const fit = (c) => c.quote && c.quote.length >= 20 && c.quote.length <= 220;
+  for (const c of await eraClaims(era.id)) {
+    if (!fit(c)) continue;
+    const place = claimPlace(c.id);
+    const focus = place && borders ? storyNear(borders, place.geometry.coordinates) : null;
+    if (focus) return { c, place, focus };
+  }
+  const c = await eraQuote(era);
+  return { c, place: c ? claimPlace(c.id) : null, focus: null };
+}
+// مكان الشاهد من أماكن الادعاءات
+function claimPlace(id) { return (claimPoints?.features ?? []).find((f) => f.properties.claim_ids.includes(`,${id},`)) ?? null; }
+async function storyPrepare() {
+  scGroups(["hillshade"]);
+  scBasemap("satellite");
+  scTerrain(false);
+  await scDemography("");
+  if (claimPoints) showClaimPoints(false);
+  storyLook(true);
+  storyEnsure();
+}
+function storyScenes() {
+  const first = yearText(TIME_STOPS[0]);
+  const open = {
+    title: "الأطلس الشامل",
+    tag: "العرض السينمائي",
+    duration: 8000,
     async run(set, alive) {
-      if (i === 0) {
-        scBasemap("satellite");
-        scTerrain(true);
-        await loadEra(ERAS[4]);
-        await scDemography("r5");
-        if (!alive()) return "";
-        if (await ensureClaimPoints()) showClaimPoints(true);
-        scFly(FUSION_CAM, 5200 * 8);
-      }
+      await storyPrepare();
       if (!alive()) return "";
-      scGroups(b.groups);
-      return b.text;
+      map.getSource("story-outline").setData(STORY_EMPTY);
+      map.getSource("story-focus").setData(STORY_EMPTY);
+      map.getSource("story-places").setData(STORY_EMPTY);
+      storyCamera({ center: [32, 24] }, 8000);
+      return `من ${first} إلى اليوم، في ${scNum(ERAS.length)} حقب. ومن كل حقبة إقليم وشاهد موثّق بنص مصدره.`;
     },
-  }));
+  };
   const eras = ERAS.map((era) => ({
-    title: `الحقبة ${scNum(era.id)}: ${era.label}`,
+    title: era.label,
+    tag: `الحقبة ${scNum(era.id)} · ${yearText(era.border)}`,
+    duration: STORY_MS,
     async run(set, alive) {
-      scGroups(ALL_GROUPS);
-      await loadEra(era);
-      await scDemography(DEMO_FOR_ERA[era.id]);
-      const ready = await ensureClaimPoints();
+      await storyPrepare();
+      storyClearMarkers();
+      map.setPaintProperty("story-focus-fill", "fill-opacity", 0);
+      map.setPaintProperty("story-focus-line", "line-opacity", 0);
+      await loadBorders(era.border);
+      scGroups(["hillshade"]);
+      await ensureClaimPoints();
+      const [borders, labels, places] = await Promise.all([getJson(bordersUrl(era.border)).catch(() => null), labelData(era.border), era.file ? getJson(era.file).catch(() => null) : null]);
+      const { c, place, focus } = await storyPick(era, borders);
       if (!alive()) return "";
-      scGroups(ALL_GROUPS);
-      if (ready) showClaimPoints(true, eraClaimFilter());
-      // الكاميرا على مواقع الحقبة وأماكن شواهدها معاً
-      const eraId = `,${era.id},`;
-      const pts = [...(era.file ? placesData?.features ?? [] : []), ...(ready ? claimPoints.features.filter((f) => f.properties.eras.includes(eraId)) : [])];
-      if (!scFitFeatures(pts, 4.5, 50)) scFly({ center: [30, 30], zoom: 2, pitch: 40, bearing: 0 }, SC_MS);
-      const c = await eraQuote(era);
+      const pt = place?.geometry.coordinates ?? null;
+      map.getSource("story-outline").setData(borders ?? STORY_EMPTY);
+      map.getSource("story-focus").setData(focus ? { type: "FeatureCollection", features: [focus] } : STORY_EMPTY);
+      // بلا إقليم: مواقع الحقبة نقاط مضيئة، والكاميرا تتسع لها
+      map.getSource("story-places").setData(!focus && places ? places : STORY_EMPTY);
+      let target = null;
+      if (focus) target = { bounds: storyBounds(focus) };
+      else if (places?.features?.length) { const b = new maplibregl.LngLatBounds(); for (const f of places.features) b.extend(f.geometry.coordinates); if (pt) b.extend(pt); target = { bounds: b }; }
+      else if (pt) target = { center: pt, zoom: 3.6 };
+      storyCamera(target, STORY_MS);
+      // يظهر الإقليم بعد أن تبدأ الكاميرا رحلتها، ثم اسمه، ثم دبوس الشاهد
+      setTimeout(() => {
+        if (!alive()) return;
+        map.setPaintProperty("story-focus-fill", "fill-opacity", 0.62);
+        map.setPaintProperty("story-focus-line", "line-opacity", 0.9);
+      }, reduceMotion ? 0 : 1400);
+      const name = focus ? (focus.properties.NAME_AR || labels?.labels?.find((l) => l.en === focus.properties.NAME)?.ar || focus.properties.NAME) : null;
+      const lab = focus ? labels?.labels?.find((l) => l.en === focus.properties.NAME) : null;
+      setTimeout(() => {
+        if (!alive()) return;
+        // موضع الاسم من ملف التسميات (مركز أكبر أجزاء الكيان)، وإلا فمركز حدوده
+        if (name) { const el = document.createElement("div"); el.className = "story-label"; el.textContent = name; storyMarker(el, lab ? [lab.x, lab.y] : storyBounds(focus).getCenter()); }
+        if (pt) {
+          const el = document.createElement("div");
+          el.className = "story-pin";
+          el.innerHTML = `<span class="sp-ic" aria-hidden="true">❝</span><b>${escapeHtml(place.properties.name_ar ?? "")}</b>`;
+          storyMarker(el, pt);
+        }
+      }, reduceMotion ? 0 : 3000);
       return {
         text: era.desc,
-        facts: await eraFacts(era),
-        quote: c ? { statement: c.statement, quote: c.quote, by: c.attributed_to, hedge: c.hedge } : null,
+        later: c ? { text: c.statement, quote: { quote: c.quote, by: c.attributed_to, hedge: c.hedge } } : null,
       };
     },
   }));
-  const finale = {
+  const close = {
+    title: "استكشف بنفسك",
+    tag: "العرض السينمائي",
+    duration: 8000,
+    async run(set, alive) {
+      await storyPrepare();
+      storyClearMarkers();
+      map.getSource("story-focus").setData(STORY_EMPTY);
+      map.getSource("story-places").setData(STORY_EMPTY);
+      storyCamera({ center: [32, 24] }, 8000);
+      return "اختر حقبة من شريط الزمن، أو سُنّة من اللوحة، أو ابحث عن مكان. و«استكشف من هنا» يُبقي الخريطة كما هي.";
+    },
+  };
+  return [open, ...eras, close];
+}
+
+function anatomyScene() {
+  return {
     title: "تشريح الأطلس",
     duration: ANATOMY_MS + 7000,
     async run(set, alive) {
@@ -302,7 +447,6 @@ function fusionScenes() {
       return { text: `كل طبقة صفحة من مصدر، وتجتمع على أرض واحدة. وكل طبقة يمكن إخفاؤها أو عرضها وحدها، والزمن من الشريط أسفل الشاشة.`, facts: [`الحقب: ${scNum(ERAS.length)}`, `السنن: ${scNum(sunanCount)}`, `محطات الزمن: ${scNum(TIME_STOPS.length)}`] };
     },
   };
-  return [...build, ...eras, finale];
 }
 
 // ---------- تشريح الأطلس: الطبقات صفائح فوق الأرض، ثم تهبط وتلتحم ----------
@@ -415,35 +559,46 @@ async function anatomyRun(set) {
 const scContent = (c) => (typeof c === "string" ? { text: c } : c ?? { text: "" });
 // مدة المشهد على قدر ما يُقرأ فيه، ولا تقل عن مدته المقرّرة
 function scDuration(scene, c) {
-  const len = (c.text ?? "").length + (c.quote ? (c.quote.statement ?? "").length + c.quote.quote.length : 0) + (c.facts ?? []).join("").length / 2;
+  const len = (c.text ?? "").length + (c.later ? (c.later.text ?? "").length + (c.later.quote?.quote ?? "").length / 2 : 0) + (c.quote ? (c.quote.statement ?? "").length + c.quote.quote.length : 0) + (c.facts ?? []).join("").length / 2;
   return Math.max(scene.duration ?? SC_MS, Math.min(18000, 3000 + len * 45));
 }
-function scRender(scene, content) {
-  const c = scContent(content);
-  show.duration = scDuration(scene, c);
-  showcaseBox.querySelector("#sc-count").textContent = `${scNum(show.index + 1)} من ${scNum(show.scenes.length)}`;
-  showcaseBox.querySelector("#sc-mode").textContent = show.mode;
-  showcaseBox.querySelector("#sc-title").textContent = scene.title;
-  showcaseBox.querySelector("#sc-text").textContent = c.text ?? "";
-  showcaseBox.querySelector("#sc-facts").innerHTML = (c.facts ?? []).map((f) => `<span class="chip">${escapeHtml(f)}</span>`).join("");
+// يُعاد تشغيل حركة الظهور على العنصر: يُزال صنف «in» ثم يُضاف في الإطار التالي
+function scFade(el) { el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
+function scCaption(c) {
+  const t = showcaseBox.querySelector("#sc-text");
+  t.textContent = c.text ?? "";
+  t.hidden = !c.text;
   const q = showcaseBox.querySelector("#sc-quote");
   q.hidden = !c.quote;
   if (c.quote) {
-    q.innerHTML = (c.quote.statement ? `<div class="sc-q-st">${escapeHtml(c.quote.statement)}</div>` : "") +
-      `<blockquote dir="auto">“${escapeHtml(c.quote.quote)}”</blockquote><div class="sc-q-by">— <bdi>${escapeHtml(c.quote.by)}</bdi></div>` +
-      (c.quote.hedge ? `<div class="sc-q-hedge">تحفّظ: ${escapeHtml(c.quote.hedge)}</div>` : "");
+    q.innerHTML = `<blockquote dir="auto">“${escapeHtml(c.quote.quote)}”</blockquote><div class="sc-q-by">— <bdi>${escapeHtml(c.quote.by)}</bdi>${c.quote.hedge ? ` · <span class="sc-q-hedge">تحفّظ: ${escapeHtml(c.quote.hedge)}</span>` : ""}</div>`;
   }
+  scFade(showcaseBox.querySelector(".sc-caption"));
+}
+function scRender(scene, content, fresh = false) {
+  const c = scContent(content);
+  show.duration = scDuration(scene, c);
+  showcaseBox.querySelector("#sc-count").textContent = `${scNum(show.index + 1)} / ${scNum(show.scenes.length)}`;
+  showcaseBox.querySelector("#sc-mode").textContent = scene.tag ?? show.mode;
+  showcaseBox.querySelector("#sc-title").textContent = scene.title;
+  showcaseBox.querySelector("#sc-facts").innerHTML = (c.facts ?? []).map((f) => `<span class="chip">${escapeHtml(f)}</span>`).join("");
+  if (fresh) scFade(showcaseBox.querySelector(".sc-headline"));
+  scCaption(c);
   showcaseBox.querySelector('[data-sc="pause"]').textContent = show.paused ? "استئناف" : "إيقاف مؤقت";
   showcaseBox.querySelector('[data-sc="prev"]').disabled = show.index === 0;
-  const bar = showcaseBox.querySelector("#sc-bar");
-  bar.style.transition = "none";
-  bar.style.width = "0%";
-  if (!show.paused) {
-    requestAnimationFrame(() => {
-      bar.style.transition = `width ${show.duration / 1000}s linear`;
-      bar.style.width = "100%";
-    });
-  }
+  // شريط التقدّم مقاطع بعدد المشاهد، والمقطع الجاري يمتلئ على مدة المشهد
+  const bars = showcaseBox.querySelector(".sc-progress");
+  if (bars.children.length !== show.scenes.length) bars.innerHTML = show.scenes.map(() => "<span><i></i></span>").join("");
+  [...bars.children].forEach((b, i) => {
+    const fill = b.firstChild;
+    fill.style.transition = "none";
+    fill.style.width = i < show.index ? "100%" : "0%";
+  });
+  const cur = bars.children[show.index]?.firstChild;
+  if (cur && !show.paused) requestAnimationFrame(() => requestAnimationFrame(() => { cur.style.transition = `width ${show.duration / 1000}s linear`; cur.style.width = "100%"; }));
+  // الترجمة الثانية (نص الشاهد واقتباسه) تحلّ قبيل منتصف المشهد
+  clearTimeout(show.subTimer);
+  if (c.later && !show.paused) show.subTimer = setTimeout(() => scCaption(c.later), Math.round(show.duration * 0.42));
 }
 async function scGo(i) {
   clearTimeout(show.timer);
@@ -452,7 +607,7 @@ async function scGo(i) {
   const token = ++show.token;
   const scene = show.scenes[show.index];
   show.content = { text: "" };
-  scRender(scene, show.content);
+  scRender(scene, show.content, true);
   let content;
   // alive(): هل ما زال هذا المشهد هو المعروض؟ مشهد تُرك أثناء تحميله لا يغيّر الخريطة بعد ذلك
   const alive = () => token === show.token;
@@ -478,12 +633,14 @@ function scStart(mode) {
     userOff: new Set(userOff), basemap: basemap.mode, terrain: terrainState.on, border: borderSelect.value, demo: demoSelect.value,
     camera: { center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() },
   };
-  show.mode = mode === "solo" ? "كل طبقة وحدها" : "صهر الطبقات";
-  show.scenes = mode === "solo" ? soloScenes() : fusionScenes();
+  show.kind = mode === "solo" ? "solo" : "story";
+  show.mode = mode === "solo" ? "كل طبقة وحدها" : "العرض السينمائي";
+  show.scenes = mode === "solo" ? soloScenes() : storyScenes();
   show.paused = false;
   document.body.classList.add("showcasing");
   dismissIntro();
   showcaseBox.hidden = false;
+  scUi();
   applyPadding();
   scGo(0);
 }
@@ -494,6 +651,8 @@ async function scEnd({ keep = false } = {}) {
   show.token++;
   if (show.leave) { const leave = show.leave; show.leave = null; try { await leave(); } catch {} }
   const s = show.saved;
+  clearTimeout(show.subTimer);
+  if (show.kind === "story") { storyClear(); storyLook(false); }
   show.scenes = null;
   showcaseBox.hidden = true;
   document.body.classList.remove("showcasing");
@@ -514,8 +673,14 @@ async function scEnd({ keep = false } = {}) {
   map.jumpTo(s.camera);
 }
 
+function scUi() {
+  showcaseBox.classList.add("ui");
+  clearTimeout(show.uiTimer);
+  show.uiTimer = setTimeout(() => { if (!show.paused && !showcaseBox.contains(document.activeElement)) showcaseBox.classList.remove("ui"); }, 2600);
+}
+for (const ev of ["mousemove", "touchstart", "keydown"]) document.addEventListener(ev, () => { if (show.scenes) scUi(); }, { passive: true });
 document.getElementById("showcase-solo").addEventListener("click", () => scStart("solo"));
-document.getElementById("showcase-fusion").addEventListener("click", () => scStart("fusion"));
+document.getElementById("showcase-fusion").addEventListener("click", () => scStart("story"));
 showcaseBox.addEventListener("click", (e) => {
   const act = e.target.closest("button")?.dataset.sc;
   if (!act || !show.scenes) return;
@@ -523,7 +688,7 @@ showcaseBox.addEventListener("click", (e) => {
   if (act === "explore") { map.stop(); return scEnd({ keep: true }); }
   if (act === "pause") {
     show.paused = !show.paused;
-    if (show.paused) { clearTimeout(show.timer); map.stop(); } else scSchedule();
+    if (show.paused) { clearTimeout(show.timer); clearTimeout(show.subTimer); map.stop(); } else scSchedule();
     scRender(show.scenes[show.index], show.content);
     return;
   }

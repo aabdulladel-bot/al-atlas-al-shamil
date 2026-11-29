@@ -22,7 +22,15 @@ const camMs = (ms) => (reduceMotion ? 0 : ms);
 // حالة دوران الخمول (المنطق في «حركة الكرة» أدناه)، معرَّفة هنا لأن معالجات الخريطة تقرؤها
 const idleSpin = { on: !reduceMotion, timer: 0, raf: 0, started: 0, last: 0 };
 try { if (localStorage.getItem("atlas-spin") === "off") idleSpin.on = false; } catch {}
-const FIRST_VIEW = { center: [35, 32], zoom: 2.8, pitch: 30, bearing: 0 };
+// المنظر الأول: الكرة كاملة في المساحة الظاهرة فوق شريط الزمن وبجوار اللوحة، بميل خفيف، فلا تنزل تحت الشريط.
+// التقريب يُحسب من المساحة نفسها: قطر الكرة نحو 512×2^z÷π بكسل، فيُختار z يجعله نحو 88% من الضلع الأقصر
+function globeFitZoom() {
+  let p = { top: 0, bottom: 0, left: 0, right: 0 };
+  try { p = viewPadding(); } catch {} // قبل تعريف عناصر اللوحة (أول تحميل) تُحسب على الشاشة كلها
+  const side = Math.min(window.innerWidth - p.left - p.right, window.innerHeight - p.top - p.bottom);
+  return Math.max(0.6, Math.min(2.6, Math.log2((Math.PI * side * 0.88) / 512)));
+}
+const firstView = () => ({ center: [35, 26], zoom: globeFitZoom(), pitch: 8, bearing: 0 });
 
 // ---------- طريقة العرض: مبسّط أو باحث ----------
 const modeButtons = document.querySelectorAll(".mode button");
@@ -202,7 +210,7 @@ const map = new maplibregl.Map({
     ],
     sky: SKY.satellite,
   },
-  ...(reduceMotion ? FIRST_VIEW : { center: [-10, 18], zoom: 0.9, pitch: 0, bearing: 25 }),
+  ...(reduceMotion ? firstView() : { center: [-10, 18], zoom: 0.9, pitch: 0, bearing: 25 }),
   maxPitch: 85,
   // الإسناد مطويّ خلف زر ⓘ فلا يركب على أزرار الخريطة، ونصّه الكامل في «المصادر والتراخيص»
   // النسخة المنشورة تقدّم ملفات GeoJSON بلاحقة .json (منصة النشر لا تقدّم .geojson)، فتُعدَّل طلبات MapLibre إليها
@@ -376,7 +384,10 @@ if (isNarrow() || firstVisit) setPanelCollapsed(true);
 function viewPadding() {
   const bottom = timebarHeight();
   // أثناء العرض: صندوقه على اليمين (أو أسفل الجوال)
-  if (document.body.classList.contains("showcasing")) return isNarrow() ? { top: 0, bottom: bottom + Math.round(window.innerHeight * 0.42), left: 0, right: 0 } : { top: 0, bottom, left: 0, right: 432 };
+  if (document.body.classList.contains("showcasing")) {
+    const h = window.innerHeight;
+    return { top: Math.round(h * (isNarrow() ? 0.2 : 0.17)), bottom: Math.round(h * (isNarrow() ? 0.26 : 0.2)), left: 0, right: 0 };
+  }
   // على الجوال: والبطاقة مفتوحة تُحجز مساحة ورقتها السفلية، فيبقى المختار فوقها
   if (isNarrow()) return { top: 64, bottom: bottom + (document.body.classList.contains("card-open") ? cardEl.offsetHeight : 0), left: 0, right: 0 };
   return { top: 0, bottom, left: 0, right: panelEl.offsetWidth + 12 };
@@ -3283,7 +3294,7 @@ map.on("load", async () => {
   await loadBorders(initialView.t ?? lens?.time ?? START_TIME);
   if (lens) await applyLens(lens.id, { moveTime: initialView.t == null });
   // المنظر المشارَك بمنطقة أو كاميرا أو عدسة يضبط الكاميرا بنفسه، فلا افتتاحية
-  if (!reduceMotion && !initialView.r && !initialView.p && !lens && !document.body.classList.contains("showcasing")) map.flyTo({ ...FIRST_VIEW, duration: 5200, curve: 1.3, essential: false });
+  if (!reduceMotion && !initialView.r && !initialView.p && !lens && !document.body.classList.contains("showcasing")) map.flyTo({ ...firstView(), duration: 5200, curve: 1.3, essential: false });
 });
 
 // ---------- الافتتاحية: العنوان وثلاثة أبواب، في الزيارة الأولى فقط ----------
@@ -3311,7 +3322,7 @@ introEl.addEventListener("click", (e) => {
   const door = e.target.closest("[data-door]")?.dataset.door;
   if (!door) return;
   dismissIntro();
-  if (door === "show") scStart("fusion");
+  if (door === "show") scStart("story");
   else if (door === "time") { tbTrack.focus(); hint(document.getElementById("timebar")); }
   else if (door === "sunan") {
     setPanelCollapsed(false);

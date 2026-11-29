@@ -338,8 +338,6 @@
     .tb-stop.cur i { background: #f3d6a4; }
     #tb-thumb { position: absolute; bottom: 12px; width: 14px; height: 14px; margin-inline-start: -7px; border-radius: 50%; background: #f3d6a4; box-shadow: 0 0 0 4px rgba(243, 214, 164, 0.25), 0 0 12px rgba(243, 214, 164, 0.7); transition: inset-inline-start 0.35s ease; pointer-events: none; }
     #tb-track.dragging #tb-thumb { transition: none; }
-    body.showcasing #timebar { pointer-events: none; }
-    body.showcasing #tb-play { opacity: 0.4; }
     .maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right { bottom: var(--tb-h); }
     #panel h1 { font-size: 20px; margin: 0; }
     .tagline { margin: 2px 0 8px; font-size: 13px; color: var(--muted); }
@@ -445,29 +443,56 @@
     #journey-box { position: absolute; z-index: 4; bottom: calc(var(--tb-h) + 14px); left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); max-height: 46vh; overflow-y: auto; box-sizing: border-box; background: var(--panel); color: var(--ink); border: 1px solid var(--accent); border-radius: 10px; padding: 12px 14px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
     #journey-box[hidden] { display: none; }
     /* صندوق العرض على جانب الشاشة بخلفية زجاجية، والكرة تتوسّط ما بقي (viewPadding في app.js) */
-    #showcase-box { position: absolute; z-index: 5; bottom: calc(var(--tb-h) + 16px); inset-inline-start: 16px; width: min(400px, calc(100% - 32px)); max-height: calc(100vh - var(--tb-h) - 32px); overflow-y: auto; box-sizing: border-box; padding: 16px 18px 12px; border-radius: 16px; color: #f6efe3; background: linear-gradient(160deg, rgba(14, 11, 8, 0.72), rgba(36, 26, 18, 0.6)); border: 1px solid rgba(216, 154, 114, 0.45); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px) saturate(1.2); }
-    #sc-facts { margin: 0 0 10px; }
-    #sc-facts .chip { background: rgba(243, 214, 164, 0.14); color: #f3e6d0; }
-    #sc-quote { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(95, 179, 170, 0.12); border-inline-start: 3px solid #5fb3aa; font-size: 13.5px; line-height: 1.7; }
-    #sc-quote[hidden] { display: none; }
-    .sc-q-st { font-weight: 600; }
-    #sc-quote blockquote { margin: 6px 0; font-family: "Amiri", Georgia, serif; font-size: 15px; color: #fff; }
-    .sc-q-by { font-size: 12px; color: #d8c5ab; }
-    .sc-q-hedge { font-size: 12px; color: #e8a57d; margin-top: 2px; }
-    .sc-nav button[data-sc="explore"] { background: rgba(216, 154, 114, 0.22); }
+    /* العرض السينمائي: طبقة شفافة فوق الخريطة كلها، فيها عنوان كبير في الأعلى، وسطر ترجمة في الأسفل، وأزرار تظهر عند الحاجة */
+    #showcase-box { position: fixed; inset: 0; z-index: 6; pointer-events: none; color: #fff; }
     #showcase-box[hidden] { display: none; }
-    .sc-head { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.02em; color: #d8b89a; }
-    #sc-title { font-size: 22px; margin: 6px 0 4px; font-weight: 700; }
-    #sc-text { font-size: 15px; line-height: 1.75; margin: 0 0 10px; color: #efe6d8; min-height: 1.75em; }
-    .sc-progress { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.15); overflow: hidden; margin-bottom: 10px; }
-    #sc-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #d89a72, #f3d6a4); }
-    .sc-nav { display: flex; gap: 8px; justify-content: flex-start; flex-wrap: wrap; }
-    .sc-nav button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(216, 154, 114, 0.7); background: transparent; color: #f6efe3; cursor: pointer; }
+    .sc-progress { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(520px, 70vw); display: flex; gap: 4px; direction: rtl; }
+    .sc-progress span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+    .sc-progress i { display: block; height: 100%; width: 0%; background: #f3d6a4; }
+    .sc-headline { position: absolute; top: 32px; left: 0; right: 0; padding: 0 16px; text-align: center; text-shadow: 0 2px 22px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.85); opacity: 0; transform: translateY(-10px); }
+    .sc-headline.in { animation: sc-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+    #sc-mode { display: inline-block; font-size: 12.5px; letter-spacing: 0.03em; padding: 3px 12px; border-radius: 999px; background: rgba(6, 10, 18, 0.5); color: #f3d6a4; text-shadow: none; }
+    #sc-title { margin: 8px 0 4px; font-family: var(--font-d); font-weight: 700; font-size: clamp(30px, 5vw, 62px); line-height: 1.15; letter-spacing: 0; }
+    #sc-facts:empty { display: none; }
+    #sc-facts .chip { background: rgba(6, 10, 18, 0.5); color: #f3e6d0; border: 0; }
+    .sc-caption { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); width: min(780px, calc(100% - 32px)); text-align: center; opacity: 0; }
+    .sc-caption.in { animation: sc-cap 0.7s ease-out forwards; }
+    #sc-text { display: inline; margin: 0; padding: 5px 14px; font-size: clamp(16px, 1.9vw, 21px); line-height: 1.9; color: #fff; background: rgba(6, 10, 18, 0.66); border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    #sc-text[hidden] { display: none; }
+    #sc-quote { margin: 12px auto 0; max-width: 680px; font-size: 14px; line-height: 1.7; color: #f1e7d6; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+    #sc-quote[hidden] { display: none; }
+    #sc-quote blockquote { margin: 0 0 4px; font-family: "Amiri", Georgia, serif; font-style: italic; font-size: 16px; }
+    .sc-q-by { font-size: 12px; color: #d8c5ab; }
+    .sc-q-hedge { color: #f0b48e; }
+    @keyframes sc-in { to { opacity: 1; transform: none; } }
+    @keyframes sc-cap { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+    .sc-nav { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(6, 10, 18, 0.62); backdrop-filter: blur(8px); pointer-events: auto; opacity: 0; transition: opacity 0.35s; white-space: nowrap; }
+    #showcase-box.ui .sc-nav, .sc-nav:focus-within { opacity: 1; }
+    #sc-count { font-size: 12px; color: #d8c5ab; padding: 0 8px; }
+    .sc-nav button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 0; background: transparent; color: #f6efe3; cursor: pointer; }
+    .sc-nav button:hover, .sc-nav button:focus-visible { background: rgba(255, 255, 255, 0.12); }
     .sc-nav button:disabled { opacity: 0.35; cursor: default; }
-    .sc-nav button[data-sc="explore"] { margin-inline-start: auto; }
+    .sc-nav button[data-sc="explore"] { background: rgba(243, 214, 164, 0.18); }
+    /* أثناء العرض لا يبقى على الشاشة إلا الخريطة: يُخفى شريط الزمن وأزرار التقريب والمفتاح */
+    body.showcasing #timebar, body.showcasing .maplibregl-ctrl-group { display: none; }
+    /* علامات الحكاية: اسم الإقليم بخط كبير، ودبوس الشاهد يظهر بنبضة */
+    .story-label { font-family: var(--font-d); font-weight: 700; font-size: clamp(18px, 2.4vw, 30px); color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75); pointer-events: none; opacity: 0; transform: scale(0.94); transition: opacity 0.8s, transform 0.8s; white-space: nowrap; }
+    .story-label.in { opacity: 1; transform: none; }
+    .story-pin { display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; opacity: 0; transform: translateY(8px) scale(0.8); transition: opacity 0.5s, transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .story-pin.in { opacity: 1; transform: none; }
+    .sp-ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: #0b1a14; background: #f3d6a4; box-shadow: 0 0 0 4px rgba(243, 214, 164, 0.35), 0 6px 18px rgba(0, 0, 0, 0.5); }
+    .story-pin b { font-size: 13px; font-weight: 600; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9); }
+    @media (max-width: 600px) {
+      .sc-headline { top: 26px; }
+      .sc-caption { bottom: 70px; }
+      #sc-quote { font-size: 13px; }
+      #sc-quote blockquote { font-size: 14px; }
+      .sc-nav { max-width: calc(100% - 16px); overflow-x: auto; }
+      .sc-nav button { padding: 6px 10px; font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sc-headline, .sc-caption, .story-label, .story-pin { animation: none !important; transition: none !important; opacity: 1; transform: none; } .sc-caption { transform: translateX(-50%); } }
     body.showcasing #panel, body.showcasing #journey-box, body.showcasing #card { display: none; }
     #showcase-solo, #showcase-fusion { font-weight: 700; }
-    @media (max-width: 600px) { #showcase-box { bottom: calc(var(--tb-h) + 8px); inset-inline-start: 8px; width: calc(100% - 16px); max-height: 42vh; padding: 12px 14px 10px; } #sc-title { font-size: 18px; } #sc-text { font-size: 14px; } }
     .jb-head, .jb-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .jb-head button, .jb-nav button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--accent); background: transparent; color: var(--ink); cursor: pointer; }
     .jb-nav button:disabled { opacity: 0.4; cursor: default; }
@@ -627,9 +652,6 @@
     #tb-play { border-color: var(--accent); color: var(--accent); }
     .tb-band.cur { background: rgba(233, 180, 76, 0.12); }
     .tb-band.cur .tb-band-label { color: var(--accent); }
-    #showcase-box { background: linear-gradient(160deg, rgba(11, 22, 48, 0.84), rgba(16, 31, 62, 0.72)); border-color: var(--line); }
-    .sc-nav button { border-color: var(--line); }
-    .sc-nav button:hover { border-color: var(--sky); }
     .intro-doors button:first-child { background: var(--accent); border-color: var(--accent); color: #0B1630; }
     .intro-doors button { background: rgba(11, 22, 48, 0.7); border-color: var(--line); }
     /* أزرار الخريطة بالهوية نفسها */
@@ -803,14 +825,11 @@
     </div>
     <button type="button" class="intro-skip" data-door="skip">ادخل مباشرة</button>
   </div>
-  <div id="showcase-box" role="region" aria-label="شاهد العرض" hidden>
-    <div class="sc-head"><span id="sc-mode"></span><span id="sc-count"></span></div>
-    <h2 id="sc-title"></h2>
-    <p id="sc-text"></p>
-    <div id="sc-facts" class="chips"></div>
-    <div id="sc-quote" hidden></div>
-    <div class="sc-progress"><div id="sc-bar"></div></div>
-    <div class="sc-nav"><button type="button" data-sc="prev">السابق</button><button type="button" data-sc="pause">إيقاف مؤقت</button><button type="button" data-sc="next">التالي</button><button type="button" data-sc="explore">استكشف من هنا</button><button type="button" data-sc="exit">إنهاء</button></div>
+  <div id="showcase-box" role="region" aria-label="العرض السينمائي" hidden>
+    <div class="sc-progress" aria-hidden="true"></div>
+    <div class="sc-headline"><span id="sc-mode"></span><h2 id="sc-title"></h2><div id="sc-facts" class="chips"></div></div>
+    <div class="sc-caption" aria-live="polite"><p id="sc-text"></p><div id="sc-quote" hidden></div></div>
+    <div class="sc-nav"><span id="sc-count"></span><button type="button" data-sc="prev">السابق</button><button type="button" data-sc="pause">إيقاف مؤقت</button><button type="button" data-sc="next">التالي</button><button type="button" data-sc="explore">استكشف من هنا</button><button type="button" data-sc="exit">إنهاء</button></div>
   </div>
   <aside id="panel">
     <header class="ph">
@@ -852,8 +871,8 @@
 
     <details class="section" id="showcase-panel" open>
       <summary>جولات</summary>
-      <p>العرض الشامل جولة سينمائية: كل طبقة وحدها، ثم تُصهر الطبقات وتعبر الحقب الثماني.</p>
-      <div class="row"><button type="button" id="showcase-solo">كل طبقة وحدها</button><button type="button" id="showcase-fusion">صهر الطبقات</button></div>
+      <p>العرض السينمائي يعبر الحقب الثماني حكايةً: في كل حقبة إقليم وشاهد موثّق. و«كل طبقة وحدها» يشرح طبقات الأطلس واحدة واحدة.</p>
+      <div class="row"><button type="button" id="showcase-solo">كل طبقة وحدها</button><button type="button" id="showcase-fusion">العرض السينمائي</button></div>
       <div id="journey-panel">
         <p>والرحلة تمرّ بشواهد موثّقة خطوة خطوة، وتنتقل الخريطة معها إلى زمنها.</p>
         <div class="row" id="journey-list"></div>
