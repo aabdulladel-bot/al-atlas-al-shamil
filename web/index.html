@@ -849,7 +849,8 @@
       #dock .icon-btn { flex: 0 0 34px; padding: 6px 0; align-self: center; }
       #panel { inset-inline-start: 8px; width: calc(100% - 16px); max-height: calc(100vh - var(--tb-h) - 62px - 40px); }
       #timebar { inset-inline: 8px; bottom: 8px; }
-      #search-box { right: 8px; left: 8px; }
+      /* إزاحة البحث عن البطاقة لسطح المكتب وحده: على الجوال البطاقة ورقة سفلية، والإزاحة كانت تدفع البحث خارج الشاشة فتتسع الصفحة */
+      #search-box, body.drawer-open #search-box, body.card-open #search-box { right: 8px; left: 8px; }
       body.drawer-open #search-box { display: none; }
       #probe { display: none; }
       .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: none; }
