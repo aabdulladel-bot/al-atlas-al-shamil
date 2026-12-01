@@ -7,7 +7,8 @@ function escapeHtml(text) {
 const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const isNarrow = () => window.innerWidth < 600;
 // اللوحة على يمين الشاشة (أو شريط مطويّ أعلاها على الجوال)، وشريط الزمن أسفلها، فتوضع النقاط في المساحة الحرة بينهما.
-const timebarHeight = () => document.getElementById("timebar")?.offsetHeight ?? 0;
+// شريط الزمن عائم فوق الحافة بهامش (12 بكسل)، فيُحجز ارتفاعه وهامشه معاً
+const timebarHeight = () => { const t = document.getElementById("timebar"); return t?.offsetHeight ? t.offsetHeight + 12 : 0; };
 // حشوة الخريطة نفسها (viewPadding أدناه) تحجز مكان اللوحة وشريط الزمن، وMapLibre تضيفها إلى حشوة كل تقريب،
 // فيكفي هنا هامش حول المعالم
 const fitPadding = () => (isNarrow() ? { top: 30, bottom: 30, left: 30, right: 30 } : { top: 40, bottom: 40, left: 40, right: 40 });
@@ -369,7 +370,7 @@ const panelToggle = document.getElementById("panel-toggle");
 function setPanelCollapsed(c) {
   panelEl.classList.toggle("collapsed", c);
   panelToggle.setAttribute("aria-expanded", String(!c));
-  panelToggle.textContent = c ? "القائمة" : "إخفاء";
+  panelToggle.textContent = c ? "القائمة" : "إغلاق";
 }
 panelToggle.addEventListener("click", () => {
   const open = panelEl.classList.contains("collapsed");
@@ -389,8 +390,11 @@ function viewPadding() {
     return { top: Math.round(h * (isNarrow() ? 0.2 : 0.17)), bottom: Math.round(h * (isNarrow() ? 0.26 : 0.2)), left: 0, right: 0 };
   }
   // على الجوال: والبطاقة مفتوحة تُحجز مساحة ورقتها السفلية، فيبقى المختار فوقها
-  if (isNarrow()) return { top: 64, bottom: bottom + (document.body.classList.contains("card-open") ? cardEl.offsetHeight : 0), left: 0, right: 0 };
-  return { top: 0, bottom, left: 0, right: panelEl.offsetWidth + 12 };
+  // على الجوال شريط المحطات أفقي فوق شريط الزمن، فيُحجز ارتفاعه أيضاً
+  if (isNarrow()) return { top: 64, bottom: bottom + (document.getElementById("dock")?.offsetHeight ?? 0) + 8 + (document.body.classList.contains("card-open") ? cardEl.offsetHeight : 0), left: 0, right: 0 };
+  // شريط المحطات دائماً، والدرج إن كان مفتوحاً
+  const dock = document.getElementById("dock")?.offsetWidth ?? 0;
+  return { top: 0, bottom, left: 0, right: (dock ? dock + 24 : 0) + (panelEl.classList.contains("collapsed") ? 0 : panelEl.offsetWidth + 12) };
 }
 function applyPadding() { map.setPadding(viewPadding()); }
 // تغيّر الحشوة بانسياب، وبعد انتهاء أي حركة جارية للكاميرا حتى لا يقطعها
@@ -3325,7 +3329,7 @@ introEl.addEventListener("click", (e) => {
   if (door === "show") scStart("story");
   else if (door === "time") { tbTrack.focus(); hint(document.getElementById("timebar")); }
   else if (door === "sunan") {
-    setPanelCollapsed(false);
+    if (typeof openDrawer === "function") openDrawer("sunan"); else setPanelCollapsed(false);
     const sec = sunanListEl.closest("details");
     sec.open = true;
     sec.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
