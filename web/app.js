@@ -391,7 +391,7 @@ function viewPadding() {
   }
   // على الجوال: والبطاقة مفتوحة تُحجز مساحة ورقتها السفلية، فيبقى المختار فوقها
   // على الجوال شريط المحطات أفقي فوق شريط الزمن، فيُحجز ارتفاعه أيضاً
-  if (isNarrow()) return { top: 64, bottom: bottom + (document.getElementById("dock")?.offsetHeight ?? 0) + 8 + (document.body.classList.contains("card-open") ? cardEl.offsetHeight : 0), left: 0, right: 0 };
+  if (isNarrow()) return { top: 64, bottom: bottom + (document.body.classList.contains("card-open") ? cardEl.offsetHeight + 8 : (document.getElementById("dock")?.offsetHeight ?? 0) + 8), left: 0, right: 0 };
   // شريط المحطات دائماً، والدرج إن كان مفتوحاً
   const dock = document.getElementById("dock")?.offsetWidth ?? 0;
   return { top: 0, bottom, left: 0, right: (dock ? dock + 24 : 0) + (panelEl.classList.contains("collapsed") ? 0 : panelEl.offsetWidth + 12) };

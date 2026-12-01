@@ -830,13 +830,15 @@
     #timebar { inset-inline: var(--gap); bottom: var(--gap); border-radius: 20px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
     /* البحث في الأعلى، بين شريط المحطات والقارات */
     #search-box { right: calc(var(--dock-w) + 3 * var(--gap)); left: 210px; max-width: 640px; }
-    body.drawer-open #search-box { right: calc(var(--dock-w) + 400px + 4 * var(--gap)); }
+    body.drawer-open #search-box, body.card-open #search-box { right: calc(var(--dock-w) + 400px + 4 * var(--gap)); }
     /* المسبار: ما تحت المؤشر قبل النقر */
     #probe { position: fixed; z-index: 9; pointer-events: none; max-width: 280px; padding: 8px 12px; border-radius: 12px; background: var(--glass-2); border: 1px solid var(--line); backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4); color: var(--ink); font-size: 13px; line-height: 1.5; opacity: 0; transform: translateY(4px); transition: opacity 0.18s, transform 0.18s; }
     #probe.on { opacity: 1; transform: none; }
     #probe b { display: block; font-family: var(--font-d); font-size: 15px; }
     #probe small { display: block; color: var(--muted); font-size: 11.5px; }
-    body.showcasing #dock { display: none; }
+    body.showcasing #dock, body:has(#intro.on) #dock { display: none; }
+    /* البطاقة بجوار شريط المحطات، زجاجاً كالدرج */
+    #card { inset-inline-start: calc(var(--dock-w) + 2 * var(--gap)); background: var(--glass-2); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4); }
     @media (max-width: 599px) {
       :root { --dock-w: 0px; }
       #dock { top: auto; bottom: calc(var(--tb-h) + var(--gap)); inset-inline: 8px; width: auto; height: 62px; flex-direction: row; padding: 4px; border-radius: 18px; overflow-x: auto; }
@@ -848,6 +850,9 @@
       body.drawer-open #search-box { display: none; }
       #probe { display: none; }
       .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: none; }
+      /* على الجوال البطاقة ورقة سفلية فوق شريط الزمن، فيُخفى شريط المحطات ما دامت مفتوحة */
+      #card { inset-inline-start: 0; bottom: calc(var(--tb-h) + 8px); border-radius: 18px 18px 0 0; }
+      body.card-open #dock { display: none; }
     }
   </style>
 </head>
