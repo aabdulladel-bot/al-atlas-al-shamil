@@ -142,9 +142,10 @@ try {
     // التضاريس تُطفأ لبقية الفحوص (غايتها أخطاء الواجهة لا سرعة الرسم البرمجي)، وتُختبر وحدها في خطوة لوحة الطبقات
     await page.waitForFunction(() => document.querySelectorAll("#sunan-list button").length > 0, null, { timeout: 60000 });
     // اللوحة مطويّة على الجوال؛ والفحص يمرّ بأقسام الباحث كلها
+    // اللوحة أدراج يفتحها شريط المحطات (web/shell.js): الاختبار يفتحها كلها حين يحتاج أقسامها، ويطويها حين يحتاج الخريطة
     const togglePanel = async (open) => {
-      if (!(await page.isVisible("#panel-toggle"))) return; // على المكتب لا تُطوى اللوحة
-      if ((await page.$eval("#panel", (p) => p.classList.contains("collapsed"))) === open) await page.click("#panel-toggle");
+      await page.evaluate((o) => (o ? openDrawer("all") : closeDrawer()), open);
+      await page.waitForTimeout(300);
     };
     // الافتتاحية تظهر في الزيارة الأولى: أبوابها الثلاثة وزر الدخول، ثم تُغلق
     await page.waitForSelector("#intro.on", { timeout: 15000 });
