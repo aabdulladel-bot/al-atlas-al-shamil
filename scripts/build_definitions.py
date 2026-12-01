@@ -37,6 +37,7 @@ PAUSE = 0.5  # ثوانٍ بين طلبات QLever
 OVR = json.loads((ROOT / "scripts/config/entity_defs_overrides.json").read_text(encoding="utf-8"))
 PIN, REJECT, PREFER = OVR.get("pin_years", {}), OVR.get("reject_items", {}), OVR.get("prefer_items", {})
 GAPS, ALLOW = OVR.get("gap_years", {}), OVR.get("allow_outside", {})
+FIX = {k: v for k, v in OVR.get("title_fixes", {}).items() if not k.startswith("_")}
 INFO = json.loads((ROOT / "web/data/names/entity_info.json").read_text(encoding="utf-8"))["entities"]
 DEFS = json.loads((ROOT / "web/data/names/entity_defs.json").read_text(encoding="utf-8"))
 COLLECTIVE = DEFS.get("collective", {})
@@ -141,7 +142,8 @@ def year_num(y):
 
 def variants(n, ancient=False):
     b = re.sub(r"\s+", " ", n).strip()
-    out = [b]
+    out = [FIX[n]["t"]] if n in FIX else []
+    out.append(b)
     m = re.match(r"^(.*) (Kingdom|Empire|Sultanate|Khanate|Caliphate|Emirate|Confederacy|Confederation)$", b)
     if m:
         out += [f"{m.group(2)} of {m.group(1)}", m.group(1)]
@@ -189,8 +191,13 @@ def lookup_titles(titles):
 
 
 def search_titles(names):
-    """احتياط بلا محرك بحث: مطابقة الاسم باسم عنصر في ويكي بيانات أو أحد أسمائه البديلة (حرفياً، بالإنجليزية)."""
+    """احتياط بلا محرك بحث: مطابقة الاسم باسم عنصر في ويكي بيانات أو أحد أسمائه البديلة (حرفياً، بالإنجليزية).
+    --no-search: يُسجَّل ما لم يُطابَق بعد قائمةً فارغة (استعلام الأسماء البديلة ثقيل على QLever ويُرد بحد الطلبات)."""
     todo = [n for n in names if n not in snap["search"]]
+    if "--no-search" in sys.argv:
+        for n in todo:
+            snap["search"][n] = []
+        todo = []
     if todo:
         need_network(f"مطابقة {len(todo)} اسماً")
     for batch in chunks(todo, 60):
@@ -286,8 +293,12 @@ def trim(text, limit=900):
     if len(out) <= limit:
         return out
     cut = out[:limit]
-    m = max(cut.rfind(". "), cut.rfind("۔"), cut.rfind("."), cut.rfind("؛"))
-    return (cut[: m + 1] if m > limit * 0.5 else cut.rstrip() + "…").strip()
+    # نهاية جملة تامة أولاً؛ فإن لم توجد في النصف الثاني قُطع عند الفاصلة المنقوطة أو المسافة، وخُتم بعلامة الحذف
+    m = max(cut.rfind(". "), cut.rfind("۔"), cut.rfind(".\n"), cut.rfind(".") if cut.endswith(".") else -1)
+    if m > limit * 0.5:
+        return cut[: m + 1].strip()
+    m = max(cut.rfind("؛"), cut.rfind(";"), cut.rfind("، "), cut.rfind(" "))
+    return (cut[:m] if m > limit * 0.5 else cut).rstrip(" ،,؛;") + "…"
 
 
 # ---------- 5. الصلاحية والاختيار ----------
@@ -341,7 +352,7 @@ def candidates(name, e, ykey):
     for t in variants(name, is_ancient(e)):
         r = snap["titles"].get(t)
         if r and r["q"] and not r["dis"]:
-            out.append(("title", r["q"]))
+            out.append(("fix" if FIX.get(name, {}).get("t") == t else "title", r["q"]))
     if INFO.get(name, {}).get("q"):
         out.append(("info", INFO[name]["q"]))
     slot = DEFS.get("entities", {}).get(name, {}).get("by_year", {}).get(str(ykey))
@@ -374,7 +385,7 @@ def resolve(names):
                     break
                 rejected.append(f"{q}: {why}")
             if chosen:
-                res.setdefault(name, {})[y] = {"q": chosen[1], "m": chosen[0]}
+                res.setdefault(name, {})[y] = {"q": chosen[1], "m": chosen[0], **({"why": FIX[name]["why"]} if chosen[0] == "fix" else {})}
             else:
                 why_not.setdefault(name, {})[y] = "لا مرشح صالح" + (f" (رُفض: {'، '.join(rejected[:3])})" if rejected else "")
     return res, why_not
