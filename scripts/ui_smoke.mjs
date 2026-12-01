@@ -321,7 +321,8 @@ try {
     }
     step = `${name}: الرحلات`;
     // الرحلة: تُفتح أول رحلة، وتُجتاز خطواتها بالتالي حتى آخرها، ثم تُغلق بزر «إنهاء»
-    await page.evaluate(() => { document.getElementById("journey-panel").open = true; });
+    // الرحلات في درج «الجولات» من الهيكل الثالث، وزر Escape في الخطوة السابقة يطوي الدرج
+    await page.evaluate(() => { openDrawer("tours"); document.getElementById("journey-panel").open = true; });
     await page.waitForSelector("#journey-list button", { timeout: 15000 });
     await page.click('#journey-list button[data-journey="trade"]');
     // الرحلة تبدأ بالعرض السينمائي (web/cinema.js): يُوقف التشغيل التلقائي، ثم تُجتاز الخطوات بزر «التالي»
