@@ -1786,6 +1786,26 @@
       "attribution": "Dincecco, M. (2009). Fiscal Centralization, Limited Government, and Public Revenues in Europe, 1650–1913. Journal of Economic History 69(1): 48–103.",
       "permission_basis": null,
       "note": "سُجّل قبل أي جلب وفق قاعدة الحقوق. الترخيص غير مُصرَّح به، لذا الطبقة C: مرجع فقط بلا استخراج ولا إعادة توزيع، حتى يصل إذن موثّق من المؤلف أو GPIH. يجب الاستشهاد بالمقالة عند الاستعمال."
+    },
+    {
+      "id": "wikimedia-definitions",
+      "file": "data/raw/wikimedia/definitions_snapshot.json",
+      "url": "https://qlever.dev/api/wikidata و https://qlever.dev/api/dbpedia (SPARQL؛ scripts/build_definitions.py)",
+      "license": "CC BY-SA 4.0 لمقدمات ويكيبيديا (عبر DBpedia)، وCC0 1.0 لبيانات ويكي بيانات",
+      "tier": "A",
+      "landing": "https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License",
+      "attribution": "Wikipedia (CC BY-SA 4.0) via DBpedia; Wikidata (CC0)",
+      "note": "لقطة التعريفات الوافية: عناوين ويكيبيديا الإنجليزية وتحويلاتها وعلامة التوضيح ومعرّف ويكي بيانات لكل اسم وصيغه، ومختصر العناصر وخصائصها، ومقدمات المقالات بالعربية والإنجليزية. يُبنى منها web/data/names/definitions.json بلا شبكة.",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/wikimedia/definitions_snapshot.json",
+          "sha256": "2808b2cdf11b8924bf05d1418015b953c96658b1f5c7287a48f5d3b043f8c2d2",
+          "bytes": 4508904
+        }
+      ],
+      "license_verified_at": "2026-12-01",
+      "license_evidence": "نص ترخيص ويكيبيديا في تذييل كل صفحة: «Text is available under the Creative Commons Attribution-ShareAlike 4.0 License»؛ وويكي بيانات: «All data in Wikidata has a CC0 license»"
     }
   ]
 }

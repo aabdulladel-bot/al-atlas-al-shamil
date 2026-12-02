@@ -887,7 +887,7 @@ function openEntityCard(f, kind) {
   const token = openCard(render(null));
   // الناتج للفرد للدول على خريطة اليوم وحدها: سلاسل Maddison لدول اليوم، ولا تُنسب إلى كيانات الخرائط التاريخية
   // الإغلاق قبل وصول البيانات يُلغي التحديث: لا تُبنى البطاقة المغلقة (كان ذلك يرمي خطأ «facts» عند إغلاق سريع)
-  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), observatoryReady, khaldunReady, dossierReady, entityInfoReady, entityDefsReady, gradingReady]).then(([links, econ]) => {
+  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), observatoryReady, khaldunReady, dossierReady, entityInfoReady, entityDefsReady, definitionsReady(), gradingReady]).then(([links, econ]) => {
     if (token !== cardToken || cardEl.hidden) return;
     updateCard(token, render(links, econ));
   });
@@ -2351,8 +2351,57 @@ const khaldunReady = getJson("data/khaldun.json").then((d) => { khaldunData = d;
 // لا يكتب الأطلس وصفاً من عنده: يعرض وصف ويكي بيانات كما هو، ويحيل إلى ويكيبيديا للاستزادة دون نقل نصها.
 let entityInfo = null;
 const entityInfoReady = getJson("data/names/entity_info.json").then((d) => { entityInfo = d; return d; }).catch(() => null);
+// التعريف الوافي (web/data/names/definitions.json، من scripts/build_definitions.py): لكل اسم في كل سنة خريطة عنصرُه
+// المختار لتلك السنة، بملخص مقالته من ويكيبيديا ووقائعه من ويكي بيانات. والتسميات الجامعة لها تعريفها التحريري المعلن.
+let definitions = null;
+// الملف نحو 430 ك.ب مضغوطاً، فلا يُطلب مع الصفحة الأولى، بل عند فتح أول بطاقة
+let definitionsPromise = null;
+const definitionsReady = () => (definitionsPromise ??= getJson("data/names/definitions.json").then((d) => { definitions = d; return d; }).catch(() => { definitionsPromise = null; return null; }));
+function definitionSlot(name) {
+  const ys = definitions?.names?.[name];
+  if (!ys) return null;
+  const key = String(time.key) === "modern" ? "modern" : String(time.key);
+  return { key, slot: ys[key] ?? null, all: ys };
+}
+function richDefineHtml(name) {
+  const head = `<section class="card-sec define"><h3>تعريف</h3>`;
+  const ds = definitionSlot(name);
+  const gap = definitions?.gaps?.[name]?.[String(time.key)];
+  if (!ds?.slot) {
+    if (!gap) return null;
+    return `${head}<p class="sub">لا تعريف موثوق لهذا الاسم في خريطة ${escapeHtml(yearText(time.key))}: ${escapeHtml(gap)}.</p></section>`;
+  }
+  const it = definitions.items[ds.slot.q];
+  const title = it.ar ?? it.en ?? name;
+  const span = it.from != null || it.to != null ? `${it.from != null ? yearLabel(it.from) : "؟"} – ${it.to != null ? yearLabel(it.to) : "؟"}` : "";
+  const chips = [span ? chip(span) : "", ...(it.types ?? []).slice(0, 2).map((t) => chip(t.ar ?? t.en))].join("");
+  const body = it.x_ar
+    ? `<p class="define-summary">${escapeHtml(it.x_ar).replace(/\n/g, "</p><p class=\"define-summary\">")}</p>`
+    : it.x_en
+      ? `<p class="define-summary" dir="ltr" lang="en">${escapeHtml(it.x_en)}</p><p class="sub">لا مقالة عربية لهذا الكيان، فالملخص من ويكيبيديا الإنجليزية.</p>`
+      : it.d_ar ? `<p class="define-desc">${escapeHtml(it.d_ar)}</p>` : it.d_en ? `<p class="define-desc" dir="ltr" lang="en">${escapeHtml(it.d_en)}</p>` : `<p class="sub">لا ملخص ولا وصف لهذا العنصر.</p>`;
+  const dims = it.dims ? dimsHtml(it.dims, definitions._meta.dims_labels) : "";
+  // عنصر قائم إلى اليوم يصف حاضره، لا حاله في سنة خريطة قديمة. وغياب تاريخ النهاية وحده لا يكفي:
+  // شعب قديم بلا تواريخ في ويكي بيانات (كالكيميريين) ليس قائماً، فيُشترط تاريخ بدء ونوع غير تاريخي
+  const historic = (it.types ?? []).some((t) => /historical|ancient|former|archaeolog|تاريخي|قديم|سابق/i.test(`${t.en ?? ""} ${t.ar ?? ""}`));
+  const present = it.to == null && it.from != null && !historic && String(time.key) !== "modern" && Number(time.key) < new Date().getFullYear() - 30
+    ? `<p class="sub define-note">الكيان قائم إلى اليوم، فملخصه ووقائعه لحاضره، لا لحاله سنة ${escapeHtml(yearText(time.key))}.</p>` : "";
+  const others = [...new Set(Object.values(ds.all).map((s) => s.q))].filter((q) => q !== ds.slot.q).map((q) => {
+    const o = definitions.items[q];
+    const ys = Object.entries(ds.all).filter(([, s]) => s.q === q).map(([k]) => (k === "modern" ? "اليوم" : yearLabel(Number(k)))).join("، ");
+    return `${escapeHtml(o?.ar ?? o?.en ?? q)} (خريطة ${ys})`;
+  });
+  const elsewhere = others.length ? `<p class="sub define-note">الاسم نفسه يدل في خرائط أخرى على: ${others.join("؛ ")}.</p>` : "";
+  const pin = ds.slot.m === "pin" ? `<p class="sub define-note">العنصر مثبّت لهذه السنة بمراجعة معلنة (scripts/config/entity_defs_overrides.json).</p>` : "";
+  const links = wikiLinks({ arwiki: it.wp_ar, enwiki: it.wp_en, q: ds.slot.q });
+  const credit = it.x_ar || it.x_en ? "الملخص من مقدمة مقالة ويكيبيديا (CC BY-SA 4.0) بنصه، والمدة والوقائع من ويكي بيانات (CC0)، والعنصر مختار لسنة هذه الخريطة." : "الوصف والوقائع من ويكي بيانات (CC0)، والعنصر مختار لسنة هذه الخريطة.";
+  return `${head}<div class="define-head"><b class="define-title">${escapeHtml(title)}</b><div class="chips">${chips}</div></div>${body}${present}${dims}${pin}${elsewhere}` +
+    `<p class="define-links">${links}</p><p class="sub">${credit}</p></section>`;
+}
 function defineHtml(name) {
   const head = `<section class="card-sec define"><h3>تعريف</h3>`;
+  if (entityDefs?.collective?.[name]) return collectiveDefHtml(name);
+  if (definitions) { const r = richDefineHtml(name); if (r) return r; }
   if (!entityInfo) return `${head}<p class="sub">جارٍ التحميل…</p></section>`;
   const e = entityInfo.entities?.[name];
   if (!e) {
