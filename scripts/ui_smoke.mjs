@@ -142,9 +142,10 @@ try {
     // التضاريس تُطفأ لبقية الفحوص (غايتها أخطاء الواجهة لا سرعة الرسم البرمجي)، وتُختبر وحدها في خطوة لوحة الطبقات
     await page.waitForFunction(() => document.querySelectorAll("#sunan-list button").length > 0, null, { timeout: 60000 });
     // اللوحة مطويّة على الجوال؛ والفحص يمرّ بأقسام الباحث كلها
+    // اللوحة أدراج يفتحها شريط المحطات (web/shell.js): الاختبار يفتحها كلها حين يحتاج أقسامها، ويطويها حين يحتاج الخريطة
     const togglePanel = async (open) => {
-      if (!(await page.isVisible("#panel-toggle"))) return; // على المكتب لا تُطوى اللوحة
-      if ((await page.$eval("#panel", (p) => p.classList.contains("collapsed"))) === open) await page.click("#panel-toggle");
+      await page.evaluate((o) => (o ? openDrawer("all") : closeDrawer()), open);
+      await page.waitForTimeout(300);
     };
     // الافتتاحية تظهر في الزيارة الأولى: أبوابها الثلاثة وزر الدخول، ثم تُغلق
     await page.waitForSelector("#intro.on", { timeout: 15000 });
@@ -320,7 +321,8 @@ try {
     }
     step = `${name}: الرحلات`;
     // الرحلة: تُفتح أول رحلة، وتُجتاز خطواتها بالتالي حتى آخرها، ثم تُغلق بزر «إنهاء»
-    await page.evaluate(() => { document.getElementById("journey-panel").open = true; });
+    // الرحلات في درج «الجولات» من الهيكل الثالث، وزر Escape في الخطوة السابقة يطوي الدرج
+    await page.evaluate(() => { openDrawer("tours"); document.getElementById("journey-panel").open = true; });
     await page.waitForSelector("#journey-list button", { timeout: 15000 });
     await page.click('#journey-list button[data-journey="trade"]');
     // الرحلة تبدأ بالعرض السينمائي (web/cinema.js): يُوقف التشغيل التلقائي، ثم تُجتاز الخطوات بزر «التالي»
@@ -354,6 +356,8 @@ try {
       const ids = await page.$$eval("#journey-list button", (bs) => bs.map((b) => b.dataset.journey));
       let walkedOk = 0;
       for (const id of ids) {
+        // الخروج من العرض يعيد الخريطة ويطوي الدرج، فيُفتح درج «الجولات» قبل كل رحلة
+        await page.evaluate(() => openDrawer("tours"));
         await page.click(`#journey-list button[data-journey="${id}"]`);
         await page.waitForSelector('#cine button[data-act="next"]', { timeout: 15000 });
         await cineClick('#cine button[data-act="toggle"]');
@@ -371,6 +375,8 @@ try {
       }
       counts.journeysWalked = walkedOk;
       counts.journeysTotal = ids.length;
+      // تعود اللوحة إلى ما كانت عليه قبل الرحلات: مفتوحة بكل أقسامها
+      await page.evaluate(() => openDrawer("all"));
     }
     // لكل سُنّة رحلة، وزرّها في تفاصيل السُّنّة يبدؤها
     counts.journeys = await page.$$eval("#journey-list button", (b) => b.length);
@@ -400,7 +406,7 @@ try {
     step = `${name}: العرض الشامل`;
     // العرض الشامل: كل نمط يبدأ، ويتقدّم مشهدين، ثم يُغلق ويعيد اللوحة
     for (const [btn, key] of [["#showcase-solo", "showcaseSolo"], ["#showcase-fusion", "showcaseFusion"]]) {
-      await page.evaluate(() => { document.getElementById("showcase-panel").open = true; });
+      await page.evaluate(() => { openDrawer("tours"); document.getElementById("showcase-panel").open = true; });
       await page.click(btn);
       await page.waitForSelector("#showcase-box:not([hidden])", { timeout: 15000 });
       await page.click('#showcase-box [data-sc="pause"]');

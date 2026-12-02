@@ -805,6 +805,66 @@
     #rewind-box .rw-year { display: block; color: #e9b44c; font: 600 13px var(--font-b); }
     #rewind-box .rw-note { display: block; color: rgba(255,255,255,.75); font: 400 13px var(--font-b); margin-top: 4px; }
     #rewind-stop { margin-top: 8px; font: 600 12px var(--font-b); color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+
+    /* ===== الهيكل الثالث: شريط المحطات والأدراج، وشريط الزمن العائم، والمسبار =====
+       الخريطة تملأ الشاشة، وكل ما سواها يطفو فوقها زجاجاً شفافاً، على نهج NASA Eyes وGoogle Earth. واللوحة الطويلة صارت أدراجاً:
+       كل محطة تفتح قسمها وحده. */
+    :root { --glass: rgba(8, 14, 28, 0.74); --glass-2: rgba(14, 24, 46, 0.86); --dock-w: 72px; --gap: 12px; }
+    #dock { position: absolute; z-index: 7; top: var(--gap); bottom: calc(var(--tb-h) + 2 * var(--gap)); inset-inline-start: var(--gap); width: var(--dock-w); box-sizing: border-box; display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px 6px; border-radius: 20px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); overflow-y: auto; scrollbar-width: none; }
+    #dock button { font: inherit; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px 6px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); cursor: pointer; transition: background 0.2s, color 0.2s; }
+    #dock button svg { width: 22px; height: 22px; }
+    #dock button span { font-size: 10.5px; line-height: 1.2; }
+    #dock button:hover, #dock button:focus-visible { background: rgba(150, 185, 255, 0.1); color: var(--ink); }
+    #dock button[aria-pressed="true"] { background: rgba(233, 180, 76, 0.16); color: var(--accent); }
+    #dock .dock-brand { padding: 4px 0 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 4px 4px; }
+    .globe-mark { width: 38px; height: 38px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #9ed8ff, #2b5fd9 55%, #0b1a4a); box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.45), 0 0 18px rgba(91, 184, 255, 0.35); }
+    .dock-sep { flex: 1; min-height: 8px; }
+    #dock .icon-btn { width: auto; height: auto; padding: 8px 2px; border-radius: 14px; font-size: 16px; }
+    /* الدرج: اللوحة نفسها، بجوار الشريط، ولا يظهر منها إلا قسم المحطة المختارة */
+    #panel { inset-inline-start: calc(var(--dock-w) + 2 * var(--gap)); width: min(400px, calc(100% - var(--dock-w) - 4 * var(--gap))); background: var(--glass-2); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4); }
+    #panel.collapsed { display: none; }
+    #panel .ph-top h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #panel .ph { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px; }
+    #panel .ph-top { grid-column: 2; grid-row: 1; justify-content: flex-end; margin: 0; }
+    #drawer-title { grid-column: 1; grid-row: 1; margin: 0; font-family: var(--font-d); font-size: 20px; line-height: 1.3; }
+    #panel .ph > .tagline, #panel .ph > .mode { grid-column: 1 / -1; }
+    body[data-drawer] #panel .tagline { display: none; }
+    body[data-drawer]:not([data-drawer="all"]) #panel [data-drawer][hidden] { display: none; }
+    /* شريط الزمن عائم بزوايا مستديرة، والسنة أكبر */
+    #timebar { inset-inline: var(--gap); bottom: var(--gap); border-radius: 20px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+    /* البحث في الأعلى، بين شريط المحطات والقارات */
+    #search-box { right: calc(var(--dock-w) + 3 * var(--gap)); left: 210px; max-width: 640px; }
+    body.drawer-open #search-box, body.card-open #search-box { right: calc(var(--dock-w) + 400px + 4 * var(--gap)); }
+    /* المسبار: ما تحت المؤشر قبل النقر */
+    #probe { position: fixed; z-index: 9; pointer-events: none; max-width: 280px; padding: 8px 12px; border-radius: 12px; background: var(--glass-2); border: 1px solid var(--line); backdrop-filter: blur(10px); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4); color: var(--ink); font-size: 13px; line-height: 1.5; opacity: 0; transform: translateY(4px); transition: opacity 0.18s, transform 0.18s; }
+    #probe.on { opacity: 1; transform: none; }
+    #probe b { display: block; font-family: var(--font-d); font-size: 15px; }
+    #probe small { display: block; color: var(--muted); font-size: 11.5px; }
+    body.showcasing #dock, body:has(#intro.on) #dock { display: none; }
+    /* البطاقة بجوار شريط المحطات، زجاجاً كالدرج */
+    #card { inset-inline-start: calc(var(--dock-w) + 2 * var(--gap)); background: var(--glass-2); border: 1px solid var(--line); border-radius: 20px; backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4); }
+    @media (max-width: 599px) {
+      :root { --dock-w: 0px; }
+      #dock { top: auto; bottom: calc(var(--tb-h) + var(--gap)); inset-inline: 8px; width: auto; height: 62px; flex-direction: row; padding: 4px; border-radius: 18px; overflow-x: auto; }
+      #dock button { flex: 1 1 0; min-width: 0; padding: 6px 0 4px; }
+      #dock button span { font-size: 10px; white-space: nowrap; }
+      #dock .dock-brand, .dock-sep, #dock #keys-btn { display: none; }
+      /* الجواز والمشاركة باقيان على الجوال أيقونتين صغيرتين في آخر الشريط */
+      #dock .icon-btn { flex: 0 0 34px; padding: 6px 0; align-self: center; }
+      #panel { inset-inline-start: 8px; width: calc(100% - 16px); max-height: calc(100vh - var(--tb-h) - 62px - 40px); }
+      #timebar { inset-inline: 8px; bottom: 8px; }
+      /* إزاحة البحث عن البطاقة لسطح المكتب وحده: على الجوال البطاقة ورقة سفلية، والإزاحة كانت تدفع البحث خارج الشاشة فتتسع الصفحة */
+      #search-box, body.drawer-open #search-box, body.card-open #search-box { right: 8px; left: 8px; }
+      body.drawer-open #search-box { display: none; }
+      #probe { display: none; }
+      .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: none; }
+      /* المفتاح وزر الإسناد فوق شريط المحطات لا خلفه */
+      #legend { left: 8px; bottom: calc(var(--tb-h) + 62px + 2 * var(--gap)); }
+      body:not(.cinema):not(.card-open) .maplibregl-ctrl-bottom-right { bottom: calc(var(--tb-h) + 62px + var(--gap)); }
+      /* على الجوال البطاقة ورقة سفلية فوق شريط الزمن، فيُخفى شريط المحطات ما دامت مفتوحة */
+      #card { inset-inline-start: 0; bottom: calc(var(--tb-h) + 8px); border-radius: 18px 18px 0 0; }
+      body.card-open #dock { display: none; }
+    }
   </style>
 </head>
 <body data-mode="simple">
@@ -835,15 +895,26 @@
     <div class="sc-caption" aria-live="polite"><p id="sc-text"></p><div id="sc-quote" hidden></div></div>
     <div class="sc-nav"><span id="sc-count"></span><button type="button" data-sc="prev">السابق</button><button type="button" data-sc="pause">إيقاف مؤقت</button><button type="button" data-sc="next">التالي</button><button type="button" data-sc="explore">استكشف من هنا</button><button type="button" data-sc="exit">إنهاء</button></div>
   </div>
+  <nav id="dock" aria-label="محطات الأطلس">
+    <button type="button" class="dock-brand" data-drawer="now" aria-label="الأطلس الشامل: الحقبة الآن" title="الأطلس الشامل"><span class="globe-mark" aria-hidden="true"></span></button>
+    <button type="button" data-drawer="now" title="الحقبة المعروضة: وصفها، والعالم فيها، والتحدي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>الآن</span></button>
+    <button type="button" data-drawer="tours" title="العرض السينمائي والرحلات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4l14 8-14 8z"/></svg><span>جولات</span></button>
+    <button type="button" data-drawer="sunan" title="سنن ابن خلدون وشواهدها"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4H7zM13 13h4v4h-4z"/><path d="M5 19c3-2 4-6 7-8s6-3 7-6"/></svg><span>السنن</span></button>
+    <button type="button" data-drawer="layers" title="الطبقات والسكان والمكعّب الزمكاني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>الطبقات</span></button>
+    <button type="button" data-drawer="research" title="أدوات الباحث: العدسات، والحقب، والتحولات، والادعاءات، والمكتبة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span>الباحث</span></button>
+    <button type="button" data-drawer="sources" title="المصادر والتراخيص"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg><span>المصادر</span></button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" id="passport-btn" class="icon-btn" aria-haspopup="dialog" aria-label="جواز المستكشف" title="جواز المستكشف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></button>
+    <button type="button" id="share-btn" class="icon-btn" aria-label="شارك هذا المنظر" title="شارك هذا المنظر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
+    <button type="button" id="keys-btn" class="icon-btn" aria-haspopup="dialog" aria-label="اختصارات لوحة المفاتيح" title="اختصارات لوحة المفاتيح">?</button>
+  </nav>
   <aside id="panel">
     <header class="ph">
       <div class="ph-top">
         <h1>الأطلس الشامل</h1>
-        <button type="button" id="passport-btn" class="icon-btn" aria-haspopup="dialog" aria-label="جواز المستكشف" title="جواز المستكشف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg></button>
-        <button type="button" id="share-btn" class="icon-btn" aria-label="شارك هذا المنظر" title="شارك هذا المنظر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg></button>
-        <button type="button" id="keys-btn" class="icon-btn" aria-haspopup="dialog" aria-label="اختصارات لوحة المفاتيح" title="اختصارات لوحة المفاتيح">?</button>
         <button type="button" id="panel-toggle" aria-expanded="true" aria-controls="panel-body">القائمة</button>
       </div>
+      <h2 id="drawer-title"></h2>
       <p class="tagline">التاريخ والجغرافيا والثقافة والسكان على خريطة واحدة، والسنن فرضيات تُختبر بالشواهد.</p>
       <div class="mode">طريقة العرض:
         <button type="button" data-mode="simple" aria-pressed="true">مبسّط</button>
@@ -852,7 +923,7 @@
     </header>
     <div id="panel-body">
 
-    <section id="now">
+    <section id="now" data-drawer="now">
       <div class="now-head"><span id="now-year"></span><span id="now-era"></span></div>
       <div class="tabs" role="tablist" aria-label="الزمن الحالي">
         <button type="button" role="tab" id="tab-over" aria-selected="true" aria-controls="pane-over">نظرة</button>
@@ -873,7 +944,7 @@
       </div>
     </section>
 
-    <details class="section" id="showcase-panel" open>
+    <details class="section" id="showcase-panel" data-drawer="tours" open>
       <summary>جولات</summary>
       <p>العرض السينمائي يعبر الحقب الثماني حكايةً: في كل حقبة إقليم وشاهد موثّق. و«كل طبقة وحدها» يشرح طبقات الأطلس واحدة واحدة.</p>
       <div class="row"><button type="button" id="showcase-solo">كل طبقة وحدها</button><button type="button" id="showcase-fusion">العرض السينمائي</button></div>
@@ -883,14 +954,14 @@
       </div>
     </details>
 
-    <details class="section research-only" id="lens-panel" open>
+    <details class="section research-only" id="lens-panel" data-drawer="research" open>
       <summary>العدسات</summary>
       <p class="sub">كل عدسة تضع الطبقات والزمن وسُنّة للبداية، لتبدأ من تخصّصك.</p>
       <div class="row" id="lens-list" role="group" aria-label="العدسات"></div>
       <div id="lens-about" class="card" hidden></div>
     </details>
 
-    <details class="section" id="layer-panel" open>
+    <details class="section" id="layer-panel" data-drawer="layers" open>
       <summary>الطبقات</summary>
       <div class="scene-row" id="scene-row" role="group" aria-label="المشاهد: ما الذي تسأل عنه الآن">
         <button type="button" data-scene="all" aria-pressed="true">الكل</button>
@@ -949,14 +1020,14 @@
       </details>
     </details>
 
-    <details class="section" open>
+    <details class="section" id="sunan-panel" data-drawer="sunan" open>
       <summary>السنن</summary>
       <p>اسحب الدوّار، أو اضغط سُنّة، لترى نص ابن خلدون وشواهدها، وأماكن الشواهد على الخريطة.</p>
       <div id="sunan-list" class="sunan-ring" role="group" aria-label="سنن ابن خلدون"></div>
       <div id="sunan-detail" class="card"></div>
     </details>
 
-    <details class="section" id="cube-panel">
+    <details class="section" id="cube-panel" data-drawer="layers">
       <summary>المكعّب الزمكاني</summary>
       <p class="sub">الأرض في الأسفل والزمن يصعد، وكل خريطة طبقة. ابدأ بسؤال: اضغط أي مكان لترى من حكمه في كل عصر، ثم اضغط اسماً لترى سلالته.</p>
       <label class="opt"><input type="checkbox" id="cube-toggle"> تشغيل المكعّب</label>
@@ -986,7 +1057,7 @@
       </div>
     </details>
 
-    <details class="section research-only">
+    <details class="section research-only" data-drawer="research">
       <summary>الحقب والمواقع</summary>
       <p class="sub">شريط الزمن أسفل الشاشة يغيّر الحدود والمواقع والسكان والشواهد معاً. وهنا تفاصيل المصدر.</p>
       <div id="eras-arc" class="era-arc">
@@ -1006,7 +1077,7 @@
       <p id="border-note" class="sub"></p>
     </details>
 
-    <details class="section research-only">
+    <details class="section research-only" data-drawer="research">
       <summary>لوحة التحولات</summary>
       <p>قارن خريطتين: ما بقي، وما خلفه اسم آخر، وما انقسم أو اندمج أو زال، بمطابقة الأرض لا الأسماء. اضغط اسماً لتراه على خريطة سنته.</p>
       <div class="mode">من <select id="tr-from" aria-label="السنة الأولى"></select> إلى <select id="tr-to" aria-label="السنة الثانية"></select></div>
@@ -1014,14 +1085,14 @@
       <p class="sub">المنهج: يُحسب تداخل المساحات (جيوديسياً) بين كل كيانين مسمّيين، والنسب بجانب الأسماء أنصبة من الأرض. هذه علاقات مكانية بين خريطتين، لا أحكام بالسببية أو الوراثة القانونية، ولا ترى ما جرى بين السنتين. الحدود تقريبية (≈ = تقريبية في المصدر)، والمضلعات بلا اسم لا تُعدّ كيانات.</p>
     </details>
 
-    <details class="section research-only">
+    <details class="section research-only" data-drawer="layers">
       <summary>السكان</summary>
       <p class="sub">تتبع طبقة السكان الزمن تلقائياً، ويمكن اختيار غيرها هنا حتى يتغيّر الزمن.</p>
       <select id="demo-select" aria-label="طبقة السكان"></select>
       <p id="demo-note"></p>
     </details>
 
-    <details class="section research-only">
+    <details class="section research-only" data-drawer="research">
       <summary>الادعاءات بحسب الحقبة والمجال</summary>
       <div class="row" id="claims-eras"></div>
       <p class="sub">أو بحسب المجال، في كل الحقب (تصنيف بمراجعة مفوَّضة: تصنيفان مستقلان وحسم مكتوب):</p>
@@ -1031,7 +1102,7 @@
       <div class="row"><button type="button" id="claim-map-btn" aria-pressed="false">عرض أماكن الادعاءات كلها على الخريطة</button></div>
     </details>
 
-    <details class="section credits-box">
+    <details class="section credits-box" data-drawer="sources">
       <summary>المصادر والتراخيص</summary>
       <p class="credits">المصادر: Pleiades (CC BY 3.0)، Gapminder وHYDE عبر OWID (CC BY 4.0)، Natural Earth (ملك عام)، حدود الحقب التاريخية من Historical Basemaps (GPL-3، تقريبية وغير مؤكدة)، نص المقدمة من ويكي مصدر (CC BY-SA)، الاختبارات الكمية من بيانات Seshat (CC BY-NC-SA، استعمال غير تجاري)، أضواء الليل من NASA Black Marble 2016 (ملك عام). حالة تقييم كل شاهد وتقدير كل سُنّة في بطاقته: تقديرات السنن راجعها صاحب المشروع، وأغلب الشواهد بمراجعة مفوَّضة إلى النموذج بتقييمين مستقلين. الأطلس غير تجاري، وكوده وبياناته المشتقة بترخيص GPL-3، والمصدر الكامل في <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil" target="_blank" rel="noopener">المستودع العام</a>. الخطوط: IBM Plex Sans Arabic وNoto Kufi Arabic (SIL OFL 1.1).</p>
       <details class="credits sub">
@@ -1072,5 +1143,6 @@
   <script src="rewind.js"></script>
   <script src="showcase.js"></script>
   <script src="explore.js"></script>
+  <script src="shell.js"></script>
 </body>
 </html>

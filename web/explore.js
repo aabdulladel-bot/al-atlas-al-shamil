@@ -118,7 +118,7 @@ function goSunna(it) {
   const s = sunanData?.sunan.find((x) => x.id === it.id);
   if (!s) return;
   closeCard();
-  setPanelCollapsed(false);
+  if (typeof openDrawer === "function") openDrawer("sunan"); else setPanelCollapsed(false);
   const sec = sunanListEl.closest("details");
   sec.open = true;
   selectSunna(s);
