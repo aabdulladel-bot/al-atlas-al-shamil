@@ -1795,7 +1795,7 @@
       "tier": "A",
       "landing": "https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License",
       "attribution": "Wikipedia (CC BY-SA 4.0) via DBpedia; Wikidata (CC0)",
-      "note": "لقطة التعريفات الوافية: عناوين ويكيبيديا الإنجليزية وتحويلاتها وعلامة التوضيح ومعرّف ويكي بيانات لكل اسم وصيغه، ومختصر العناصر وخصائصها، ومقدمات المقالات بالعربية والإنجليزية. يُبنى منها web/data/names/definitions.json بلا شبكة.",
+      "note": "لقطة التعريفات الوافية: عناوين ويكيبيديا الإنجليزية وتحويلاتها وعلامة التوضيح ومعرّف ويكي بيانات لكل اسم وصيغه، ومختصر العناصر وخصائصها، ومقدمات المقالات بالعربية والإنجليزية. يُبنى منها web/data/names/defs/ (64 جزءاً بحسب الاسم) بلا شبكة.",
       "status": "ok",
       "files": [
         {

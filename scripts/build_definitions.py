@@ -1,4 +1,4 @@
-# يبني web/data/names/definitions.json: تعريف وافٍ لكل اسم في كل خريطة، مختار لسنة تلك الخريطة.
+# يبني أجزاء web/data/names/defs/NN.json: تعريف وافٍ لكل اسم في كل خريطة، مختار لسنة تلك الخريطة.
 #
 # لماذا مسار جديد: التعريف القديم كان (1) مربوطاً بالاسم لا بالسنة في entity_info.json، فتأخذ «Egypt» سنة 1000 ق.م
 # تعريف مصر الحديثة، و(2) يشترط تطابق الاسم الإنجليزي حرفياً مع صنف محدد في entity_defs.json، فبقي 772 اسماً من 1450
@@ -27,7 +27,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "web/data/names/definitions.json"
+OUT_DIR = ROOT / "web/data/names/defs"
+OLD_OUT = ROOT / "web/data/names/definitions.json"
+SHARDS = 64
 SNAP = ROOT / "data/raw/wikimedia/definitions_snapshot.json"
 UA = "al-atlas-definitions/1.0 (https://github.com/aabdulladel-bot/al-atlas-al-shamil)"
 CHECK = "--check" in sys.argv
@@ -453,11 +455,41 @@ out = {
     "gaps": {n: why_not[n] for n in sorted(why_not)},
     "items": items,
 }
-text = json.dumps(out, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+# الملف الواحد (1.5 م.ب، 430 ك.ب مضغوطاً) كان يُحمَّل كله لبطاقة واحدة فيتأخر التعريف ثواني.
+# فيُقسَّم أجزاءً بحسب اسم الكيان: البطاقة تطلب جزء اسمها وحده (نحو 7 ك.ب مضغوطاً)، وفيه عناصره كاملة.
+# ودالة التوزيع مطابقة لـ defShard في web/app.js: h = h*31 + رمز الحرف، بقسمة 2^32، ثم باقي القسمة على SHARDS.
+def shard_of(name):
+    h = 0
+    for c in name:
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    return h % SHARDS
+
+meta = dict(out["_meta"], shards=SHARDS, shard_rule="h = h*31 + رمز الحرف بقسمة 2^32، والجزء h % shards؛ مطابقة لـ defShard في web/app.js")
+parts = {i: {"_meta": meta, "names": {}, "gaps": {}, "items": {}} for i in range(SHARDS)}
+for n, ys in out["names"].items():
+    part = parts[shard_of(n)]
+    part["names"][n] = ys
+    for s_ in ys.values():
+        part["items"][s_["q"]] = items[s_["q"]]
+for n, ys in out["gaps"].items():
+    parts[shard_of(n)]["gaps"][n] = ys
+texts = {OUT_DIR / f"{i:02d}.json": json.dumps(parts[i], ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for i in range(SHARDS)}
+existing = set(OUT_DIR.glob("*.json")) if OUT_DIR.exists() else set()
 if CHECK:
-    if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-        sys.exit("web/data/names/definitions.json لا يطابق مولّده من اللقطة: شغّل python3 -I scripts/build_definitions.py")
-    print(f"التعريفات: مطابقة ({done} من {total} اسماً-سنة معرّفة، {rich} بملخص)")
+    stale = [str(f.relative_to(ROOT)) for f, t in texts.items() if not f.exists() or f.read_text(encoding="utf-8") != t]
+    extra = [str(f.relative_to(ROOT)) for f in existing - set(texts)]
+    if stale or extra or OLD_OUT.exists():
+        sys.exit(f"أجزاء التعريفات في web/data/names/defs لا تطابق مولّدها من اللقطة ({len(stale)} مختلف، {len(extra)} زائد"
+                 f"{'، والملف القديم definitions.json باقٍ' if OLD_OUT.exists() else ''}): شغّل python3 -I scripts/build_definitions.py")
+    print(f"التعريفات: مطابقة ({done} من {total} اسماً-سنة معرّفة، {rich} بملخص، في {SHARDS} جزءاً)")
 else:
-    OUT.write_text(text, encoding="utf-8")
-    print(f"كُتب {OUT}: {done} من {total} اسماً-سنة معرّفة، {rich} بملخص، والطلبات {stats['requests']}")
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for f in existing - set(texts):
+        f.unlink()
+    for f, t in texts.items():
+        f.write_text(t, encoding="utf-8")
+    if OLD_OUT.exists():
+        OLD_OUT.unlink()
+    sizes = sorted(len(t.encode("utf-8")) for t in texts.values())
+    print(f"كُتب {OUT_DIR}: {done} من {total} اسماً-سنة معرّفة، {rich} بملخص، في {SHARDS} جزءاً "
+          f"(أكبرها {sizes[-1] // 1024} ك.ب، ووسيطها {sizes[len(sizes) // 2] // 1024} ك.ب)، والطلبات {stats['requests']}")
