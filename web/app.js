@@ -3516,11 +3516,8 @@ function hint(el) {
   void el.offsetWidth;
   el.classList.add("hint");
 }
-if (!introSeen) {
-  introEl.hidden = false;
-  requestAnimationFrame(() => requestAnimationFrame(() => introEl.classList.add("on")));
-  map.on("dragstart", dismissIntro);
-}
+// الدخول الهادئ (web/shell.js) صار المدخل الوحيد لكل زائر، أوله وعائده: سؤال واحد وبابان.
+// والمقدمة بأبوابها الثلاثة لا تُعرض، فلا يمر الزائر بشاشتي دخول متتاليتين؛ وعلامة «رآها» تُكتب عند الخروج من المدخل.
 introEl.addEventListener("click", (e) => {
   const door = e.target.closest("[data-door]")?.dataset.door;
   if (!door) return;
