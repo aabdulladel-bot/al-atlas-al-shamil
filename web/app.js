@@ -383,6 +383,13 @@ if (isNarrow() || firstVisit) setPanelCollapsed(true);
 // الكرة في وسط المساحة الحرة: حشوة الخريطة تحجز مكان اللوحة (يمين المكتب، أو شريط عنوانها على الجوال) وشريط الزمن،
 // فيتوسّط مركزُ الخريطة ما بقي مرئياً، وتبني عليها كل حركات الكاميرا والتقريب
 function viewPadding() {
+  const p = viewPaddingBase();
+  // الدخول الهادئ: الكرة تحت كتلة السؤال والبابين، لا خلفها
+  const calm = document.body.classList.contains("calm") && document.getElementById("calm");
+  if (calm && !calm.hidden) p.top = Math.max(p.top, calm.offsetTop + calm.offsetHeight + 12);
+  return p;
+}
+function viewPaddingBase() {
   const bottom = timebarHeight();
   // أثناء العرض: صندوقه على اليمين (أو أسفل الجوال)
   if (document.body.classList.contains("showcasing")) {
@@ -391,9 +398,13 @@ function viewPadding() {
   }
   // على الجوال: والبطاقة مفتوحة تُحجز مساحة ورقتها السفلية، فيبقى المختار فوقها
   // على الجوال شريط المحطات أفقي فوق شريط الزمن، فيُحجز ارتفاعه أيضاً
+  if (isNarrow() && document.body.classList.contains("scrolly")) return { top: 64, bottom: bottom + (document.getElementById("journey-box")?.offsetHeight ?? 0) + 8, left: 0, right: 0 };
   if (isNarrow()) return { top: 64, bottom: bottom + (document.body.classList.contains("card-open") ? cardEl.offsetHeight + 8 : (document.getElementById("dock")?.offsetHeight ?? 0) + 8), left: 0, right: 0 };
-  // شريط المحطات دائماً، والدرج إن كان مفتوحاً
+  // وضع المقال في الرحلات: عمود النص بجوار شريط المحطات يحجز عرضه
   const dock = document.getElementById("dock")?.offsetWidth ?? 0;
+  const jb = document.getElementById("journey-box");
+  if (document.body.classList.contains("scrolly") && jb && !jb.hidden) return { top: 0, bottom, left: 0, right: (dock ? dock + 24 : 0) + jb.offsetWidth + 12 };
+  // شريط المحطات دائماً، والدرج إن كان مفتوحاً
   return { top: 0, bottom, left: 0, right: (dock ? dock + 24 : 0) + (panelEl.classList.contains("collapsed") ? 0 : panelEl.offsetWidth + 12) };
 }
 function applyPadding() { map.setPadding(viewPadding()); }
@@ -697,13 +708,13 @@ function markPoint(coords) {
 const chip = (text, cls = "", attrs = "") => (attrs
   ? `<button type="button" class="chip ${cls}" ${attrs}>${escapeHtml(text)}</button>`
   : `<span class="chip ${cls}">${escapeHtml(text)}</span>`);
-function cardHead({ title, en = "", swatch = "", chips = [], note = "", icon = "", showEn = false }) {
-  return `<header class="ch"><div class="ch-row">${icon ? `<span class="ch-ic" aria-hidden="true">${CARD_ICON[icon]}</span>` : ""}${swatch ? `<i class="ch-sw" style="background:${swatch}"></i>` : ""}<h2>${escapeHtml(title)}</h2></div>` +
+function cardHead({ title, en = "", swatch = "", chips = [], note = "", icon = "", showEn = false, hero = "" }) {
+  return `<header class="ch${hero ? " ch-hero" : ""}"${hero && swatch ? ` style="--sw:${swatch}"` : ""}><div class="ch-row">${icon ? `<span class="ch-ic" aria-hidden="true">${CARD_ICON[icon]}</span>` : ""}${swatch ? `<i class="ch-sw" style="background:${swatch}"></i>` : ""}<h2>${escapeHtml(title)}</h2></div>` +
     // الاسم العربي يُعرض بالعربية وحدها (قاعدة صاحب المشروع)؛ الاسم في المصدر يبقى في «عن هذه البيانات».
     // إلا التعريب التقديري (showEn): يُعرض معه اسم المصدر الإنجليزي ليتحقق القارئ من التعريب
     (en && en !== title && (showEn || !/[\u0600-\u06FF]/.test(title)) ? `<div class="ch-en" dir="${/[A-Za-z]/.test(en) ? "ltr" : "rtl"}">${escapeHtml(en)}</div>` : "") +
     (chips.length ? `<div class="chips">${chips.join("")}</div>` : "") +
-    (note ? `<p class="ch-note">${note}</p>` : "") + `</header>`;
+    hero + (note ? `<p class="ch-note">${note}</p>` : "") + `</header>`;
 }
 // items: [التسمية، القيمة المقروءة، القيمة الدقيقة للتلميح]
 function statsHtml(items) {
@@ -743,17 +754,44 @@ function nameSourceHtml(info, modern) {
   return `ويكي بيانات ${link}`;
 }
 
-// شريط حياة الكيان: سنوات الخرائط التي يظهر فيها اسمه، والضغط على سنة ينقل الزمن إليها ويتبعه
-function lifeHtml(years, key, swatch) {
+// شريط حياة الكيان على محور الحقب الثماني نفسه الذي يرسمه شريط الزمن (حقب متساوية العرض):
+// الشريط الملوّن مدته في ويكي بيانات إن عُرفت، والنقاط خرائط الأطلس التي يظهر فيها اسمه، والضغط على نقطة ينقل الزمن إليها ويتبعه
+function lifePos(y) {
+  const y0 = Math.min(Math.max(y, ERAS[0].from), ERAS[ERAS.length - 1].to - 1);
+  const i = Math.max(0, ERAS.findIndex((e) => y0 >= e.from && y0 < e.to));
+  const e = ERAS[i];
+  return (i + (y0 - e.from) / (e.to - e.from)) / ERAS.length;
+}
+// مدة الكيان: من عنصر التعريف المختار لسنة الخريطة أولاً، ثم من مطابقة الاسم العربي المتحقق زمنياً
+function entitySpan(name, info) {
+  const defs = defsFor(name);
+  const ds = defs && definitionSlot(name);
+  const it = ds?.slot && defs.items[ds.slot.q];
+  if (it && (it.from != null || it.to != null)) return { from: it.from, to: it.to };
+  if (info?.st === "verified" && (info.from != null || info.to != null)) return { from: info.from, to: info.to };
+  return null;
+}
+function lifeHtml(years, key, swatch, span = null) {
   const on = new Set([...(years ?? []).map(String), String(key)]);
+  const pct = (y) => `${(lifePos(y) * 100).toFixed(2)}%`;
   const dots = TIME_STOPS.map((k) => {
     const has = on.has(String(k));
     const now = String(k) === String(key);
-    return `<button type="button" class="life-dot${has ? " on" : ""}${now ? " now" : ""}" title="${escapeHtml(yearText(k))}"${has && !now ? ` data-follow="${k}"` : " disabled"}></button>`;
+    return `<button type="button" class="life-dot${has ? " on" : ""}${now ? " now" : ""}" style="inset-inline-start:${pct(yearOf(k))}" title="${escapeHtml(yearText(k))}"${has && !now ? ` data-follow="${k}"` : " disabled"}></button>`;
   }).join("");
+  const eras = ERAS.map((e) => `<i class="life-era" title="الحقبة ${e.id}: ${escapeHtml(e.label)}"></i>`).join("");
+  let bar = "", lived = "";
+  if (span && (span.from != null || span.to != null)) {
+    const a = span.from ?? span.to, b = span.to ?? Math.max(a, ...[...on].map(yearOf));
+    bar = `<i class="life-span${span.to == null ? " open" : ""}${span.from == null ? " open-start" : ""}" style="inset-inline-start:${pct(a)};width:max(4px, ${((lifePos(b) - lifePos(a)) * 100).toFixed(2)}%)"></i>`;
+    const n = span.from != null && span.to != null ? span.to - span.from - (span.from < 0 && span.to > 0 ? 1 : 0) : null;
+    lived = `${span.from != null ? yearLabel(span.from) : "؟"} – ${span.to != null ? yearLabel(span.to) : "؟"}${n > 0 ? ` · نحو ${fmtInt(n)} سنة` : ""}`;
+  }
+  const count = TIME_STOPS.filter((k) => on.has(String(k))).length;
   const list = TIME_STOPS.filter((k) => on.has(String(k))).map(yearText).join("، ");
-  return `<div class="life" style="--sw:${swatch}"><div class="life-title">يظهر على خرائط: ${escapeHtml(list)}</div>` +
-    `<div class="life-track">${dots}</div><div class="life-labels"><span>${escapeHtml(yearText(TIME_STOPS[0]))}</span><span>اليوم</span></div></div>`;
+  return `<div class="life" style="--sw:${swatch}"><div class="life-title">${lived ? `<b>${escapeHtml(lived)}</b><span>ويكي بيانات</span>` : `<b>مدته غير معروفة في المصدر</b>`}</div>` +
+    `<div class="life-track">${eras}${bar}${dots}</div><div class="life-labels"><span>${escapeHtml(yearText(TIME_STOPS[0]))}</span><span>اليوم</span></div>` +
+    `<div class="life-sub" title="${escapeHtml(list)}">يظهر على ${fmtInt(count)} من ${fmtInt(TIME_STOPS.length)} خرائط: ${escapeHtml(list)}</div></div>`;
 }
 
 // شواهد الادعاءات الواقعة على أرض الكيان في هذه الخريطة (web/data/links، من scripts/build_spatial_links.py).
@@ -858,9 +896,10 @@ function openEntityCard(f, kind) {
     ? `${info.from != null ? yearLabel(info.from) : "؟"} – ${info.to != null ? yearLabel(info.to) : "؟"}` : "";
   if (typeof passportNote === "function") passportNote("entity", p.NAME);
   // التعريف يلي العنوان مباشرة: أول ما يسأله القارئ «من هؤلاء؟»، ثم المساحة والمدة
-  const head = cardHead({ title, en: info?.en_shown ?? p.NAME, swatch, chips, note: notes.join("<br>"), icon: people ? "people" : "state", showEn: info?.st === "arabized" });
-  const top = statsHtml([["المساحة على هذه الخريطة (كم²)", info?.a ? fmtBig(info.a) : "", info?.a ? `${fmtInt(info.a)} كم² تقريباً` : ""], ["مدته في ويكي بيانات", span]]) +
-    lifeHtml(info?.years, key, swatch);
+  const head = () => cardHead({ title, en: info?.en_shown ?? p.NAME, swatch, chips, note: notes.join("<br>"), icon: people ? "people" : "state", showEn: info?.st === "arabized", hero: life() });
+  const top = statsHtml([["المساحة على هذه الخريطة (كم²)", info?.a ? fmtBig(info.a) : "", info?.a ? `${fmtInt(info.a)} كم² تقريباً` : ""]]);
+  // رأس بطلي: لون الكيان شريطاً خلف العنوان، وشريط عمره على محور الحقب تحته
+  const life = () => lifeHtml(info?.years, key, swatch, entitySpan(p.NAME, info));
   const prec = modern ? "محددة (Natural Earth)" : `${PRECISION_LABEL[p.BORDERPRECISION] ?? "غير مذكورة"} بحسب المصدر${approxAll ? "، ويرسمها الأطلس تقريبية" : ""}`;
   const about = aboutHtml([
     ["الاسم في المصدر", info?.en_shown ? "معدّل تحريرياً بقرار صاحب المشروع" : escapeHtml(p.NAME)],
@@ -882,7 +921,7 @@ function openEntityCard(f, kind) {
     if (cardEntity) cardEntity.dossier = links ? () => entityExportText({ p, key, title, info, kind, links, span, gaps: gapsArr }) : null;
     // مقارنة السلسلتين تظهر مع المثبّت من الكيانات السياسية وحدها، وتحتاج بيانات السلسلة المحمّلة
     const lineageCmp = pinned && !pinnedHere && kind !== "people" && pinned.kind !== "people" ? lineageCompareHtml(pinned, { name: p.NAME, key, title }) : "";
-    return head + disputedNote(p.NAME) + defineHtml(p.NAME) + top + pinBtn + exportBtn + (pinned && !pinnedHere ? compareHtml(pinned, cardEntity.facts) : "") + lineageCmp + lineage +(links ? linkedEvidenceHtml(p.NAME, links) : `<section class="card-sec"><h3>الشواهد على أرضه</h3><p class="sub">جارٍ التحميل…</p></section>`) + gaps + (modern && kind !== "people" ? `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + observatoryHtml(p.NAME) + khaldunHtml(p.NAME) : "") + econ + about + alsoHtml();
+    return head() + disputedNote(p.NAME) + defineHtml(p.NAME) + top + pinBtn + exportBtn + (pinned && !pinnedHere ? compareHtml(pinned, cardEntity.facts) : "") + lineageCmp + lineage +(links ? linkedEvidenceHtml(p.NAME, links) : `<section class="card-sec"><h3>الشواهد على أرضه</h3><p class="sub">جارٍ التحميل…</p></section>`) + gaps + (modern && kind !== "people" ? `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + observatoryHtml(p.NAME) + khaldunHtml(p.NAME) : "") + econ + about + alsoHtml();
   };
   // جزء التعريف يُطلب قبل فتح البطاقة، ويُحدَّث قسمه وحده عند وصوله، فلا ينتظر الشواهد والسلسلة
   const defsLoad = loadDefs(p.NAME);
@@ -891,6 +930,8 @@ function openEntityCard(f, kind) {
     if (token !== cardToken || cardEl.hidden) return;
     const sec = cardBody.querySelector(".define");
     if (sec) sec.outerHTML = defineHtml(p.NAME);
+    const lf = cardBody.querySelector(".ch .life");
+    if (lf) lf.outerHTML = life();
   });
   // الناتج للفرد للدول على خريطة اليوم وحدها: سلاسل Maddison لدول اليوم، ولا تُنسب إلى كيانات الخرائط التاريخية
   // الإغلاق قبل وصول البيانات يُلغي التحديث: لا تُبنى البطاقة المغلقة (كان ذلك يرمي خطأ «facts» عند إغلاق سريع)
@@ -1960,7 +2001,7 @@ claimMapBtn.addEventListener("click", async () => {
 const ECON_COLORS = ["#BF8A2E", "#3B8FD0"];
 const econCache = new Map();
 const econData = (file) => { if (!econCache.has(file)) econCache.set(file, getJson(`data/econ/${file}`).catch(() => null)); return econCache.get(file); };
-function econChartHtml(all, note, from = null) {
+function econChartHtml(all, meta, from = null) {
   const W = 340, H = 168, L = 14, R = 52, T = 10, B = 24;
   // سلسلة تبدأ بنقاط متفرقة قبل 1820 تضغط القرنين الأخيرين في شريط ضيق؛ فيبدأ الرسم من 1820 وتبقى الأقدم في الجدول
   const lines = all.map((l) => ({ ...l, pts: from ? l.pts.filter((p) => p[0] >= from) : l.pts }));
@@ -1991,9 +2032,35 @@ function econChartHtml(all, note, from = null) {
   const data = escapeHtml(JSON.stringify({ lines: lines.map((l) => ({ n: l.name, c: l.color, p: l.pts })), y0, y1, W, L, R }));
   const allPts = all.flatMap((l) => l.pts);
   const older = from && allPts.some((p) => p[0] < from) ? `<p class="sub">في جدول القيم تقديرات أقدم من ${from} لنقاط متفرقة.</p>` : "";
-  const table = `${older}<details class="etable"><summary class="sub">جدول القيم</summary><table><thead><tr><th>السنة</th>${all.map((l) => `<th>${escapeHtml(l.name)}</th>`).join("")}</tr></thead><tbody>${[...new Set(allPts.map((p) => p[0]))].sort((a, b) => b - a).filter((yr, i, a) => yr <= 1950 || yr % 10 === 0 || i === 0).map((yr) => `<tr><td>${escapeHtml(yearLabel(yr))}</td>${all.map((l) => { const p = l.pts.find((q) => q[0] === yr); return `<td>${p ? fmtInt(p[1]) : "—"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></details>`;
-  return `${legend}<div class="econ" data-econ="${data}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الناتج للفرد عبر الزمن، بمقياس لوغاريتمي">${grid}${nowLine}${paths}${xaxis}<line class="ecross" y1="${T}" y2="${H - B}" x1="-10" x2="-10"/></svg><div class="etip" hidden></div></div><p class="sub">${escapeHtml(note)}</p>${table}`;
+  const table = `<div class="etable"><table><thead><tr><th>السنة</th>${all.map((l) => `<th>${escapeHtml(l.name)}</th>`).join("")}</tr></thead><tbody>${[...new Set(allPts.map((p) => p[0]))].sort((a, b) => b - a).filter((yr, i, a) => yr <= 1950 || yr % 10 === 0 || i === 0).map((yr) => `<tr><td>${escapeHtml(yearLabel(yr))}</td>${all.map((l) => { const p = l.pts.find((q) => q[0] === yr); return `<td>${p ? fmtInt(p[1]) : "—"}</td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
+  // ثلاثة أوجه للبيانات نفسها: الرسم، والجدول بقيمه، والمصدر بترخيصه ووحدته وتحفظه (نمط Our World in Data)
+  const tabs = `<div class="etabs" role="tablist" aria-label="عرض البيانات">${[["chart", "الرسم"], ["table", "الجدول"], ["src", "المصدر"]].map(([k, t], i) =>
+    `<button type="button" role="tab" data-etab="${k}" aria-selected="${i === 0}">${t}</button>`).join("")}</div>`;
+  const src = `<dl class="card-dl esrc"><dt>المصدر</dt><dd>${escapeHtml(meta.source)}</dd><dt>الوحدة</dt><dd>${escapeHtml(meta.unit)}</dd><dt>تحفّظ</dt><dd>${escapeHtml(meta.note)}</dd></dl>` +
+    `<button type="button" class="chip" data-ecsv>تنزيل القيم (CSV)</button>`;
+  return `<div class="etabbed">${tabs}<div class="etab-p" data-p="chart">${legend}<div class="econ" data-econ="${data}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الناتج للفرد عبر الزمن، بمقياس لوغاريتمي">${grid}${nowLine}${paths}${xaxis}<line class="ecross" y1="${T}" y2="${H - B}" x1="-10" x2="-10"/></svg><div class="etip" hidden></div></div><p class="sub efoot">${escapeHtml(meta.unit)}، بمقياس لوغاريتمي · Maddison Project عبر OWID</p></div>` +
+    `<div class="etab-p" data-p="table" hidden>${older}${table}</div><div class="etab-p" data-p="src" hidden>${src}</div></div>`;
 }
+cardBody.addEventListener("click", (e) => {
+  const tab = e.target.closest?.("[data-etab]");
+  if (tab) {
+    const box = tab.closest(".etabbed");
+    for (const b of box.querySelectorAll("[data-etab]")) b.setAttribute("aria-selected", String(b === tab));
+    for (const p of box.querySelectorAll(".etab-p")) p.hidden = p.dataset.p !== tab.dataset.etab;
+    return;
+  }
+  const csv = e.target.closest?.("[data-ecsv]");
+  if (!csv) return;
+  const d = JSON.parse(csv.closest(".etabbed").querySelector(".econ").dataset.econ);
+  const years = [...new Set(d.lines.flatMap((l) => l.p.map((p) => p[0])))].sort((a, b) => a - b);
+  const q = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const rows = [["year", ...d.lines.map((l) => l.n)].map(q).join(","), ...years.map((yr) => [yr, ...d.lines.map((l) => l.p.find((p) => p[0] === yr)?.[1] ?? "")].join(","))];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.join("\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = "gdp_per_capita_maddison.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
 // تلميح التمرير: أقرب سنة لها قيمة، وقيم كل سلسلة فيها
 cardBody.addEventListener("pointermove", (e) => {
   const box = e.target.closest?.(".econ");
@@ -2020,7 +2087,7 @@ async function regionEconHtml(id) {
   if (!m) return "";
   const lines = m.series.map((n, i) => ({ name: d.names[n] ?? n, label: "", pts: d.series[n], color: ECON_COLORS[i] }));
   lines.push({ name: d.names[d.world] ?? "العالم", label: "", pts: d.series[d.world], color: "var(--muted)", dash: true });
-  return `<section class="card-sec"><h3>الناتج للفرد عبر الزمن</h3><p class="sub">${escapeHtml(m.note)}.</p>${econChartHtml(lines, `${d._meta.source}. ${d._meta.unit}. ${d._meta.note}`)}</section>`;
+  return `<section class="card-sec"><h3>الناتج للفرد عبر الزمن</h3><p class="sub">${escapeHtml(m.note)}.</p>${econChartHtml(lines, d._meta)}</section>`;
 }
 // قسم الناتج للفرد لدولة على خريطة الدول اليوم
 async function countryEconHtml(name) {
@@ -2030,7 +2097,7 @@ async function countryEconHtml(name) {
   const w = (await econData("gdppc_regions.json"));
   const lines = [{ name: "الدولة", label: "", pts, color: ECON_COLORS[0] }];
   if (w) lines.push({ name: "العالم", label: "", pts: w.series[w.world], color: "var(--muted)", dash: true });
-  return `<section class="card-sec"><h3>الناتج للفرد عبر الزمن</h3>${econChartHtml(lines, `${d._meta.source}. ${d._meta.unit}. ${d._meta.note}`, 1820)}</section>`;
+  return `<section class="card-sec"><h3>الناتج للفرد عبر الزمن</h3>${econChartHtml(lines, d._meta, 1820)}</section>`;
 }
 
 // ---------- حركة الكرة: دوران في الخمول، ونبضة عند الوصول ----------
@@ -3175,14 +3242,60 @@ function renderNow(parts) {
   const all = labels?.labels ?? [];
   const ar = all.filter((l) => l.ar).length;
   const claims = claimsIndex?.find((c) => c.era === era.id)?.count;
-  nowStatsEl.innerHTML = [
-    names != null ? chip(`الكيانات المسمّاة: ${fmtInt(names)}`) : "",
-    all.length ? chip(`الأسماء العربية: ${fmtInt(ar)} من ${fmtInt(all.length)}`) : "",
-    places ? chip(`مواقع الحقبة: ${fmtInt(places.features.length)}`) : "",
-    claims != null ? chip(`ادعاءات الحقبة: ${fmtInt(claims)}`, "tier-v") : "",
-  ].join("");
+  nowStatsEl.innerHTML = vitalsHtml({ era, names, all, ar, places, claims });
+  if (!popSeries) loadPopSeries().then(() => { if (nowParts.era) nowStatsEl.innerHTML = vitalsHtml({ ...vitalsArgs() }); });
   setLayerCount("labels", all.length ? `العربية: ${fmtInt(ar)} من ${fmtInt(all.length)}` : "");
   if (parts) document.dispatchEvent(new CustomEvent("atlas:time"));
+}
+// ---------- المؤشرات الحيوية للحقبة ----------
+// كل رقم محسوب من ملفات البيانات المحمّلة، لا مكتوب باليد. وخط كل مؤشر عبر الحقب الثماني والنقطة الذهبية حقبة الخريطة.
+// السكان: مجموع أقاليم HYDE (عبر OWID) في سنة تمثيلية لكل حقبة، ومجموع دول Gapminder للحقبة الثامنة.
+let popSeries = null;
+let popLoading = null;
+function loadPopSeries() {
+  popLoading ??= Promise.all(ERAS.map((e) => getJson(e.id === 8 ? "data/demography_era8.geojson" : `data/demography_regional_era${e.id}.geojson`)
+    .then((d) => ({ era: e.id, year: d._meta?.year, src: e.id === 8 ? "Gapminder" : "HYDE", n: d.features.reduce((s, f) => s + (Number(f.properties.population) || 0), 0) }))
+    .catch(() => null)))
+    .then((list) => { popSeries = list; });
+  return popLoading;
+}
+function vitalsArgs() {
+  const { names, labels, places, era } = nowParts;
+  const all = labels?.labels ?? [];
+  return { era, names, all, ar: all.filter((l) => l.ar).length, places, claims: claimsIndex?.find((c) => c.era === era.id)?.count };
+}
+// خط صغير عبر الحقب: الحقبة الأولى يميناً كشريط الزمن. log للسكان لأن الفرق بين أوله وآخره مئة ضعف
+function sparkSvg(vals, cur, { log = false, bars = false } = {}) {
+  const v = vals.map((x) => (x == null ? null : log ? Math.log10(Math.max(1, x)) : x));
+  const ok = v.filter((x) => x != null);
+  if (ok.length < 2) return "";
+  const lo = bars ? 0 : Math.min(...ok), hi = Math.max(...ok), W = 120, H = 26, n = v.length;
+  const X = (i) => W - 4 - (i * (W - 8)) / (n - 1);
+  const Y = (x) => H - 3 - ((x - lo) / (hi - lo || 1)) * (H - 6);
+  if (bars) {
+    return `<svg class="vt-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x, i) => x == null ? "" :
+      `<rect x="${(X(i) - 4).toFixed(1)}" y="${Y(x).toFixed(1)}" width="8" height="${(H - 3 - Y(x)).toFixed(1)}" rx="1.5" class="${i === cur ? "cur" : ""}"/>`).join("")}</svg>`;
+  }
+  const pts = v.map((x, i) => (x == null ? null : `${X(i).toFixed(1)},${Y(x).toFixed(1)}`)).filter(Boolean).join(" ");
+  const c = v[cur] != null ? `<circle cx="${X(cur).toFixed(1)}" cy="${Y(v[cur]).toFixed(1)}" r="3.2" class="cur"/>` : "";
+  return `<svg class="vt-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${pts}"/>${c}</svg>`;
+}
+function vitalsHtml({ era, names, all, ar, places, claims }) {
+  const i = ERAS.findIndex((e) => e.id === era.id);
+  const tile = (k, v, sub, extra = "", title = "") =>
+    `<div class="vt"${title ? ` title="${escapeHtml(title)}"` : ""}><span class="vt-k">${escapeHtml(k)}</span><b class="vt-v">${escapeHtml(v)}</b>${sub ? `<span class="vt-s">${escapeHtml(sub)}</span>` : ""}${extra}</div>`;
+  const pop = popSeries?.[i];
+  const tiles = [
+    pop ? tile("سكان العالم", fmtBig(pop.n), `تقدير ${yearText(pop.year)} · ${pop.src}`,
+      sparkSvg(popSeries.map((p) => p?.n ?? null), i, { log: true }),
+      "مجموع أرقام المصدر في سنة تمثيلية للحقبة، بالتقسيم الحديث للأقاليم لا بحدود الحقبة. الخط بمقياس لوغاريتمي عبر الحقب الثماني.") : "",
+    claims != null ? tile("ادعاءات موثّقة", fmtInt(claims), "كل ادعاء باقتباسه",
+      sparkSvg(ERAS.map((e) => claimsIndex?.find((c) => c.era === e.id)?.count ?? null), i, { bars: true }), "عدد الادعاءات المطابقة اقتباساتها في هذه الحقبة، والأعمدة لكل الحقب") : "",
+    names != null ? tile("كيانات مسمّاة", fmtInt(names), places ? `ومواقع الحقبة: ${fmtInt(places.features.length)}` : "") : "",
+    all.length ? tile("الأسماء بالعربية", `${Math.round((100 * ar) / all.length)}٪`, `${fmtInt(ar)} من ${fmtInt(all.length)}`,
+      `<i class="vt-meter"><i style="width:${((100 * ar) / all.length).toFixed(1)}%"></i></i>`) : "",
+  ].filter(Boolean);
+  return tiles.length ? `<div class="vitals">${tiles.join("")}</div>` : "";
 }
 labelData("modern").then((d) => { if (d) modernAr = new Map(d.labels.filter((l) => l.ar).map((l) => [l.en, l.ar])); });
 

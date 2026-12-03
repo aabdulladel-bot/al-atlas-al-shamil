@@ -38,16 +38,23 @@ function endJourney() {
   if (typeof cinemaStop === "function") cinemaStop();
   journeyToken++;
   journeyState = null;
+  setScrolly(false);
   journeyBox.hidden = true;
   if (claimPoints) showClaimPoints(false);
   for (const b of journeyListEl.querySelectorAll("button")) b.setAttribute("aria-pressed", "false");
 }
 
 async function showJourneyStep() {
+  const { journey, index } = journeyState;
+  if (journeyScrolly) return renderJourneyScroll(journey, index);
+  renderJourneyBox(journey, journey.steps[index], index);
+  return journeyMapStep();
+}
+// ما تفعله الخطوة على الخريطة: حدود سنتها، وشواهدها، والكاميرا. يستدعيه وضع الصفحات ووضع التمرير معاً
+async function journeyMapStep() {
   const token = ++journeyToken;
   const { journey, index } = journeyState;
   const st = journey.steps[index];
-  renderJourneyBox(journey, st, index);
   await loadBorders(st.border);
   if (token !== journeyToken) return;
   const ids = st.items.filter((it) => it.id).map((it) => it.id);
@@ -62,7 +69,10 @@ async function showJourneyStep() {
 
 function moveJourneyCamera(cam) {
   if (cam.bbox) {
-    map.fitBounds([[cam.bbox[0], cam.bbox[1]], [cam.bbox[2], cam.bbox[3]]], { padding: fitPadding(), maxZoom: 5.5, pitch: 40, duration: camMs(CAM_CINEMA) });
+    // في وضع التمرير يغطي عمود النص جانباً من الخريطة، فيُضاف عرضه إلى الحشوة
+    const fp = fitPadding(), vp = journeyScrolly ? viewPadding() : { top: 0, bottom: 0, left: 0, right: 0 };
+    const padding = { top: fp.top + vp.top, bottom: fp.bottom + vp.bottom, left: fp.left + vp.left, right: fp.right + vp.right };
+    map.fitBounds([[cam.bbox[0], cam.bbox[1]], [cam.bbox[2], cam.bbox[3]]], { padding, maxZoom: 5.5, pitch: 40, duration: camMs(CAM_CINEMA) });
   } else if (cam.point) {
     map.flyTo({ center: cam.point, zoom: 4.5, pitch: 40, duration: camMs(CAM_CINEMA) });
   } else {
@@ -76,7 +86,7 @@ function renderJourneyBox(journey, st, index) {
   const total = journey.steps.length;
   const num = (n) => n.toLocaleString("ar");
   journeyBox.innerHTML = `
-    <div class="jb-head"><span class="jb-count">${num(index + 1)} من ${num(total)}</span><span class="jb-acts"><button type="button" data-act="cinema" title="العرض السينمائي: الخريطة كاملة والنص مقاطع متتابعة">▶ عرض</button><button type="button" data-act="exit">إنهاء</button></span></div>
+    <div class="jb-head"><span class="jb-count">${num(index + 1)} من ${num(total)}</span><span class="jb-acts"><button type="button" data-act="cinema" title="العرض السينمائي: الخريطة كاملة والنص مقاطع متتابعة">▶ عرض</button><button type="button" data-act="scrolly" title="اقرأ الرحلة مقالاً متصلاً: تتحرك الخريطة مع كل خطوة تبلغها بالتمرير">↕ مقال</button><button type="button" data-act="exit">إنهاء</button></span></div>
     <h2 class="jb-title">${escapeHtml(st.title)}</h2>
     <p class="jb-frame">${escapeHtml(st.frame)}</p>
     <div class="jb-items">${st.items.map(journeyItemHtml).join("")}</div>
@@ -100,11 +110,55 @@ function journeyItemHtml(it) {
   return "";
 }
 
+// ---------- وضع المقال: الرحلة كلها خطوات متتابعة في عمود، والخريطة تتبع الخطوة التي يبلغها التمرير ----------
+// (نمط القصص التمريرية في الصحافة المرئية). مراقب التقاطع يختار الخطوة التي تعبر خط القراءة في ثلث العمود الأعلى،
+// وينتظر لحظة قبل تحريك الخريطة، فلا تقفز الكاميرا بين الخطوات أثناء تمرير سريع.
+let journeyScrolly = false;
+let scrollyObs = null;
+let scrollyTimer = 0;
+function setScrolly(on) {
+  journeyScrolly = on;
+  document.body.classList.toggle("scrolly", on);
+  if (!on) { scrollyObs?.disconnect(); scrollyObs = null; }
+  if (typeof applyPadding === "function") applyPadding();
+}
+function renderJourneyScroll(journey, index) {
+  const total = journey.steps.length;
+  const num = (n) => n.toLocaleString("ar");
+  journeyBox.innerHTML = `<div class="jb-head js-head"><span class="jb-count"><b class="js-cur">${num(index + 1)}</b> من ${num(total)} · ${escapeHtml(journey.title ?? "")}</span><span class="jb-acts"><button type="button" data-act="pages" title="خطوة خطوة بالتالي والسابق">صفحات</button><button type="button" data-act="exit">إنهاء</button></span></div>` +
+    `<div class="js-prog"><i style="width:${(((index + 1) / total) * 100).toFixed(1)}%"></i></div>` +
+    journey.steps.map((st, i) => `<section class="js-step${i === index ? " on" : ""}" data-i="${i}"><span class="js-n">${num(i + 1)}</span><h2 class="jb-title">${escapeHtml(st.title)}</h2>` +
+      `<p class="jb-frame">${escapeHtml(st.frame)}</p><div class="jb-items">${st.items.map(journeyItemHtml).join("")}</div></section>`).join("") +
+    `<div class="js-end"><p class="sub">نهاية الرحلة. كل نص فيها من السنن والادعاءات الموثّقة باقتباساتها.</p><button type="button" data-act="exit">إنهاء الرحلة</button></div>`;
+  scrollyObs?.disconnect();
+  const sec = journeyBox.querySelector(`.js-step[data-i="${index}"]`);
+  journeyBox.scrollTop = index ? sec.offsetTop - 50 : 0;
+  scrollyObs = new IntersectionObserver((entries) => {
+    const hit = entries.filter((e) => e.isIntersecting).map((e) => Number(e.target.dataset.i));
+    if (!hit.length || !journeyState) return;
+    const i = Math.max(...hit);
+    if (i === journeyState.index) return;
+    journeyState.index = i;
+    for (const s2 of journeyBox.querySelectorAll(".js-step")) s2.classList.toggle("on", Number(s2.dataset.i) === i);
+    journeyBox.querySelector(".js-cur").textContent = num(i + 1);
+    journeyBox.querySelector(".js-prog > i").style.width = `${(((i + 1) / total) * 100).toFixed(1)}%`;
+    clearTimeout(scrollyTimer);
+    scrollyTimer = setTimeout(() => { if (journeyState?.index === i) journeyMapStep(); }, 350);
+  }, { root: journeyBox, rootMargin: "-22% 0px -70% 0px" });
+  for (const s2 of journeyBox.querySelectorAll(".js-step")) scrollyObs.observe(s2);
+  return journeyMapStep();
+}
+function scrollToStep(i) {
+  const sec = journeyBox.querySelector(`.js-step[data-i="${i}"]`);
+  if (sec) journeyBox.scrollTo({ top: sec.offsetTop - 50, behavior: reduceMotion ? "auto" : "smooth" });
+}
+
 journeyBox.addEventListener("click", (e) => {
   const act = e.target.closest("button")?.dataset.act;
   if (!act || !journeyState) return;
   if (act === "exit") return endJourney();
   if (act === "cinema") return cinemaStart();
+  if (act === "scrolly" || act === "pages") { setScrolly(act === "scrolly"); return showJourneyStep(); }
   const next = journeyState.index + (act === "next" ? 1 : -1);
   if (next < 0 || next >= journeyState.journey.steps.length) return;
   journeyState.index = next;
@@ -118,6 +172,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
   const next = journeyState.index + (e.key === "ArrowLeft" ? 1 : -1);
   if (next < 0 || next >= journeyState.journey.steps.length) return;
+  if (journeyScrolly) return scrollToStep(next);
   journeyState.index = next;
   showJourneyStep();
 });

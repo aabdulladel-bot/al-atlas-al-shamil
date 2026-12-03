@@ -152,6 +152,22 @@ try {
     const counts = { intro: await page.$$eval("#intro .intro-doors [data-door]", (b) => b.length) };
     await page.click('#intro [data-door="skip"]');
     await page.waitForSelector("#intro", { state: "hidden", timeout: 15000 }); // الإخفاء بمؤقّت قد يتأخر تحت العرض البرمجي
+    // الدخول الهادئ: البحث وحده في المنتصف، ثم «اسأل الأطلس» بسؤال للتجربة، ثم «استكشف» يُظهر الأدوات
+    step = `${name}: الدخول الهادئ واسأل الأطلس`;
+    await page.waitForFunction(() => document.body.classList.contains("calm") && !document.getElementById("calm").hidden, null, { timeout: 15000 });
+    counts.calmHidesRail = await page.$eval("#rail", (r) => getComputedStyle(r).display === "none" ? 1 : 0).catch(() => 1);
+    await page.click('#calm [data-ask="لماذا تسقط الدول؟"]');
+    await page.waitForSelector("#q-results .ask .ask-row", { timeout: 60000 });
+    counts.askEvidence = await page.$$eval("#q-results .ask .ask-row", (e) => e.length);
+    counts.askSunna = await page.$$eval("#q-results .ask .ask-lead", (e) => e.length);
+    await page.fill("#q", ""); await page.dispatchEvent("#q", "input");
+    await page.click('#calm [data-calm="explore"]');
+    await page.waitForFunction(() => !document.body.classList.contains("calm"), null, { timeout: 10000 });
+    if (await page.evaluate(() => document.getElementById("calm").contains(document.getElementById("search-box")))) problems.push(`[${name}] البحث بقي في الدخول الهادئ بعد الخروج منه`);
+    // المؤشرات الحيوية للحقبة في درج «الآن»: السكان يُحمَّل بعد الحقبة
+    await page.waitForFunction(() => document.querySelectorAll("#now-stats .vt").length >= 4, null, { timeout: 30000 }).catch(() => {});
+    counts.vitals = await page.$$eval("#now-stats .vt", (e) => e.length);
+    if (counts.vitals < 4) problems.push(`[${name}] المؤشرات الحيوية ناقصة: ${counts.vitals}`);
     await togglePanel(true);
     await page.click('.mode button[data-mode="research"]');
     await page.evaluate(() => { document.getElementById("layer-panel").open = true; });
@@ -246,6 +262,8 @@ try {
     // الشواهد تُحمَّل بعد فتح البطاقة وتعيد رسمها
     await page.waitForFunction(() => !document.getElementById("card-body").textContent.includes("جارٍ التحميل"), null, { timeout: 15000 });
     counts.entityLife = await page.$$eval("#card-body .life-dot.on", (e) => e.length);
+    counts.cardHero = await page.$$eval("#card-body .ch-hero .life", (e) => e.length);
+    if (!counts.cardHero) problems.push(`[${name}] رأس البطاقة بلا شريط عمر`);
     const follow = await page.$("#card-body [data-follow]");
     counts.follow = follow ? 1 : 0;
     if (follow) { await follow.click(); await page.waitForTimeout(800); await settle(); }
@@ -344,6 +362,16 @@ try {
     await page.waitForSelector('#journey-box button[data-act="cinema"]', { timeout: 10000 });
     counts.readMode = (await page.evaluate(() => document.getElementById("cine").hidden && journeyState?.index === journeyState?.journey.steps.length - 1)) ? 1 : 0;
     if (!counts.readMode) problems.push(`[${name}] وضع القراءة لم يفتح على الخطوة نفسها`);
+    // وضع المقال: الخطوات كلها في عمود، والتمرير إلى الأولى يعيد الخريطة إليها، ثم «صفحات» يعيد وضع القراءة
+    await page.click('#journey-box button[data-act="scrolly"]');
+    await page.waitForSelector("#journey-box .js-step", { timeout: 10000 });
+    counts.scrollySteps = await page.$$eval("#journey-box .js-step", (e) => e.length);
+    await page.evaluate(() => { document.getElementById("journey-box").scrollTop = 0; });
+    await page.waitForFunction(() => journeyState?.index === 0 && document.querySelector('#journey-box .js-step.on')?.dataset.i === "0", null, { timeout: 10000 })
+      .then(() => { counts.scrollyFollows = 1; }, () => { counts.scrollyFollows = 0; problems.push(`[${name}] وضع المقال لم يتبع التمرير`); });
+    await page.click('#journey-box button[data-act="pages"]');
+    await page.waitForSelector('#journey-box button[data-act="cinema"]', { timeout: 10000 });
+    if (await page.evaluate(() => document.body.classList.contains("scrolly"))) problems.push(`[${name}] بقي وضع المقال بعد العودة إلى الصفحات`);
     await page.click('#journey-box button[data-act="cinema"]');
     await page.waitForSelector('#cine button[data-act="exit"]', { timeout: 10000 });
     await cineClick('#cine button[data-act="exit"]');
@@ -598,6 +626,20 @@ try {
       counts.lineageBack = true;
       counts.lineageStrong = strong;
       counts.lineageAll = all;
+      // تبويبات الرسم: «الجدول» يُظهر القيم ويُخفي الرسم، و«المصدر» يُظهر الترخيص والوحدة
+      await mp.evaluate(() => { pinned = null; closeCard(); openEntityCard(lastEntityCard.f, lastEntityCard.kind); }).catch(() => {});
+      const tabsOk = await mp.waitForSelector("#card-body .etabbed", { timeout: 60000 }).then(() => mp.evaluate(() => {
+        const box = document.querySelector("#card-body .etabbed");
+        const pane = (k) => box.querySelector(`.etab-p[data-p="${k}"]`);
+        box.querySelector('[data-etab="table"]').click();
+        const t = !pane("table").hidden && pane("chart").hidden && pane("table").querySelectorAll("tbody tr").length > 0;
+        box.querySelector('[data-etab="src"]').click();
+        const s = !pane("src").hidden && !!pane("src").querySelector(".esrc dd");
+        box.querySelector('[data-etab="chart"]').click();
+        return t && s && !pane("chart").hidden;
+      }), () => false);
+      counts.econTabs = tabsOk ? 1 : 0;
+      if (!tabsOk) problems.push(`[${name}] تبويبات الرسم (الرسم والجدول والمصدر) لا تعمل في بطاقة الدولة الحديثة`);
       await mp.evaluate(() => closeCard());
       // السوابق: بطاقة المضيق تعرض سوابقه بالاقتباس والشبه والاختلاف
       await mp.evaluate(() => { closeCard(); openPrecedentCard("bosporus"); });

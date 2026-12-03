@@ -396,6 +396,66 @@ function highlight(text, q) {
   return i < 0 ? safe : `${safe.slice(0, i)}<mark>${safe.slice(i, i + escapeHtml(raw).length)}</mark>${safe.slice(i + escapeHtml(raw).length)}`;
 }
 
+// ---------- اسأل الأطلس: جواب من الشواهد نفسها ----------
+// سؤال مكتوب («لماذا تسقط الدول؟») يُجاب بأقرب سُنّة وأقرب الشواهد، بنصوصها كما هي وبإسنادها،
+// وكل سطر رقم إسناد يفتح الشاهد بطاقةً فيها اقتباسه وتحفّظه. لا نص مولَّد: الأطلس لا يكتب جواباً، بل يجمع ما وثّقه.
+const ASK_START = /^(لماذا|لما|لم|كيف|ماذا|متى|هل|اين|أين|ما|من|كم|why|how|what|when|where|who|did|does|is|are)\s/i;
+const ASK_STOP = new Set(["لماذا", "لما", "لم", "كيف", "ماذا", "متى", "هل", "اين", "ما", "من", "كم", "هو", "هي", "هم", "الذي", "التي", "الذين", "عن", "في", "على", "الي", "الى", "و", "او", "ان", "كان", "كانت", "يكون", "تكون", "بين", "مع", "ثم", "لا", "قد", "ذلك", "تلك", "هذا", "هذه", "دور", "اثر", "اثرت", "اثّرت", "سبب", "اسباب", "علاقه", "العلاقه", "تاثير", "التاثير", "عوامل", "يحدث", "حدث", "تحدث", "why", "how", "what", "when", "where", "who", "did", "does", "is", "are", "the", "of", "in", "a"].map(norm));
+function isQuestion(q) {
+  const t = q.trim();
+  return t.length >= 6 && (/[؟?]$/.test(t) || ASK_START.test(t));
+}
+async function askAnswer(q) {
+  const toks = norm(q.replace(/[؟?،,.]/g, " ")).split(" ").filter((t) => t.length >= 2 && !ASK_STOP.has(t));
+  if (!toks.length) return { toks, sunna: null, claims: [] };
+  const items = await buildIndex();
+  const claimOf = new Map(items.filter((it) => it.type === "claim").map((it) => [String(it.cid), it]));
+  // كم كلمة من السؤال يطابق العنصر: شاهد يطابق كلمة عامة واحدة («الدول») من سؤال فيه كلمتان لا يُعدّ جواباً
+  const covers = (it) => toks.filter((t) => score(it, [t]) > 0).length;
+  const need = toks.length === 1 ? 1 : Math.ceil(toks.length * 0.67);
+  const sunnaHit = items.filter((it) => it.type === "sunna").map((it) => [looseScore(it, toks), it]).filter(([x]) => x > 0).sort((a, b) => b[0] - a[0])[0]?.[1] ?? null;
+  const seen = new Set();
+  const claims = [];
+  const add = (it, role) => { if (it && !seen.has(String(it.cid)) && claims.length < 5) { seen.add(String(it.cid)); claims.push(role ? { ...it, role } : it); } };
+  // السُّنّة تأتي بشواهدها الموثّقة في ملفها: المؤيدة ثم المقيِّدة، فالمقيِّد لا يُحذف لأنه يُضعفها.
+  // فإن طابقت السُّنّة بعض كلمات السؤال فقط، فهي «أقرب» لا «جواب»: تتقدّمها الشواهد المطابقة، ولا يُضاف من شواهدها إلا ما يمسّ السؤال
+  const sn = sunnaHit && sunanData?.sunan?.find((x) => x.id === sunnaHit.id);
+  // وتُعدّ جواباً أيضاً إن كانت كلمة السؤال في اسمها نفسه («الدول» في «أعمار الدول»)، لا في نص ابن خلدون وحده
+  const inName = sunnaHit && stems(norm(sunnaHit.title)).some((w) => toks.some((t) => stem(t) === w));
+  const strong = !!sunnaHit && (covers(sunnaHit) >= need || inName);
+  const ev = sn ? [...(sn.supporting ?? []).slice(0, 3).map((c) => [c, "مؤيد"]), ...(sn.limiting ?? []).slice(0, 2).map((c) => [c, "مقيِّد"])]
+    .map(([c, role]) => [claimOf.get(String(c.id)), role]).filter(([it]) => it) : [];
+  const ranked = [...claimOf.values()].map((it) => [covers(it), looseScore(it, toks), it]).filter(([c]) => c >= need).sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+  if (strong) for (const [it, role] of ev) add(it, role);
+  for (const [, , it] of ranked) add(it);
+  if (!strong) for (const [it, role] of ev) if (covers(it) > 0) add(it, role);
+  for (const [, it] of await meaningHits(q, items, [])) if (it.type === "claim") add(claimOf.get(String(it.cid)) ?? it);
+  // لا شاهد يطابق أغلب السؤال: يُجاب بأخصّ كلماته، أي أقلها وروداً في الشواهد («بغداد» لا «سقطت»)
+  if (!claims.length) {
+    const df = toks.map((t) => [t, [...claimOf.values()].filter((it) => score(it, [t]) > 0)]).filter(([, l]) => l.length).sort((a, b) => a[1].length - b[1].length)[0];
+    if (df) for (const it of df[1].map((x) => [looseScore(x, toks), x]).sort((a, b) => b[0] - a[0]).map(([, x]) => x)) add(it);
+    if (df) claims.narrow = df[0];
+  }
+  return { toks, sunna: sunnaHit, strong, narrow: claims.narrow ?? null, claims };
+}
+function askHtml(ans, idx) {
+  if (!ans.sunna && !ans.claims.length) {
+    return `<section class="ask"><div class="ask-hd">اسأل الأطلس</div><p class="ask-none">لم أجد شاهداً موثّقاً يجيب عن هذا السؤال بنصه. جرّب كلمة مفتاحية (دولة، مدينة، مفهوم كالجباية أو التجارة)، أو سنة.</p></section>`;
+  }
+  let n = 0;
+  const lead = ans.sunna
+    ? `<button type="button" class="qr ask-lead" id="qr-${idx(ans.sunna)}" role="option" aria-selected="false" data-i="${idx(ans.sunna)}"><span class="ask-k">${ans.strong ? "أقرب سُنّة" : "سُنّة قريبة من بعض السؤال"}</span><b>${escapeHtml(ans.sunna.title)}</b><span class="ask-hyp">${escapeHtml(ans.sunna.sub)}</span><span class="ask-cite">فرضية لا قانون · افتحها لترى نص ابن خلدون وشواهدها</span></button>`
+    : "";
+  const rows = ans.claims.map((it) => {
+    n++;
+    return `<li><button type="button" class="qr ask-row" id="qr-${idx(it)}" role="option" aria-selected="false" data-i="${idx(it)}"><span class="ask-n" aria-label="الشاهد ${n}">${n}</span><span class="ask-t">${it.role ? `<i class="ask-role${it.role === "مقيِّد" ? " lim" : ""}">${it.role}</i> ` : ""}${escapeHtml(it.title)}</span><span class="ask-src">${escapeHtml(it.sub.replace(/^بالمعنى: [^·]*· ?/, ""))}</span></button></li>`;
+  }).join("");
+  const narrow = ans.narrow ? `<p class="ask-none">لا شاهد يجيب عن السؤال كله بنصه؛ هذه شواهد عن «${escapeHtml(ans.narrow)}» وحدها.</p>` : "";
+  return `<section class="ask" aria-label="جواب من الشواهد"><div class="ask-hd"><span aria-hidden="true">✦</span> جواب من شواهد الأطلس</div>${lead}${narrow}` +
+    (rows ? `<ol class="ask-ev">${rows}</ol>` : "") +
+    `<p class="ask-note">مجمّع من الشواهد بنصوصها، بلا نص مولَّد. افتح أي شاهد لترى اقتباسه من مصدره وإسناده وتحفّظه.</p></section>`;
+}
+
 const qEl = document.getElementById("q");
 // على الجوال خانة البحث ضيقة فيُقطع التلميح الطويل في منتصفه، فيُختصر وفيه الأوامر
 if (isNarrow()) qEl.placeholder = "ابحث عن دولة أو مكان أو سنة، أو > للأوامر";
@@ -426,18 +486,23 @@ async function runSearch() {
     qRes.hidden = false;
     qEl.setAttribute("aria-expanded", "true");
   }, 250);
-  const groups = await search(q);
+  const asking = isQuestion(q);
+  const [groups, ans] = await Promise.all([search(q), asking ? askAnswer(q) : null]);
   clearTimeout(wait);
   if (token !== qToken) return;
-  qItems = groups.flatMap(([, list]) => list);
+  // في السؤال: الجواب أولاً، ثم نتائج البحث العادية بلا تكرار لما في الجواب
+  const inAns = new Set(ans ? [ans.sunna, ...ans.claims].filter(Boolean).map((it) => `${it.type}|${it.cid ?? it.id ?? it.title}`) : []);
+  const rest = ans ? groups.map(([t, list]) => [t, list.filter((it) => !inAns.has(`${it.type}|${it.cid ?? it.id ?? it.title}`))]).filter(([, l]) => l.length) : groups;
+  qItems = [...(ans ? [ans.sunna, ...ans.claims].filter(Boolean) : []), ...rest.flatMap(([, list]) => list)];
   qSel = -1;
   qEl.removeAttribute("aria-activedescendant");
-  qRes.innerHTML = groups.length
-    ? groups.map(([t, list]) => `<div class="qr-group">${TYPE_AR[t]}</div>` + list.map((it) => {
+  const askPart = ans ? askHtml(ans, (it) => qItems.indexOf(it)) : "";
+  qRes.innerHTML = askPart + (rest.length
+    ? rest.map(([t, list]) => `<div class="qr-group">${TYPE_AR[t]}</div>` + list.map((it) => {
         const i = qItems.indexOf(it);
         return `<button type="button" class="qr" id="qr-${i}" role="option" aria-selected="false" data-i="${i}"><span class="qr-ic" aria-hidden="true">${ICONS[it.type]}</span><span class="qr-t"><b>${highlight(it.title, q)}</b><span>${escapeHtml(it.sub ?? "")}</span></span></button>`;
       }).join("")).join("")
-    : `<p>لا نتيجة لـ«${escapeHtml(q)}». جرّب اسماً آخر أو سنة مثل 1600 أو 500 ق.م.</p>`;
+    : ans ? "" : `<p>لا نتيجة لـ«${escapeHtml(q)}». جرّب اسماً آخر أو سنة مثل 1600 أو 500 ق.م.</p>`);
   qRes.hidden = false;
   qEl.setAttribute("aria-expanded", "true");
 }
