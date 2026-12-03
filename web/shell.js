@@ -77,6 +77,8 @@ async function probeShow(pt, cx, cy) {
   const fs = map.queryRenderedFeatures(pt, { layers });
   const f = fs.find((x) => x.layer.id === "borders-fill" && x.properties.NAME) ?? fs.find((x) => x.properties.NAME);
   if (!f) return probeHide();
+  // الوقوف على الكيان يجلب جزء تعريفه مسبقاً، فتفتح بطاقته والتعريف حاضر
+  loadDefs(f.properties.NAME);
   const name = await probeName(f.properties);
   const kind = f.layer.id === "peoples-fill" ? "شعب أو قبيلة: انتماء لا سيادة" : "كيان على خريطة هذه السنة";
   probeEl.innerHTML = `<b>${escapeHtml(name)}</b>${escapeHtml(yearText(time.key))} · ${escapeHtml(kind)}<small>انقر لبطاقته وتعريفه</small>`;

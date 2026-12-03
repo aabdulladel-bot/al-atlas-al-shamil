@@ -884,10 +884,17 @@ function openEntityCard(f, kind) {
     const lineageCmp = pinned && !pinnedHere && kind !== "people" && pinned.kind !== "people" ? lineageCompareHtml(pinned, { name: p.NAME, key, title }) : "";
     return head + disputedNote(p.NAME) + defineHtml(p.NAME) + top + pinBtn + exportBtn + (pinned && !pinnedHere ? compareHtml(pinned, cardEntity.facts) : "") + lineageCmp + lineage +(links ? linkedEvidenceHtml(p.NAME, links) : `<section class="card-sec"><h3>الشواهد على أرضه</h3><p class="sub">جارٍ التحميل…</p></section>`) + gaps + (modern && kind !== "people" ? `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + observatoryHtml(p.NAME) + khaldunHtml(p.NAME) : "") + econ + about + alsoHtml();
   };
+  // جزء التعريف يُطلب قبل فتح البطاقة، ويُحدَّث قسمه وحده عند وصوله، فلا ينتظر الشواهد والسلسلة
+  const defsLoad = loadDefs(p.NAME);
   const token = openCard(render(null));
+  defsLoad.then(() => {
+    if (token !== cardToken || cardEl.hidden) return;
+    const sec = cardBody.querySelector(".define");
+    if (sec) sec.outerHTML = defineHtml(p.NAME);
+  });
   // الناتج للفرد للدول على خريطة اليوم وحدها: سلاسل Maddison لدول اليوم، ولا تُنسب إلى كيانات الخرائط التاريخية
   // الإغلاق قبل وصول البيانات يُلغي التحديث: لا تُبنى البطاقة المغلقة (كان ذلك يرمي خطأ «facts» عند إغلاق سريع)
-  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), observatoryReady, khaldunReady, dossierReady, entityInfoReady, entityDefsReady, definitionsReady(), gradingReady]).then(([links, econ]) => {
+  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), observatoryReady, khaldunReady, dossierReady, entityInfoReady, entityDefsReady, gradingReady]).then(([links, econ]) => {
     if (token !== cardToken || cardEl.hidden) return;
     updateCard(token, render(links, econ));
   });
@@ -2351,22 +2358,40 @@ const khaldunReady = getJson("data/khaldun.json").then((d) => { khaldunData = d;
 // لا يكتب الأطلس وصفاً من عنده: يعرض وصف ويكي بيانات كما هو، ويحيل إلى ويكيبيديا للاستزادة دون نقل نصها.
 let entityInfo = null;
 const entityInfoReady = getJson("data/names/entity_info.json").then((d) => { entityInfo = d; return d; }).catch(() => null);
-// التعريف الوافي (web/data/names/definitions.json، من scripts/build_definitions.py): لكل اسم في كل سنة خريطة عنصرُه
+// التعريف الوافي (web/data/names/defs/NN.json، من scripts/build_definitions.py): لكل اسم في كل سنة خريطة عنصرُه
 // المختار لتلك السنة، بملخص مقالته من ويكيبيديا ووقائعه من ويكي بيانات. والتسميات الجامعة لها تعريفها التحريري المعلن.
-let definitions = null;
-// الملف نحو 430 ك.ب مضغوطاً، فلا يُطلب مع الصفحة الأولى، بل عند فتح أول بطاقة
-let definitionsPromise = null;
-const definitionsReady = () => (definitionsPromise ??= getJson("data/names/definitions.json").then((d) => { definitions = d; return d; }).catch(() => { definitionsPromise = null; return null; }));
+// الملف مقسوم 64 جزءاً بحسب الاسم (نحو 8 ك.ب مضغوطاً للجزء)، فالبطاقة تطلب جزء اسمها وحده. وكان ملفاً واحداً
+// بـ430 ك.ب مضغوطاً يتأخر ثواني قبل أن يظهر أي تعريف. ودالة التوزيع مطابقة لـ shard_of في المولّد.
+const DEF_SHARDS = 64;
+const defLoads = new Map();
+const defData = new Map();
+function defShard(name) {
+  let h = 0;
+  for (const ch of name) h = (Math.imul(h, 31) + ch.codePointAt(0)) >>> 0;
+  return h % DEF_SHARDS;
+}
+function loadDefs(name) {
+  const i = defShard(name);
+  if (!defLoads.has(i)) {
+    defLoads.set(i, getJson(`data/names/defs/${String(i).padStart(2, "0")}.json`)
+      .then((d) => { defData.set(i, d); return d; })
+      .catch(() => { defLoads.delete(i); return null; }));
+  }
+  return defLoads.get(i);
+}
+const defsFor = (name) => defData.get(defShard(name)) ?? null;
 function definitionSlot(name) {
-  const ys = definitions?.names?.[name];
+  const ys = defsFor(name)?.names?.[name];
   if (!ys) return null;
   const key = String(time.key) === "modern" ? "modern" : String(time.key);
   return { key, slot: ys[key] ?? null, all: ys };
 }
 function richDefineHtml(name) {
   const head = `<section class="card-sec define"><h3>تعريف</h3>`;
+  const definitions = defsFor(name);
+  if (!definitions) return null;
   const ds = definitionSlot(name);
-  const gap = definitions?.gaps?.[name]?.[String(time.key)];
+  const gap = definitions.gaps?.[name]?.[String(time.key)];
   if (!ds?.slot) {
     if (!gap) return null;
     return `${head}<p class="sub">لا تعريف موثوق لهذا الاسم في خريطة ${escapeHtml(yearText(time.key))}: ${escapeHtml(gap)}.</p></section>`;
@@ -2401,7 +2426,9 @@ function richDefineHtml(name) {
 function defineHtml(name) {
   const head = `<section class="card-sec define"><h3>تعريف</h3>`;
   if (entityDefs?.collective?.[name]) return collectiveDefHtml(name);
-  if (definitions) { const r = richDefineHtml(name); if (r) return r; }
+  if (defsFor(name)) { const r = richDefineHtml(name); if (r) return r; }
+  // الجزء قيد التحميل: لا يُعرض الوصف القصير القديم ثم يُستبدل، بل إشارة انتظار قصيرة
+  else if (defLoads.has(defShard(name))) return `${head}<p class="sub define-wait">جارٍ تحميل التعريف…</p></section>`;
   if (!entityInfo) return `${head}<p class="sub">جارٍ التحميل…</p></section>`;
   const e = entityInfo.entities?.[name];
   if (!e) {
