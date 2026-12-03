@@ -627,7 +627,10 @@ try {
       counts.lineageStrong = strong;
       counts.lineageAll = all;
       // تبويبات الرسم: «الجدول» يُظهر القيم ويُخفي الرسم، و«المصدر» يُظهر الترخيص والوحدة
-      await mp.evaluate(() => { pinned = null; closeCard(); openEntityCard(lastEntityCard.f, lastEntityCard.kind); }).catch(() => {});
+      // قبلها فتحت المقارنة كياناً تاريخياً من السلسلة، فتُعاد خريطة اليوم وتُفتح بطاقة السعودية الحديثة نفسها
+      await mp.evaluate(() => { pinned = null; closeCard(); loadBorders("modern"); });
+      await mp.waitForFunction(() => time.key === "modern" && bordersShown?.features.some((f) => f.properties.NAME === "Saudi Arabia"), null, { timeout: 60000 });
+      await mp.evaluate(() => openEntityCard(bordersShown.features.find((f) => f.properties.NAME === "Saudi Arabia"), "state"));
       const tabsOk = await mp.waitForSelector("#card-body .etabbed", { timeout: 60000 }).then(() => mp.evaluate(() => {
         const box = document.querySelector("#card-body .etabbed");
         const pane = (k) => box.querySelector(`.etab-p[data-p="${k}"]`);
