@@ -117,6 +117,12 @@
     .econ .etip i, .elegend i { display: inline-block; width: 10px; height: 3px; border-radius: 2px; margin-inline-end: 5px; vertical-align: middle; }
     .elegend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--muted); margin-top: 4px; }
     .elegend i.dash { background: repeating-linear-gradient(90deg, var(--muted) 0 4px, transparent 4px 7px) !important; }
+    .etabs { display: flex; gap: 2px; margin: 4px 0 6px; border-bottom: 1px solid var(--line); }
+    .etabs button { all: unset; cursor: pointer; font-size: 12px; padding: 4px 10px 5px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .etabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+    .etabs button:focus-visible { outline: 2px solid var(--accent); }
+    .efoot { font-size: 11px !important; margin-top: 2px !important; }
+    .esrc { margin: 4px 0 8px; } .esrc dd { margin: 0 0 4px; font-size: 12px; line-height: 1.6; }
     .etable table { width: 100%; font-size: 11px; border-collapse: collapse; } .etable td, .etable th { padding: 2px 4px; text-align: start; border-bottom: 1px solid var(--line); }
     .etable tbody { display: block; max-height: 180px; overflow-y: auto; } .etable thead, .etable tbody tr { display: table; width: 100%; table-layout: fixed; }
     .dom-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
@@ -145,6 +151,18 @@
     #now-year { font-size: 26px; font-weight: 800; color: var(--accent); }
     #now-era { font-size: 14px; font-weight: 700; }
     #now-desc { font-size: 13px !important; margin: 4px 0 6px !important; }
+    /* المؤشرات الحيوية للحقبة: بلاطات برقم كبير وخط عبر الحقب */
+    .vitals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .vt { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px 7px; border-radius: 10px; background: color-mix(in srgb, var(--bg) 45%, transparent); border: 1px solid var(--line); min-width: 0; }
+    .vt-k { font-size: 11px; color: var(--muted); }
+    .vt-v { font: 800 21px/1.2 var(--font-d, inherit); color: var(--ink); font-variant-numeric: tabular-nums; }
+    .vt-s { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vt-sp { width: 100%; height: 26px; margin-top: 3px; overflow: visible; }
+    .vt-sp polyline { fill: none; stroke: var(--sky); stroke-width: 1.6; stroke-linejoin: round; opacity: .85; }
+    .vt-sp rect { fill: color-mix(in srgb, var(--sky) 45%, transparent); }
+    .vt-sp .cur { fill: var(--accent); }
+    .vt-meter { display: block; height: 5px; margin-top: 7px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; }
+    .vt-meter > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
     .chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1.4; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--ink); border: 0; font-family: inherit; }
     button.chip { cursor: pointer; text-decoration: none; }
@@ -234,14 +252,23 @@
     .stat { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
     .stat b { display: block; font-size: 19px; font-family: var(--font-d); font-variant-numeric: tabular-nums; line-height: 1.35; }
     .stat span { font-size: 11.5px; color: var(--muted); }
-    .life { margin: 12px 0 4px; }
-    .life-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    .life-track { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
-    .life-track::before { content: ""; position: absolute; inset-inline: 6px; top: 50%; height: 2px; background: color-mix(in srgb, var(--muted) 30%, transparent); }
-    .life-dot { position: relative; width: 12px; height: 12px; border-radius: 50%; padding: 0; border: 2px solid color-mix(in srgb, var(--muted) 45%, transparent); background: var(--panel); cursor: default; }
-    .life-dot.on { background: var(--sw, var(--accent)); border-color: var(--sw, var(--accent)); cursor: pointer; }
-    .life-dot.now { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .life { margin: 12px 0 2px; }
+    .life-title { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 7px; }
+    .life-title b { font-size: 13.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .life-title span { font-size: 10.5px; }
+    .life-track { position: relative; display: flex; height: 16px; align-items: center; }
+    .life-era { flex: 1; height: 6px; margin-inline-end: 2px; border-radius: 3px; background: color-mix(in srgb, var(--muted) 16%, transparent); }
+    .life-span { position: absolute; top: 50%; height: 8px; transform: translateY(-50%); border-radius: 4px; background: var(--sw, var(--accent)); box-shadow: 0 0 12px color-mix(in srgb, var(--sw, var(--accent)) 60%, transparent); opacity: .9; }
+    .life-span.open { border-start-end-radius: 0; border-end-end-radius: 0; -webkit-mask-image: linear-gradient(to left, transparent, #000 40%); mask-image: linear-gradient(to left, transparent, #000 40%); }
+    .life-span.open-start { -webkit-mask-image: linear-gradient(to right, transparent, #000 40%); mask-image: linear-gradient(to right, transparent, #000 40%); }
+    .life-dot { position: absolute; top: 50%; width: 10px; height: 10px; margin-inline-start: -5px; transform: translateY(-50%); border-radius: 50%; padding: 0; border: 2px solid color-mix(in srgb, var(--muted) 45%, transparent); background: var(--panel); cursor: default; }
+    .life-dot.on { background: var(--ink); border-color: var(--bg); cursor: pointer; }
+    .life-dot.now { width: 14px; height: 14px; margin-inline-start: -7px; background: var(--accent); border-color: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
     .life-labels { display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); margin-top: 4px; direction: rtl; }
+    .life-sub { font-size: 10.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* الرأس البطلي: لون الكيان يتلاشى خلف العنوان */
+    .ch-hero { margin: -16px -18px 6px; padding: 16px 18px 10px; padding-inline-end: 50px; background: linear-gradient(180deg, color-mix(in srgb, var(--sw) 30%, transparent), transparent 92%); border-radius: inherit; }
+    .ch-hero h2 { font-size: 24px; }
     .card-sec { margin-top: 14px; border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); padding-top: 10px; }
     .card-sec h3 { font-size: 14px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
     .card-sec h3::before { content: ""; flex: none; width: 3px; height: 14px; border-radius: 2px; background: var(--accent); } /* علامة القسم */
@@ -431,6 +458,7 @@
       #panel { top: 8px; inset-inline-start: 8px; width: calc(100% - 16px); padding: 10px 14px; max-height: calc(100vh - var(--tb-h) - 16px); }
       #panel h1 { font-size: 18px; }
       #panel-toggle { display: inline-block; }
+      .ch-hero { margin-top: -20px; padding-top: 20px; }
       #card { top: auto; bottom: var(--tb-h); inset-inline-start: 0; width: 100%; max-height: 46vh; border-radius: 16px 16px 0 0; padding-top: 20px; transition: max-height 0.25s ease; }
       #card.full { max-height: calc(100vh - var(--tb-h) - 40px); }
       body.card-open #panel { visibility: visible; }
@@ -687,6 +715,24 @@
     /* ---------- العرض السينمائي للرحلات (web/cinema.js): الخريطة كاملة، وترجمة مقطعية، وحركة على المكان ---------- */
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .jb-acts { display: flex; gap: 6px; }
+    /* وضع المقال: الرحلة عمود تمرير بجوار شريط المحطات، والخريطة تتبع الخطوة المقروءة */
+    body.scrolly #journey-box { left: auto; transform: none; top: 12px; bottom: calc(var(--tb-h) + 12px); inset-inline-start: calc(var(--dock-w, 64px) + 2 * var(--gap, 12px)); width: min(400px, calc(100% - 24px)); max-height: none; padding: 0 16px; scroll-behavior: auto; }
+    body.scrolly #panel { visibility: hidden; }
+    .js-head { position: sticky; top: 0; z-index: 1; padding: 12px 0 8px; background: inherit; }
+    .js-prog { position: sticky; top: 46px; z-index: 1; height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--muted) 20%, transparent); }
+    .js-prog > i { display: block; height: 100%; border-radius: 2px; background: var(--accent); transition: width .3s; }
+    .js-step { position: relative; padding: 22px 0 34vh; opacity: .38; transition: opacity .35s; }
+    .js-step.on { opacity: 1; }
+    .js-step + .js-step { border-top: 1px solid var(--line); }
+    .js-n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; font-weight: 800; color: var(--bg); background: var(--muted); }
+    .js-step.on .js-n { background: var(--accent); }
+    .js-end { padding: 20px 0 40vh; text-align: center; }
+    .js-end button { font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+    @media (max-width: 600px) {
+      body.scrolly #journey-box { top: auto; inset-inline-start: 8px; width: calc(100% - 16px); height: 52vh; bottom: calc(var(--tb-h) + 8px); }
+      body.scrolly #dock { display: none; }
+      .js-step { padding-bottom: 22vh; }
+    }
     body.cinema #panel, body.cinema #search-box, body.cinema #rail, body.cinema #timebar, body.cinema #legend, body.cinema #journey-box, body.cinema #card,
     body.cinema #showcase-box, body.cinema #intro, body.cinema .country-label, body.cinema .maplibregl-ctrl-bottom-left { display: none !important; }
     body.cinema .maplibregl-ctrl-bottom-right { bottom: 0; }
@@ -864,6 +910,57 @@
       /* على الجوال البطاقة ورقة سفلية فوق شريط الزمن، فيُخفى شريط المحطات ما دامت مفتوحة */
       #card { inset-inline-start: 0; bottom: calc(var(--tb-h) + 8px); border-radius: 18px 18px 0 0; }
       body.card-open #dock { display: none; }
+    }
+    /* ---------- اسأل الأطلس: الجواب من الشواهد بأرقام إسنادها ---------- */
+    .ask { margin: 4px 4px 8px; padding: 10px 10px 8px; border-radius: 14px; background: linear-gradient(180deg, rgba(233, 180, 76, 0.09), rgba(233, 180, 76, 0.02)); border: 1px solid rgba(233, 180, 76, 0.28); }
+    .ask-hd { font-size: 12px; font-weight: 700; color: var(--accent); margin: 0 4px 6px; }
+    #q-results .ask .qr { align-items: flex-start; }
+    .qr.ask-lead { flex-direction: column; gap: 2px; padding: 8px 10px; background: rgba(150, 185, 255, 0.05); margin-bottom: 4px; }
+    .ask-lead .ask-k { font-size: 11px; color: var(--muted); }
+    .ask-lead b { font-size: 15px; }
+    .ask-hyp { font-size: 13.5px; line-height: 1.7; color: var(--ink); }
+    .ask-cite { font-size: 11.5px; color: var(--muted); }
+    .ask-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+    .qr.ask-row { display: grid; grid-template-columns: 24px 1fr; column-gap: 8px; row-gap: 2px; }
+    .ask-n { grid-row: span 2; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #1a1206; background: var(--accent); margin-top: 2px; }
+    .ask-t { font-size: 13.5px; line-height: 1.7; }
+    .ask-src { font-size: 11.5px; color: var(--muted); }
+    .ask-role { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 6px; color: #9fe3c4; background: rgba(76, 201, 150, 0.14); }
+    .ask-role.lim { color: #f3c48a; background: rgba(233, 150, 76, 0.16); }
+    #q-results .ask p.ask-note, #q-results .ask p.ask-none { font-size: 11.5px; padding: 6px 6px 0; }
+    #q-results .ask p.ask-none { font-size: 13px; color: var(--ink); }
+    /* ---------- الدخول الهادئ (الكشف التدريجي) ----------
+       أول ما يراه العائد: سؤال واحد وبابان، والكرة تحتهما. والأدوات (المناطق والمفتاح والتقريب والأسماء الصغرى) تظهر بأول تفاعل */
+    #calm { position: absolute; z-index: 6; top: clamp(18px, 7vh, 72px); left: 50%; transform: translateX(-50%); width: min(700px, calc(100% - 2 * var(--dock-w) - 64px)); display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center; pointer-events: none; }
+    #calm[hidden] { display: none; }
+    #calm > * { pointer-events: auto; }
+    .calm-kicker { margin: 0; color: var(--accent); font-weight: 700; font-size: 13px; text-shadow: 0 1px 10px #000; }
+    .calm-title { margin: 0; font-size: clamp(30px, 4.4vw, 46px); font-weight: 800; line-height: 1.15; color: #f6efe3; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85); }
+    .calm-sub { margin: 0 auto 4px; max-width: 560px; color: #d8cbb4; font-size: 15px; line-height: 1.7; text-shadow: 0 1px 12px #000; }
+    #calm #search-box { position: relative; inset: auto; top: auto; left: auto; right: auto; max-width: none; margin: 0; }
+    #calm #q { padding-block: 16px; font-size: 17px; border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(233, 180, 76, 0.08); }
+    #calm #q-results { text-align: start; }
+    .calm-try { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .calm-try span { text-shadow: 0 1px 8px #000; }
+    .calm-try button { font: inherit; color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; cursor: pointer; backdrop-filter: blur(10px); }
+    .calm-try button:hover, .calm-try button:focus-visible { border-color: var(--sky); outline: none; }
+    .calm-doors { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .calm-doors button { font: inherit; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 999px; cursor: pointer; color: var(--ink); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .calm-doors .calm-primary { color: #1a1206; background: var(--accent); border-color: var(--accent); }
+    .calm-doors button:hover, .calm-doors button:focus-visible { outline: 2px solid #f3d6a4; outline-offset: 2px; }
+    body.calm #rail, body.calm #legend, body.calm .maplibregl-ctrl-bottom-left, body.calm #dock .icon-btn, body.calm #dock .dock-sep, body.calm #tb-gap, body.calm #probe { display: none !important; }
+    body.calm .country-label:not(.major) { visibility: hidden; }
+    @media (max-width: 599px) {
+      #calm { top: 14px; width: calc(100% - 24px); gap: 8px; }
+      .calm-kicker { display: none; }
+      .calm-title { font-size: 28px; }
+      .calm-sub { font-size: 13.5px; }
+      #calm #q { padding-block: 13px; font-size: 15.5px; }
+      .calm-try { font-size: 12px; gap: 6px; }
+      .calm-try span { display: none; }
+      .calm-try button { padding: 5px 10px; }
+      .calm-doors button { padding: 9px 16px; font-size: 13.5px; }
+      body.calm #search-box { left: auto; right: auto; }
     }
   </style>
 </head>
@@ -1118,6 +1215,15 @@
     <button type="button" class="card-close" aria-label="إغلاق">×</button>
     <div id="card-body"></div>
   </aside>
+  <!-- الدخول الهادئ: سؤال واحد وبابان فوق الكرة، وتُخفى الأدوات حتى أول تفاعل (web/shell.js) -->
+  <section id="calm" aria-label="مدخل الأطلس" hidden>
+    <p class="calm-kicker">الأطلس الشامل</p>
+    <h1 class="calm-title">اسأل التاريخ</h1>
+    <p class="calm-sub" id="calm-sub"></p>
+    <div id="calm-slot"></div>
+    <div class="calm-try" aria-label="أسئلة للتجربة"><span>جرّب:</span><button type="button" data-ask="لماذا تسقط الدول؟">لماذا تسقط الدول؟</button><button type="button" data-ask="كيف أثّرت التجارة في العمران؟">كيف أثّرت التجارة في العمران؟</button><button type="button" data-ask="ما دور العصبية في قيام الملك؟">ما دور العصبية في قيام الملك؟</button></div>
+    <div class="calm-doors"><button type="button" class="calm-primary" data-calm="story"><span aria-hidden="true">▶</span> شاهد قصة الأطلس</button><button type="button" data-calm="explore">استكشف الخريطة بنفسك</button></div>
+  </section>
   <div id="search-box" role="search">
     <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="q" type="search" autocomplete="off" placeholder="ابحث عن دولة أو مكان أو شاهد أو سُنّة أو سنة، أو اكتب > للأوامر" aria-label="بحث" role="combobox" aria-autocomplete="list" aria-controls="q-results" aria-expanded="false">

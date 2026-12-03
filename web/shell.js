@@ -98,3 +98,60 @@ canvas.addEventListener("mousemove", (e) => {
 canvas.addEventListener("mouseleave", probeHide);
 map.on("movestart", probeHide);
 map.on("click", probeHide);
+
+// ---------- الدخول الهادئ (الكشف التدريجي) ----------
+// العائد إلى الأطلس يرى سؤالاً واحداً («اسأل التاريخ») وبابين، والكرة تحتهما. والمناطق والمفتاح وأزرار التقريب
+// والأسماء الصغرى وأيقونات الشريط الثانوية تُخفى حتى أول تفاعل: سحب الخريطة أو النقر عليها، أو شريط الزمن،
+// أو المحطات، أو اختيار نتيجة بحث، أو أحد البابين. الزائر الأول يرى المقدمة بأبوابها الثلاثة بدل هذا.
+// ولا يظهر إن فُتح الأطلس برابط منظر مشارَك (#...)، فصاحب الرابط يريد منظره لا المدخل.
+const calmEl = document.getElementById("calm");
+const calmSlot = document.getElementById("calm-slot");
+const searchBoxEl = document.getElementById("search-box");
+const searchHome = { parent: searchBoxEl.parentNode, next: searchBoxEl.nextSibling };
+document.getElementById("calm-sub").textContent = `من ${yearText(TIME_STOPS[0])} إلى اليوم: الدول والشعوب على كرة واحدة، وكل جواب شاهد موثّق باقتباسه.`;
+const isCalm = () => document.body.classList.contains("calm");
+function enterCalm() {
+  if (isCalm()) return;
+  document.body.classList.add("calm");
+  calmEl.hidden = false;
+  calmSlot.append(searchBoxEl);
+  map.jumpTo({ padding: viewPadding(), zoom: globeFitZoom() });
+}
+function exitCalm({ keepCamera = false } = {}) {
+  if (!isCalm()) return;
+  document.body.classList.remove("calm");
+  calmEl.hidden = true;
+  searchHome.parent.insertBefore(searchBoxEl, searchHome.next);
+  // الخروج بالباب «استكشف» يكبّر الكرة إلى مساحتها كلها. وما حرّك الكاميرا بنفسه (سحب، بطاقة، عرض) لا تُغيَّر كاميرته
+  if (keepCamera) easePadding();
+  else map.easeTo({ padding: viewPadding(), zoom: globeFitZoom(), duration: reduceMotion ? 0 : 900 });
+}
+calmEl.addEventListener("click", (e) => {
+  const ask = e.target.closest("[data-ask]")?.dataset.ask;
+  if (ask) {
+    qEl.value = ask;
+    qEl.focus();
+    qEl.dispatchEvent(new Event("input"));
+    return;
+  }
+  const door = e.target.closest("[data-calm]")?.dataset.calm;
+  if (door === "explore") exitCalm();
+  else if (door === "story") { exitCalm({ keepCamera: true }); scStart("story"); }
+});
+// أول تفاعل يكشف الأدوات
+map.on("dragstart", () => exitCalm({ keepCamera: true }));
+map.on("zoomstart", (e) => { if (e.originalEvent) exitCalm({ keepCamera: true }); });
+map.on("click", () => exitCalm({ keepCamera: true }));
+dockEl.addEventListener("click", () => exitCalm({ keepCamera: true }), true);
+for (const ev of ["pointerdown", "keydown"]) document.getElementById("timebar").addEventListener(ev, () => exitCalm({ keepCamera: true }), true);
+// اختيار نتيجة بحث ينقل الكاميرا إليها
+document.getElementById("q-results").addEventListener("click", (e) => { if (e.target.closest(".qr")) exitCalm({ keepCamera: true }); }, true);
+qEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !document.getElementById("q-results").hidden) exitCalm({ keepCamera: true }); });
+// بطاقة تُفتح أو عرض يبدأ من أي طريق آخر (رابط، اختصار)
+new MutationObserver(() => { if (!cardEl.hidden || document.body.classList.contains("showcasing") || document.body.classList.contains("cinema")) exitCalm({ keepCamera: true }); })
+  .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+new MutationObserver(() => { if (!cardEl.hidden) exitCalm({ keepCamera: true }); }).observe(cardEl, { attributes: true, attributeFilter: ["hidden"] });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isCalm() && !qEl.value) exitCalm(); });
+// المقدمة للزائر الأول؛ و«ادخل مباشرة» منها يفتح المدخل الهادئ
+document.getElementById("intro")?.addEventListener("click", (e) => { if (e.target.closest('[data-door="skip"]')) setTimeout(enterCalm, 650); });
+if (document.getElementById("intro").hidden && location.hash.length < 3) enterCalm();
