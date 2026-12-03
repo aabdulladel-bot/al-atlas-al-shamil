@@ -732,11 +732,10 @@ function go(delta) {
   if (delta < 0) rebuildUpTo(next);
   journeyState.index = next;
   // التنقّل يُشغّل الخطوة كما في القصص المصوّرة: من ضغط «التالي» يريد أن يرى المشهد لا كاميرا بلا دبابيس
-  cine.playing = true;
+  if (window.CINE_AUTOPLAY !== false) cine.playing = true;
   runStep();
 }
 window.cinemaGo = (d) => (cine.on ? go(d) : null); // للاختبارات وللتصوير الآلي
-window.cinemaPause = () => (cine.on ? setPlaying(false) : null); // للاختبارات: إيقاف بعد كل خطوة
 
 // المسارات والمراسي والسنة السابقة كما تكون عند الوصول إلى الخطوة index من أول الرحلة
 function rebuildUpTo(index) {
@@ -777,7 +776,8 @@ async function cinemaStart() {
   map.setPadding({ top: 0, bottom: 0, left: 0, right: 0 });
   ensureCineLayers();
   hideAtlasLayers();
-  cine.playing = true;
+  // CINE_AUTOPLAY = false في الاختبار وحده: يبدأ العرض موقوفاً ولا يتقدّم وحده، فيُعدّ كل «التالي» خطوةً واحدة
+  cine.playing = window.CINE_AUTOPLAY !== false;
   map.dragPan.disable(); // الإيماءة تتقدّم في الفيلم، والسحب يتعارض معها فيُوقف الكاميرا
   const [pack] = await Promise.all([loadPack(id), popSeries ? null : loadPopSeries()]);
   if (!cine.on || journeyState?.journey.id !== id) return;
