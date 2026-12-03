@@ -102,7 +102,7 @@ map.on("click", probeHide);
 // ---------- الدخول الهادئ (الكشف التدريجي) ----------
 // العائد إلى الأطلس يرى سؤالاً واحداً («اسأل التاريخ») وبابين، والكرة تحتهما. والمناطق والمفتاح وأزرار التقريب
 // والأسماء الصغرى وأيقونات الشريط الثانوية تُخفى حتى أول تفاعل: سحب الخريطة أو النقر عليها، أو شريط الزمن،
-// أو المحطات، أو اختيار نتيجة بحث، أو أحد البابين. الزائر الأول يرى المقدمة بأبوابها الثلاثة بدل هذا.
+// أو المحطات، أو اختيار نتيجة بحث، أو أحد البابين. وهو مدخل كل زائر، أوله وعائده.
 // ولا يظهر إن فُتح الأطلس برابط منظر مشارَك (#...)، فصاحب الرابط يريد منظره لا المدخل. ورابط كتبه الأطلس نفسه
 // في هذا المتصفح قبل أكثر من نصف ساعة يُمحى قبل قراءته (OWN_HASH_KEY في app.js)، فتبدأ الزيارة الجديدة من هنا.
 const calmEl = document.getElementById("calm");
@@ -120,6 +120,7 @@ function enterCalm() {
 }
 function exitCalm({ keepCamera = false } = {}) {
   if (!isCalm()) return;
+  try { localStorage.setItem("atlas-intro-seen", "1"); } catch {}
   document.body.classList.remove("calm");
   calmEl.hidden = true;
   searchHome.parent.insertBefore(searchBoxEl, searchHome.next);
@@ -153,6 +154,4 @@ new MutationObserver(() => { if (!cardEl.hidden || document.body.classList.conta
   .observe(document.body, { attributes: true, attributeFilter: ["class"] });
 new MutationObserver(() => { if (!cardEl.hidden) exitCalm({ keepCamera: true }); }).observe(cardEl, { attributes: true, attributeFilter: ["hidden"] });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isCalm() && !qEl.value) exitCalm(); });
-// المقدمة للزائر الأول؛ و«ادخل مباشرة» منها يفتح المدخل الهادئ
-document.getElementById("intro")?.addEventListener("click", (e) => { if (e.target.closest('[data-door="skip"]')) setTimeout(enterCalm, 650); });
-if (document.getElementById("intro").hidden && location.hash.length < 3) enterCalm();
+if (location.hash.length < 3) enterCalm();

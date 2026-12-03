@@ -148,10 +148,9 @@ try {
       await page.waitForTimeout(300);
     };
     // الافتتاحية تظهر في الزيارة الأولى: أبوابها الثلاثة وزر الدخول، ثم تُغلق
-    await page.waitForSelector("#intro.on", { timeout: 15000 });
-    const counts = { intro: await page.$$eval("#intro .intro-doors [data-door]", (b) => b.length) };
-    await page.click('#intro [data-door="skip"]');
-    await page.waitForSelector("#intro", { state: "hidden", timeout: 15000 }); // الإخفاء بمؤقّت قد يتأخر تحت العرض البرمجي
+    // الزائر الأول يدخل من الدخول الهادئ مباشرة، لا من المقدمة: شاشة دخول واحدة لكل زائر
+    const counts = { introHidden: (await page.$eval("#intro", (el) => el.hidden)) ? 1 : 0 };
+    if (!counts.introHidden) problems.push(`[${name}] المقدمة ظهرت للزائر الأول قبل الدخول الهادئ`);
     // الدخول الهادئ: البحث وحده في المنتصف، ثم «اسأل الأطلس» بسؤال للتجربة، ثم «استكشف» يُظهر الأدوات
     step = `${name}: الدخول الهادئ واسأل الأطلس`;
     await page.waitForFunction(() => document.body.classList.contains("calm") && !document.getElementById("calm").hidden, null, { timeout: 15000 });
