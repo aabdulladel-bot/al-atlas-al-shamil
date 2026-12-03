@@ -3462,6 +3462,15 @@ function viewFromHash() {
   }
   return out;
 }
+// الأطلس يكتب منظره في الرابط مع كل حركة، فيبقى آخر منظر في رابط الصفحة. فإن عاد القارئ إلى رابط كتبه الأطلس نفسه
+// في هذا المتصفح بعد غياب (إشارة مرجعية، أو تحديث بعد نصف ساعة) فهي زيارة جديدة تبدأ من المدخل الهادئ لا من آخر منظر.
+// والتحديث خلال نصف ساعة يعيد المنظر كما كان، والرابط المشارَك من غيره (لا سجل له هنا) يفتح منظره.
+const OWN_HASH_KEY = "atlas-own-hash";
+const OWN_HASH_STALE_MS = 30 * 60 * 1000;
+try {
+  const own = JSON.parse(localStorage.getItem(OWN_HASH_KEY) || "null");
+  if (own && own.h === location.hash && Date.now() - own.at > OWN_HASH_STALE_MS) history.replaceState(null, "", location.pathname + location.search);
+} catch {}
 const initialView = viewFromHash();
 function writeHash() {
   if (time.key == null) return;
@@ -3479,6 +3488,7 @@ function writeHash() {
   const c = map.getCenter();
   parts.push(`p${Math.round((((c.lng + 180) % 360) + 360) % 360 * 100)}_${Math.round((c.lat + 90) * 100)}_${Math.round(map.getZoom() * 10)}`);
   try { history.replaceState(null, "", `#${parts.join("-")}`); } catch {}
+  try { localStorage.setItem(OWN_HASH_KEY, JSON.stringify({ h: location.hash, at: Date.now() })); } catch {}
 }
 const START_TIME = initialView.t ?? 1200;
 map.on("load", async () => {
