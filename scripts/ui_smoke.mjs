@@ -349,8 +349,10 @@ try {
     counts.cineCaption = (await page.$eval("#cine-cap-box", (b) => b.textContent.trim().length)) > 0 ? 1 : 0;
     if (!counts.cineCaption) problems.push(`[${name}] العرض السينمائي بلا ترجمة نصية`);
     let passed = 1;
+    // «التالي» يُشغّل الخطوة، فيُوقف بعدها حتى لا تتقدّم الرحلة وحدها أثناء انتظار الخريطة
     while (await page.$eval('#cine button[data-act="next"]', (b) => !b.disabled)) {
       await cineClick('#cine button[data-act="next"]');
+      await page.evaluate(() => window.cinemaPause());
       await settle();
       passed++;
     }
@@ -392,6 +394,7 @@ try {
         let n = 1;
         while (await page.$eval('#cine button[data-act="next"]', (b) => !b.disabled)) {
           await cineClick('#cine button[data-act="next"]');
+          await page.evaluate(() => window.cinemaPause());
           await settle();
           n++;
         }

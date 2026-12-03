@@ -734,7 +734,7 @@
       .js-step { padding-bottom: 22vh; }
     }
     body.cinema #panel, body.cinema #search-box, body.cinema #rail, body.cinema #timebar, body.cinema #legend, body.cinema #journey-box, body.cinema #card,
-    body.cinema #showcase-box, body.cinema #intro, body.cinema .country-label, body.cinema .maplibregl-ctrl-bottom-left { display: none !important; }
+    body.cinema #showcase-box, body.cinema #intro, body.cinema #dock, body.cinema #calm, body.cinema .country-label, body.cinema .maplibregl-ctrl-bottom-left { display: none !important; }
     body.cinema .maplibregl-ctrl-bottom-right { bottom: 0; }
     #cine { position: fixed; inset: 0; z-index: 20; pointer-events: none; font-family: var(--font-d); }
     #cine[hidden] { display: none; }
@@ -757,21 +757,35 @@
     .cine-play { width: 48px; height: 48px; padding: 0; font-size: 16px; background: rgba(255, 255, 255, 0.94); color: #111; border-color: transparent; }
     .cine-play:hover { background: #fff; }
     .cine-ctrl { position: absolute; bottom: calc(22px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 1; }
-    .cine-cap { position: absolute; left: 50%; bottom: calc(98px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(800px, 92vw); text-align: center; z-index: 1; }
-    /* لا حركة تبدأ من الاختفاء التام: إن توقّفت الإطارات على جهاز بطيء بقي النص والعلامات مقروءة */
-    .cine-cap.cap-in { animation: cap-in 0.28s ease-out both; }
-    @keyframes cap-in { from { opacity: 0.55; transform: translate(-50%, 7px); } to { opacity: 1; transform: translate(-50%, 0); } }
-    .cap-box { display: inline-block; font: 700 clamp(19px, 1.1vw + 13px, 28px)/1.5 var(--font-d); color: #fff; background: rgba(24, 24, 26, 0.8); padding: 5px 18px 8px; border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
-    .cap-src { margin-top: 7px; font: 500 12.5px var(--font-b); color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+    /* الترجمة: سطر واحد قصير عريض عند ثلثي الارتفاع، يتبدّل كل ثانية تقريباً (حركته بساعة web/cinema.js لا بـ CSS) */
+    .cine-cap { position: absolute; left: 50%; bottom: calc(22vh + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(820px, 92vw); text-align: center; z-index: 1; }
+    .cap-box { display: inline-block; font: 800 clamp(22px, 1.3vw + 15px, 34px)/1.45 var(--font-d); color: #fff; background: rgba(12, 12, 14, 0.82); padding: 4px 18px 8px; border-radius: 8px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
+    .cap-box:empty { display: none; }
+    .cap-src { margin-top: 8px; font: 600 12.5px var(--font-b); color: rgba(255, 255, 255, 0.85); text-shadow: 0 1px 3px #000, 0 0 2px #000; }
     .cap-src[hidden] { display: none; }
     .cine-cap.k-quote .cap-box { font-family: "Amiri", Georgia, serif; }
-    .cine-cap.k-limit .cap-box { box-shadow: inset 0 -3px 0 #e3342f, 0 6px 24px rgba(0, 0, 0, 0.35); }
+    .cine-cap.k-limit .cap-box { background: rgba(150, 20, 16, 0.88); }
     .cine-cap.k-caution .cap-box { box-shadow: inset 0 -3px 0 #f2b33d, 0 6px 24px rgba(0, 0, 0, 0.35); }
     .cine-mk { pointer-events: none; }
-    /* ترجمة كلمة كلمة: كل كلمة تُضاء في زمنها، ويتوقف الإضاءة مع الإيقاف المؤقت */
-    .cap-box .w { opacity: .3; animation: cine-word .3s ease-out both; animation-delay: var(--d, 0ms); }
-    @keyframes cine-word { to { opacity: 1; } }
-    #cine.paused .cap-box .w { animation-play-state: paused; }
+    /* بطاقة السنة: عدّاد كبير من سنة الخطوة السابقة، واسم الحقبة، وسكان العالم فيها */
+    .cine-era { position: absolute; top: calc(78px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); text-align: center; color: #fff; z-index: 1; pointer-events: none; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8), 0 0 3px #000; }
+    .cine-era[hidden] { display: none; }
+    .ce-y { display: block; font: 900 clamp(30px, 2.4vw + 18px, 50px)/1.05 var(--font-d); letter-spacing: 0.5px; font-variant-numeric: tabular-nums; }
+    .ce-n { display: block; margin-top: 4px; font: 700 13px var(--font-b); color: #e9b44c; letter-spacing: 0.3px; }
+    .ce-p { display: block; margin-top: 2px; font: 600 12px var(--font-b); opacity: 0.85; font-variant-numeric: tabular-nums; }
+    .ce-p[hidden] { display: none; }
+    .cine-era.lim .ce-n { color: #ff6b62; }
+    /* لوحة الاختبار الكمي */
+    .cine-board { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(420px, 88vw); display: grid; gap: 8px; z-index: 1; pointer-events: none; }
+    .cine-board[hidden] { display: none; }
+    .cb-k { margin: 0 0 2px; text-align: center; font: 600 12.5px var(--font-b); color: #e9b44c; text-shadow: 0 1px 4px #000; }
+    .cb-r { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(12, 12, 14, 0.8); border-inline-start: 4px solid #e9b44c; color: #fff; font: 600 14px var(--font-b); opacity: 0; }
+    .cb-r b { font: 800 15px var(--font-d); white-space: nowrap; }
+    .cb-r.pos { border-color: #2bb3a3; } .cb-r.pos b { color: #5fe0cf; }
+    .cb-r.neg { border-color: #ff3b30; } .cb-r.neg b { color: #ff7a72; }
+    /* اسم الكيان كبيراً على حدّه المرسوم */
+    .cine-terr { font: 900 clamp(20px, 1.4vw + 14px, 30px)/1.2 var(--font-d); color: #fff; white-space: nowrap; text-shadow: 0 0 10px rgba(0, 0, 0, 0.9), 0 2px 4px #000; pointer-events: none; }
+    .cine-terr.lim { color: #ffd6d3; }
     /* الإخفاء التلقائي: الأزرار والشريط يتلاشيان أثناء التشغيل، ويعودان عند اللمس أو الإيقاف */
     #cine .cine-top, #cine .cine-ctrl { transition: opacity .35s; }
     #cine.idle .cine-top, #cine.idle .cine-ctrl { opacity: 0; }
@@ -779,46 +793,46 @@
     #cine.idle .cine-top:focus-within, #cine.idle .cine-ctrl:focus-within { opacity: 1; }
     #cine.idle .cine-top:focus-within .cine-btn, #cine.idle .cine-ctrl:focus-within .cine-btn { pointer-events: auto; }
     /* بطاقة الافتتاح والخاتمة */
-    .cine-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: rgba(8, 10, 16, .5); z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s; }
+    .cine-card { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; background: rgba(8, 10, 16, .5); z-index: 2; pointer-events: none; opacity: 0; }
     .cine-card[hidden] { display: none; }
     .cine-card.in { opacity: 1; }
     .cine-card h2 { font: 700 clamp(24px, 4vw, 36px)/1.4 var(--font-d); color: #fff; margin: 8px 0 16px; text-shadow: 0 2px 12px #000; }
     .cc-hook { color: #fff; font: 700 clamp(20px, 3vw, 28px)/1.5 var(--font-d); max-width: 22ch; margin: 0 0 14px; text-shadow: 0 2px 10px #000; }
     .cc-kicker { color: #e9b44c; font: 600 13px var(--font-b); margin: 0; text-shadow: 0 1px 4px #000; }
     .cc-hyp { color: #fff; font: 500 clamp(15px, 2vw, 19px)/1.8 var(--font-b); max-width: 40ch; margin: 0; text-shadow: 0 1px 6px #000; }
-    .cc-count { color: rgba(255, 255, 255, .9); font: 600 14px var(--font-b); margin: 12px 0 0; text-shadow: 0 1px 4px #000; }
+    .cc-nums { display: flex; gap: 28px; justify-content: center; margin: 18px 0 4px; }
+    .cc-n b { display: block; font: 900 clamp(40px, 4vw + 20px, 64px)/1 var(--font-d); color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 14px #000; }
+    .cc-n span { font: 600 13px var(--font-b); color: rgba(255, 255, 255, .85); }
+    .cc-n.sup b { color: #5fe0cf; } .cc-n.lim b { color: #ff7a72; }
     .cc-note { color: rgba(255, 255, 255, .7); font: 400 13px var(--font-b); margin: 6px 0 0; }
-    @media (prefers-reduced-motion: reduce) { .cap-box .w { animation: none; opacity: 1; } #cine .cine-top, #cine .cine-ctrl, .cine-card { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { #cine .cine-top, #cine .cine-ctrl { transition: none; } }
     .cine-pin { position: relative; width: 14px; height: 14px; pointer-events: none; }
-    .cine-pin .dot { position: absolute; inset: 0; border-radius: 50%; background: #e3342f; border: 2.5px solid #fff; box-sizing: border-box; box-shadow: 0 0 12px rgba(227, 52, 47, 0.85); animation: cine-pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
-    .cine-pin .ring { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.9); box-sizing: border-box; animation: cine-ring 2.2s ease-out infinite; }
-    .cine-pin .ring.r2 { animation-delay: 1.1s; }
+    .cine-pin .dot { position: absolute; inset: 0; border-radius: 50%; background: #ff3b30; border: 2.5px solid #fff; box-sizing: border-box; box-shadow: 0 0 14px rgba(255, 59, 48, 0.9); }
+    .cine-pin .ring { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.9); box-sizing: border-box; opacity: 0; }
+    .cine-pin .sweep { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: conic-gradient(from 0deg, rgba(255, 59, 48, 0.55), rgba(255, 59, 48, 0) 28%, transparent 100%); }
+    .cine-pin .dash { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, 0.85); box-sizing: border-box; }
     .cine-pin.small { width: 9px; height: 9px; }
     .cine-pin.small .ring { display: none; }
     .cine-pin.small .dot { border-width: 1.5px; box-shadow: none; }
-    .cine-lbl { position: absolute; top: 50%; left: 22px; transform: translateY(-50%); white-space: nowrap; text-align: left; font: 700 15px var(--font-d); color: #fff; text-shadow: 0 0 4px #000, 0 1px 2px #000; animation: cine-fade 0.6s both; }
+    .cine-lbl { position: absolute; top: 50%; left: 22px; transform: translate(var(--dx, 0), -50%); white-space: nowrap; text-align: left; font: 800 16px var(--font-d); color: #fff; text-shadow: 0 0 5px #000, 0 1px 2px #000; }
+    .cine-pin.radar .cine-lbl { left: 54px; }
+    .cine-pin.radar.flip .cine-lbl { left: auto; right: 54px; }
     .cine-pin.flip .cine-lbl { left: auto; right: 22px; text-align: right; }
     .cine-pin.beside-cross .cine-lbl { left: 42px; }
     .cine-pin.flip.beside-cross .cine-lbl { left: auto; right: 42px; }
     .cine-lbl small { display: block; font: 500 12px var(--font-b); opacity: 0.85; }
-    .cine-cross { position: relative; width: 64px; height: 64px; pointer-events: none; animation: cine-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
+    .cine-cross { position: relative; width: 64px; height: 64px; pointer-events: none; opacity: 0; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
     .cine-cross::before, .cine-cross::after { content: ""; position: absolute; left: 50%; top: 50%; width: 74px; height: 14px; margin: -7px 0 0 -37px; background: #e3342f; border: 2.5px solid #fff; border-radius: 8px; box-sizing: border-box; }
     .cine-cross::before { transform: rotate(45deg); }
     .cine-cross::after { transform: rotate(-45deg); }
-    @keyframes cine-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(4.2); opacity: 0; } }
-    @keyframes cine-pop { from { transform: scale(0.55); } to { transform: scale(1); } }
-    @keyframes cine-fade { from { opacity: 0.5; transform: translate(6px, -50%); } to { opacity: 1; transform: translateY(-50%); } }
     @media (max-width: 600px) {
-      .cine-cap { bottom: calc(100px + env(safe-area-inset-bottom)); max-width: 94vw; }
-      .cap-box { font-size: 19px; padding: 4px 12px 7px; }
+      .cine-cap { bottom: calc(24vh + env(safe-area-inset-bottom)); max-width: 94vw; }
+      .cap-box { font-size: 23px; padding: 3px 14px 7px; }
       .cine-ctrl { gap: 8px; }
       .cine-btn { padding: 7px 12px; font-size: 12.5px; }
       .cine-st { font-size: 14px; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .cine-pin .ring, .cine-pin .dot, .cine-lbl, .cine-cross { animation: none; }
-      .cine-cap.cap-in { animation: none; }
-    }
+    @media (prefers-reduced-motion: reduce) { .cine-pin .sweep, .cine-pin .dash { display: none; } }
 
     /* ---------- مختبر الفرضية وروابط التحليل ---------- */
     details.lab { margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
