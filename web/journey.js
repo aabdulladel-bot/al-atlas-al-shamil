@@ -69,10 +69,8 @@ async function journeyMapStep() {
 
 function moveJourneyCamera(cam) {
   if (cam.bbox) {
-    // في وضع التمرير يغطي عمود النص جانباً من الخريطة، فيُضاف عرضه إلى الحشوة
-    const fp = fitPadding(), vp = journeyScrolly ? viewPadding() : { top: 0, bottom: 0, left: 0, right: 0 };
-    const padding = { top: fp.top + vp.top, bottom: fp.bottom + vp.bottom, left: fp.left + vp.left, right: fp.right + vp.right };
-    map.fitBounds([[cam.bbox[0], cam.bbox[1]], [cam.bbox[2], cam.bbox[3]]], { padding, maxZoom: 5.5, pitch: 40, duration: camMs(CAM_CINEMA) });
+    // حشوة الخريطة نفسها (viewPadding، وفيها عمود وضع المقال) تُضاف إلى هذه الحشوة في MapLibre، فلا تُجمع هنا مرتين
+    map.fitBounds([[cam.bbox[0], cam.bbox[1]], [cam.bbox[2], cam.bbox[3]]], { padding: fitPadding(), maxZoom: 5.5, pitch: 40, duration: camMs(CAM_CINEMA) });
   } else if (cam.point) {
     map.flyTo({ center: cam.point, zoom: 4.5, pitch: 40, duration: camMs(CAM_CINEMA) });
   } else {

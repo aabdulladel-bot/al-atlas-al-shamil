@@ -791,7 +791,7 @@ function lifeHtml(years, key, swatch, span = null) {
   const list = TIME_STOPS.filter((k) => on.has(String(k))).map(yearText).join("، ");
   return `<div class="life" style="--sw:${swatch}"><div class="life-title">${lived ? `<b>${escapeHtml(lived)}</b><span>ويكي بيانات</span>` : `<b>مدته غير معروفة في المصدر</b>`}</div>` +
     `<div class="life-track">${eras}${bar}${dots}</div><div class="life-labels"><span>${escapeHtml(yearText(TIME_STOPS[0]))}</span><span>اليوم</span></div>` +
-    `<div class="life-sub" title="${escapeHtml(list)}">يظهر على ${fmtInt(count)} من ${fmtInt(TIME_STOPS.length)} خرائط: ${escapeHtml(list)}</div></div>`;
+    `<div class="life-sub" title="${escapeHtml(list)}">يظهر على ${fmtInt(count)} من ${fmtInt(TIME_STOPS.length)} خريطة: ${escapeHtml(list)}</div></div>`;
 }
 
 // شواهد الادعاءات الواقعة على أرض الكيان في هذه الخريطة (web/data/links، من scripts/build_spatial_links.py).
