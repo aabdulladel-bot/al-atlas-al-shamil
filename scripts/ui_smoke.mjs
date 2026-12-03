@@ -118,7 +118,8 @@ try {
     }
     const page = await browser.newPage({ viewport });
     // بطاقة افتتاح الرحلة تنتظر 3.4 ثانية قبل أول ترجمة؛ تُصفَّر في الفحص (المتغير موجود لهذا الغرض في web/cinema.js)
-    await page.addInitScript(() => { window.CINE_INTRO_MS = 0; });
+    // ويبدأ العرض موقوفاً ولا يتقدّم وحده (CINE_AUTOPLAY)، فالخطوة القصيرة لا تنتهي قبل أن يضغط الفحص «التالي»
+    await page.addInitScript(() => { window.CINE_INTRO_MS = 0; window.CINE_AUTOPLAY = false; });
     await page.route("**/elevation-tiles-prod/**", (route) => route.fulfill({ status: 200, contentType: "image/png", body: FLAT_TILE, headers: { "access-control-allow-origin": "*" } }));
     await page.route("**/gibs.earthdata.nasa.gov/**", (route) => route.fulfill({ status: 200, contentType: "image/png", body: SAT_STANDIN, headers: { "access-control-allow-origin": "*" } }));
     // خطوط Google تُستبدل بلا شيء، فتُرسم بخطوط النظام نفسها في كل تشغيل
@@ -344,15 +345,18 @@ try {
     await page.click('#journey-list button[data-journey="trade"]');
     // الرحلة تبدأ بالعرض السينمائي (web/cinema.js): يُوقف التشغيل التلقائي، ثم تُجتاز الخطوات بزر «التالي»
     await page.waitForSelector('#cine button[data-act="next"]', { timeout: 15000 });
+    // زر التشغيل في الاتجاهين: يشغّل العرض الموقوف ثم يوقفه
+    await page.waitForFunction(() => document.querySelector("#cine-bars")?.children.length > 0, null, { timeout: 15000 });
     await cineClick('#cine button[data-act="toggle"]');
+    const playedOn = await page.evaluate(() => !document.getElementById("cine").classList.contains("paused"));
+    await cineClick('#cine button[data-act="toggle"]');
+    if (!playedOn || !(await page.evaluate(() => document.getElementById("cine").classList.contains("paused")))) problems.push(`[${name}] زر التشغيل والإيقاف لا يعمل في الاتجاهين`);
     await settle();
     counts.cineCaption = (await page.$eval("#cine-cap-box", (b) => b.textContent.trim().length)) > 0 ? 1 : 0;
     if (!counts.cineCaption) problems.push(`[${name}] العرض السينمائي بلا ترجمة نصية`);
     let passed = 1;
-    // «التالي» يُشغّل الخطوة، فيُوقف بعدها حتى لا تتقدّم الرحلة وحدها أثناء انتظار الخريطة
     while (await page.$eval('#cine button[data-act="next"]', (b) => !b.disabled)) {
       await cineClick('#cine button[data-act="next"]');
-      await page.evaluate(() => window.cinemaPause());
       await settle();
       passed++;
     }
@@ -389,13 +393,11 @@ try {
         await page.evaluate(() => openDrawer("tours"));
         await page.click(`#journey-list button[data-journey="${id}"]`);
         await page.waitForSelector('#cine button[data-act="next"]', { timeout: 15000 });
-        await cineClick('#cine button[data-act="toggle"]');
         await settle();
         let n = 1;
         while (await page.$eval('#cine button[data-act="next"]', (b) => !b.disabled)) {
           await cineClick('#cine button[data-act="next"]');
-          await page.evaluate(() => window.cinemaPause());
-          await settle();
+              await settle();
           n++;
         }
         if (n === expected[id]) walkedOk++;
