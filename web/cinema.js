@@ -456,8 +456,9 @@ for (const el of cineEl.querySelectorAll(".cine-ctrl, .cine-top")) {
   el.addEventListener("pointerenter", () => { overCtrl = true; wake(); });
   el.addEventListener("pointerleave", () => { overCtrl = false; wake(); });
 }
-function setPlaying(p, ended = false) {
-  wake();
+// quiet: انتقال تلقائي بين الخطوات، فلا تُظهر الأزرار المخفية (تظهر بلمس الزائر وحده)
+function setPlaying(p, ended = false, quiet = false) {
+  if (!quiet) wake();
   const btn = cineEl.querySelector('[data-act="toggle"]');
   if (p && !cine.playing) {
     cine.playing = true;
@@ -607,7 +608,7 @@ function runStep(intro = 0) {
   cine.dur = Math.max(visualEnd, subEnd + 650, I + 3400);
   // الحدث الأول يقع فوراً (الترجمة الأولى وبطاقة الافتتاح)، لا في الإطار التالي
   advance();
-  setPlaying(cine.playing);
+  setPlaying(cine.playing, false, true);
   if (!cine.raf) cine.raf = requestAnimationFrame(loop);
 }
 // تصدير الخطوة صورةً عمودية 9:16: لقطة الخريطة كما هي لحظة الرسم، وتحتها نص الخطوة وشاهدها وإسناده.
@@ -730,7 +731,6 @@ function go(delta) {
   // الرجوع يعيد ما رُسم قبل الخطوة المقصودة، فلا يبقى مسار لم يُشاهَد بعد
   if (delta < 0) rebuildUpTo(next);
   journeyState.index = next;
-  wake();
   // التنقّل يُشغّل الخطوة كما في القصص المصوّرة: من ضغط «التالي» يريد أن يرى المشهد لا كاميرا بلا دبابيس
   cine.playing = true;
   runStep();
