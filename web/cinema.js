@@ -107,9 +107,12 @@ function targetFor(pts, maxZoom = 5) {
   if (!pts.length) return { center: [30, 22], zoom: isNarrow() ? 1.3 : 1.8 };
   const [w, s, e, n] = bboxOf(pts);
   const center = [(w + e) / 2, (s + n) / 2];
-  if (e - w < 0.6 && n - s < 0.6) return { center, zoom: Math.min(maxZoom, isNarrow() ? 4.2 : 4.6) };
+  // موضع واحد: يُوسَّع قليلاً ويمر بالملاءمة نفسها، فيقع في المنطقة الآمنة لا في وسط الشاشة تحت البطاقة
+  const tiny = e - w < 0.6 && n - s < 0.6;
+  if (tiny) maxZoom = Math.min(maxZoom, isNarrow() ? 4.2 : 4.6);
+  const [W, S, E, N] = tiny ? [center[0] - 0.3, center[1] - 0.3, center[0] + 0.3, center[1] + 0.3] : [w, s, e, n];
   try {
-    const c = map.cameraForBounds([[w, s], [e, n]], { padding: capPadding(), maxZoom });
+    const c = map.cameraForBounds([[W, S], [E, N]], { padding: capPadding(), maxZoom });
     if (c?.center && Number.isFinite(c.zoom)) return { center: c.center, zoom: Math.min(maxZoom, c.zoom) };
   } catch {}
   return { center, zoom: Math.min(maxZoom, isNarrow() ? 3 : 3.5) };
@@ -126,12 +129,20 @@ function issueCam(ms) {
 }
 // بعد الوصول: اقتراب بطيء متصل حتى نهاية الخطوة، كحركة كاميرا الأفلام الوثائقية
 // مدتها تُقرأ عند وقوعها، بعد أن عُرفت مدة الخطوة كلها
+// اقتراب بطيء حتى نهاية الخطوة، حول مركز المنطقة الآمنة (بين بطاقة السنة والترجمة وبطاقة الشاهد) لا مركز الشاشة،
+// فلا يدفع الاقترابُ الدبابيسَ تحت البطاقة أو الترجمة
 function drift(from, dz, dBearing = 0) {
   cue(from, () => {
-    const c = map.getCenter();
+    const pad = capPadding(), cv = map.getCanvas();
+    const W = cv.clientWidth, H = cv.clientHeight, k = 2 ** dz;
+    const bx = (pad.left + W - pad.right) / 2, by = (pad.top + H - pad.bottom) / 2;
+    // النقطة التي تصير مركز الشاشة بعد التكبير حين يبقى مركز المنطقة الآمنة ثابتاً
+    let c = map.getCenter();
+    try { c = map.unproject([bx + (W / 2 - bx) / k, by + (H / 2 - by) / k]); } catch {}
     camTo({ center: [c.lng, c.lat], zoom: map.getZoom() + dz, bearing: map.getBearing() + dBearing }, Math.max(300, cine.dur - from), "ease");
   });
 }
+const DRIFT_IN = 0.32;
 
 // ---------- طبقات العرض ----------
 const EMPTY = { type: "FeatureCollection", features: [] };
@@ -545,9 +556,11 @@ function runStep(intro = 0) {
     const ring = pk.terr ? pk.terr.rings.flat() : [];
     const span = ring.length ? bboxOf(ring) : null;
     const frame = span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
+    // الملاءمة تحسب حساب الاقتراب اللاحق، فتبقى الأماكن داخل المنطقة الآمنة حتى آخر الخطوة
     const target = targetFor(frame, 5.2);
+    target.zoom -= DRIFT_IN;
     cue(I, () => camTo(target, CAM));
-    drift(I + CAM + 50, 0.32);
+    drift(I + CAM + 50, DRIFT_IN);
     // المسار من الشاهد السابق، يرسم نفسه أثناء الطيران
     const anchor = centroid(pts);
     if (cine.prevAnchor && !isLimit) {
