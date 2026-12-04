@@ -93,8 +93,10 @@ function stepEnded() {
 // الحشوة صفر أثناء العرض، والإطار يُحسب بحشوة تتسع للعنوان وبطاقة السنة فوق والترجمة تحت
 function capPadding() {
   const h = window.innerHeight, w = window.innerWidth;
-  // الأسفل يتسع للترجمة وبطاقة الشاهد فوقها
-  return isNarrow() ? { top: 150, bottom: Math.round(h * 0.42), left: 30, right: 30 } : { top: 150, bottom: Math.round(h * 0.36), left: Math.round(w * 0.1), right: Math.round(w * 0.1) };
+  // الأعلى لبطاقة السنة. الجوال: الأسفل للترجمة وبطاقة الشاهد فوقها (24vh + 100 + نحو 150 ارتفاعها)، فلا يقع دبوس تحتها.
+  // الحاسوب: البطاقة على اليسار (24 + عرضها)، فيبقى للخريطة ارتفاعها كله فوق الترجمة
+  if (isNarrow()) return { top: 150, bottom: Math.round(h * 0.24 + 260), left: 44, right: 44 };
+  return { top: 150, bottom: Math.round(h * 0.22 + 110), left: Math.round(Math.min(380, w * 0.3) + 56), right: Math.round(w * 0.08) };
 }
 function bboxOf(pts) {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -341,7 +343,7 @@ function docShow(card, at, center) {
   docEl.classList.toggle("lim", !!card.limit);
   docEl.classList.toggle("center", !!center);
   docEl.hidden = false;
-  up(at, at + 320, (f) => { const e = easeOut(f); docEl.style.opacity = String(e); docEl.style.transform = `translateX(-50%) translateY(${(1 - e) * 12}px)`; });
+  up(at, at + 320, (f) => { const e = easeOut(f); docEl.style.opacity = String(e); docEl.style.setProperty("--dy", `${(1 - e) * 12}px`); });
 }
 function docHide() { docEl.hidden = true; }
 

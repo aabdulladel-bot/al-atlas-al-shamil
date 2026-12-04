@@ -769,10 +769,11 @@
     .cine-cap.k-caution .cap-box { background: rgba(120, 82, 8, 0.9); }
     .cine-cap.k-quant .cap-box { font-weight: 700; }
     /* بطاقة الشاهد: الاقتباس بلغته الأصلية، والمصدر كاملاً، والتحفظ. فوق الترجمة في خطوات المكان، ووسط الشاشة في الخطوات بلا مكان */
-    .cine-doc { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(22vh + 74px + env(safe-area-inset-bottom)); box-sizing: border-box; width: min(560px, calc(100vw - 32px)); padding: 10px 14px 11px; border-radius: 10px; background: rgba(10, 12, 18, 0.78); border-inline-start: 3px solid #e9b44c; color: #fff; z-index: 1; pointer-events: none; backdrop-filter: blur(6px); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4); }
+    .cine-doc { position: absolute; left: 24px; top: 50%; translate: 0 -50%; transform: translateY(var(--dy, 0px)); box-sizing: border-box; width: min(380px, 30vw); padding: 12px 16px 13px; border-radius: 10px; background: rgba(10, 12, 18, 0.8); border-inline-start: 3px solid #e9b44c; color: #fff; z-index: 1; pointer-events: none; backdrop-filter: blur(6px); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4); }
     .cine-doc[hidden] { display: none; }
     .cine-doc.lim { border-color: #ff3b30; }
-    .cine-doc.center { bottom: auto; top: 40%; translate: 0 -50%; padding: 14px 18px; }
+    /* بلا مكان: لا خريطة تُحجب، فالبطاقة في الوسط وأعرض */
+    .cine-doc.center { left: 50%; top: 40%; translate: -50% -50%; width: min(560px, calc(100vw - 32px)); padding: 14px 18px; }
     .cd-q { margin: 0 0 6px; font: italic 500 15px/1.55 "Amiri", Georgia, serif; color: #fff; unicode-bidi: plaintext; }
     .cd-q[hidden] { display: none; }
     .cine-doc.center .cd-q { font-size: 18px; }
@@ -846,6 +847,8 @@
     .cine-cross::after { transform: rotate(-45deg); }
     @media (max-width: 600px) {
       .cine-cap { bottom: calc(24vh + env(safe-area-inset-bottom)); max-width: 94vw; }
+      /* الجوال: البطاقة فوق الترجمة بعرض الشاشة، والكاميرا تُبقي الدبابيس فوقها (capPadding في cinema.js) */
+      .cine-doc { left: 50%; top: auto; bottom: calc(24vh + 100px + env(safe-area-inset-bottom)); translate: -50% 0; width: calc(100vw - 32px); padding: 10px 14px 11px; }
       .cap-box { font-size: 23px; padding: 3px 14px 7px; }
       .cine-ctrl { gap: 8px; }
       .cine-btn { padding: 7px 12px; font-size: 12.5px; }
