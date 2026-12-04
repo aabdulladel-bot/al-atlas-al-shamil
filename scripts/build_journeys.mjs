@@ -37,7 +37,11 @@ const checked = (c, where) => {
 };
 
 function cameraFor(st, ids, where) {
-  if (st.camera === "world") return { world: true };
+  // كاميرا العالم للشاهد الذي لا مكان له؛ فإن كان له مكان على الخريطة ظهر دبوسه، وعنوان «بلا مكان محدد» يناقضه
+  if (st.camera === "world") {
+    if (st.kind === "evidence" && ids.some((id) => placesOf(id).length)) errors.push(`${where}: للشاهد مكان على الخريطة، والكاميرا «world» تعنونه «بلا مكان محدد»؛ اجعلها «places»`);
+    return { world: true };
+  }
   if (st.camera !== "places") { errors.push(`${where}: كاميرا غير معروفة ${st.camera}`); return { world: true }; }
   const feats = [...new Map(ids.flatMap(placesOf).map((f) => [f.id ?? f.properties.slug, f])).values()];
   if (!feats.length) { errors.push(`${where}: لا مكان لأي من الادعاءات، والكاميرا تحتاج مكاناً`); return { world: true }; }

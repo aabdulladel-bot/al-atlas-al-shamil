@@ -9,6 +9,38 @@
   const words = (t) => String(t ?? "").split(/\s+/).filter(Boolean);
   const wc = (t) => words(t).length;
 
+  // مواضع القطع: لا يُترك في آخر المقطع لفظ يطلب ما بعده (حرف جر، أداة، موصول، فعل ناقص)،
+  // ولا يبدأ مقطع بصفة ترتيبية تتبع موصوفها («القرن | التاسع عشر»). ويُفضَّل أن يبدأ المقطع بما تُستأنف به العبارة.
+  const NEEDS_NEXT = new Set(("قد أن إن أنّ إنّ لا لم لن ما في من إلى على عن مع بين حتى عند كل بعض غير الذي التي الذين اللذين " +
+    "و أو أي ثم لكن بل منذ نحو دون سوى مثل لأن لأنه كأن كان كانت يكون تكون ليس ليست أما إذا لو كي قبل بعد خلال ضد عبر لدى").split(" "));
+  const NO_START = /^(الأول|الأولى|الثاني|الثانية|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي)$/;
+  const GOOD_START = /^(يرى|يقول|يذكر|يصف|يقرر|أن|إن|في|إلى|من|على|عن|مع|حين|لأن|بعد|قبل|حتى|الذي|التي|الذين|لكن|بل|ثم|أو|ف\S{2,}|و\S{2,})$/;
+  const bare = (w) => String(w).replace(/[«»()"'.,،؛:!؟?]/g, "");
+  function breakCost(a, b) {
+    const last = bare(a.split(" ").pop()), first = bare(b.split(" ")[0]);
+    let c = 0;
+    if (NEEDS_NEXT.has(last)) c += 14;
+    if (NO_START.test(first)) c += 15;
+    if (GOOD_START.test(first)) c -= 0.75;
+    return c;
+  }
+  // تقسيم أمثل بالبرمجة الديناميكية: أقل المقاطع، متقاربة الطول، بأقل قطع رديء.
+  // المقطع لا يزيد على max كلمات، إلا بكلمة واحدة حين لا يُتجنَّب قطع رديء بغيرها؛ والوحدة الأطول من ذلك تبقى وحدها
+  function splitUnits(ws, max) {
+    const n = ws.length, W = ws.map(wc), best = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(-1);
+    best[0] = 0;
+    for (let j = 1; j <= n; j++) for (let i = j - 1; i >= 0; i--) {
+      const len = W.slice(i, j).reduce((s, x) => s + x, 0);
+      if (len > max + 1 && j - i > 1) break;
+      const size = 4 + (len > max ? 12 : 0) + (max - Math.min(len, max)) ** 2 + (len === 1 && n > 1 ? 5 : 0);
+      const cost = best[i] + size + (i > 0 ? breakCost(ws[i - 1], ws[i]) : 0);
+      if (cost < best[j]) { best[j] = cost; from[j] = i; }
+    }
+    const parts = [];
+    for (let j = n; j > 0; j = from[j]) parts.unshift(ws.slice(from[j], j).join(" "));
+    return parts;
+  }
+
   // الجملة تُقسم عند الترقيم، ثم كل عبارة إلى مقاطع متوازنة لا تزيد على max كلمات
   function chunkText(text, max) {
     const out = [];
@@ -17,18 +49,12 @@
       // ما بين القوسين أو علامتي التنصيص وحدة واحدة لا يُقطع وسطها، فلا يظهر «(بعد 650م)» نصفين أو وحده
       // والعدد لا يُفصل عن معدوده («227 دولة»)
       const ws = (clause.match(/\([^)]*\)\S*|«[^»]*»\S*|\S+/g) ?? []).reduce((a, w) => {
-        if (a.length && /^[\d٠-٩][\d٠-٩.,٫]*$/.test(a[a.length - 1])) a[a.length - 1] += ` ${w}`; else a.push(w);
+        // والعدد المركّب وحدة: «التاسع عشر»، «أحد عشر»
+        if (a.length && (/^[\d٠-٩][\d٠-٩.,٫]*$/.test(a[a.length - 1]) || /^(عشر|عشرة)[.،؛:]?$/.test(w))) a[a.length - 1] += ` ${w}`; else a.push(w);
         return a;
       }, []);
       if (!ws.length) continue;
-      // مقاطع متوازنة بعدد الكلمات، والوحدة (قوس، عدد ومعدوده) لا تُقسم
-      const total = wc(clause), size = Math.ceil(total / Math.ceil(total / max));
-      let cur = [];
-      for (const w of ws) {
-        if (cur.length && wc(cur.join(" ")) + wc(w) > size) { out.push(cur.join(" ")); cur = []; }
-        cur.push(w);
-      }
-      if (cur.length) out.push(cur.join(" "));
+      out.push(...splitUnits(ws, max));
     }
     // مقطع من كلمة واحدة في آخر الجملة يُضم إلى ما قبله، فلا تومض كلمة يتيمة
     for (let i = out.length - 1; i > 0; i--) if (wc(out[i]) === 1 && wc(out[i - 1]) < max + 1) { out[i - 1] += ` ${out[i]}`; out.splice(i, 1); }
