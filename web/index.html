@@ -689,6 +689,7 @@
     /* أزرار الخريطة بالهوية نفسها */
     .maplibregl-ctrl-group { background: rgba(10, 20, 42, 0.85) !important; border: 1px solid var(--line); border-radius: 14px !important; box-shadow: none !important; backdrop-filter: blur(6px); }
     .maplibregl-ctrl-group button + button { border-top-color: var(--line) !important; }
+    .maplibregl-ctrl-group button { width: 36px; height: 36px; }
     .maplibregl-ctrl-group .maplibregl-ctrl-icon { filter: invert(1) brightness(0.9); }
     .maplibregl-ctrl-attrib.maplibregl-compact { background: rgba(10, 20, 42, 0.85); color: var(--muted); }
     .maplibregl-ctrl-attrib.maplibregl-compact a { color: var(--sky); }
@@ -989,6 +990,9 @@
     .calm-doors { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
     .calm-doors button { font: inherit; font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: 999px; cursor: pointer; color: var(--ink); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(10px); }
     .calm-doors .calm-primary { color: #1a1206; background: var(--accent); border-color: var(--accent); }
+    .calm-hint { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); text-shadow: 0 1px 8px #000; pointer-events: none !important; }
+    .calm-hint .h-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) { .calm-hint .h-mouse { display: none; } .calm-hint .h-touch { display: inline; } }
     .calm-doors button:hover, .calm-doors button:focus-visible { outline: 2px solid #f3d6a4; outline-offset: 2px; }
     body.calm #rail, body.calm #legend, body.calm .maplibregl-ctrl-bottom-left, body.calm #dock .icon-btn, body.calm #dock .dock-sep, body.calm #tb-gap, body.calm #probe { display: none !important; }
     body.calm .country-label:not(.major) { visibility: hidden; }
@@ -1265,6 +1269,7 @@
     <div id="calm-slot"></div>
     <div class="calm-try" aria-label="أسئلة للتجربة"><span>جرّب:</span><button type="button" data-ask="لماذا تسقط الدول؟">لماذا تسقط الدول؟</button><button type="button" data-ask="كيف أثّرت التجارة في العمران؟">كيف أثّرت التجارة في العمران؟</button><button type="button" data-ask="ما دور العصبية في قيام الملك؟">ما دور العصبية في قيام الملك؟</button></div>
     <div class="calm-doors"><button type="button" class="calm-primary" data-calm="story"><span aria-hidden="true">▶</span> شاهد قصة الأطلس</button><button type="button" data-calm="explore">استكشف الخريطة بنفسك</button></div>
+    <p class="calm-hint" aria-hidden="true"><span class="h-mouse">أو حرّك الكرة نفسها: اسحبها لتدور، وقرّب بالعجلة أو بنقرتين</span><span class="h-touch">أو حرّك الكرة نفسها: اسحبها بإصبع لتدور، وقرّب بإصبعين</span></p>
   </section>
   <div id="search-box" role="search">
     <svg class="sico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>

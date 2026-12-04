@@ -221,8 +221,27 @@ const map = new maplibregl.Map({
   // النسخة المنشورة تقدّم ملفات GeoJSON بلاحقة .json (منصة النشر لا تقدّم .geojson)، فتُعدَّل طلبات MapLibre إليها
   transformRequest: (url) => (PACKS?.geojsonSuffix && /\.geojson$/.test(url) ? { url: url + PACKS.geojsonSuffix } : { url }),
   attributionControl: { compact: true, customAttribution: "Natural Earth · Pleiades · OWID/HYDE · Gapminder" },
+  // أسماء أزرار الخريطة بالعربية (كانت إنجليزية في التلميح وعند قارئ الشاشة)
+  locale: {
+    "NavigationControl.ZoomIn": "تكبير",
+    "NavigationControl.ZoomOut": "تصغير",
+    "NavigationControl.ResetBearing": "اسحب لتدوير الخريطة، وانقر لإعادة الشمال والاستواء",
+    "AttributionControl.ToggleAttribution": "المصادر",
+    "Map.Title": "خريطة الأطلس",
+    "Popup.Close": "إغلاق",
+  },
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
+// + و− يكبّران ويصغّران من أي موضع، لا حين يكون التركيز على الخريطة وحدها (MapLibre يعالجها هناك بنفسه)
+document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable], [role=dialog]") || document.body.classList.contains("cinema")) return;
+  if (map.getCanvasContainer().contains(e.target)) return;
+  const dir = e.key === "+" || e.key === "=" ? 1 : e.key === "-" || e.key === "_" ? -1 : 0;
+  if (!dir) return;
+  e.preventDefault();
+  if (dir > 0) map.zoomIn(); else map.zoomOut();
+});
 // البوصلة على الجوال تظهر حين تُدار الخريطة أو تُمال فقط (إيماءة الإصبعين تفعل ذلك دون قصد)، ونقرها يعيد الشمال والاستواء
 const syncTurned = () => document.body.classList.toggle("map-turned", Math.abs(map.getBearing()) > 2 || map.getPitch() > 15);
 map.on("rotate", syncTurned);
@@ -566,9 +585,12 @@ let lastDeclutter = 0;
 function declutterLabels() {
   // أثناء دوران الخمول يصدر moveend في كل إطار؛ فيُحسب منع التراكب مرة في الثانية لا ثلاثين
   const now = performance.now();
-  if (idleSpin.raf && now - lastDeclutter < 1000) return;
+  if (idleSpin.raf && now - lastDeclutter < 400) return;
   lastDeclutter = now;
   const kept = [];
+  // دوائر الشواهد طبقة في الخريطة لا عناصر، فيُسأل عنها في صندوق الاسم: الشاهد أولى بالظهور من اسم الكيان
+  const dots = map.getLayer("claim-points") && map.getLayoutProperty("claim-points", "visibility") !== "none";
+  const mapBox = map.getContainer().getBoundingClientRect();
   for (const l of countryLabels) {
     if (!l.added) continue;
     const el = l.marker.getElement();
@@ -576,7 +598,10 @@ function declutterLabels() {
     if (el.style.opacity === "0") continue;
     const r = el.getBoundingClientRect();
     const box = { l: r.left - 3, r: r.right + 3, t: r.top - 2, b: r.bottom + 2 };
-    if (kept.some((k) => box.l < k.r && box.r > k.l && box.t < k.b && box.b > k.t)) el.style.visibility = "hidden";
+    const onDot = dots && map.queryRenderedFeatures([[r.left - mapBox.left, r.top - mapBox.top], [r.right - mapBox.left, r.bottom - mapBox.top]], { layers: ["claim-points"] }).length > 0;
+    // اسم يقطعه حدّ الشاشة لا يُقرأ، فيُخفى حتى يدخل كله
+    const cut = r.left < mapBox.left + 2 || r.right > mapBox.right - 2;
+    if (onDot || cut || kept.some((k) => box.l < k.r && box.r > k.l && box.t < k.b && box.b > k.t)) el.style.visibility = "hidden";
     else kept.push(box);
   }
 }
