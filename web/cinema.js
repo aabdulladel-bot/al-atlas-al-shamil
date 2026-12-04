@@ -557,7 +557,8 @@ function runStep(intro = 0) {
     // الإطار: الأماكن والكيان معاً، ما لم يعبر الكيان خط الطول 180 (فيُكتفى بالأماكن)
     const ring = pk.terr ? pk.terr.rings.flat() : [];
     const span = ring.length ? bboxOf(ring) : null;
-    const frame = span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
+    // وعلى الجوال الأماكن وحدها: المنطقة الآمنة ضيقة، والكيان الكبير (كالأيوبيين من الشام إلى اليمن) يدفع الدبابيس تحت البطاقة
+    const frame = !isNarrow() && span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
     // الملاءمة تحسب حساب الاقتراب اللاحق، فتبقى الأماكن داخل المنطقة الآمنة حتى آخر الخطوة
     const target = targetFor(frame, 5.2);
     target.zoom -= DRIFT_IN + FIT_MARGIN;
