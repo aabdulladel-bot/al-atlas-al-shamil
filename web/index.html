@@ -765,6 +765,21 @@
     .cap-src[hidden] { display: none; }
     .cine-cap.k-quote .cap-box { font-family: "Amiri", Georgia, serif; }
     .cine-cap.k-limit .cap-box { background: rgba(150, 20, 16, 0.88); }
+    .cine-cap.k-note .cap-box { background: rgba(110, 22, 18, 0.86); font-weight: 700; }
+    .cine-cap.k-caution .cap-box { background: rgba(120, 82, 8, 0.9); }
+    .cine-cap.k-quant .cap-box { font-weight: 700; }
+    /* بطاقة الشاهد: الاقتباس بلغته الأصلية، والمصدر كاملاً، والتحفظ. فوق الترجمة في خطوات المكان، ووسط الشاشة في الخطوات بلا مكان */
+    .cine-doc { position: absolute; left: 24px; top: 50%; translate: 0 -50%; transform: translateY(var(--dy, 0px)); box-sizing: border-box; width: min(380px, 30vw); padding: 12px 16px 13px; border-radius: 10px; background: rgba(10, 12, 18, 0.8); border-inline-start: 3px solid #e9b44c; color: #fff; z-index: 1; pointer-events: none; backdrop-filter: blur(6px); box-shadow: 0 8px 26px rgba(0, 0, 0, 0.4); }
+    .cine-doc[hidden] { display: none; }
+    .cine-doc.lim { border-color: #ff3b30; }
+    /* بلا مكان: لا خريطة تُحجب، فالبطاقة في الوسط وأعرض */
+    .cine-doc.center { left: 50%; top: 40%; translate: -50% -50%; width: min(560px, calc(100vw - 32px)); padding: 14px 18px; }
+    .cd-q { margin: 0 0 6px; font: italic 500 15px/1.55 "Amiri", Georgia, serif; color: #fff; unicode-bidi: plaintext; }
+    .cd-q[hidden] { display: none; }
+    .cine-doc.center .cd-q { font-size: 18px; }
+    .cd-s { margin: 0; font: 600 11.5px/1.5 var(--font-b); color: #e9b44c; }
+    .cine-doc.lim .cd-s { color: #ff8a82; }
+    .cd-h { margin: 4px 0 0; font: 400 11px/1.55 var(--font-b); color: rgba(255, 255, 255, 0.72); }
     .cine-cap.k-caution .cap-box { box-shadow: inset 0 -3px 0 #f2b33d, 0 6px 24px rgba(0, 0, 0, 0.35); }
     .cine-mk { pointer-events: none; }
     /* بطاقة السنة: عدّاد كبير من سنة الخطوة السابقة، واسم الحقبة، وسكان العالم فيها */
@@ -780,7 +795,10 @@
     .cine-board[hidden] { display: none; }
     .cb-k { margin: 0 0 2px; text-align: center; font: 600 12.5px var(--font-b); color: #e9b44c; text-shadow: 0 1px 4px #000; }
     .cb-r { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(12, 12, 14, 0.8); border-inline-start: 4px solid #e9b44c; color: #fff; font: 600 14px var(--font-b); opacity: 0; }
+    .cb-r { flex-wrap: wrap; transition: background .3s; }
     .cb-r b { font: 800 15px var(--font-d); white-space: nowrap; }
+    .cb-r small { flex-basis: 100%; font: 400 11.5px/1.55 var(--font-b); color: rgba(255, 255, 255, 0.75); }
+    .cb-r.hot { background: rgba(30, 34, 44, 0.92); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25); }
     .cb-r.pos { border-color: #2bb3a3; } .cb-r.pos b { color: #5fe0cf; }
     .cb-r.neg { border-color: #ff3b30; } .cb-r.neg b { color: #ff7a72; }
     /* اسم الكيان كبيراً على حدّه المرسوم */
@@ -815,8 +833,10 @@
     .cine-pin.small .ring { display: none; }
     .cine-pin.small .dot { border-width: 1.5px; box-shadow: none; }
     .cine-lbl { position: absolute; top: 50%; left: 22px; transform: translate(var(--dx, 0), -50%); white-space: nowrap; text-align: left; font: 800 16px var(--font-d); color: #fff; text-shadow: 0 0 5px #000, 0 1px 2px #000; }
-    .cine-pin.radar .cine-lbl { left: 54px; }
-    .cine-pin.radar.flip .cine-lbl { left: auto; right: 54px; }
+    .cine-pin:not(.small) .cine-lbl { left: 30px; }
+    .cine-pin.flip:not(.small) .cine-lbl { left: auto; right: 30px; }
+    .cine-pin .sweep, .cine-pin .dash { opacity: 0; transition: opacity .35s; }
+    .cine-pin.hot .sweep, .cine-pin.hot .dash { opacity: 1; }
     .cine-pin.flip .cine-lbl { left: auto; right: 22px; text-align: right; }
     .cine-pin.beside-cross .cine-lbl { left: 42px; }
     .cine-pin.flip.beside-cross .cine-lbl { left: auto; right: 42px; }
@@ -827,6 +847,8 @@
     .cine-cross::after { transform: rotate(-45deg); }
     @media (max-width: 600px) {
       .cine-cap { bottom: calc(24vh + env(safe-area-inset-bottom)); max-width: 94vw; }
+      /* الجوال: البطاقة فوق الترجمة بعرض الشاشة، والكاميرا تُبقي الدبابيس فوقها (capPadding في cinema.js) */
+      .cine-doc { left: 50%; top: auto; bottom: calc(24vh + 100px + env(safe-area-inset-bottom)); translate: -50% 0; width: calc(100vw - 32px); padding: 10px 14px 11px; }
       .cap-box { font-size: 23px; padding: 3px 14px 7px; }
       .cine-ctrl { gap: 8px; }
       .cine-btn { padding: 7px 12px; font-size: 12.5px; }
@@ -1259,6 +1281,7 @@
   <script src="app.js"></script>
   <script src="cube.js"></script>
   <script src="journey.js"></script>
+  <script src="tour_plan.js"></script>
   <script src="cinema.js"></script>
   <script src="rewind.js"></script>
   <script src="showcase.js"></script>
