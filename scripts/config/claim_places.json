@@ -168,6 +168,26 @@
       ],
       "pleiades_id": "727082",
       "expected_title": "Babylon/al-Fusṭāṭ/Old Cairo"
+    },
+    {
+      "slug": "suq_al_ahwaz",
+      "name_ar": "سوق الأهواز",
+      "name_en": "Suq al-Ahwaz (Hurmizd Ardashir)",
+      "aliases": [
+        "سوق الأهواز"
+      ],
+      "pleiades_id": "912865",
+      "expected_title": "Hurmizd Ardashir/[Suq al-Ahwaz]"
+    },
+    {
+      "slug": "ardabil",
+      "name_ar": "أردبيل",
+      "name_en": "Ardabil",
+      "aliases": [
+        "أردبيل"
+      ],
+      "pleiades_id": "884119",
+      "expected_title": "Ardabil"
     }
   ]
 }

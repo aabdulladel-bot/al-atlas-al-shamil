@@ -5,7 +5,7 @@
     "status": "pleiades-verified",
     "source": "Pleiades (pleiades.stoa.org)، ملف places-latest، ترخيص CC BY 3.0، يتطلب الإسناد",
     "raw_sha256": "aa521b916561a45560249f0bf1b9e5cd53696c5646101906b2ce431d4dd6af82",
-    "matched": "16 من 16",
+    "matched": "18 من 18",
     "generated_by": "scripts/build_places.mjs",
     "note": "الإحداثيات الممثّلة في Pleiades نقاط تمثيلية لا مواقع مساحية."
   },
@@ -327,6 +327,46 @@
         "coord_status": "pleiades-representative",
         "pleiades_id": "727082",
         "pleiades_title": "Babylon/al-Fusṭāṭ/Old Cairo",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "suq_al_ahwaz",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.6844,
+          31.3167
+        ]
+      },
+      "properties": {
+        "name_ar": "سوق الأهواز",
+        "name_en": "Suq al-Ahwaz (Hurmizd Ardashir)",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "912865",
+        "pleiades_title": "Hurmizd Ardashir/[Suq al-Ahwaz]",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ardabil",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48.2951,
+          38.2465
+        ]
+      },
+      "properties": {
+        "name_ar": "أردبيل",
+        "name_en": "Ardabil",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "884119",
+        "pleiades_title": "Ardabil",
         "pleiades_location_precision": "precise"
       }
     }
