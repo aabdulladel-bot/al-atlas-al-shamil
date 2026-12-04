@@ -112,7 +112,8 @@ function targetFor(pts, maxZoom = 5) {
   if (tiny) maxZoom = Math.min(maxZoom, isNarrow() ? 4.2 : 4.6);
   const [W, S, E, N] = tiny ? [center[0] - 0.3, center[1] - 0.3, center[0] + 0.3, center[1] + 0.3] : [w, s, e, n];
   try {
-    const c = map.cameraForBounds([[W, S], [E, N]], { padding: capPadding(), maxZoom });
+    // الاتجاه صفر كما تضعه camTo؛ وإلا حُسبت الملاءمة لاتجاه الخطوة السابقة (الخطوات بلا مكان تدور قليلاً) فانزاحت الدبابيس
+    const c = map.cameraForBounds([[W, S], [E, N]], { padding: capPadding(), maxZoom, bearing: 0 });
     if (c?.center && Number.isFinite(c.zoom)) return { center: c.center, zoom: Math.min(maxZoom, c.zoom) };
   } catch {}
   return { center, zoom: Math.min(maxZoom, isNarrow() ? 3 : 3.5) };
