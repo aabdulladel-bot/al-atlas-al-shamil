@@ -569,6 +569,8 @@
     .lc:has(input:checked) { border-color: var(--accent); background: var(--card2); }
     .chip { background: rgba(168, 183, 212, 0.13); }
     .card-close { background: var(--card2); color: var(--ink); }
+    /* اللمس: هدف الإغلاق 44 بكسل كما توصي إرشادات الوصول (كان 32)، والدائرة المرئية كما هي تقريباً */
+    @media (pointer: coarse) { .card-close { width: 44px; height: 44px; top: 4px; inset-inline-end: 4px; } }
     .ev-q { background: rgba(76, 201, 160, 0.08); }
     #journey-box { background: rgba(11, 22, 48, 0.975); border-color: var(--line); border-radius: 18px; }
     .khaldun { border-inline-start-color: var(--accent); }

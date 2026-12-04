@@ -246,6 +246,13 @@ function score(it, toks) {
   for (let i = 0; i < toks.length; i++) {
     const t = toks[i];
     const st = qs[i];
+    // الرقم يطابق رقماً كاملاً لا بدايته: «500» لا تطابق «5000»
+    if (/^\d+$/.test(t)) {
+      if (p.split(" ").includes(t)) s += 3.5;
+      else if (rest.some((r) => r.split(" ").includes(t))) s += 1.4;
+      else return 0;
+      continue;
+    }
     if (ps.some((w) => w === st)) s += 3.5;
     // البادئة على الجذر لا تُقبل إن كان الجذر ثلاثة أحرف فأقل، فلا يطابق «المال» مع «مالي» أو «مالين»
     else if (p.startsWith(t) || ps.some((w) => w.startsWith(st) && st.length >= 4)) s += 3;
@@ -327,7 +334,9 @@ async function meaningHits(q, items, exact) {
       for (const w of words) { const s = score(it, w); if (s > s0) s0 = s; }
       const lensOK = it.cid != null && lensTypeOf(it.cid, lensFile) === wantType;
       if (!s0 && !lensOK) continue;
-      const s = s0 * 0.6 + (lensOK ? 2.2 : 0);
+      // ما يحوي لفظ البحث نفسه في نصه («الحرير» في شاهد بروكوبيوس) يتقدّم على ما يطابق المفهوم وحده
+      const own = toks.some((t) => t.length >= 3 && it.n[0].includes(t));
+      const s = s0 * 0.6 + (lensOK ? 2.2 : 0) + (own ? 2.5 : 0);
       const prev = best.get(it);
       if (!prev || s > prev.s) best.set(it, { s, c });
     }
@@ -373,20 +382,41 @@ async function search(q) {
   // إن كانت الكلمة نفسها اسم مفهوم («المال») يتقدّم المعنى كله، لأن التشابه اللفظي («مالي»، «المالديف») لا يعني المفهوم.
   const meaning = await meaningHits(q, items, scored);
   const C = conceptsData;
-  const isConceptWord = C && toks.some((t) => C.concepts.some((c) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t))));
+  // المعنى يتقدّم إن كان البحث كله ألفاظ مفاهيم («المال»، «الترف»)، لا إن كان فيه لفظ محدد («طريق الحرير»: الحرير ليس مفهوماً)
+  const isConcept = (t) => C.concepts.some((c) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t)));
+  const isConceptWord = C && toks.every(isConcept);
+  // ما عنوانه يطابق البحث مطابقة قوية (سُنّة «العصبية والملك» لـ«العصبية») يبقى قبل المعنى
+  const strong = scored.filter(([sc, it]) => sc >= 3.5 && (it.type === "sunna" || it.type === "journey")).map(([, it]) => it);
   if (isConceptWord && meaning.length) {
-    const top = meaning.map(([, it]) => it).slice(0, 8);
+    // الشواهد التي فيها لفظ البحث كلمةً كاملة («الطريق» لـ«طريق»، لا «المالديف» لـ«المال») أولاً، ثم ما يطابق المفهوم وحده
+    const bare = (w) => w.replace(/^(وال|بال|فال|كال|لل|ال|و)(?=...)/, "");
+    const wordHit = (it) => { const ws = it.n[0].split(" ").map(bare); return toks.some((t) => bare(t).length >= 3 && ws.includes(bare(t))); };
+    const direct = scored.map(([, it]) => it).filter((it) => (it.type === "claim" || it.type === "place") && wordHit(it));
+    const seen = new Set();
+    const top = [...direct, ...meaning.map(([, it]) => it)].filter((it) => { const k = `${it.type}|${it.cid ?? it.title}`; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
     const key = (it) => `${it.type}|${it.title}`;
     const topKeys = new Set(top.map(key));
-    const rest = order.filter((t) => byType.has(t)).map((t) => [t, byType.get(t).filter((it) => !topKeys.has(key(it)))]).filter(([, l]) => l.length);
-    return [["meaning", top.map((it) => ({ ...it, sub: it.sub.replace(/^بالمعنى: [^·]*· ?/, "") }))], ...rest];
+    // ما عنوانه يطابق البحث مطابقة قوية (سُنّة أو رحلة) يبقى قبل المعنى، مجموعتُه كاملة لا مكررة
+    const headType = strong[0]?.type;
+    const rest = order.filter((t) => byType.has(t) && t !== headType).map((t) => [t, byType.get(t).filter((it) => !topKeys.has(key(it)))]).filter(([, l]) => l.length);
+    const head = headType ? [[headType, byType.get(headType)]] : [];
+    return [...head, ["meaning", top.map((it) => ({ ...it, sub: (it.sub ?? "").replace(/^بالمعنى: [^·]*· ?/, "") }))], ...rest];
   }
   for (const [, it] of meaning) {
     const list = byType.get(it.type) ?? [];
-    if (list.filter((x) => x.meaning).length < 6) list.push(it);
+    const k = `${it.cid ?? it.title}`;
+    if (list.filter((x) => x.meaning).length < 6 && !list.some((x) => `${x.cid ?? x.title}` === k)) list.push(it);
     byType.set(it.type, list);
   }
-  return order.filter((t) => byType.has(t)).map((t) => [t, byType.get(t)]);
+  // المجموعات بحسب أعلى تطابق فيها، لا بترتيب ثابت للأنواع: «روما» المدينة قبل «رومانيا»، و«صور» المدينة قبل أمر «صور فضائية».
+  // السنة أولاً دائماً (طلب صريح)، والتعادل يُحسم بالترتيب الثابت
+  const best = new Map();
+  for (const [sc, it] of scored) if (!best.has(it.type) || sc > best.get(it.type)) best.set(it.type, sc);
+  for (const c of cmdHits) best.set("cmd", Math.max(best.get("cmd") ?? 0, score(c, toks)));
+  // السُّنّة قبل شواهدها إن ظهرتا معاً: الفرضية ثم ما يشهد لها («ابن خلدون»، «الضرائب»)
+  if (best.has("sunna") && best.has("claim")) best.set("sunna", Math.max(best.get("sunna"), best.get("claim") + 0.01));
+  const rank = (t) => (t === "year" ? Infinity : best.get(t) ?? 0);
+  return order.filter((t) => byType.has(t)).sort((a, b) => rank(b) - rank(a) || order.indexOf(a) - order.indexOf(b)).map((t) => [t, byType.get(t)]);
 }
 function highlight(text, q) {
   const safe = escapeHtml(text);
@@ -463,6 +493,8 @@ const qRes = document.getElementById("q-results");
 let qItems = [];
 let qSel = -1;
 let qToken = 0;
+let qShownFor = null; // البحث الذي تعرض القائمة نتائجه
+let qPendingEnter = null; // Enter ضُغط قبل وصول نتائج البحث الحالي: يُختار أولها حين تصل
 function closeResults() {
   qRes.hidden = true;
   qEl.setAttribute("aria-expanded", "false");
@@ -505,6 +537,8 @@ async function runSearch() {
     : ans ? "" : `<p>لا نتيجة لـ«${escapeHtml(q)}». جرّب اسماً آخر أو سنة مثل 1600 أو 500 ق.م.</p>`);
   qRes.hidden = false;
   qEl.setAttribute("aria-expanded", "true");
+  qShownFor = q;
+  if (qPendingEnter === q) { qPendingEnter = null; if (qItems.length) pick(0); }
 }
 function pick(i) {
   const it = qItems[i];
@@ -516,9 +550,12 @@ function pick(i) {
 }
 let qTimer = 0;
 qEl.addEventListener("focus", () => { buildIndex(); });
-qEl.addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(runSearch, 120); });
+qEl.addEventListener("input", () => { qPendingEnter = null; clearTimeout(qTimer); qTimer = setTimeout(runSearch, 120); });
 qEl.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { e.stopPropagation(); if (!qRes.hidden) closeResults(); else qEl.blur(); return; }
+  if (e.key === "Escape") { e.stopPropagation(); qPendingEnter = null; if (!qRes.hidden) closeResults(); else qEl.blur(); return; }
+  // Enter والنتائج لم تصل بعد (أول بحث يحمّل الفهرس والمفاهيم، أو الكتابة أسرع من البحث): يُحفظ ويُنفَّذ حين تصل،
+  // لا يضيع، ولا يختار نتيجة بحث سابق
+  if (e.key === "Enter" && qShownFor !== qEl.value && norm(qEl.value).length >= 2) { e.preventDefault(); qPendingEnter = qEl.value; clearTimeout(qTimer); runSearch(); return; }
   if (qRes.hidden || !qItems.length) return;
   if (e.key === "ArrowDown") { e.preventDefault(); qSel = (qSel + 1) % qItems.length; markSel(); }
   else if (e.key === "ArrowUp") { e.preventDefault(); qSel = (qSel - 1 + qItems.length) % qItems.length; markSel(); }
