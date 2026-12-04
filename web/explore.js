@@ -327,12 +327,13 @@ async function meaningHits(q, items, exact) {
   const best = new Map();
   for (const c of hit) {
     const words = c.words.map((w) => norm(w).split(" ").filter(Boolean));
-    const [lensFile, wantType] = Object.entries(c.lens)[0];
+    // ربط العدسة اختياري: مفهوم بلا عدسة («الوباء») يطابق بألفاظه وحدها
+    const [lensFile, wantType] = Object.entries(c.lens ?? {})[0] ?? [];
     for (const it of items) {
       if (exactSet.has(it) || (it.type !== "claim" && it.type !== "place")) continue;
       let s0 = 0;
       for (const w of words) { const s = score(it, w); if (s > s0) s0 = s; }
-      const lensOK = it.cid != null && lensTypeOf(it.cid, lensFile) === wantType;
+      const lensOK = lensFile != null && it.cid != null && lensTypeOf(it.cid, lensFile) === wantType;
       if (!s0 && !lensOK) continue;
       // ما يحوي لفظ البحث نفسه في نصه («الحرير» في شاهد بروكوبيوس) يتقدّم على ما يطابق المفهوم وحده
       const own = toks.some((t) => t.length >= 3 && it.n[0].includes(t));
@@ -397,9 +398,13 @@ async function search(q) {
     const key = (it) => `${it.type}|${it.title}`;
     const topKeys = new Set(top.map(key));
     // ما عنوانه يطابق البحث مطابقة قوية (سُنّة أو رحلة) يبقى قبل المعنى، مجموعتُه كاملة لا مكررة
-    const headType = strong[0]?.type;
+    // وإن لم يطابق عنوانٌ لفظَ البحث نفسه، فالسُّنّة المربوطة بالمفهوم في القاموس (sunna) تتقدّم: «الطاعون» ← «الوباء والموتان».
+    // الربط صريح في البيانات، لا استنتاج من تشابه الألفاظ («الحرير» لفظ في مفهوم المعرفة، لكنه ليس موضوع سُنّة الصنائع)
+    const linked = new Set(C.concepts.filter((c) => c.sunna && toks.some((t) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t)))).map((c) => c.sunna));
+    const viaConcept = strong.length ? [] : items.filter((it) => it.type === "sunna" && linked.has(it.id));
+    const headType = strong[0]?.type ?? (viaConcept.length ? "sunna" : undefined);
     const rest = order.filter((t) => byType.has(t) && t !== headType).map((t) => [t, byType.get(t).filter((it) => !topKeys.has(key(it)))]).filter(([, l]) => l.length);
-    const head = headType ? [[headType, byType.get(headType)]] : [];
+    const head = strong.length ? [[headType, byType.get(headType)]] : viaConcept.length ? [["sunna", viaConcept]] : [];
     return [...head, ["meaning", top.map((it) => ({ ...it, sub: (it.sub ?? "").replace(/^بالمعنى: [^·]*· ?/, "") }))], ...rest];
   }
   for (const [, it] of meaning) {
