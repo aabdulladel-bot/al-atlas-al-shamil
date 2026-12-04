@@ -14,15 +14,25 @@
     const out = [];
     const clauses = String(text ?? "").replace(/\s+/g, " ").trim().split(/(?<=[،؛:.!؟?])\s+/);
     for (const clause of clauses) {
-      const ws = clause.split(" ").filter(Boolean);
+      // ما بين القوسين أو علامتي التنصيص وحدة واحدة لا يُقطع وسطها، فلا يظهر «(بعد 650م)» نصفين أو وحده
+      // والعدد لا يُفصل عن معدوده («227 دولة»)
+      const ws = (clause.match(/\([^)]*\)\S*|«[^»]*»\S*|\S+/g) ?? []).reduce((a, w) => {
+        if (a.length && /^[\d٠-٩][\d٠-٩.,٫]*$/.test(a[a.length - 1])) a[a.length - 1] += ` ${w}`; else a.push(w);
+        return a;
+      }, []);
       if (!ws.length) continue;
-      const parts = Math.ceil(ws.length / max);
-      const size = Math.ceil(ws.length / parts);
-      for (let i = 0; i < ws.length; i += size) out.push(ws.slice(i, i + size).join(" "));
+      // مقاطع متوازنة بعدد الكلمات، والوحدة (قوس، عدد ومعدوده) لا تُقسم
+      const total = wc(clause), size = Math.ceil(total / Math.ceil(total / max));
+      let cur = [];
+      for (const w of ws) {
+        if (cur.length && wc(cur.join(" ")) + wc(w) > size) { out.push(cur.join(" ")); cur = []; }
+        cur.push(w);
+      }
+      if (cur.length) out.push(cur.join(" "));
     }
     // مقطع من كلمة واحدة في آخر الجملة يُضم إلى ما قبله، فلا تومض كلمة يتيمة
     for (let i = out.length - 1; i > 0; i--) if (wc(out[i]) === 1 && wc(out[i - 1]) < max + 1) { out[i - 1] += ` ${out[i]}`; out.splice(i, 1); }
-    return out.map((t) => t.replace(/[.،؛]$/, ""));
+    return out.map((t) => t.replace(/[.،؛:]$/, ""));
   }
   // ملّي ثانية لكل كلمة: جملة الربط سرد خفيف، والشاهد والقيد يُقرآن بتأنٍّ، ونص ابن خلدون أبطأ
   const RATE = { frame: 250, claim: 285, limit: 300, note: 285, caution: 300, quant: 290, quote: 330 };
