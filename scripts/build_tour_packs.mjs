@@ -93,21 +93,48 @@ function territory(key, pt) {
   return { name, en: p.NAME, lp, rings };
 }
 
+// k: أرقام الشواهد (بترتيب نصوصها في الخطوة) التي تذكر المكان، فيُضاء دبوسه حين يُقال شاهده.
+// rep: النقطة تمثيل لا تحديد (لها ملاحظة موضع في claim_points)، فيُكتب ذلك تحت اسمها.
 function places(st) {
-  const ids = st.items.filter((it) => it.id).map((it) => it.id);
+  const ids = st.items.filter((it) => it.statement).map((it) => it.id);
   if (!ids.length) return [];
   return claimPoints.filter((f) => ids.some((id) => f.properties.claim_ids.includes(`,${id},`)))
-    .map((f) => ({ n: f.properties.name_ar, c: f.geometry.coordinates.map(r4) }));
+    .map((f) => {
+      const p = { n: f.properties.name_ar, c: f.geometry.coordinates.map(r4), k: ids.map((id, i) => (f.properties.claim_ids.includes(`,${id},`) ? i : -1)).filter((i) => i >= 0) };
+      if (f.properties.place_note) p.rep = 1;
+      return p;
+    });
+}
+
+// عالم السنة: حدود كل الكيانات مبسّطة كثيراً، تُرسم خافتة في الخطوات التي لا مكان لشاهدها.
+// تقول «متى» لا «أين»: لا يُخترع للشاهد مكان، ويرى المشاهد العالم كما كان في سنة الحدود.
+const r2 = (v) => Math.round(v * 100) / 100;
+function world(key) {
+  const { b } = borders(key);
+  const rings = [];
+  for (const f of b.features) {
+    if (!f.geometry || !f.properties?.NAME) continue;
+    const outers = polysOf(f.geometry).map((p) => [p[0], ringArea(p[0])]).filter(([, a]) => a >= 1.5).sort((x, y) => y[1] - x[1]).slice(0, 3);
+    for (const [r] of outers) {
+      const sr = simplifyRing(r, 0.3).map(([x, y]) => [r2(x), r2(y)]);
+      if (sr.length >= 4) rings.push(sr);
+    }
+  }
+  return { _meta: { source: "web/data/borders (حدود Historical Basemaps وNatural Earth)", rule: "الحلقات الخارجية لكل كيان، أكبر ثلاث لا تقل عن 1.5 درجة مربعة، مبسّطة بتسامح 0.3 درجة؛ يولّدها scripts/build_tour_packs.mjs" }, key: String(key), rings };
 }
 
 const index = read("journeys/index.json");
 const out = new Map();
+const worldKeys = new Set();
 for (const j of index) {
   const journey = read(`journeys/${j.id}.json`);
   const steps = journey.steps.map((st) => {
     const ps = places(st);
     const terr = ps.length && (st.kind === "evidence" || st.kind === "limits") ? territory(st.border, ps[0].c) : null;
-    return { places: ps, terr };
+    // خطوة شاهد بلا مكان: يُرسم عالم سنتها
+    const w = !ps.length && (st.kind === "evidence" || st.kind === "limits") ? String(st.border) : null;
+    if (w) worldKeys.add(w);
+    return w ? { places: ps, terr, world: w } : { places: ps, terr };
   });
   out.set(j.id, {
     _meta: {
@@ -118,6 +145,8 @@ for (const j of index) {
     steps,
   });
 }
+
+for (const k of worldKeys) out.set(`world_${k}`, world(k));
 
 let bad = 0;
 if (!check) fs.mkdirSync(OUT, { recursive: true });
@@ -134,5 +163,5 @@ if (check) {
   if (bad) process.exit(1);
 }
 const sizes = [...out.keys()].map((id) => fs.existsSync(path.join(OUT, `${id}.json`)) ? fs.statSync(path.join(OUT, `${id}.json`)).size : 0);
-const terrs = [...out.values()].reduce((s, p) => s + p.steps.filter((x) => x.terr).length, 0);
-console.log(`حزم العرض: ${check ? "مطابقة" : "كُتبت"} (${out.size} رحلات، ${terrs} كياناً، الأكبر ${Math.round(Math.max(...sizes) / 1024)} ك.ب)`);
+const terrs = [...out.values()].reduce((s, p) => s + (p.steps?.filter((x) => x.terr).length ?? 0), 0);
+console.log(`حزم العرض: ${check ? "مطابقة" : "كُتبت"} (${out.size - worldKeys.size} رحلات، ${terrs} كياناً، ${worldKeys.size} عوالم سنوات، الأكبر ${Math.round(Math.max(...sizes) / 1024)} ك.ب)`);

@@ -38,6 +38,7 @@ cineEl.innerHTML = `
   </div>
   <div class="cine-era" id="cine-era" hidden><b class="ce-y" id="cine-ey"></b><span class="ce-n" id="cine-en"></span><span class="ce-p" id="cine-ep"></span></div>
   <div class="cine-board" id="cine-board" hidden></div>
+  <div class="cine-doc" id="cine-doc" hidden><p class="cd-q" id="cine-dq" dir="auto"></p><p class="cd-s" id="cine-ds"></p><p class="cd-h" id="cine-dh"></p></div>
   <div class="cine-cap" id="cine-cap" aria-hidden="true"><div class="cap-box" id="cine-cap-box"></div><div class="cap-src" id="cine-cap-src"></div></div>
   <div class="cine-card" id="cine-card" hidden></div>
   <div class="cine-ctrl">
@@ -92,7 +93,8 @@ function stepEnded() {
 // الحشوة صفر أثناء العرض، والإطار يُحسب بحشوة تتسع للعنوان وبطاقة السنة فوق والترجمة تحت
 function capPadding() {
   const h = window.innerHeight, w = window.innerWidth;
-  return isNarrow() ? { top: 150, bottom: Math.round(h * 0.3), left: 30, right: 30 } : { top: 150, bottom: Math.round(h * 0.24), left: Math.round(w * 0.1), right: Math.round(w * 0.1) };
+  // الأسفل يتسع للترجمة وبطاقة الشاهد فوقها
+  return isNarrow() ? { top: 150, bottom: Math.round(h * 0.42), left: 30, right: 30 } : { top: 150, bottom: Math.round(h * 0.36), left: Math.round(w * 0.1), right: Math.round(w * 0.1) };
 }
 function bboxOf(pts) {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -133,8 +135,8 @@ function drift(from, dz, dBearing = 0) {
 const EMPTY = { type: "FeatureCollection", features: [] };
 const fc = (features) => ({ type: "FeatureCollection", features });
 const line = (coordinates, props = {}) => ({ type: "Feature", properties: props, geometry: { type: "LineString", coordinates } });
-const SOURCES = ["cine-terr", "cine-terr-line", "cine-route", "cine-head"];
-const CINE_LAYERS = ["cine-terr-fill", "cine-terr-glow", "cine-terr-line", "cine-route-done", "cine-route-glow", "cine-route-live", "cine-head"];
+const SOURCES = ["cine-world", "cine-terr", "cine-terr-line", "cine-route", "cine-head"];
+const CINE_LAYERS = ["cine-world", "cine-terr-fill", "cine-terr-glow", "cine-terr-line", "cine-route-done", "cine-route-glow", "cine-route-live", "cine-head"];
 function arrowImage() {
   const s = 48, cv = document.createElement("canvas");
   cv.width = cv.height = s;
@@ -149,6 +151,7 @@ function ensureCineLayers() {
   for (const s of SOURCES) map.addSource(s, { type: "geojson", data: EMPTY });
   if (!map.hasImage("cine-arrow")) map.addImage("cine-arrow", arrowImage(), { pixelRatio: 2 });
   const T = { duration: 0 };
+  map.addLayer({ id: "cine-world", type: "line", source: "cine-world", layout: { "line-join": "round" }, paint: { "line-color": "#ffffff", "line-width": 0.9, "line-opacity": 0, "line-opacity-transition": T } });
   map.addLayer({ id: "cine-terr-fill", type: "fill", source: "cine-terr", paint: { "fill-color": "#ffffff", "fill-opacity": 0, "fill-opacity-transition": T } });
   map.addLayer({ id: "cine-terr-glow", type: "line", source: "cine-terr-line", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 9, "line-blur": 7, "line-opacity": 0.55 } });
   map.addLayer({ id: "cine-terr-line", type: "line", source: "cine-terr-line", layout: { "line-join": "round", "line-cap": "round" }, paint: { "line-color": "#ffffff", "line-width": 2.2 } });
@@ -245,11 +248,12 @@ function addMarker(el, lngLat, anchor = "center", offset = [0, 0]) {
   return m;
 }
 function clearMarkers() { for (const m of cine.markers) m.remove(); cine.markers = []; }
-function pinEl(name, radar, small = false) {
+// sub: «موضع تمثيلي» حين تكون النقطة تمثيلاً لا تحديداً. الرادار على الدبوس «الساخن»: مكان الشاهد الذي يُقال الآن
+function pinEl(name, radar, small = false, sub = "") {
   const el = document.createElement("div");
-  el.className = `cine-pin${small ? " small" : ""}${radar ? " radar" : ""}`;
-  el.innerHTML = (radar ? '<i class="sweep"></i><i class="dash"></i>' : "") + '<i class="ring"></i><i class="ring"></i><b class="dot"></b>' +
-    (name ? `<span class="cine-lbl">${escapeHtml(name)}</span>` : "");
+  el.className = `cine-pin${small ? " small" : ""}${radar ? " radar hot" : ""}`;
+  el.innerHTML = (small ? "" : '<i class="sweep"></i><i class="dash"></i>') + '<i class="ring"></i><i class="ring"></i><b class="dot"></b>' +
+    (name ? `<span class="cine-lbl">${escapeHtml(name)}${sub ? `<small>${escapeHtml(sub)}</small>` : ""}</span>` : "");
   return el;
 }
 // الظهور والنبض بالساعة لا بحركات CSS: يتوقفان مع الإيقاف، ويُسجَّلان إطاراً إطاراً كما يُعرضان
@@ -304,39 +308,7 @@ function restoreAtlasLayers() {
 }
 
 // ---------- الترجمة: سطر واحد قصير يتبدّل بسرعة ----------
-// الجملة تُقسم عند الترقيم، ثم كل عبارة إلى مقاطع متوازنة لا تزيد على أربع كلمات (خمس على الشاشة العريضة)
-function chunkText(text, max = isNarrow() ? 4 : 5) {
-  const out = [];
-  const clauses = String(text ?? "").replace(/\s+/g, " ").trim().split(/(?<=[،؛:.!؟?])\s+/);
-  for (const clause of clauses) {
-    const words = clause.split(" ").filter(Boolean);
-    if (!words.length) continue;
-    const parts = Math.ceil(words.length / max);
-    const size = Math.ceil(words.length / parts);
-    for (let i = 0; i < words.length; i += size) out.push(words.slice(i, i + size).join(" "));
-  }
-  return out.map((t) => t.replace(/[.،؛]$/, ""));
-}
-const wordsOf = (t) => t.split(/\s+/).filter(Boolean).length;
-const chunkMs = (c) => Math.max(1000, Math.min(2600, 380 + wordsOf(c.t) * (c.kind === "quote" ? 300 : 240)));
-// الإسناد المختصر: اسم القائل وموضعه، بلا تفاصيل الطبعة (هي في وضع القراءة)
-const shortSrc = (s) => String(s ?? "").split(" (")[0].trim();
-
-// ما يُقال في الخطوة: جملة الربط وحدها (الادعاء كاملاً باقتباسه في وضع القراءة)، وفي خطوة ابن خلدون نصّه نفسه
-function stepChunks(st) {
-  const list = [];
-  const push = (text, kind, src = null) => { for (const t of chunkText(text)) list.push({ t, kind, src }); };
-  if (st.kind === "khaldun") {
-    const it = st.items.find((x) => x.khaldun);
-    const q = it?.khaldun?.[0];
-    if (q && wordsOf(q.quote) <= 24) push(q.quote, "quote", `ابن خلدون، المقدمة · ${q.location}`);
-    else push(it?.hypothesis ?? st.frame, "claim", "فرضية السُّنّة");
-    return list;
-  }
-  const first = st.items.find((it) => it.attributed_to);
-  push(st.frame, st.kind === "limits" ? "limit" : "frame", first ? shortSrc(first.attributed_to) : st.kind === "quant" ? "الاختبار الكمي · Seshat" : null);
-  return list;
-}
+// ماذا يُقال وكم يبقى: من web/tour_plan.js (المرجع نفسه لتدقيق scripts/tour_audit.mjs)
 const capEl = $c("cine-cap"), capBox = $c("cine-cap-box"), capSrc = $c("cine-cap-src");
 function showChunk(c, at) {
   capEl.className = `cine-cap k-${c.kind}`;
@@ -349,11 +321,29 @@ function showChunk(c, at) {
     capEl.style.transform = `translate(-50%, ${(1 - e) * 10}px) scale(${0.96 + 0.04 * e})`;
   });
 }
-function scheduleChunks(chunks, start) {
-  let t = start;
-  for (const c of chunks) { const at = t; cue(at, () => showChunk(c, at)); t += chunkMs(c); }
-  return t;
+// onBeat: أول مقطع من كل فكرة، لتظهر بطاقة الشاهد ويُضاء دبوسه وصف لوحته معه
+function scheduleText(st, start, onBeat) {
+  const { chunks, textMs } = tourPlan.stepTimeline(st, isNarrow() ? 4 : 5);
+  for (const c of chunks) {
+    const at = start + c.at;
+    cue(at, () => { showChunk(c, at); if (c.first) onBeat(c.b, at); });
+  }
+  return start + textMs;
 }
+
+// ---------- بطاقة الشاهد: الاقتباس بلغته، والمصدر كاملاً، والتحفظ؛ تُقرأ بالتوازي مع الترجمة ----------
+const docEl = $c("cine-doc");
+function docShow(card, at, center) {
+  $c("cine-dq").textContent = card.quote ? `«${card.quote}»` : "";
+  $c("cine-dq").hidden = !card.quote;
+  $c("cine-ds").textContent = card.src ?? "";
+  $c("cine-dh").textContent = card.hedge ? `تحفظ: ${card.hedge}` : "";
+  docEl.classList.toggle("lim", !!card.limit);
+  docEl.classList.toggle("center", !!center);
+  docEl.hidden = false;
+  up(at, at + 320, (f) => { const e = easeOut(f); docEl.style.opacity = String(e); docEl.style.transform = `translateX(-50%) translateY(${(1 - e) * 12}px)`; });
+}
+function docHide() { docEl.hidden = true; }
 
 // ---------- بطاقة السنة: عدّاد من سنة الخطوة السابقة، وسكان العالم في حقبتها ----------
 const yearNum = (b) => (String(b) === "modern" ? MODERN_YEAR : Number(b));
@@ -423,12 +413,13 @@ function closingCard(journey, at) {
 
 // ---------- لوحة الاختبار الكمي: حكم كل نطاق، يظهر واحداً بعد آخر ----------
 function verdictClass(v) { return /لا يؤيد/.test(v) ? "neg" : /^يؤيد/.test(v) ? "pos" : "mix"; }
+function boardFocus(row) { [...$c("cine-board").querySelectorAll(".cb-r")].forEach((r, i) => r.classList.toggle("hot", i === row)); }
 function showBoard(st, at) {
   const el = $c("cine-board");
   const rows = st.items.filter((it) => it.scope);
   if (!rows.length) return;
   cue(at, () => {
-    el.innerHTML = `<p class="cb-k">الاختبار الكمي · ارتباط لا سببية</p>` + rows.map((it) => `<div class="cb-r ${verdictClass(it.verdict)}"><span>${escapeHtml(it.scope)}</span><b>${escapeHtml(it.verdict)}</b></div>`).join("");
+    el.innerHTML = `<p class="cb-k">الاختبار الكمي · ارتباط لا سببية</p>` + rows.map((it) => `<div class="cb-r ${verdictClass(it.verdict)}"><span>${escapeHtml(it.scope)}</span><b>${escapeHtml(it.verdict)}</b><small>${escapeHtml(it.text)}</small></div>`).join("");
     el.hidden = false;
     el.style.opacity = "0";
   });
@@ -480,6 +471,31 @@ function renderBars(total, index) {
   [...bars.children].forEach((b, i) => { b.firstChild.style.width = i < index ? "100%" : "0%"; b.classList.toggle("on", i === index); });
 }
 
+// ---------- عالم السنة: حدود كل الكيانات خافتة، تُحمَّل مرة لكل سنة ----------
+const worlds = new Map();
+function loadWorld(key) {
+  if (!worlds.has(key)) worlds.set(key, getJson(`data/journeys/packs/world_${key}.json`).catch(() => null));
+  return worlds.get(key);
+}
+let worldShown = null, worldOpacity = 0;
+function fadeWorld(at, to, ms = 600) {
+  const from = worldOpacity;
+  if (from === to) return;
+  up(at, at + ms, (f) => { worldOpacity = from + (to - from) * f; if (map.getLayer("cine-world")) map.setPaintProperty("cine-world", "line-opacity", worldOpacity); });
+}
+const WORLD_OPACITY = 0.42;
+function showWorld(key, at) {
+  if (worldShown === key && worldOpacity > 0) return fadeWorld(at, WORLD_OPACITY);
+  // سنة أخرى: يُبدَّل العالم ثم يظهر من الصفر
+  cue(at, async () => {
+    const w = await loadWorld(key);
+    if (!w || !cine.on) return;
+    worldShown = key;
+    setData("cine-world", fc(w.rings.map((r) => line(r))));
+  });
+  up(at, at + 1000, (f) => { worldOpacity = WORLD_OPACITY * easeOut(f); if (map.getLayer("cine-world")) map.setPaintProperty("cine-world", "line-opacity", worldOpacity); });
+}
+
 // ---------- مشهد الخطوة ----------
 const centroid = (pts) => [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
 const overview = () => targetFor(cine.allAnchors, 3.6);
@@ -501,6 +517,7 @@ function runStep(intro = 0) {
   cardHide();
   $c("cine-board").hidden = true;
   $c("cine-era").hidden = true;
+  docHide();
   capBox.textContent = "";
   capSrc.hidden = true;
 
@@ -516,7 +533,10 @@ function runStep(intro = 0) {
   const pts = pk.places.map((p) => p.c);
   const isLimit = st.kind === "limits";
   const hasPlace = pts.length > 0 && (st.kind === "evidence" || isLimit);
+  const pins = []; // [عنصر الدبوس، أرقام شواهده]
   let visualEnd = I + 2600;
+  // عالم السنة يبقى خافتاً حتى خطوة لها مكان، فيتلاشى أمام حدود القصة
+  if (!pk.world) fadeWorld(I, 0);
 
   if (hasPlace) {
     // الإطار: الأماكن والكيان معاً، ما لم يعبر الكيان خط الطول 180 (فيُكتفى بالأماكن)
@@ -563,11 +583,12 @@ function runStep(intro = 0) {
       }
       visualEnd = Math.max(visualEnd, t0 + 1800);
     }
-    // الدبابيس تسقط واحداً بعد آخر، وعلى أولها رادار؛ وعلى أماكن القيد ✕
+    // الدبابيس تسقط واحداً بعد آخر، والرادار على مكان الشاهد الذي يُقال؛ وعلى أماكن القيد ✕
     pk.places.forEach((p, i) => {
       const at = I + 1500 + i * 220;
       cue(at, () => {
-        const pin = pinEl(p.n, i === 0);
+        const pin = pinEl(p.n, i === 0, false, p.rep ? "موضع تمثيلي" : "");
+        pins.push([pin, p.k ?? []]);
         addMarker(pin, p.c);
         // التسمية في الجهة الأوسع من الشاشة، فلا تُقصّ عند الحافة
         try { if (map.project(p.c).x > window.innerWidth / 2) pin.classList.add("flip"); } catch {}
@@ -595,16 +616,27 @@ function runStep(intro = 0) {
     closingCard(journey, I + 1900);
     visualEnd = I + 1900 + 5200;
   } else {
-    // خطوة بلا مكان: نظرة على أماكن الرحلة، ثم دوران بطيء
+    // خطوة بلا مكان: لا يُخترع للشاهد مكان. الكرة تدور ببطء، وعليها عالم سنة الحدود خافتاً («متى» لا «أين»)،
+    // والشاهد نفسه في بطاقة وسط الشاشة
     const target = overview();
     cue(0, () => camTo(target, Math.max(CAM, I)));
-    drift(Math.max(CAM, I) + 50, -0.25, 6);
-    if (st.kind === "evidence") showEra(st, I);
+    drift(Math.max(CAM, I) + 50, -0.2, 8);
+    if (pk.world) showWorld(pk.world, I + 200);
+    if (st.kind === "evidence" || isLimit) showEra(st, I);
     if (st.kind === "quant") { showBoard(st, I + 600); visualEnd = I + 600 + 1200 + 260 * st.items.length; }
   }
 
-  // الترجمة تبدأ مع الخطوة نفسها، فلا تبقى الشاشة صامتة أثناء الطيران
-  const subEnd = scheduleChunks(stepChunks(st), I);
+  // الترجمة تبدأ مع الخطوة نفسها. وأول مقطع من كل فكرة يُظهر بطاقة شاهدها، ويُضيء دبوسه، أو صف لوحته
+  const placeless = !hasPlace;
+  const subEnd = scheduleText(st, I, (beat, at) => {
+    if (beat.card) docShow(beat.card, at, placeless);
+    else if (beat.kind !== "note") docHide();
+    if (beat.claim != null && pins.length) {
+      const hot = pins.filter(([, k]) => k.includes(beat.claim));
+      if (hot.length) for (const [el, k] of pins) el.classList.toggle("hot", k.includes(beat.claim));
+    }
+    if (beat.row != null) boardFocus(beat.row);
+  });
   cine.dur = Math.max(visualEnd, subEnd + 650, I + 3400);
   // الحدث الأول يقع فوراً (الترجمة الأولى وبطاقة الافتتاح)، لا في الإطار التالي
   advance();
@@ -782,6 +814,8 @@ async function cinemaStart() {
   const [pack] = await Promise.all([loadPack(id), popSeries ? null : loadPopSeries()]);
   if (!cine.on || journeyState?.journey.id !== id) return;
   cine.pack = pack;
+  // عوالم السنوات تُجلب مسبقاً، فلا تنتظرها الخطوة
+  for (const s of pack?.steps ?? []) if (s.world) loadWorld(s.world);
   cine.allAnchors = (pack?.steps ?? []).filter((s, i) => journeyState.journey.steps[i]?.kind === "evidence" && s.places.length).map((s) => centroid(s.places.map((p) => p.c)));
   rebuildUpTo(journeyState.index);
   // بطاقة الافتتاح قبل الخطوة الأولى، والكاميرا تتحرك تحتها
@@ -800,6 +834,8 @@ function cinemaStop() {
   map.stop();
   clearMarkers();
   removeCineLayers();
+  worldShown = null;
+  worldOpacity = 0;
   restoreAtlasLayers();
   cardHide();
   cineEl.classList.remove("idle");
