@@ -25,7 +25,9 @@ for (const era of claimEras(ROOT)) for (const c of read(`verification/era${era}/
 
 // أسماء الحقب من web/app.js (مصدر واحد للتسميات، لا نسخة ثانية)
 const appJs = fs.readFileSync(path.join(ROOT, "web/app.js"), "utf8");
-const eraLabel = new Map([...appJs.matchAll(/border: (-?\d+|"modern"), label: "([^"]+)"/g)].map((m) => [m[1].replaceAll('"', ""), m[2]]));
+// اسم الحقبة لسنة الحدود: الحقبة التي تقع السنة في مداها (كما في الواجهة)، لا حدود الحقبة وحدها، فلـ 1279 اسم حقبتها
+const ERA_RANGES = [...appJs.matchAll(/from: (-?\d+), to: (-?\d+), border: (-?\d+|"modern"), label: "([^"]+)"/g)].map((m) => ({ from: +m[1], to: +m[2], border: m[3].replaceAll('"', ""), label: m[4] }));
+const eraLabel = { get: (k) => (k === "modern" ? ERA_RANGES.find((e) => e.border === "modern") : ERA_RANGES.find((e) => +k >= e.from && +k < e.to) ?? ERA_RANGES.find((e) => e.border === k))?.label };
 
 const points = read("web/data/claim_points.geojson").features;
 const placesOf = (id) => points.filter((f) => f.properties.claim_ids.includes(`,${id},`));
