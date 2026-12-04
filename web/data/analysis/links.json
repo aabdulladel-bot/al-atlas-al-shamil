@@ -316,6 +316,15 @@
     ]
    }
   ],
+  "cl_000000363": [
+   {
+    "place": "بكين",
+    "claims": [
+     "cl_000000388",
+     "cl_000000389"
+    ]
+   }
+  ],
   "cl_000000365": [
    {
     "place": "الإسكندرية",
@@ -416,13 +425,14 @@
   ],
   "cl_000000388": [
    {
-    "place": "نانجينغ",
+    "place": "بكين",
     "claims": [
+     "cl_000000363",
      "cl_000000389"
     ]
    },
    {
-    "place": "بكين",
+    "place": "نانجينغ",
     "claims": [
      "cl_000000389"
     ]
@@ -430,13 +440,14 @@
   ],
   "cl_000000389": [
    {
-    "place": "نانجينغ",
+    "place": "بكين",
     "claims": [
+     "cl_000000363",
      "cl_000000388"
     ]
    },
    {
-    "place": "بكين",
+    "place": "نانجينغ",
     "claims": [
      "cl_000000388"
     ]
@@ -829,6 +840,20 @@
   ]
  },
  "profiles": {
+  "أردبيل": {
+   "authority": {
+    "legal_rational": 1
+   },
+   "cost": {
+    "none": 1
+   },
+   "medium": {
+    "chronicle": 1
+   },
+   "need": {
+    "security": 1
+   }
+  },
   "أنورادهابورا": {
    "authority": {
     "unclear": 1
@@ -875,6 +900,20 @@
     "dignity": 2
    }
   },
+  "بكين": {
+   "authority": {
+    "unclear": 1
+   },
+   "cost": {
+    "human": 1
+   },
+   "medium": {
+    "travel": 1
+   },
+   "need": {
+    "security": 1
+   }
+  },
   "بورصة": {
    "authority": {
     "legal_rational": 1
@@ -887,6 +926,20 @@
    },
    "need": {
     "money": 1
+   }
+  },
+  "تبريز": {
+   "authority": {
+    "unclear": 1
+   },
+   "cost": {
+    "human": 1
+   },
+   "medium": {
+    "travel": 1
+   },
+   "need": {
+    "security": 1
    }
   },
   "ترشيش": {
@@ -969,6 +1022,20 @@
    "need": {
     "dignity": 3,
     "values": 1
+   }
+  },
+  "سوق الأهواز": {
+   "authority": {
+    "unclear": 1
+   },
+   "cost": {
+    "material": 1
+   },
+   "medium": {
+    "chronicle": 1
+   },
+   "need": {
+    "security": 1
    }
   },
   "صور": {

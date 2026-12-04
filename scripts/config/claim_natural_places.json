@@ -3,6 +3,7 @@
   "places": [
     { "slug": "beijing", "name_ar": "بكين", "name_en": "Beijing", "aliases": ["بكين"], "ne_name": "Beijing", "ne_adm0": "China" },
     { "slug": "nanjing", "name_ar": "نانجينغ", "name_en": "Nanjing", "aliases": ["نانجينغ"], "ne_name": "Nanjing", "ne_adm0": "China" },
+    { "slug": "tabriz", "name_ar": "تبريز", "name_en": "Tabriz", "aliases": ["تبريز"], "ne_name": "Tabriz", "ne_adm0": "Iran" },
     { "slug": "tlatelolco", "name_ar": "تلاتيلولكو", "name_en": "Tlatelolco (Mexico City)", "aliases": ["تلاتيلولكو"], "ne_name": "Mexico City", "ne_adm0": "Mexico", "note": "سوق تلاتيلولكو اليوم داخل مدينة مكسيكو؛ النقطة موقع المدينة الحديثة من Natural Earth، لا موقع السوق." }
   ]
 }

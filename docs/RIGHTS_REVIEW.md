@@ -4,7 +4,7 @@
 
 ## الطبقات
 
-- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 58.
+- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 59.
 - **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 20.
 - **C:** مرجع فقط بلا استخراج. عددها 1.
 - **بلا إسناد مسجّل في المانيفست:** 1 مصدراً: hyde-3.3. يُكمَل إسناد كل منها قبل النشر.
@@ -92,6 +92,7 @@
 | wikidata-hb-entities | A | CC0 1.0 (Wikidata) | لا | Wikidata (CC0): وصف كيانات Historical Basemaps ونوعها للبطاقة التعريفية |
 | wikidata-search-extras | A | CC0 1.0 (Wikidata) | لا | Wikidata (CC0): أقاليم تاريخية وكيانات غائبة عن خرائط الأطلس، للبحث |
 | dincecco-fiscal-revenues-1650-1913 | C | لا يوجد ترخيص صريح. حقوق النشر الافتراضية سارية. المقالة: "Copyright © The Economic History Association 2009" مع زر Rights & Permissions. لم يُنص على ترخيص لملفات البيانات في صفحة GPIH. | لا | Dincecco, M. (2009). Fiscal Centralization, Limited Government, and Public Revenues in Europe, 1650–1913. Journal of Economic History 69(1): 48–103. |
+| wikimedia-definitions | A | CC BY-SA 4.0 لمقدمات ويكيبيديا (عبر DBpedia)، وCC0 1.0 لبيانات ويكي بيانات | لا | Wikipedia (CC BY-SA 4.0) via DBpedia; Wikidata (CC0) |
 
 ## التزامات قبل النشر (أسئلة لصاحب المشروع، لا قرارات)
 

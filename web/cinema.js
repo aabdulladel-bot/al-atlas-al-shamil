@@ -94,9 +94,9 @@ function stepEnded() {
 function capPadding() {
   const h = window.innerHeight, w = window.innerWidth;
   // الأعلى لبطاقة السنة. الجوال: الأسفل للترجمة وبطاقة الشاهد فوقها (24vh + 100 + نحو 150 ارتفاعها)، فلا يقع دبوس تحتها.
-  // الحاسوب: البطاقة على اليسار (24 + عرضها)، فيبقى للخريطة ارتفاعها كله فوق الترجمة
+  // الحاسوب: البطاقة على اليسار (24 + عرضها)، فيبقى للخريطة ارتفاعها كله فوق الترجمة وحلقة الرادار حول الدبوس
   if (isNarrow()) return { top: 150, bottom: Math.round(h * 0.24 + 260), left: 44, right: 44 };
-  return { top: 150, bottom: Math.round(h * 0.22 + 110), left: Math.round(Math.min(380, w * 0.3) + 56), right: Math.round(w * 0.08) };
+  return { top: 150, bottom: Math.round(h * 0.22 + 150), left: Math.round(Math.min(380, w * 0.3) + 56), right: Math.round(w * 0.08) };
 }
 function bboxOf(pts) {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
@@ -112,7 +112,8 @@ function targetFor(pts, maxZoom = 5) {
   if (tiny) maxZoom = Math.min(maxZoom, isNarrow() ? 4.2 : 4.6);
   const [W, S, E, N] = tiny ? [center[0] - 0.3, center[1] - 0.3, center[0] + 0.3, center[1] + 0.3] : [w, s, e, n];
   try {
-    const c = map.cameraForBounds([[W, S], [E, N]], { padding: capPadding(), maxZoom });
+    // الاتجاه صفر كما تضعه camTo؛ وإلا حُسبت الملاءمة لاتجاه الخطوة السابقة (الخطوات بلا مكان تدور قليلاً) فانزاحت الدبابيس
+    const c = map.cameraForBounds([[W, S], [E, N]], { padding: capPadding(), maxZoom, bearing: 0 });
     if (c?.center && Number.isFinite(c.zoom)) return { center: c.center, zoom: Math.min(maxZoom, c.zoom) };
   } catch {}
   return { center, zoom: Math.min(maxZoom, isNarrow() ? 3 : 3.5) };
@@ -143,6 +144,8 @@ function drift(from, dz, dBearing = 0) {
   });
 }
 const DRIFT_IN = 0.32;
+// هامش أمان للملاءمة: cameraForBounds تقريبية على الكرة الأرضية (انحناؤها)، فقيس فيها تجاوز الدبوس الطرفي حدّ المنطقة الآمنة بنحو 30 بكسل
+const FIT_MARGIN = 0.2;
 
 // ---------- طبقات العرض ----------
 const EMPTY = { type: "FeatureCollection", features: [] };
@@ -555,10 +558,11 @@ function runStep(intro = 0) {
     // الإطار: الأماكن والكيان معاً، ما لم يعبر الكيان خط الطول 180 (فيُكتفى بالأماكن)
     const ring = pk.terr ? pk.terr.rings.flat() : [];
     const span = ring.length ? bboxOf(ring) : null;
-    const frame = span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
+    // وعلى الجوال الأماكن وحدها: المنطقة الآمنة ضيقة، والكيان الكبير (كالأيوبيين من الشام إلى اليمن) يدفع الدبابيس تحت البطاقة
+    const frame = !isNarrow() && span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
     // الملاءمة تحسب حساب الاقتراب اللاحق، فتبقى الأماكن داخل المنطقة الآمنة حتى آخر الخطوة
     const target = targetFor(frame, 5.2);
-    target.zoom -= DRIFT_IN;
+    target.zoom -= DRIFT_IN + FIT_MARGIN;
     cue(I, () => camTo(target, CAM));
     drift(I + CAM + 50, DRIFT_IN);
     // المسار من الشاهد السابق، يرسم نفسه أثناء الطيران
