@@ -939,7 +939,13 @@
       #search-box, body.drawer-open #search-box, body.card-open #search-box { right: 8px; left: 8px; }
       body.drawer-open #search-box { display: none; }
       #probe { display: none; }
+      /* الجوال: التكبير بالإصبعين والنقر المزدوج، فلا أزرار تكبير. والبوصلة وحدها حين تُدار الخريطة أو تُمال، لتعيدها بنقرة */
       .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: none; }
+      body.map-turned:not(.cinema) .maplibregl-ctrl-bottom-left .maplibregl-ctrl-group { display: block; }
+      body.map-turned .maplibregl-ctrl-zoom-in, body.map-turned .maplibregl-ctrl-zoom-out { display: none !important; }
+      body.map-turned .maplibregl-ctrl-compass { width: 40px; height: 40px; }
+      /* فوق زر المفتاح (أسفله شريط المحطات وزر المشاركة)، فتصل إليه الإصبع */
+      body.map-turned:not(.cinema) .maplibregl-ctrl-bottom-left { bottom: calc(var(--tb-h) + 62px + 3 * var(--gap) + 32px); }
       /* المفتاح وزر الإسناد فوق شريط المحطات لا خلفه */
       #legend { left: 8px; bottom: calc(var(--tb-h) + 62px + 2 * var(--gap)); }
       body:not(.cinema):not(.card-open) .maplibregl-ctrl-bottom-right { bottom: calc(var(--tb-h) + 62px + var(--gap)); }
