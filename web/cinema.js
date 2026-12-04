@@ -94,9 +94,9 @@ function stepEnded() {
 function capPadding() {
   const h = window.innerHeight, w = window.innerWidth;
   // الأعلى لبطاقة السنة. الجوال: الأسفل للترجمة وبطاقة الشاهد فوقها (24vh + 100 + نحو 150 ارتفاعها)، فلا يقع دبوس تحتها.
-  // الحاسوب: البطاقة على اليسار (24 + عرضها)، فيبقى للخريطة ارتفاعها كله فوق الترجمة
+  // الحاسوب: البطاقة على اليسار (24 + عرضها)، فيبقى للخريطة ارتفاعها كله فوق الترجمة وحلقة الرادار حول الدبوس
   if (isNarrow()) return { top: 150, bottom: Math.round(h * 0.24 + 260), left: 44, right: 44 };
-  return { top: 150, bottom: Math.round(h * 0.22 + 110), left: Math.round(Math.min(380, w * 0.3) + 56), right: Math.round(w * 0.08) };
+  return { top: 150, bottom: Math.round(h * 0.22 + 150), left: Math.round(Math.min(380, w * 0.3) + 56), right: Math.round(w * 0.08) };
 }
 function bboxOf(pts) {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
