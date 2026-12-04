@@ -212,13 +212,21 @@ const map = new maplibregl.Map({
     sky: SKY.satellite,
   },
   ...(reduceMotion ? firstView() : { center: [-10, 18], zoom: 0.9, pitch: 0, bearing: 25 }),
-  maxPitch: 85,
+  // حدود التنقل: لا تكبير بعد ما تحمله البيانات (صور الأقمار الصناعية حتى 8، والحدود معمّمة)، فما بعده ضباب بلا معلومة؛
+  // ولا تصغير تصير به الكرة نقطة؛ ولا ميل يصل الأفق فيضيع القارئ (60 تكفي لمنظر التضاريس المجسّم)
+  minZoom: 0.4,
+  maxZoom: 9,
+  maxPitch: 60,
   // الإسناد مطويّ خلف زر ⓘ فلا يركب على أزرار الخريطة، ونصّه الكامل في «المصادر والتراخيص»
   // النسخة المنشورة تقدّم ملفات GeoJSON بلاحقة .json (منصة النشر لا تقدّم .geojson)، فتُعدَّل طلبات MapLibre إليها
   transformRequest: (url) => (PACKS?.geojsonSuffix && /\.geojson$/.test(url) ? { url: url + PACKS.geojsonSuffix } : { url }),
   attributionControl: { compact: true, customAttribution: "Natural Earth · Pleiades · OWID/HYDE · Gapminder" },
 });
 map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-left");
+// البوصلة على الجوال تظهر حين تُدار الخريطة أو تُمال فقط (إيماءة الإصبعين تفعل ذلك دون قصد)، ونقرها يعيد الشمال والاستواء
+const syncTurned = () => document.body.classList.toggle("map-turned", Math.abs(map.getBearing()) > 2 || map.getPitch() > 15);
+map.on("rotate", syncTurned);
+map.on("pitch", syncTurned);
 
 // ---------- لوحة الطبقات: ما يختاره القارئ يعلو على ما تفتحه الأقسام ----------
 // كل قسم يطلب إظهار طبقته أو إخفاءها عبر setVis، والطبقة لا تظهر إلا إذا طلبها القسم ولم يطفئها القارئ.
