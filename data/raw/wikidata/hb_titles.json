@@ -3,7 +3,7 @@
   "fields": "qid، التسمية العربية والإنجليزية، عنوان المقالة العربية، P31، P571 (النشأة)، P576 (الزوال)",
   "license": "CC0 1.0",
   "priority_rule": "الكيانات التي تغطي 90% من الأرض المسمّاة في كل خريطة، وكل كيان مساحته 100 ألف كم² فأكثر",
-  "retrieved_at": "2026-11-11T07:13:13+00:00",
+  "retrieved_at": "2026-12-04T17:19:50+00:00",
   "source": "Wikidata (CC0)، wbgetentities بعناوين ويكيبيديا الإنجليزية"
  },
  "titles": {
@@ -28,6 +28,7 @@
    ],
    "qid": "Q12536"
   },
+  "Abdelouadides": null,
   "Abnaki": null,
   "Aboriginal tribes": null,
   "Abyssinia": {
@@ -90,6 +91,7 @@
    ],
    "qid": "Q226570"
   },
+  "Ainus": null,
   "Air": {
    "ar": "هواء",
    "arwiki": "هواء",
@@ -164,6 +166,7 @@
   "Amazon hunter-gatherers": null,
   "Anasazi": null,
   "Andean hunter-gatherers": null,
+  "Andean states and chiefdoms": null,
   "Angevin Empire": {
    "ar": "أنجيفن",
    "arwiki": "الإمبراطورية الأنجوية",
@@ -240,6 +243,7 @@
   },
   "Arabia (Nejd)": null,
   "Arabian pastoral nomads": null,
+  "Aragón": null,
   "Arameans": {
    "ar": "آراميون",
    "arwiki": "آراميون",
@@ -388,6 +392,7 @@
    ],
    "qid": "Q5832"
   },
+  "Aymara kingdoms": null,
   "Ayutthaya": {
    "ar": null,
    "arwiki": null,
@@ -961,6 +966,17 @@
    ],
    "qid": "Q31929"
   },
+  "Castile": {
+   "ar": null,
+   "arwiki": null,
+   "dissolved": [],
+   "en": "Castile",
+   "inception": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "qid": "Q4216862"
+  },
   "Catawba": {
    "ar": "كاتاوبا",
    "arwiki": "كاتاوبا (توضيح)",
@@ -1014,6 +1030,23 @@
     "Q6256"
    ],
    "qid": "Q657"
+  },
+  "Chagatai Khanate": {
+   "ar": "خانية جغتاي",
+   "arwiki": "خانية جغتاي",
+   "dissolved": [
+    "+1687-01-01T00:00:00Z"
+   ],
+   "en": "Chagatai Khanate",
+   "inception": [
+    "+1225-00-00T00:00:00Z"
+   ],
+   "p31": [
+    "Q3024240",
+    "Q331644",
+    "Q1345055"
+   ],
+   "qid": "Q487829"
   },
   "Chalukya Empire": null,
   "Chalukyas": null,
@@ -1502,6 +1535,7 @@
    "qid": "Q21"
   },
   "England and Ireland": null,
+  "English territory": null,
   "Erie": null,
   "Eritrea": {
    "ar": "إرتريا",
@@ -1771,6 +1805,7 @@
    ],
    "qid": "Q28208"
   },
+  "Great Khanate": null,
   "Great Moravia": {
    "ar": "مورافيا العظمى",
    "arwiki": "مورافيا العظمى",
@@ -1901,6 +1936,7 @@
    "qid": "Q205466"
   },
   "Hadramaut": null,
+  "Hafsid Caliphate": null,
   "Han": {
    "ar": "هان",
    "arwiki": "هان",
@@ -2050,6 +2086,23 @@
     "Q4167410"
    ],
    "qid": "Q1653472"
+  },
+  "Ilkhanate": {
+   "ar": "الدولة الإلخانية",
+   "arwiki": "الدولة الإلخانية",
+   "dissolved": [
+    "+1335-01-01T00:00:00Z"
+   ],
+   "en": "Ilkhanate",
+   "inception": [
+    "+1256-00-00T00:00:00Z"
+   ],
+   "p31": [
+    "Q331644",
+    "Q2495771",
+    "Q3024240"
+   ],
+   "qid": "Q178084"
   },
   "Illinois": {
    "ar": "إلينوي",
@@ -2379,6 +2432,7 @@
    ],
    "qid": "Q815677"
   },
+  "Kashmir and Ladakh": null,
   "Kazakhstan": {
    "ar": "كازاخستان",
    "arwiki": "كازاخستان",
@@ -2397,6 +2451,17 @@
    ],
    "qid": "Q232"
   },
+  "Kediri": {
+   "ar": null,
+   "arwiki": null,
+   "dissolved": [],
+   "en": "Kediri",
+   "inception": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "qid": "Q176766"
+  },
   "Kenya": {
    "ar": "كينيا",
    "arwiki": "كينيا",
@@ -2411,6 +2476,7 @@
    ],
    "qid": "Q114"
   },
+  "Khanate of the Golden Horde": null,
   "Khazars": {
    "ar": "خزر",
    "arwiki": "خزر",
@@ -2668,6 +2734,25 @@
    ],
    "qid": "Q1016"
   },
+  "Lithuania": {
+   "ar": "لتوانيا",
+   "arwiki": "ليتوانيا",
+   "dissolved": [],
+   "en": "Lithuania",
+   "inception": [
+    "+1990-03-11T00:00:00Z",
+    "+1918-02-16T00:00:00Z",
+    "+1991-09-06T00:00:00Z",
+    "+1236-00-00T00:00:00Z"
+   ],
+   "p31": [
+    "Q3624078",
+    "Q179164",
+    "Q63791824",
+    "Q6256"
+   ],
+   "qid": "Q37"
+  },
   "Lombard principalities": null,
   "Luba": {
    "ar": null,
@@ -2840,6 +2925,7 @@
    ],
    "qid": "Q912"
   },
+  "Mamluke Sultanate": null,
   "Manchu Empire": {
    "ar": null,
    "arwiki": null,
@@ -2875,6 +2961,7 @@
    "qid": "Q48801298"
   },
   "Manioc farmers": null,
+  "Maori": null,
   "Maoris": null,
   "Maratha Confederacy": null,
   "Mardu": {
@@ -2933,6 +3020,7 @@
   "Maya states": null,
   "Mayas": null,
   "Merina Kingdom": null,
+  "Merinides": null,
   "Meroe": null,
   "Mescalero": {
    "ar": null,
@@ -3090,6 +3178,19 @@
     "Q1549591"
    ],
    "qid": "Q185453"
+  },
+  "Muscat": {
+   "ar": "مسقط",
+   "arwiki": "مسقط",
+   "dissolved": [],
+   "en": "Muscat",
+   "inception": [],
+   "p31": [
+    "Q1549591",
+    "Q3250615",
+    "Q108178728"
+   ],
+   "qid": "Q3826"
   },
   "Muskogee": {
    "ar": null,
@@ -3353,6 +3454,7 @@
    ],
    "qid": "Q20"
   },
+  "Novgorod": null,
   "Nyanganyatjara": null,
   "Nyangumarda": null,
   "Nyasaland": {
@@ -3397,6 +3499,7 @@
    ],
    "qid": "Q842"
   },
+  "Orissa": null,
   "Oromo": {
    "ar": null,
    "arwiki": null,
@@ -3894,6 +3997,21 @@
    ],
    "qid": "Q34266"
   },
+  "Ryazan": {
+   "ar": "ريازان",
+   "arwiki": "ريازان",
+   "dissolved": [],
+   "en": "Ryazan",
+   "inception": [
+    "+1095-00-00T00:00:00Z"
+   ],
+   "p31": [
+    "Q192287",
+    "Q1549591",
+    "Q7930989"
+   ],
+   "qid": "Q2746"
+  },
   "Saami": {
    "ar": null,
    "arwiki": null,
@@ -4009,6 +4127,7 @@
    ],
    "qid": "Q2205751"
   },
+  "Seljuk Caliphate": null,
   "Semites": null,
   "Senas": null,
   "Senegal": {
@@ -4042,7 +4161,22 @@
    "qid": "Q253436"
   },
   "Shellfish gatherers": null,
+  "Shogun Japan (Kamakura)": null,
   "Shoshoni": null,
+  "Siberians": {
+   "ar": null,
+   "arwiki": null,
+   "dissolved": [],
+   "en": "Siberians",
+   "inception": [],
+   "p31": [
+    "Q41710",
+    "Q3449457",
+    "Q2472587",
+    "Q217438"
+   ],
+   "qid": "Q4418370"
+  },
   "Sikhs": {
    "ar": "سيخ",
    "arwiki": "سيخ",
@@ -4189,6 +4323,17 @@
    "qid": "Q1049"
   },
   "Sui Empire": null,
+  "Sukhothai": {
+   "ar": null,
+   "arwiki": null,
+   "dissolved": [],
+   "en": "Sukhothai",
+   "inception": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "qid": "Q411719"
+  },
   "Sultanate of Delhi": null,
   "Suren Kingdom": {
    "ar": null,
@@ -4305,6 +4450,7 @@
    ],
    "qid": "Q1220720"
   },
+  "Teutonic Knights": null,
   "Thai Kingdoms": null,
   "Thailand": {
    "ar": "تايلاند",
@@ -4428,6 +4574,7 @@
    ],
    "qid": "Q622778"
   },
+  "Touareg": null,
   "Tripolitana (UK Lybia)": null,
   "Tsardom of Muscovy": null,
   "Tuareg Nomadic Tribes": null,
@@ -5124,6 +5271,7 @@
   "central Asian khanates": null,
   "city-states": null,
   "minor Hindu and Buddhist states": null,
+  "minor Hindu kingdoms": null,
   "minor states under Indian influence": null,
   "state societies and Aramaean kingdoms": null,
   "Đại Việt": {
@@ -5152,6 +5300,9 @@
   "Abbasid Caliphate": [
    "800",
    "900"
+  ],
+  "Abdelouadides": [
+   "1279"
   ],
   "Abnaki": [
    "1600"
@@ -5189,6 +5340,9 @@
    "1200",
    "1600"
   ],
+  "Ainus": [
+   "1279"
+  ],
   "Air": [
    "1800"
   ],
@@ -5208,7 +5362,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Amazon hunter-gatherers": [
    "-1000",
@@ -5218,6 +5373,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Anasazi": [
@@ -5232,7 +5388,11 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
+  ],
+  "Andean states and chiefdoms": [
+   "1279"
   ],
   "Angevin Empire": [
    "1200"
@@ -5259,6 +5419,9 @@
   ],
   "Arabian pastoral nomads": [
    "-1000"
+  ],
+  "Aragón": [
+   "1279"
   ],
   "Arameans": [
    "-1000"
@@ -5303,6 +5466,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Aures": [
@@ -5321,6 +5485,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800"
   ],
@@ -5349,6 +5514,9 @@
    "700",
    "800",
    "900"
+  ],
+  "Aymara kingdoms": [
+   "1279"
   ],
   "Ayutthaya": [
    "1600"
@@ -5391,7 +5559,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Bashkirs": [
    "800"
@@ -5415,6 +5584,7 @@
    "1600"
   ],
   "Benin": [
+   "1279",
    "1600",
    "1945",
    "2010"
@@ -5422,6 +5592,7 @@
   "Beothuk": [
    "800",
    "900",
+   "1279",
    "1600"
   ],
   "Berber Tribes": [
@@ -5485,7 +5656,8 @@
   ],
   "Bulgar Khanate": [
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Bulgaria": [
    "1914",
@@ -5528,7 +5700,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Caddo": [
    "1600"
@@ -5559,11 +5732,15 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Carolingian Empire": [
    "800",
    "900"
+  ],
+  "Castile": [
+   "1279"
   ],
   "Catawba": [
    "1600"
@@ -5583,6 +5760,9 @@
    "1945",
    "2010"
   ],
+  "Chagatai Khanate": [
+   "1279"
+  ],
   "Chalukya Empire": [
    "1000"
   ],
@@ -5593,7 +5773,8 @@
    "700",
    "800",
    "900",
-   "1000"
+   "1000",
+   "1279"
   ],
   "Champa City States": [
    "1200"
@@ -5725,13 +5906,15 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Dorset": [
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Dravidians": [
    "-4000",
@@ -5759,7 +5942,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Eastern Roman Empire": [
    "700"
@@ -5802,6 +5986,9 @@
   "England and Ireland": [
    "1600"
   ],
+  "English territory": [
+   "1279"
+  ],
   "Erie": [
    "1600"
   ],
@@ -5811,6 +5998,7 @@
    "2010"
   ],
   "Ethiopia": [
+   "1279",
    "1600",
    "1800",
    "1945",
@@ -5849,6 +6037,7 @@
    "800"
   ],
   "France": [
+   "1279",
    "1600",
    "1800",
    "1914",
@@ -5919,12 +6108,16 @@
   "Goryeo": [
    "1200"
   ],
+  "Great Khanate": [
+   "1279"
+  ],
   "Great Moravia": [
    "900"
   ],
   "Great Zimbabwe": [
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Greece": [
    "1945",
@@ -5964,7 +6157,11 @@
    "-1",
    "1000",
    "1200",
+   "1279",
    "1600"
+  ],
+  "Hafsid Caliphate": [
+   "1279"
   ],
   "Han": [
    "-1"
@@ -6005,6 +6202,7 @@
   "Holy Roman Empire": [
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Honduras": [
@@ -6023,7 +6221,8 @@
    "1200"
   ],
   "Hungary": [
-   "1200"
+   "1200",
+   "1279"
   ],
   "Hunters-gatherers": [
    "-4000"
@@ -6045,6 +6244,9 @@
   ],
   "Ifat": [
    "1200"
+  ],
+  "Ilkhanate": [
+   "1279"
   ],
   "Illinois": [
    "1600"
@@ -6074,7 +6276,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Inupiaq": [
    "1600",
@@ -6103,6 +6306,7 @@
   "Islamic city-states": [
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Italian Somaliland": [
@@ -6161,6 +6365,7 @@
    "1200"
   ],
   "Kanem-Bornu": [
+   "1279",
    "1600",
    "1800"
   ],
@@ -6178,12 +6383,21 @@
    "700",
    "900"
   ],
+  "Kashmir and Ladakh": [
+   "1279"
+  ],
   "Kazakhstan": [
    "2010"
+  ],
+  "Kediri": [
+   "1279"
   ],
   "Kenya": [
    "1945",
    "2010"
+  ],
+  "Khanate of the Golden Horde": [
+   "1279"
   ],
   "Khazars": [
    "700",
@@ -6200,7 +6414,8 @@
   "Khmer Empire": [
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Khoisan": [
    "-4000",
@@ -6210,7 +6425,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Khwarazmian dynasty": [
    "1200"
@@ -6309,6 +6525,9 @@
    "1914",
    "2010"
   ],
+  "Lithuania": [
+   "1279"
+  ],
   "Lombard principalities": [
    "700"
   ],
@@ -6326,6 +6545,7 @@
   "Madagascar": [
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800",
    "2010"
@@ -6353,7 +6573,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Malacca": [
    "1600"
@@ -6387,8 +6608,12 @@
   "Mali": [
    "1000",
    "1200",
+   "1279",
    "1945",
    "2010"
+  ],
+  "Mamluke Sultanate": [
+   "1279"
   ],
   "Manchu Empire": [
    "1914"
@@ -6404,6 +6629,9 @@
   ],
   "Manioc farmers": [
    "-1000"
+  ],
+  "Maori": [
+   "1279"
   ],
   "Maoris": [
    "1600"
@@ -6439,7 +6667,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Maya states": [
    "700"
@@ -6450,8 +6679,12 @@
   "Merina Kingdom": [
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800"
+  ],
+  "Merinides": [
+   "1279"
   ],
   "Meroe": [
    "-1"
@@ -6517,6 +6750,9 @@
   ],
   "Multan": [
    "900"
+  ],
+  "Muscat": [
+   "1279"
   ],
   "Muskogee": [
    "1600"
@@ -6617,7 +6853,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Northern Paiute": [
    "1600"
@@ -6630,9 +6867,13 @@
   ],
   "Norway": [
    "1200",
+   "1279",
    "1914",
    "1945",
    "2010"
+  ],
+  "Novgorod": [
+   "1279"
   ],
   "Nyanganyatjara": [
    "1600",
@@ -6655,6 +6896,9 @@
    "1945",
    "2010"
   ],
+  "Orissa": [
+   "1279"
+  ],
   "Oromo": [
    "1600",
    "1800"
@@ -6671,7 +6915,8 @@
    "1914"
   ],
   "Pagan": [
-   "900"
+   "900",
+   "1279"
   ],
   "Pakistan": [
    "1945",
@@ -6715,6 +6960,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800"
   ],
@@ -6753,6 +6999,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800"
   ],
@@ -6797,7 +7044,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Plain-Pottery culture": [
    "-1"
@@ -6809,7 +7057,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Point Peninsula": [
    "-1"
@@ -6817,6 +7066,7 @@
   "Poland": [
    "1000",
    "1200",
+   "1279",
    "1945",
    "2010"
   ],
@@ -6926,6 +7176,9 @@
    "1800",
    "1914"
   ],
+  "Ryazan": [
+   "1279"
+  ],
   "Saami": [
    "-1000",
    "-1",
@@ -6982,10 +7235,14 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Segu": [
    "1800"
+  ],
+  "Seljuk Caliphate": [
+   "1279"
   ],
   "Semites": [
    "-4000"
@@ -7009,8 +7266,14 @@
    "-1",
    "700"
   ],
+  "Shogun Japan (Kamakura)": [
+   "1279"
+  ],
   "Shoshoni": [
    "1600"
+  ],
+  "Siberians": [
+   "1279"
   ],
   "Sikhs": [
    "1800"
@@ -7067,7 +7330,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Subarctic forest hunter-gatherers": [
    "-1000",
@@ -7077,6 +7341,7 @@
    "900",
    "1000",
    "1200",
+   "1279",
    "1600"
   ],
   "Sudan": [
@@ -7086,8 +7351,12 @@
   "Sui Empire": [
    "700"
   ],
+  "Sukhothai": [
+   "1279"
+  ],
   "Sultanate of Delhi": [
-   "1200"
+   "1200",
+   "1279"
   ],
   "Suren Kingdom": [
    "-1"
@@ -7103,6 +7372,7 @@
   "Sweden": [
    "1000",
    "1200",
+   "1279",
    "1600",
    "1800",
    "1914",
@@ -7121,7 +7391,8 @@
   ],
   "Sámi": [
    "800",
-   "1200"
+   "1200",
+   "1279"
   ],
   "T'atsaot'ine": [
    "1600",
@@ -7129,7 +7400,8 @@
   ],
   "Taino": [
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Tajikistan": [
    "2010"
@@ -7145,6 +7417,9 @@
   "Teton": [
    "1600"
   ],
+  "Teutonic Knights": [
+   "1279"
+  ],
   "Thai Kingdoms": [
    "700"
   ],
@@ -7159,7 +7434,8 @@
    "800",
    "900",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "Tiahuanaco Empire": [
    "700",
@@ -7171,6 +7447,7 @@
   "Tibet": [
    "1000",
    "1200",
+   "1279",
    "1600",
    "1914",
    "1945"
@@ -7190,6 +7467,9 @@
   ],
   "Tonkin": [
    "1945"
+  ],
+  "Touareg": [
+   "1279"
   ],
   "Tripolitana (UK Lybia)": [
    "1945"
@@ -7367,7 +7647,8 @@
    "700",
    "800",
    "1000",
-   "1200"
+   "1200",
+   "1279"
   ],
   "West Francia": [
    "900"
@@ -7416,6 +7697,7 @@
   "Yemen": [
    "1000",
    "1200",
+   "1279",
    "1945",
    "2010"
   ],
@@ -7460,6 +7742,9 @@
    "1000",
    "1200"
   ],
+  "minor Hindu kingdoms": [
+   "1279"
+  ],
   "minor states under Indian influence": [
    "700"
   ],
@@ -7468,6 +7753,7 @@
   ],
   "Đại Việt": [
    "1200",
+   "1279",
    "1600",
    "1800"
   ]

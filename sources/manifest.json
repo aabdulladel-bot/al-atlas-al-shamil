@@ -576,6 +576,11 @@
           "file": "data/raw/historical-basemaps/world_1000.geojson",
           "sha256": "2140776fd7888c1d4a30e8f6debdaf56192cdf49587f3b6bb67841930ca82d29",
           "bytes": 1040461
+        },
+        {
+          "file": "data/raw/historical-basemaps/world_1279.geojson",
+          "sha256": "839f48f61d984dd58f70f312dfe626c3988d4d4822e78d68a123fd0784e852e2",
+          "bytes": 1028721
         }
       ],
       "license_verified_at": "2026-11-09",
@@ -674,7 +679,7 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "مستخلص التسميات العربية للكيانات التاريخية في Historical Basemaps: المعرّف والتسميتان والنوع وتاريخا النشأة والزوال فقط. يُجلب على دفعات لأن ويكي بيانات تحدّ الطلبات؛ جُلب 540 اسماً ذا أولوية، منها 308 لها مقالة في ويكي بيانات.",
+      "note": "مستخلص التسميات العربية للكيانات التاريخية في Historical Basemaps: المعرّف والتسميتان والنوع وتاريخا النشأة والزوال فقط. يُجلب على دفعات لأن ويكي بيانات تحدّ الطلبات؛ جُلب 637 اسماً ذا أولوية، منها 344 لها كيان في ويكي بيانات.",
       "status": "ok",
       "files": [
         {
@@ -1723,11 +1728,11 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0): وصف كيانات Historical Basemaps ونوعها للبطاقة التعريفية",
-      "note": "التسمية والوصف (عربي وإنجليزي) والنوع P31 وتاريخا النشأة والزوال وعنوانا مقالتي ويكيبيديا، لـ 310 معرّفات، مع تصحيحات scripts/config/hb_qid_overrides.json.",
+      "note": "التسمية والوصف (عربي وإنجليزي) والنوع P31 وتاريخا النشأة والزوال وعنوانا مقالتي ويكيبيديا، لـ 365 معرّفاً، مع تصحيحات scripts/config/hb_qid_overrides.json.",
       "status": "ok",
-      "retrieved_at": "2026-11-10T09:00:56.621768+00:00",
-      "sha256": "3b3695e5eaac0a189a7762912ce94bd729f7f46f28e87ccd22e6d70f027e44b5",
-      "bytes": 174314,
+      "retrieved_at": "2026-12-04T17:46:45.981938+00:00",
+      "sha256": "bee0e7ebcdd4770f9776d5aca05414aaaac95ebb37d6b3d62a31a0db6940687b",
+      "bytes": 205108,
       "files": [
         {
           "file": "data/raw/wikidata/hb_entities.json",

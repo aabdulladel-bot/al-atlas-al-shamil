@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "Wikidata (CC0) عبر wbgetentities",
-  "retrieved_at": "2026-11-13T17:02:01.245346+00:00",
+  "retrieved_at": "2026-12-04T17:46:45.981938+00:00",
   "note": "مستخلص للبطاقة التعريفية: لا يُحفظ من ويكي بيانات إلا الحقول المذكورة في fetch_wikidata_entities.py"
  },
  "entities": {
@@ -1246,7 +1246,7 @@
    "ar": "الإمبراطورية النمساوية",
    "en": "Austrian Empire",
    "desc_ar": "دولة أوروبية سابقة",
-   "desc_en": "Central European multinational Empire from 1804 to 1867",
+   "desc_en": "Central European multinational empire from 1804 to 1867",
    "aliases_ar": [
     "الأمبراطورية النمساوية"
    ],
@@ -1815,7 +1815,7 @@
    "ar": "نياسالند",
    "en": "Nyasaland",
    "desc_ar": null,
-   "desc_en": "a British protectorate in Africa that was established in 1907 when the former British Central Africa Protectorate changed its name",
+   "desc_en": "a British colony in Africa that was established in 1907 when the former British Central Africa Protectorate changed its name",
    "aliases_ar": [
     "نياسالاند"
    ],
@@ -2139,7 +2139,7 @@
     "Aramaeans"
    ],
    "p31": [
-    "Q41710"
+    "Q4204501"
    ],
    "inception": [],
    "dissolved": [],
@@ -2172,6 +2172,21 @@
    "dissolved": [],
    "arwiki": "كيبك",
    "enwiki": "Quebec"
+  },
+  "Q176766": {
+   "ar": null,
+   "en": "Kediri",
+   "desc_ar": "صفحة توضيح لويكيميديا",
+   "desc_en": "Wikimedia disambiguation page",
+   "aliases_ar": [],
+   "aliases_en": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "inception": [],
+   "dissolved": [],
+   "arwiki": null,
+   "enwiki": "Kediri"
   },
   "Q1772596": {
    "ar": "رئاسة مدراس",
@@ -2218,6 +2233,42 @@
    "arwiki": "زنجبار",
    "enwiki": "Zanzibar"
   },
+  "Q178084": {
+   "ar": "الدولة الإلخانية",
+   "en": "Ilkhanate",
+   "desc_ar": "دولةٌ بدأت خانيَّةً تحت إمبراطوريَّة المغول، حكمها آل هولاكو",
+   "desc_en": "breakaway khanate of the Mongol Empire ruler of Iran (1256–1335)",
+   "aliases_ar": [
+    "إلخان المغول",
+    "السلالة الإيلخانية",
+    "خانات المغول",
+    "الدولة الإيلخانية",
+    "الدولة الايلخانية",
+    "الإيلخانيون",
+    "الخانات",
+    "الإلخانية",
+    "الإيلخانية",
+    "إلخانات"
+   ],
+   "aliases_en": [
+    "Il-khanate",
+    "Ilkhanid Empire",
+    "Hülegü Ulus"
+   ],
+   "p31": [
+    "Q331644",
+    "Q2495771",
+    "Q3024240"
+   ],
+   "inception": [
+    "+1256-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1335-01-01T00:00:00Z"
+   ],
+   "arwiki": "الدولة الإلخانية",
+   "enwiki": "Ilkhanate"
+  },
   "Q1797382": {
    "ar": null,
    "en": "Mogollon",
@@ -2259,9 +2310,9 @@
    ],
    "p31": [
     "Q82794",
-    "Q7275",
-    "Q3024240",
-    "Q11396118"
+    "Q3502482",
+    "Q3502482",
+    "Q1620908"
    ],
    "inception": [],
    "dissolved": [],
@@ -2496,7 +2547,7 @@
    "ar": "شيونغنو",
    "en": "Xiongnu",
    "desc_ar": null,
-   "desc_en": "Ancient steppe empire north of China.",
+   "desc_en": "ancient steppe empire north of China",
    "aliases_ar": [],
    "aliases_en": [
     "Great Hun Empire",
@@ -2988,7 +3039,7 @@
    "ar": "تشامبا",
    "en": "Champa",
    "desc_ar": "مملكة قديمة والتي تشكل اليوم جزء من فيتنام",
-   "desc_en": "Civilization, comprised of multiple kingdoms, sometimes unified, sometimes not, in South-East Asia",
+   "desc_en": "Cham polities on the coast of central and southern Vietnam (2nd century–1832)",
    "aliases_ar": [],
    "aliases_en": [
     "Campā",
@@ -3131,10 +3182,7 @@
    ],
    "aliases_en": [
     "Groenland",
-    "Kalaallit Nunaat",
-    "Greenlandia",
-    "GL",
-    "GRL"
+    "Greenlandia"
    ],
    "p31": [
     "Q66724388",
@@ -3190,7 +3238,6 @@
    "aliases_en": [
     "Imperium Romanum",
     "Romanum imperium",
-    "imperium romanum",
     "Roman period"
    ],
    "p31": [
@@ -3265,7 +3312,6 @@
    "aliases_en": [
     "Republic of Kazakhstan",
     "kz",
-    "Qazaqstan",
     "Republic of Qazaqstan"
    ],
    "p31": [
@@ -3648,6 +3694,25 @@
    "arwiki": "الدولة البويهية",
    "enwiki": "Buyid dynasty"
   },
+  "Q2746": {
+   "ar": "ريازان",
+   "en": "Ryazan",
+   "desc_ar": "مدينة في ريازان أوبلاست، روسيا",
+   "desc_en": "city in Russia",
+   "aliases_ar": [],
+   "aliases_en": [],
+   "p31": [
+    "Q192287",
+    "Q1549591",
+    "Q7930989"
+   ],
+   "inception": [
+    "+1095-00-00T00:00:00Z"
+   ],
+   "dissolved": [],
+   "arwiki": "ريازان",
+   "enwiki": "Ryazan"
+  },
   "Q28": {
    "ar": "المجر",
    "en": "Hungary",
@@ -3711,6 +3776,37 @@
    ],
    "arwiki": "مملكة غوريو",
    "enwiki": "Goryeo"
+  },
+  "Q282428": {
+   "ar": "الدولة المملوكية",
+   "en": "Mamluk Sultanate of Egypt",
+   "desc_ar": "دولة إسلامية سابقة (648 – 923هـ / 1250 – 1517م)",
+   "desc_en": "Egyptian state spanning in Hejaz and the Levant (1250–1517)",
+   "aliases_ar": [
+    "الدولة المماليكية",
+    "دولة المماليك المصرية",
+    "سلطنة المماليك في مصر",
+    "السلطنة المصرية",
+    "السلطنة المملوكية المصرية",
+    "السلطنة المصرية المملوكية"
+   ],
+   "aliases_en": [
+    "Egyptian Mamluk Empire",
+    "Egyptian Mamluk Sultanate"
+   ],
+   "p31": [
+    "Q12759805",
+    "Q1620908",
+    "Q3024240"
+   ],
+   "inception": [
+    "+1250-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1517-00-00T00:00:00Z"
+   ],
+   "arwiki": "الدولة المملوكية",
+   "enwiki": "Mamluk Sultanate"
   },
   "Q28322": {
    "ar": "مملكة بالهاي",
@@ -3806,7 +3902,7 @@
    "ar": "إسبانيا",
    "en": "Spain",
    "desc_ar": "دولة في جنوب غرب أوروبا في شبه الجزيرة الأيبيرية",
-   "desc_en": "country in southwestern Europe with territories in Africa",
+   "desc_en": "country in southwestern Europe",
    "aliases_ar": [
     "مملكة إسبانيا",
     "اسبانيا"
@@ -4587,6 +4683,33 @@
    "arwiki": "يوغسلافيا",
    "enwiki": "Yugoslavia"
   },
+  "Q37": {
+   "ar": "لتوانيا",
+   "en": "Lithuania",
+   "desc_ar": "دولة في شمال شرق أوروبا",
+   "desc_en": "country in northeastern Europe",
+   "aliases_ar": [
+    "ليتوانيا"
+   ],
+   "aliases_en": [
+    "Republic of Lithuania"
+   ],
+   "p31": [
+    "Q3624078",
+    "Q179164",
+    "Q63791824",
+    "Q6256"
+   ],
+   "inception": [
+    "+1990-03-11T00:00:00Z",
+    "+1918-02-16T00:00:00Z",
+    "+1991-09-06T00:00:00Z",
+    "+1236-00-00T00:00:00Z"
+   ],
+   "dissolved": [],
+   "arwiki": "ليتوانيا",
+   "enwiki": "Lithuania"
+  },
   "Q37211": {
    "ar": "السند",
    "en": "Sindh",
@@ -4639,6 +4762,26 @@
    "dissolved": [],
    "arwiki": "إيطاليا",
    "enwiki": "Italy"
+  },
+  "Q3826": {
+   "ar": "مسقط",
+   "en": "Muscat",
+   "desc_ar": "عاصمة سلطنة عمان",
+   "desc_en": "capital of Oman",
+   "aliases_ar": [],
+   "aliases_en": [
+    "Muskat",
+    "Maskat"
+   ],
+   "p31": [
+    "Q1549591",
+    "Q3250615",
+    "Q108178728"
+   ],
+   "inception": [],
+   "dissolved": [],
+   "arwiki": "مسقط",
+   "enwiki": "Muscat"
   },
   "Q3877527": {
    "ar": null,
@@ -4777,7 +4920,6 @@
     "أرمنيا"
    ],
    "aliases_en": [
-    "Hayastan",
     "Republic of Armenia",
     "Hayastani Hanrapetut’yun",
     "Հայաստան"
@@ -4912,11 +5054,9 @@
    "aliases_ar": [],
    "aliases_en": [
     "Hellenic Republic",
-    "Hellas",
     "gr",
     "el",
     "Greek Republic",
-    "Ellada",
     "Hellas, Greece"
    ],
    "p31": [
@@ -4970,6 +5110,21 @@
    ],
    "arwiki": "آشور",
    "enwiki": "Assyria"
+  },
+  "Q411719": {
+   "ar": null,
+   "en": "Sukhothai",
+   "desc_ar": "صفحة توضيح لويكيميديا",
+   "desc_en": "Wikimedia disambiguation page",
+   "aliases_ar": [],
+   "aliases_en": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "inception": [],
+   "dissolved": [],
+   "arwiki": null,
+   "enwiki": "Sukhothai"
   },
   "Q411834": {
    "ar": null,
@@ -5091,6 +5246,21 @@
    "arwiki": "بيرو",
    "enwiki": "Peru"
   },
+  "Q4216862": {
+   "ar": null,
+   "en": "Castile",
+   "desc_ar": "صفحة توضيح لويكيميديا",
+   "desc_en": "Wikimedia disambiguation page",
+   "aliases_ar": [],
+   "aliases_en": [],
+   "p31": [
+    "Q4167410"
+   ],
+   "inception": [],
+   "dissolved": [],
+   "arwiki": null,
+   "enwiki": "Castile"
+  },
   "Q422776": {
    "ar": null,
    "en": "Kanem",
@@ -5185,17 +5355,15 @@
    "ar": null,
    "en": "Dai Viet",
    "desc_ar": null,
-   "desc_en": "Name of Vietnamese monarchy (1054 - 1400; 1428 - 1804)",
+   "desc_en": "historical kingdom, Vietnam (1054–1400 and 1428–1804)",
    "aliases_ar": [],
    "aliases_en": [
     "Great Viet",
-    "Vietnam",
-    "Viet Nam",
     "Daiviet",
-    "Annam",
-    "Annan",
-    "An Nam",
-    "An Nan"
+    "Vietnamese Empire",
+    "Vietnamese Kingdom",
+    "Empire of Vietnam",
+    "Kingdom of Vietnam"
    ],
    "p31": [
     "Q417175",
@@ -5205,10 +5373,7 @@
     "+1054-00-00T00:00:00Z",
     "+1428-00-00T00:00:00Z"
    ],
-   "dissolved": [
-    "+1400-00-00T00:00:00Z",
-    "+1805-00-00T00:00:00Z"
-   ],
+   "dissolved": [],
    "arwiki": null,
    "enwiki": "Đại Việt"
   },
@@ -5267,6 +5432,29 @@
    ],
    "arwiki": "الإمبراطورية الألمانية",
    "enwiki": "German Empire"
+  },
+  "Q4418370": {
+   "ar": null,
+   "en": "Siberians",
+   "desc_ar": null,
+   "desc_en": "demonym for residents of Siberia, as well as the subethnic group of the Russians",
+   "aliases_ar": [],
+   "aliases_en": [
+    "Siberian people",
+    "Siberiaks",
+    "Sibiryaks",
+    "Sibiriaky"
+   ],
+   "p31": [
+    "Q41710",
+    "Q3449457",
+    "Q2472587",
+    "Q217438"
+   ],
+   "inception": [],
+   "dissolved": [],
+   "arwiki": null,
+   "enwiki": "Siberians"
   },
   "Q449615": {
    "ar": null,
@@ -5510,6 +5698,33 @@
    "arwiki": "باشكير",
    "enwiki": "Bashkirs"
   },
+  "Q487829": {
+   "ar": "خانية جغتاي",
+   "en": "Chagatai Khanate",
+   "desc_ar": "دولة إسلامية تركية مغولية قامت في آسيا الوسطى (1226–1347م)",
+   "desc_en": "1226–1347 Turkicized Mongol khanate in Central Asia",
+   "aliases_ar": [
+    "الدولة الجغتائية",
+    "خانية جغطاي"
+   ],
+   "aliases_en": [
+    "Chagatai Ulus",
+    "Chagatai Horde"
+   ],
+   "p31": [
+    "Q3024240",
+    "Q331644",
+    "Q1345055"
+   ],
+   "inception": [
+    "+1225-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1687-01-01T00:00:00Z"
+   ],
+   "arwiki": "خانية جغتاي",
+   "enwiki": "Chagatai Khanate"
+  },
   "Q48801298": {
    "ar": null,
    "en": "Mandjindja",
@@ -5718,7 +5933,7 @@
    "ar": "السودان الإنجليزي المصري",
    "en": "Anglo-Egyptian Sudan",
    "desc_ar": "السودان تحت الحكم المشترك بين بريطانيا ومصر 1899 - 1956",
-   "desc_en": "Joint British and Egyptian rule between 1899-1956",
+   "desc_en": "condominium of the United Kingdom and Egypt in Sudan (1899–1956)",
    "aliases_ar": [
     "السودان البريطاني المصري",
     "السودان الأنجلو مصرية",
@@ -6002,7 +6217,7 @@
    "ar": null,
    "en": "Nogai Horde",
    "desc_ar": null,
-   "desc_en": "former country",
+   "desc_en": "Turkic confederation north of the Caspian Sea (1440–1634)",
    "aliases_ar": [],
    "aliases_en": [],
    "p31": [
@@ -6186,8 +6401,9 @@
    ],
    "aliases_en": [
     "Dominion of New Zealand",
-    "nz",
-    "Aotearoa New Zealand"
+    "Aotearoa New Zealand",
+    "NZ",
+    "NZL"
    ],
    "p31": [
     "Q202686",
@@ -6593,6 +6809,42 @@
    "arwiki": "سورينام",
    "enwiki": "Suriname"
   },
+  "Q7313": {
+   "ar": "سلالة يوان الحاكمة",
+   "en": "Yuan dynasty",
+   "desc_ar": "دولة تاريخية في الصين",
+   "desc_en": "Mongol-led imperial dynasty of China (1271–1368)",
+   "aliases_ar": [],
+   "aliases_en": [
+    "Great Yuan Empire",
+    "Empire of the Great Khan",
+    "Great Yuan Great Mongol State",
+    "Great Yuan",
+    "Yüan",
+    "Yuan",
+    "Yuan Empire",
+    "Yuan imperial dynasty"
+   ],
+   "p31": [
+    "Q26883974",
+    "Q331644",
+    "Q50068795",
+    "Q1089515",
+    "Q11042",
+    "Q1292119",
+    "Q11514315",
+    "Q3624078",
+    "Q3024240"
+   ],
+   "inception": [
+    "+1271-01-01T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1368-01-01T00:00:00Z"
+   ],
+   "arwiki": "سلالة يوان الحاكمة",
+   "enwiki": "Yuan dynasty"
+  },
   "Q733": {
    "ar": "باراغواي",
    "en": "Paraguay",
@@ -6765,6 +7017,38 @@
    "dissolved": [],
    "arwiki": "بوليفيا",
    "enwiki": "Bolivia"
+  },
+  "Q752662": {
+   "ar": "الدولة الحفصية",
+   "en": "Hafsid dynasty",
+   "desc_ar": "دولة عربية اسلامية في شمال أفريقيا",
+   "desc_en": "Sunni Muslim dynasty of Amazigh (Berber) descent",
+   "aliases_ar": [
+    "الحفصي",
+    "العهد الحفصي",
+    "حفصيون",
+    "الحفصيين",
+    "الحفصيون"
+   ],
+   "aliases_en": [
+    "Hafsids",
+    "Hafsid Sultanate of Tunis",
+    "Hafsid kingdom",
+    "Amazigh Hafsid dynasty"
+   ],
+   "p31": [
+    "Q164950",
+    "Q3024240",
+    "Q12759805"
+   ],
+   "inception": [
+    "+1229-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1574-01-01T00:00:00Z"
+   ],
+   "arwiki": "الدولة الحفصية",
+   "enwiki": "Hafsid dynasty"
   },
   "Q77": {
    "ar": "الأوروغواي",
@@ -6972,6 +7256,37 @@
    "dissolved": [],
    "arwiki": "العراق",
    "enwiki": "Iraq"
+  },
+  "Q79965": {
+   "ar": "خانية القبيلة الذهبية",
+   "en": "Golden Horde",
+   "desc_ar": "إحدى الدول التي انقسمت إليها إمبراطوريَّة المغول واعتنقت الإسلام في وقتٍ لاحق",
+   "desc_en": "medieval state in Eurasia",
+   "aliases_ar": [
+    "القبيلة الذهبية",
+    "دولة مغول الشمال",
+    "دولة مغول القفجاق"
+   ],
+   "aliases_en": [
+    "Great Horde",
+    "Ulug Ulus",
+    "Kipchak Khanate",
+    "Ulus of Jochi"
+   ],
+   "p31": [
+    "Q331644",
+    "Q2495771",
+    "Q3024240",
+    "Q1345055"
+   ],
+   "inception": [
+    "+1243-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1502-06-28T00:00:00Z"
+   ],
+   "arwiki": "خانية القبيلة الذهبية",
+   "enwiki": "Golden Horde"
   },
   "Q800236": {
    "ar": "مملكة بهاولبور",
@@ -7587,8 +7902,7 @@
    ],
    "aliases_en": [
     "Turkmenia",
-    "tm",
-    "TKM"
+    "tm"
    ],
    "p31": [
     "Q3624078",
@@ -7641,13 +7955,9 @@
     "جمهورية فيتنام الاشتراكية"
    ],
    "aliases_en": [
-    "Socialist Republic of Vietnam",
-    "VN",
     "VIE",
-    "Việt Nam",
     "SRV",
     "VNM",
-    "Viet Nam",
     "Socialist Republic of Viet Nam"
    ],
    "p31": [
@@ -7950,7 +8260,7 @@
    ],
    "inception": [],
    "dissolved": [],
-   "arwiki": null,
+   "arwiki": "بليميون",
    "enwiki": "Blemmyes"
   },
   "Q948": {
@@ -8189,6 +8499,36 @@
    "arwiki": "بوركينا فاسو",
    "enwiki": "Burkina Faso"
   },
+  "Q975405": {
+   "ar": "دولة سلاجقة الروم",
+   "en": "Sultanate of Rum",
+   "desc_ar": "دولة منحدرة من الدولة السلجوقية",
+   "desc_en": "former sultanate in Anatolia",
+   "aliases_ar": [
+    "سلاجقة الروم",
+    "سلطنة سلاجقة الروم"
+   ],
+   "aliases_en": [
+    "Seljuq Sultanate",
+    "Rûm sultanate",
+    "Rum sultanate",
+    "Rum",
+    "Sultanate of Rûm"
+   ],
+   "p31": [
+    "Q12759805",
+    "Q3024240",
+    "Q1088391"
+   ],
+   "inception": [
+    "+1077-00-00T00:00:00Z"
+   ],
+   "dissolved": [
+    "+1307-00-00T00:00:00Z"
+   ],
+   "arwiki": "دولة سلاجقة الروم",
+   "enwiki": "Sultanate of Rum"
+  },
   "Q986": {
    "ar": "إرتريا",
    "en": "Eritrea",
@@ -8243,9 +8583,17 @@
    "ar": "قبائل أمازيغية",
    "en": "Amazigh tribe"
   },
+  "Q108178728": {
+   "ar": "عاصمة الدولة",
+   "en": "national capital"
+  },
   "Q1088391": {
    "ar": "بقايا دولة",
    "en": "rump state"
+  },
+  "Q1089515": {
+   "ar": null,
+   "en": "conquest dynasty"
   },
   "Q109607": {
    "ar": "أطلال",
@@ -8266,10 +8614,6 @@
   "Q113136497": {
    "ar": null,
    "en": "state of the German Confederation 1815–1848 & 1850–1866"
-  },
-  "Q11396118": {
-   "ar": null,
-   "en": "divided territory"
   },
   "Q11432": {
    "ar": "غاز",
@@ -8322,6 +8666,10 @@
   "Q12812139": {
    "ar": "مصطلح تقني",
    "en": "specialized term"
+  },
+  "Q1292119": {
+   "ar": "نمط",
+   "en": "style"
   },
   "Q129264": {
    "ar": "جزيرة شبح",
@@ -8479,6 +8827,10 @@
    "ar": "اتحاد شخصي",
    "en": "personal union"
   },
+  "Q192287": {
+   "ar": "التقسيم الإداري في روسيا",
+   "en": "administrative divisions of Russia"
+  },
   "Q192611": {
    "ar": "دائرة انتخابية",
    "en": "electoral unit"
@@ -8515,6 +8867,10 @@
    "ar": "محمية بريطانية",
    "en": "British protectorate"
   },
+  "Q217438": {
+   "ar": "نسبة",
+   "en": "demonym"
+  },
   "Q223832": {
    "ar": "دومينيون",
    "en": "dominion of the British Empire"
@@ -8526,6 +8882,10 @@
   "Q24764": {
    "ar": "بلدية في الفلبين",
    "en": "municipality of the Philippines"
+  },
+  "Q2495771": {
+   "ar": "إمبراطورية متنقلة",
+   "en": "nomadic empire"
   },
   "Q25412763": {
    "ar": "مدينة في تشيلي",
@@ -8575,6 +8935,10 @@
    "ar": "مجموعة بشرية منعزلة",
    "en": "isolated human group"
   },
+  "Q3250615": {
+   "ar": "ولاية عمانية",
+   "en": "province of Oman"
+  },
   "Q331644": {
    "ar": "خانية",
    "en": "khanate"
@@ -8594,6 +8958,10 @@
   "Q339834": {
    "ar": "قوة إقليمية",
    "en": "regional power"
+  },
+  "Q3449457": {
+   "ar": null,
+   "en": "subethnic group"
   },
   "Q3502482": {
    "ar": "مناطق نفوذ ثقافي",
@@ -8682,6 +9050,10 @@
   "Q486972": {
    "ar": "مستوطنة",
    "en": "human settlement"
+  },
+  "Q50068795": {
+   "ar": null,
+   "en": "historical Chinese state"
   },
   "Q5035794": {
    "ar": "دولة رأسمالية",
@@ -8790,6 +9162,10 @@
   "Q788176": {
    "ar": "كيان إقليمي إداري مستقل",
    "en": "autonomous administrative territorial entity"
+  },
+  "Q7930989": {
+   "ar": "مدينة أو بلدة",
+   "en": "city or town"
   },
   "Q79529": {
    "ar": "مادة كيميائية",

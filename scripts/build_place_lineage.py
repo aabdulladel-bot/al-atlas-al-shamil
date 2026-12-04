@@ -11,7 +11,7 @@ from shapely.prepared import prep
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web/data/place_lineage.json"
 CHECK = "--check" in sys.argv
-YEARS = [-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1600, 1800, 1914, 1945, 2010]
+YEARS = [-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1279, 1600, 1800, 1914, 1945, 2010]
 KEYS = [str(y) for y in YEARS] + ["modern"]
 
 
