@@ -32,7 +32,7 @@
     {
       "kind": "evidence",
       "border": "700",
-      "camera": "world",
+      "camera": "places",
       "claims": [
         "cl_000000347"
       ],
