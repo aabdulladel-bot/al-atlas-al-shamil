@@ -143,6 +143,8 @@ function drift(from, dz, dBearing = 0) {
   });
 }
 const DRIFT_IN = 0.32;
+// هامش أمان للملاءمة: cameraForBounds تقريبية على الكرة الأرضية (انحناؤها)، فقيس فيها تجاوز الدبوس الطرفي حدّ المنطقة الآمنة بنحو 30 بكسل
+const FIT_MARGIN = 0.2;
 
 // ---------- طبقات العرض ----------
 const EMPTY = { type: "FeatureCollection", features: [] };
@@ -558,7 +560,7 @@ function runStep(intro = 0) {
     const frame = span && span[2] - span[0] < 160 ? [...pts, ...ring] : pts;
     // الملاءمة تحسب حساب الاقتراب اللاحق، فتبقى الأماكن داخل المنطقة الآمنة حتى آخر الخطوة
     const target = targetFor(frame, 5.2);
-    target.zoom -= DRIFT_IN;
+    target.zoom -= DRIFT_IN + FIT_MARGIN;
     cue(I, () => camTo(target, CAM));
     drift(I + CAM + 50, DRIFT_IN);
     // المسار من الشاهد السابق، يرسم نفسه أثناء الطيران
