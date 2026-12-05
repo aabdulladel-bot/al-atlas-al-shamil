@@ -318,6 +318,13 @@ try {
     counts.quiz = (await page.$eval("#quiz-body .qz-why", (p) => !p.hidden)) ? 1 : 0;
     await page.click("#qz-next");
     await page.waitForSelector("#quiz-body .qz-o:not([disabled])", { timeout: 30000 });
+    // القراءة التكاملية: خلاصة، وخمس خلايا إشارة، ورسم عقل الأطلس بكل متغيراته وحوافه
+    step = `${name}: القراءة التكاملية`;
+    await page.click("#tab-read");
+    await page.waitForSelector("#pane-read .rd-bluf p", { timeout: 30000 });
+    const rd = await page.evaluate(() => ({ cells: document.querySelectorAll("#pane-read .rs-cell").length, nodes: document.querySelectorAll("#pane-read .mind-graph .mg-n").length, edges: document.querySelectorAll("#pane-read .mind-graph .mg-e").length }));
+    counts.reading = rd.cells === 5 && rd.nodes >= 20 && rd.edges >= 23 ? 1 : 0;
+    if (!counts.reading) problems.push(`[${name}] القراءة التكاملية ناقصة: ${JSON.stringify(rd)}`);
     await page.click("#tab-over");
     step = `${name}: جواز المستكشف`;
     if (await page.isVisible("#passport-btn")) {

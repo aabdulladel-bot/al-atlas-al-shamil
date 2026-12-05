@@ -1,0 +1,93 @@
+{
+  "_note": "معاملات القراءة التكاملية (scripts/build_readings.py). هذه منهج معلن لا نتائج: عتبات تحديد الاتجاه، وربط الأقاليم بالسلاسل، والافتراضات التي تُكتب في كل قراءة. تغييرها قرار منهجي يُذكر سببه.",
+  "regions": {
+    "world": {
+      "ar": "العالم",
+      "hyde": [
+        "Africa",
+        "Asia",
+        "Europe",
+        "North and Central America",
+        "Oceania",
+        "South America"
+      ],
+      "maddison": [
+        "World"
+      ]
+    },
+    "mena": {
+      "hyde": [],
+      "hyde_gap": "لا سلسلة سكان مستقلة لغرب آسيا وشمال أفريقيا في HYDE: الإقليم موزّع بين آسيا وأفريقيا",
+      "maddison": [
+        "Middle East and North Africa (Maddison)"
+      ]
+    },
+    "asia": {
+      "hyde": [
+        "Asia"
+      ],
+      "maddison": [
+        "East Asia (Maddison)",
+        "South and South East Asia (Maddison)"
+      ]
+    },
+    "africa": {
+      "hyde": [
+        "Africa"
+      ],
+      "maddison": [
+        "Sub Saharan Africa (Maddison)"
+      ]
+    },
+    "europe": {
+      "hyde": [
+        "Europe"
+      ],
+      "maddison": [
+        "Western Europe (Maddison)",
+        "Eastern Europe (Maddison)"
+      ]
+    },
+    "namerica": {
+      "hyde": [
+        "North and Central America"
+      ],
+      "maddison": [
+        "Western offshoots (Maddison)",
+        "Latin America (Maddison)"
+      ]
+    },
+    "samerica": {
+      "hyde": [
+        "South America"
+      ],
+      "maddison": [
+        "Latin America (Maddison)"
+      ]
+    },
+    "oceania": {
+      "hyde": [
+        "Oceania"
+      ],
+      "maddison": []
+    }
+  },
+  "thresholds": {
+    "pop_pc_century": 2,
+    "gdppc_pc_century": 5,
+    "stability_per_century": 0.05,
+    "crises_ratio": 1.5,
+    "crises_min": 2,
+    "why": "الاتجاه ساكن ما دام التغيّر دون العتبة: نمو السكان أو دخل الفرد دون 2% و5% في القرن، وفرق استمرار الكيانات في القرن دون 5 نقاط، والأزمات المسجّلة ما لم تتضاعف مرة ونصفاً عن النافذة السابقة وتبلغ حدثين. ولا يُقاس استمرار الكيانات في نافذة أطول من خمسة قرون، فتبدّلها فيها كامل تقريباً.",
+    "stability_max_window": 500
+  },
+  "crises_cover_until": 1950,
+  "maddison_from": 1820,
+  "assumptions": [
+    "سكان HYDE تقديرات نموذجية لا تعدادات، وتتسع لايقينيتها كلما بعد الزمن.",
+    "قوة الدولة تُقاس هنا باستمرار الكيانات بين خريطتين (نصيب المساحة الذي بقي كيانه على حاله، محسوباً للقرن): حدود Historical Basemaps تقريبية، وبقاء الاسم لا يعني بقاء الدولة كما هي.",
+    "الأوبئة والمجاعات المسجّلة في ويكي بيانات تتأثر بكثافة التوثيق، فزيادتها قد تعكس كثرة التدوين لا كثرة الوقائع، ولا تغطي ما بعد 1950.",
+    "التزامن في نافذة واحدة ليس سببية، والنوافذ متفاوتة الطول، والأثر قد يتأخر إلى النافذة التالية.",
+    "الإقليم يُنسب إليه الكيان والحدث والشاهد بنقطة واحدة داخل دولة حديثة من Natural Earth (بقارات المصدر، وغرب آسيا وشمال أفريقيا إقليم مستقل)، والنقطة في البحر بمستطيل الإقليم."
+  ]
+}
