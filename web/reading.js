@@ -6,8 +6,8 @@
 (function () {
   const pane = document.getElementById("pane-read");
   if (!pane) return;
-  let R = null, M = null, loading = null;
-  const load = () => (loading ??= Promise.all([getJson("data/readings.json"), getJson("data/mind.json")]).then(([r, m]) => { R = r; M = m; }));
+  let R = null, M = null, V = null, loading = null;
+  const load = () => (loading ??= Promise.all([getJson("data/readings.json"), getJson("data/mind.json"), getJson("data/vacuum.json").catch(() => null)]).then(([r, m, v]) => { R = r; M = m; V = v; }));
   const VERDICT = {
     consistent: ["تتسق", "v-ok"], contradicts: ["تتعارض", "v-no"], loop: ["حلقة لا تُفصل", "v-loop"],
     inconclusive: ["غير حاسمة", "v-mid"], untestable: ["لا تُختبر", "v-none"],
@@ -68,6 +68,27 @@
     return `<div class="rs-cell" title="${esc(s.source ?? "")}"><b>${esc(label)}</b><span class="rs-v">${d !== undefined ? `<i class="rs-dir d${d}">${ARROW[d]}</i>` : ""}${esc(value)}</span><small>${esc(sub)}</small></div>`;
   }
 
+  // رادار الفراغ في نافذة القراءة: نصيب أرض الإقليم الذي انهار كيانه، وكل انهيار كبير بنوعه وورثته ومتى امتلأ فراغه
+  const TYPE_CLS = { fragmented: "v-no", split_heir: "v-mid", absorbed_neighbor: "v-loop", absorbed_new: "v-loop", vanished: "v-none" };
+  const TYPE_SHORT = { fragmented: "تفكّك بلا وارث غالب", split_heir: "تفكّك بوارث غالب", absorbed_neighbor: "ابتلاع جار", absorbed_new: "ابتلاع قوة صاعدة", vanished: "زوال بلا وارث مسمّى" };
+  function vacuumHtml(rid, stop) {
+    if (!V) return "";
+    const w = V.windows[`${rid}|${stop}`];
+    if (!w) return `<h4 class="rd-h">رادار الفراغ</h4><p class="sub">لا نافذة انهيار لهذه المحطة (البداية، أو خريطة اليوم من مصدر آخر).</p>`;
+    const evs = w.events.map((id) => V.events.find((e) => e.id === id)).filter(Boolean);
+    const rows = evs.map((e) => {
+      const heirs = e.heirs.map(([n, ar, sh, existed]) => `<span class="chip${existed ? "" : " vx-new"}" title="${existed ? "كان قائماً قبله" : "قوة صاعدة: لم يكن على الخريطة السابقة"}">${esc(ar || n)} ${Math.round(sh * 100)}٪</span>`).join("");
+      const rf = e.refill ? (e.refill.at === e.to ? `امتلأ في الخريطة نفسها: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.` : `امتلأ في ${esc(yearText(e.refill.at))}: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.`) : "لم يجمع كيان واحد نصف أرضه حتى 2010.";
+      return `<li><div class="vx-h"><b>${esc(e.ar || e.name)}</b> <small>${Math.round(e.area / 1000).toLocaleString("ar-u-nu-latn")} ألف كم²</small> <span class="rd-v ${TYPE_CLS[e.type]}" title="${esc(V._meta.types[e.type])}">${TYPE_SHORT[e.type]}</span></div>${heirs ? `<div class="chips vx-heirs">${heirs}</div>` : ""}<p class="sub">${rf}</p></li>`;
+    }).join("");
+    const share = Math.round(w.collapsed_share * 100);
+    const P = V.precursors.filter((p) => p.events >= 3).map((p) => ({ ...p, lift: p.base ? p.rate / p.base : 0 })).sort((a, b) => b.lift - a.lift).slice(0, 4);
+    const NN = Object.fromEntries(M.nodes.map((n) => [n.id, n.ar]));
+    const pre = P.length ? `<details class="rd-assume"><summary>ما سبق الانهيارات في تاريخ الأطلس كله</summary><table class="vx-pre"><thead><tr><th>الإشارة قبل الانهيار</th><th>في الانهيارات</th><th>في كل النوافذ</th></tr></thead><tbody>${P.map((p) => `<tr><td>${esc(NN[p.node] ?? p.node)} ${p.dir > 0 ? "↑" : "↓"}</td><td>${p.events} من ${p.of} (${Math.round(p.rate * 100)}٪)</td><td>${Math.round(p.base * 100)}٪</td></tr>`).join("")}</tbody></table><p class="sub">عينة صغيرة من انهيارات الكيانات السياسية الكبرى بين خرائط الأطلس: النسب للمقارنة لا للتنبؤ، والارتباط ليس سببية.</p></details>` : "";
+    const where = rid === "world" ? "العالم" : (R.readings[`${rid}|${stop}`]?.region_ar ?? "");
+    return `<h4 class="rd-h">رادار الفراغ</h4><p class="sub">من أرض الكيانات السياسية في ${esc(where)}، تفكّك كيانُها أو ابتُلع أو زال في هذه النافذة: <b>${share}٪</b>.${evs.length ? ` والانهيارات الكبرى (${V._meta.min_area_km2 / 1000} ألف كم² فأكثر):` : " ولا انهيار لكيان كبير."}</p>${rows ? `<ol class="vx-list">${rows}</ol>` : ""}${pre}`;
+  }
+
   function render() {
     if (pane.hidden || time.key == null) return;
     if (!R) { pane.innerHTML = `<p class="sub">جارٍ تحميل القراءة…</p>`; load().then(render).catch(() => { pane.innerHTML = `<p class="sub">تعذّر تحميل القراءة.</p>`; }); return; }
@@ -104,6 +125,7 @@
       <h4 class="rd-h">عقل الأطلس في هذه النافذة</h4>
       ${graph(rd)}
       <h4 class="rd-h">اختبار العلاقات</h4>${tests}
+      ${vacuumHtml(rid, String(time.key))}
       <h4 class="rd-h">الشواهد</h4>${evHtml}
       <h4 class="rd-h">لا نقيسه بعد</h4><div class="chips">${unknown}</div>
       <details class="rd-assume"><summary>الافتراضات والمنهج</summary><ul>${R._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><p class="sub">${esc(R._meta.thresholds.why)}</p></details>
