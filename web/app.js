@@ -2639,11 +2639,11 @@ function khaldunHtml(name) {
   const perCond = khaldunData.conditions.map((k) => {
     const score = c?.conditions?.[k.id];
     if (score == null) return `<li><b>${escapeHtml(k.name_ar)}:</b> ${escapeHtml(k.gap_ar || "لا بيانات لهذه الدولة")}</li>`;
-    return `<li><b>${escapeHtml(k.name_ar)}:</b> أفضل من أو مثل ${Math.round(score * 100)}% من الدول، والسُّنّة: «${escapeHtml(k.hypothesis)}»` +
+    return `<li><b>${escapeHtml(k.name_ar)}:</b> رتبته المئينية ${Math.round(score * 100)} من 100 بين الدول، والسُّنّة: «${escapeHtml(k.hypothesis)}»` +
       (k.proxy_note_ar ? ` ${escapeHtml(k.proxy_note_ar)}` : "") + `</li>`;
   }).join("");
   return `<section class="card-sec khal"><h3>مؤشر الشروط الخلدونية</h3>${head}<ul class="gap-list">${perCond}</ul>` +
-    `<p class="sub">الدرجات رتب مئينية بين الدول، لا مستوى مطلقاً، والارتباط بالسُّنن فرضية تُختبر لا تُثبت.</p></section>`;
+    `<p class="sub">الدرجات رتب مئينية بين الدول (0 الأسوأ و100 الأفضل، والمتعادلون في منتصف رتبتهم المشتركة)، لا مستوى مطلقاً، والارتباط بالسُّنن فرضية تُختبر لا تُثبت.</p></section>`;
 }
 function openPrecedentCard(chokeId) {
   const C = precedentsData?.chokepoints.find((x) => x.id === chokeId);

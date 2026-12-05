@@ -50,9 +50,12 @@
   function testHtml() {
     const fmtBin = ([lo, hi]) => (hi ? `${Math.round(lo / 1000)}–${Math.round(hi / 1000)} ألف كم²` : `${Math.round(lo / 1e6)} مليون كم² فأكثر`);
     const pc = (v) => (v == null ? "—" : `${Math.round(v * 100)}٪`);
-    const rows = K.test.map((t) => `<tr><td>${fmtBin(t.bin)}</td><td>${pc(t.holders.survival)} <small>(${t.holders.n})</small></td><td>${pc(t.others.survival)} <small>(${t.others.n})</small></td><td>${pc(t.holders.shrank)} / ${pc(t.others.shrank)}</td></tr>`).join("");
+    // المقام ظاهر في كل خانة: البقاء من كل الكيانات، والانكماش من الباقين وحدهم؛ والعينة دون عشرة تُوسم
+    const small = (n) => (n < 10 ? ` <span class="kn-small" title="عينة دون عشرة: النسبة لا يُعتمد عليها">عينة صغيرة</span>` : "");
+    const shr = (x) => `${pc(x.shrank)} <small>(من ${x.survived})</small>${small(x.survived)}`;
+    const rows = K.test.map((t) => `<tr><td>${fmtBin(t.bin)}</td><td>${pc(t.holders.survival)} <small>(من ${t.holders.n})</small>${small(t.holders.n)}</td><td>${pc(t.others.survival)} <small>(من ${t.others.n})</small>${small(t.others.n)}</td><td>${shr(t.holders)} / ${shr(t.others)}</td></tr>`).join("");
     return `<section class="card-sec"><h3>هل يتوسّع من يملك العقدة؟</h3><p class="sub">بين كل خريطتين متتاليتين: بقاء الكيانات السياسية التي حازت عقدة، مقابل غيرها من الحجم نفسه، ونسبة من انكمش منها. فرضية مرتبطة بسُنّتي التجارة ومراكزها والأمن على الأموال.</p>
-      <table class="vx-pre"><thead><tr><th>الحجم</th><th>بقاء الحائزين</th><th>بقاء غيرهم</th><th>انكمش: حائز / غيره</th></tr></thead><tbody>${rows}</tbody></table>
+      <table class="vx-pre"><thead><tr><th>الحجم</th><th>بقاء الحائزين</th><th>بقاء غيرهم</th><th>انكمش من الباقين: حائز / غيره</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="sub">ارتباط لا سببية، والعينات صغيرة في الطبقة الكبرى: الحيازة قد تكون نتيجة القوة لا سببها.</p></section>`;
   }
 

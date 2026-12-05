@@ -118,7 +118,7 @@ def main():
             d = g[h]
             # التوسّع والانكماش بين الباقين: نمو الأرض عُشراً فأكثر أو نقصها عُشراً فأكثر (الوسيط ثابت لأن أكثر المضلعات لا تتغير)
             gs = d["growth"]
-            row[lab] = {"n": d["n"], "survival": round(d["survived"] / d["n"], 3) if d["n"] else None,
+            row[lab] = {"n": d["n"], "survived": d["survived"], "survival": round(d["survived"] / d["n"], 3) if d["n"] else None,
                         "expanded": round(sum(1 for x in gs if x >= 1.1) / len(gs), 3) if gs else None,
                         "shrank": round(sum(1 for x in gs if x <= 0.9) / len(gs), 3) if gs else None}
         test.append(row)

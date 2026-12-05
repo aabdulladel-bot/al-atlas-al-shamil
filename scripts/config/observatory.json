@@ -11,6 +11,26 @@
     "Kingdom of eSwatini (Swaziland)": "eSwatini",
     "Ivory Coast": "Côte d'Ivoire"
   },
+  "location_exclusions": {
+    "_why": "صفوف UCDP يُذكر فيها البلد «موقعاً» لأن حكومته طرف في النزاع، والقتال لم يقع على أرضه. UCDP تعرّف الموقع بالحكومة صاحبة الدعوى لا بمكان القتال، فتُستثنى هذه الصفوف من حساب ذلك البلد وحده، ويبقى القتال محسوباً لموضعه. القائمة صريحة ومحدودة، ولا تُضاف إليها دولة بغير بيان.",
+    "items": [
+      {
+        "conflict_id": "418",
+        "location": "United States of America",
+        "why": "الحكومة الأمريكية ضد القاعدة: القتال في أفغانستان واليمن والصومال وغيرها، لا على الأرض الأمريكية."
+      },
+      {
+        "conflict_id": "16099",
+        "location": "United States of America",
+        "why": "الضربات الأمريكية والبريطانية على حكومة صنعاء (2024–2025): القتال على أرض اليمن."
+      },
+      {
+        "conflict_id": "16099",
+        "location": "United Kingdom",
+        "why": "الضربات الأمريكية والبريطانية على حكومة صنعاء (2024–2025): القتال على أرض اليمن."
+      }
+    ]
+  },
   "indicators": [
     {
       "id": "conflict_years_2016_2025",
@@ -218,6 +238,55 @@
       "file": "data/raw/gapminder-systema/ddf--datapoints--literacy_rate_adult_total_percent_of_people_ages_15_and_above--by--geo--time.csv",
       "definition_ar": "نسبة من تبلغ أعمارهم ١٥ سنة فأكثر ممن يقرؤون ويكتبون جملة بسيطة عن حياتهم اليومية بفهم، آخر سنة متاحة بين ٢٠١٦ و٢٠٢٥ (UNESCO عبر Gapminder).",
       "sunna_link_ar": "فرضية سُنّة المعرفة: تنتقل المعرفة وتثبت حيث يزدهر العمران. الارتباط فرضية تُختبر لا تُثبت.",
+      "source": "gapminder-systema-globalis",
+      "reader": "gapminder_latest",
+      "years": [
+        2016,
+        2025
+      ],
+      "absent": "unavailable",
+      "sunan": []
+    },
+    {
+      "id": "trade_volume_latest",
+      "name_ar": "قيمة التجارة الخارجية للسلع، آخر قيمة",
+      "unit_ar": "مليار دولار بأسعار ثابتة",
+      "file": "data/raw/gapminder-systema/ddf--datapoints--merchandise_trade_percent_of_gdp--by--geo--time.csv",
+      "file2": "data/raw/gapminder-systema/ddf--datapoints--total_gdp_us_inflation_adjusted--by--geo--time.csv",
+      "definition_ar": "نسبة تجارة السلع من الناتج المحلي مضروبة في الناتج المحلي الإجمالي بالدولار الثابت، كلٌّ في آخر سنة متاحة بين ٢٠١٦ و٢٠٢٥ (البنك الدولي عبر Gapminder). تقيس وزن الدولة في التبادل العالمي، لا انفتاحها نسبةً إلى حجمها. السنتان قد تختلفان، وتُذكر سنة التجارة.",
+      "sunna_link_ar": "فرضية سُنّة التجارة: تزدهر المراكز بازدهار طرقها. الحجم المطلق يقيس الوزن في الطرق، ونسبته إلى السكان تقيس اندماج المجتمع فيها.",
+      "source": "gapminder-systema-globalis",
+      "reader": "gapminder_trade_volume",
+      "years": [
+        2016,
+        2025
+      ],
+      "absent": "unavailable",
+      "sunan": []
+    },
+    {
+      "id": "homicide_latest",
+      "name_ar": "معدل القتل العمد، آخر قيمة",
+      "unit_ar": "لكل ١٠٠ ألف نسمة",
+      "file": "data/raw/gapminder-systema/ddf--datapoints--murder_per_100000_people--by--geo--time.csv",
+      "definition_ar": "عدد ضحايا القتل العمد لكل ١٠٠ ألف نسمة، آخر سنة متاحة بين ٢٠١٦ و٢٠٢٥ (UNODC عبر Gapminder). يكمل قتلى النزاع المسلح في UCDP بالعنف الإجرامي الذي لا تسجّله.",
+      "sunna_link_ar": "فرضية سُنّة الأمن على الأموال: العدوان على الناس وأموالهم يذهب بآمالهم في الكسب. القتل العمد قرابة في المعنى لا قياس للأمن على الأموال.",
+      "source": "gapminder-systema-globalis",
+      "reader": "gapminder_latest",
+      "years": [
+        2016,
+        2025
+      ],
+      "absent": "unavailable",
+      "sunan": []
+    },
+    {
+      "id": "internet_latest",
+      "name_ar": "مستخدمو الإنترنت، آخر قيمة",
+      "unit_ar": "% من السكان",
+      "file": "data/raw/gapminder-systema/ddf--datapoints--internet_users--by--geo--time.csv",
+      "definition_ar": "نسبة من استعملوا الإنترنت في الأشهر الثلاثة الأخيرة من السكان، آخر سنة متاحة بين ٢٠١٦ و٢٠٢٥ (ITU عبر Gapminder). متاح للدول الغنية والفقيرة معاً، بخلاف الإلمام بالقراءة.",
+      "sunna_link_ar": "فرضية سُنّة المعرفة: تنتقل المعرفة وتثبت حيث يزدهر العمران. الاتصال بالشبكة طريق لانتقال المعرفة، لا قياس لها.",
       "source": "gapminder-systema-globalis",
       "reader": "gapminder_latest",
       "years": [

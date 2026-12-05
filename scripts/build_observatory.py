@@ -59,7 +59,12 @@ def name_to_iso3():
     return out
 
 
-def read_ucdp_years(data, ind, names, aliases):
+def excluded_loc(r, name, excl):
+    """هل هذا الصف مستثنى لهذا البلد: حكومته طرف والقتال ليس على أرضه (location_exclusions في الإعداد)."""
+    return (r.get("conflict_id"), name) in excl
+
+
+def read_ucdp_years(data, ind, names, aliases, excl=frozenset()):
     """سنوات النزاع المسجّلة على أرض الدولة داخل المدى، لكل دولة حديثة."""
     z = zipfile.ZipFile(io.BytesIO(data))
     rows = list(csv.DictReader(io.StringIO(z.read(z.infolist()[0]).decode("utf-8"))))
@@ -75,12 +80,14 @@ def read_ucdp_years(data, ind, names, aliases):
             if name not in names:
                 unmatched.add(raw)
                 continue
+            if excluded_loc(r, name, excl):
+                continue
             years.setdefault(name, set()).add(y)
     values = {n: len(years.get(n, ())) for n in names}  # الغائب صفر لأن القاعدة تسجّل الحدث فقط
     return values, sorted(unmatched), hi - lo + 1
 
 
-def read_ucdp_sum(data, ind, names, aliases):
+def read_ucdp_sum(data, ind, names, aliases, excl=frozenset()):
     """مجموع قيمة عمود (مثل الوفيات) داخل المدى، لكل دولة حديثة.
 
     إن كان "single_location_only" فلا تُحسب الصفوف التي يقع فيها النزاع في أكثر من دولة،
@@ -103,6 +110,8 @@ def read_ucdp_sum(data, ind, names, aliases):
             name = aliases.get(raw, raw)
             if name not in names:
                 unmatched.add(raw)
+                continue
+            if excluded_loc(r, name, excl):
                 continue
             totals[name] = totals.get(name, 0) + float(r[ind["column"]] or 0)
     values = {n: round(totals.get(n, 0)) for n in names}  # الغائب صفر: القاعدة تسجّل الحدث فقط
@@ -132,6 +141,26 @@ def read_gapminder_latest(data, ind, names):
     return values, [], None
 
 
+def read_gapminder_trade_volume(data, data2, ind, names):
+    """قيمة تجارة السلع: نسبتها من الناتج (آخر سنة) × الناتج الإجمالي بالدولار الثابت (آخر سنة)، بالمليار."""
+    share, _, _ = read_gapminder_latest(data, ind, names)
+    gdp_rows = list(csv.DictReader(io.StringIO(data2.decode("utf-8"))))
+    lo, hi = ind["years"]
+    col = [c for c in gdp_rows[0].keys() if c not in ("geo", "time")][0]
+    latest = {}
+    for r in gdp_rows:
+        y = int(r["time"])
+        if lo <= y <= hi and r[col] != "" and (r["geo"].upper() not in latest or y > latest[r["geo"].upper()][0]):
+            latest[r["geo"].upper()] = (y, float(r[col]))
+    iso = name_to_iso3()
+    values = {}
+    for n, v in share.items():
+        g = latest.get(iso.get(n))
+        if g:
+            values[n] = {"value": round(v["value"] / 100 * g[1] / 1e9, 1), "year": v["year"]}
+    return values, [], None
+
+
 def read_wpp_lex(data, ind, names):
     """متوقع الحياة عند الولادة (LEx) لكل دولة في السنة المطلوبة، بمطابقة ISO3."""
     text = gzip.decompress(data).decode("utf-8-sig")
@@ -154,7 +183,8 @@ def build():
     cfg = json.loads(CFG.read_text(encoding="utf-8"))
     names = modern_names()
     aliases = cfg["aliases"]
-    out = {"_meta": {"note": cfg["_note"], "sources": {}}, "indicators": [], "unmatched": {}}
+    excl = frozenset((x["conflict_id"], x["location"]) for x in cfg.get("location_exclusions", {}).get("items", []))
+    out = {"_meta": {"note": cfg["_note"], "sources": {}, "location_exclusions": cfg.get("location_exclusions")}, "indicators": [], "unmatched": {}}
     for ind in cfg["indicators"]:
         entry = manifest_entry(ind["source"])
         out["_meta"]["sources"][ind["source"]] = {
@@ -165,14 +195,17 @@ def build():
         }
         data = verified_bytes(entry, ind.get("file"))
         if ind["reader"] == "ucdp_years":
-            values, unmatched, of = read_ucdp_years(data, ind, names, aliases)
+            values, unmatched, of = read_ucdp_years(data, ind, names, aliases, excl)
             shown = {n: {"value": v, "of": of} for n, v in sorted(values.items())}
         elif ind["reader"] == "ucdp_sum":
-            values, unmatched, excluded = read_ucdp_sum(data, ind, names, aliases)
+            values, unmatched, excluded = read_ucdp_sum(data, ind, names, aliases, excl)
             shown = {n: {"value": v} for n, v in sorted(values.items())}
             out["_meta"].setdefault("excluded", {})[ind["id"]] = excluded
         elif ind["reader"] == "gapminder_latest":
             values, unmatched, _ = read_gapminder_latest(data, ind, names)
+            shown = {n: v for n, v in sorted(values.items())}
+        elif ind["reader"] == "gapminder_trade_volume":
+            values, unmatched, _ = read_gapminder_trade_volume(data, verified_bytes(entry, ind["file2"]), ind, names)
             shown = {n: v for n, v in sorted(values.items())}
         elif ind["reader"] == "wpp_lex":
             values, unmatched, _ = read_wpp_lex(data, ind, names)

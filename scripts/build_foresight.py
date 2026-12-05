@@ -1,5 +1,5 @@
 # عدسة الاستشراف: يبني web/data/foresight.json، قراءة استشرافية لكل دولة اليوم تجمع أدوات الأطلس كلها.
-# لكل دولة: موقعها على مصفوفة السيناريوهات الأربعة (analysis/foresight/scenarios.json) من مؤشر الشروط الخلدونية،
+# لكل دولة: موقعها على مصفوفة السيناريوهات الأربعة (analysis/foresight/scenarios.json) من مؤشر الشروط الخلدونية، بمكوّناته،
 # واتجاه سكانها في العقدين الماضيين وإسقاط الأمم المتحدة إلى 2050 (WPP 2024)، واتجاه دخل الفرد (Maddison)،
 # وإشارات الإنذار: ما يحضر اليوم من إشارات سبقت الانهيارات التاريخية (رادار الفراغ) ونسبتها،
 # والمسارات المشروطة في عقل الأطلس، والسياق الاستراتيجي من محرك العمق وسجل العُقد.
@@ -26,6 +26,7 @@ def jl(p):
 
 
 KH = jl("khaldun.json")["countries"]
+OBS = {i["id"]: i["values"] for i in jl("observatory.json")["indicators"]}
 MIND = jl("mind.json")
 VAC = jl("vacuum.json")
 DEPTH = jl("depth.json")
@@ -63,6 +64,70 @@ def axis(c, key):
     return round(sum(vals) / len(vals), 3) if vals else None
 
 
+def wilson(k, n, z):
+    """فاصل ثقة ويلسون لنسبة k من n."""
+    if not n:
+        return None, None
+    p = k / n
+    d = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return round(max(0.0, mid - half), 3), round(min(1.0, mid + half), 3)
+
+
+def ov(ind, c):
+    v = OBS.get(ind, {}).get(c)
+    return v["value"] if v else None
+
+
+def why_of(c):
+    """لماذا هذا الموقع: درجة كل مكوّن على المحورين، والقيم الخام التي بُني منها (من المرصد)."""
+    k = KH.get(c, {})
+    conds, groups = k.get("conditions", {}), k.get("groups", {}).get("cond_security", {})
+    pop = ov("population_2024", c)
+    tv = ov("trade_volume_latest", c)
+    state = [
+        {"id": "armed", "ar": "النزاع المسلح", "score": groups.get("armed"),
+         "facts": [["سنوات نزاع على أرضه 2016–2025", ov("conflict_years_2016_2025", c)], ["قتلى المعارك", ov("battle_deaths_2016_2025", c)], ["قتلى العنف الأحادي", ov("onesided_deaths_2016_2025", c)]]},
+        {"id": "crime", "ar": "القتل العمد", "score": groups.get("crime"),
+         "facts": [["لكل 100 ألف نسمة", ov("homicide_latest", c)]]},
+    ]
+    exch = [
+        {"id": "trade", "ar": "التجارة", "score": conds.get("cond_trade"),
+         "facts": [["مليار دولار بأسعار ثابتة", tv], ["دولار للفرد", round(tv * 1e9 / (pop * 1000)) if tv is not None and pop else None]]},
+        {"id": "knowledge", "ar": "المعرفة", "score": conds.get("cond_knowledge"),
+         "facts": [["٪ من السكان يستعملون الإنترنت", ov("internet_latest", c)], ["٪ من البالغين يلمّون بالقراءة", ov("literacy_latest", c)]]},
+    ]
+    return {"u_state": state, "u_exchange": exch}
+
+
+def move_of(state, exch, why):
+    """أقرب ما يغيّر موقع البلد: المحور الأقرب إلى الحد، والمكوّن الأضعف فيه: هو أول ما يُنزله إن كان فوق الحد، وأكثر ما يبقيه تحته إن كان دونه."""
+    cand = [(abs(v - CFG["split"]), a, v) for a, v in (("u_state", state), ("u_exchange", exch)) if v is not None]
+    if not cand:
+        return None
+    dist, a, v = min(cand)
+    parts = [p for p in why[a] if p["score"] is not None]
+    if not parts:
+        return None
+    above = v >= CFG["split"]
+    part = min(parts, key=lambda p: p["score"])
+    return {"axis": a, "dist": round(dist, 3), "above": above, "part": part["id"], "part_ar": part["ar"], "part_score": part["score"]}
+
+
+def check_plausibility(countries):
+    bad = []
+    for it in CFG["plausibility"]["items"]:
+        r = countries.get(it["country"])
+        v = r["axes"][it["axis"]] if r else None
+        ok = v is not None and (v >= it["value"] if it["op"] == ">=" else v < it["value"])
+        if not ok:
+            bad.append(f"{it['country']} {it['axis']}={v} يخالف {it['op']} {it['value']}")
+    if bad:
+        sys.exit("حواجز المعقولية في عدسة الاستشراف لم تُجتز، فالمنهج يُراجَع:\n" + "\n".join(bad))
+    return len(CFG["plausibility"]["items"])
+
+
 def scenario_of(state, exch):
     if state is None or exch is None:
         return None
@@ -86,6 +151,13 @@ def chains_from(dirs):
             out.append({"nodes": ch["nodes"], "start_dir": d, "end_dir": d * (1 if ch["sign"] == "+" else -1),
                         "strength": ch["strength_ar"], "rank": ch["rank"], "weakest": ch["weakest"]})
     out.sort(key=lambda x: (-x["rank"], len(x["nodes"]), x["nodes"]))
+    # أقوى مسار من كل متغير بدأ اتجاهه أولاً، ثم يُكمل بالأقوى: فلا تحتكر المسارات إشارة واحدة
+    starts, first = set(), []
+    for x in out:
+        if x["nodes"][0] not in starts:
+            starts.add(x["nodes"][0])
+            first.append(x)
+    out = first + [x for x in out if x not in first]
     seen, res = set(), []
     for x in out:
         k = (x["nodes"][0], x["nodes"][-1])
@@ -140,17 +212,21 @@ def build_country(c):
         if node == "state":
             continue  # مستوى الأمن اليوم لا يُقارن باتجاه استمرار الكيانات في الماضي
         p = PRE.get((node, d))
-        if p and p["of"] and p["base"] and p["rate"] >= p["base"] * CFG["warn_lift"]:
-            warn.append({"node": node, "dir": d, "events": p["events"], "of": p["of"], "rate": p["rate"], "base": p["base"]})
+        if p and p["of"] and p["base"] and p["rate"] >= p["base"] * CFG["warn"]["lift"]:
+            lo, hi = wilson(p["events"], p["of"], CFG["warn"]["z"])
+            warn.append({"node": node, "dir": d, "events": p["events"], "of": p["of"], "rate": p["rate"], "base": p["base"], "base_of": p.get("base_of"),
+                         "ci": [lo, hi], "distinct": lo is not None and lo > p["base"]})
     # السياق: العمق والعُقد والفراغ على أرضها
     her = {h[0] for h in dp.get("heritage", [])}
     vac = sorted((e for e in VAC["events"] if e["key"] in her), key=lambda e: int(e["from"]) if e["from"].lstrip("-").isdigit() else 0)
     kar = {k["id"]: k["ar"] for k in KNOTS["knots"]}
     knots = [[k, kar.get(k, k)] for k in KNOTS["held"].get("modern", {}).get(c, [])]
+    why = why_of(c)
     out = {
         # الاسم العربي من سجل العمق (حدود اليوم بالتعديلات التحريرية المعلنة في scripts/config/label_overrides.json) كبقية الأطلس
         "ar": dp.get("ar") or AR.get(c) or c, "iso3": iso,
         "axes": {"u_state": state, "u_exchange": exch}, "scenario": sc["id"] if sc else None, "edge": edge,
+        "why": why, "move": move_of(state, exch, why) if sc else None,
         "signals": sig, "dirs": dirs, "warnings": warn,
         # المسارات من المتغيرات ذات الاتجاه وحدها: قوة الدولة هنا مستوى أمن لا اتجاه، فلا يبدأ منها مسار
         "paths": chains_from({k: v for k, v in dirs.items() if k != "state"}),
@@ -180,33 +256,33 @@ def bluf(c, r, sc):
     g = r["signals"].get("gdppc")
     if g:
         lines.append(f"ودخل الفرد {g['annual']:+.2f}٪ سنوياً بين {g['from']} و{g['to']} (Maddison).")
-    hot = r["warnings"]
+    hot = [w for w in r["warnings"] if w["distinct"]]
     if hot:
         w = max(hot, key=lambda x: x["rate"] / x["base"])
         lines.append(f"من إشاراته اليوم ما سبق انهيارات تاريخية أكثر من غيره: {DIRN[w['dir']]} {NODE[w['node']]['ar']} سبق {round(w['rate'] * 100)}٪ من الانهيارات الكبرى بين خرائط الأطلس، مقابل {round(w['base'] * 100)}٪ من كل النوافذ ({w['events']} من {w['of']}). قياس من أقاليم الماضي، لا تنبؤ.")
-    if r["paths"]:
-        x = r["paths"][0]
-        if len(x["nodes"]) == 2:
-            lines.append(f"وإن استمر {DIRN[x['start_dir']]} {NODE[x['nodes'][0]]['ar']} فأقوى ما يفترضه عقل الأطلس: {DIRN[x['end_dir']]} {NODE[x['nodes'][1]]['ar']} (تقدير السُّنّة: {x['strength']}).")
-        else:
-            chain = " ← ".join(NODE[n]["ar"] for n in x["nodes"])
-            lines.append(f"وإن استمر {DIRN[x['start_dir']]} {NODE[x['nodes'][0]]['ar']} فأقوى مسار في عقل الأطلس ({chain}) ينتهي إلى {DIRN[x['end_dir']]} {NODE[x['nodes'][-1]]['ar']}، وتقديره بأضعف حلقاته: {x['strength']}.")
+    m = r.get("move")
+    if m:
+        side = "وأضعف مكوّناته فيه" if m["above"] else "وأكثر ما يبقيه تحت الحد"
+        lines.append(f"أقرب ما يغيّر موقعه {AXIS[m['axis']]} (على بعد {m['dist']:.2f} من الحد)، {side}: {m['part_ar']} (درجته {m['part_score']:.2f}).")
     return lines
 
 
 def main():
     countries = {c: build_country(c) for c in sorted(DEPTH["countries"])}
+    anchors = check_plausibility(countries)
     placed = sum(1 for v in countries.values() if v["scenario"])
     from collections import Counter
     by = Counter(v["scenario"] for v in countries.values() if v["scenario"])
     return {
         "_meta": {
             "note": "عدسة الاستشراف: موقع كل دولة اليوم على مصفوفة السيناريوهات الأربعة، واتجاهاتها، وإشارات الإنذار من تاريخ الأطلس، والمسارات المشروطة في عقله، والسياق الاستراتيجي. تحليل لا نبوءة.",
-            "built_by": "scripts/build_foresight.py من web/data/khaldun.json وUN WPP 2024 وMaddison 2023 وweb/data/mind.json وvacuum.json وdepth.json وknots.json، والسيناريوهات من analysis/foresight/scenarios.json",
+            "built_by": "scripts/build_foresight.py من web/data/khaldun.json وobservatory.json وUN WPP 2024 وMaddison 2023 وweb/data/mind.json وvacuum.json وdepth.json وknots.json، والسيناريوهات من analysis/foresight/scenarios.json",
             "scenarios": [{"id": s["id"], "name": s["name"], "poles": s["poles"], "narrative": s["narrative"]} for s in SC["scenarios"]],
             "uncertainties": [{"id": u["id"], "name": u["name"], "poles": u["poles"]} for u in SC["uncertainties"]],
             "signposts": SC["signposts"], "axes": CFG["axes"], "split": CFG["split"], "edge_band": CFG["edge_band"],
             "assumptions": CFG["assumptions"], "not_prophecy": True,
+            "experimental": CFG["experimental"], "warn": CFG["warn"],
+            "plausibility": {"why": CFG["plausibility"]["why"], "items": CFG["plausibility"]["items"], "passed": anchors},
             "counts": {"countries": len(countries), "placed": placed, **by},
         },
         "countries": countries,
