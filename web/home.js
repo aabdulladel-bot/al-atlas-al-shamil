@@ -40,6 +40,9 @@
     else if (d === "country") { if (A.value) openCountry(A.value); else { A.focus(); A.showPicker?.(); } }
     else if (d === "relation") openRelations(A.value || "Egypt", B.value && B.value !== (A.value || "Egypt") ? B.value : (A.value === "Turkey" ? "Indonesia" : "Turkey"));
   });
+  // رابط من غرفة القراءة (index.html): #c-EGY يفتح بطاقة الدولة على خريطة اليوم
+  const cm = location.hash.match(/^#c-([A-Z0-9]{3})$/);
+  if (cm) relationsIndex().then((I) => { const n = Object.entries(I.countries).find(([, c]) => c.id === cm[1])?.[0]; if (n) openCountry(n); });
   document.getElementById("dock").addEventListener("click", (e) => {
     if (e.target.closest("[data-rel-open]")) openRelations(A.value || "Egypt", B.value || "Turkey");
   });

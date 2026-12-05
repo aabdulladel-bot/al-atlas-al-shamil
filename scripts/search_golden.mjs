@@ -47,7 +47,7 @@ let failures = 0;
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
-  await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "load" });
+  await page.goto(`http://127.0.0.1:${PORT}/map.html`, { waitUntil: "load" });
   await page.waitForTimeout(3500);
   await page.evaluate(() => document.getElementById("intro")?.remove());
   // الاختبار لترتيب النتائج لا لزمن بناء الفهرس: ينتظر اكتمال الفهرس قبل أول استعلام

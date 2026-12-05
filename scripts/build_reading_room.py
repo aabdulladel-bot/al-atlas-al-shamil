@@ -1,0 +1,157 @@
+"""غرفة القراءة: يبني web/data/rr/ لواجهة الأطلس الجديدة (الموجز، والدول، وملف الدولة، والمدار، وجدار الذاكرة).
+
+- countries.json: لكل دولة من دول اليوم موجز واحد يجمع أدوات الأطلس: الإقليم، والسيناريو وموقعه، وبصمة الإرث
+  (الكيان الحاكم في كل خريطة بالمساحة وبثقل العمران)، وأرقام السكان والدخل، والتجارة والتصويت ومجلس الأمن والمعاهدات،
+  والعُقد، وآخر انهيار، وأكبر الشركاء وأقرب الدول تصويتاً؛ ومعه «بطاقات الموجز»: قوائم مرتّبة من البيانات نفسها.
+- shapes.json: شكل كل دولة مسطّحاً ومبسّطاً مساراً لـSVG (Natural Earth، ملك عام).
+لا رقم يُكتب يدوياً: كل ما هنا من ملفات الأطلس المبنية (depth وforesight وrelations) ومن Natural Earth.
+الاستعمال: python3 -I scripts/build_reading_room.py [--check]
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+from shapely.geometry import shape
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from regions import CONT, region_of  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+W = ROOT / "web/data"
+OUT = W / "rr"
+CHECK = "--check" in sys.argv
+
+
+def jl(p):
+    return json.loads((W / p).read_text(encoding="utf-8"))
+
+
+DEP, FOR, RI = jl("depth.json"), jl("foresight.json"), jl("relations/index.json")
+REG = {r["id"]: r["ar"] for r in jl("base/regions.json")["regions"]}
+NE = json.loads((ROOT / "data/raw/naturalearth/ne_50m_admin_0_countries.geojson").read_text(encoding="utf-8"))["features"]
+TOP = 6
+MIN_POP = 1_000_000
+
+
+def shape_path(geom):
+    """مسار SVG للدولة في مربع 100×100 مع حفظ النسبة، بإسقاط متساوي المسافات مصحّح بخط العرض الأوسط."""
+    g = shape(geom)
+    minx, miny, maxx, maxy = g.bounds
+    if maxx - minx > 180:  # دولة تعبر خط 180 (روسيا، فيجي): تُنقل أجزاؤها الغربية شرقاً
+        from shapely.affinity import translate
+        from shapely.geometry import MultiPolygon
+        parts = [translate(p, 360 if p.bounds[2] < 0 else 0) for p in (g.geoms if g.geom_type == "MultiPolygon" else [g])]
+        g = MultiPolygon(parts)
+        minx, miny, maxx, maxy = g.bounds
+    k = math.cos(math.radians((miny + maxy) / 2))
+    w, h = max((maxx - minx) * k, 1e-6), max(maxy - miny, 1e-6)
+    s = 96 / max(w, h)
+    tol = max(w, h) / 220
+    g = g.simplify(tol / max(k, 0.2), preserve_topology=True)
+    ox, oy = (100 - w * s) / 2, (100 - h * s) / 2
+    out = []
+    for p in (g.geoms if g.geom_type == "MultiPolygon" else [g]):
+        if p.area < (g.area / 400):
+            continue
+        ring = list(p.exterior.coords)
+        pts = [f"{ox + (x - minx) * k * s:.1f},{oy + (maxy - y) * s:.1f}" for x, y in ring]
+        out.append("M" + "L".join(pts) + "Z")
+    return "".join(out)
+
+
+def main():
+    countries, shapes = {}, {}
+    rel_files = {}
+    for f in NE:
+        p = f["properties"]
+        n = p["NAME"]
+        if n not in DEP["countries"] or n not in RI["countries"]:
+            continue
+        rp = shape(f["geometry"]).representative_point()
+        ri = RI["countries"][n]
+        rc = rel_files[n] = json.loads((W / f"relations/c/{ri['id']}.json").read_text(encoding="utf-8"))
+        d, fo = DEP["countries"][n], FOR["countries"].get(n, {})
+        sig = fo.get("signals", {})
+        pop, g = sig.get("pop"), sig.get("gdppc")
+        tot = rc["trade"]["total"][1] + rc["trade"]["total"][3]
+        partners = [[pid, round((v[1] + v[3]) / tot, 4) if tot else 0] for pid, v in list(rc["trade"]["partners"].items())[:TOP]]
+        countries[n] = {
+            # الإقليم من نقطة الدولة التمثيلية، وإن لم تقع في إقليم (جزر المحيط الهندي، القارة القطبية) فمن قارتها في Natural Earth
+            "id": ri["id"], "ar": d["ar"], "region": region_of(rp.x, rp.y) or CONT.get(p.get("CONTINENT"), "africa" if p.get("CONTINENT") == "Seven seas (open ocean)" else "oceania"),
+            "sc": fo.get("scenario"), "ax": [fo.get("axes", {}).get("u_state"), fo.get("axes", {}).get("u_exchange")], "edge": fo.get("edge", []),
+            "move": fo.get("move"),
+            "dna": [d["dominant"].get(y) for y in DEP["_meta"]["years"]],
+            "dna_pop": [(d.get("pop") or {}).get("dominant", {}).get(y) for y in DEP["_meta"]["years"]] if d.get("pop") else None,
+            "layers": d["distinct"], "states": d["states"],
+            "pop": pop and [pop["pop"], pop["annual_recent"], pop["annual_projected"], round(pop["median_age"], 1), round(pop["median_age_2050"], 1), pop["pop_2050"]],
+            "gdppc": g and [g["value"], g["annual"], g["from"], g["to"]],
+            "trade": tot, "partners": partners,
+            "unga": ri["unga"][1] if ri["unga"] and ri["unga"][0] else None, "unsc": ri["unsc"], "treaties": ri["treaties"],
+            "knots": fo.get("context", {}).get("knots", []), "collapses": fo.get("context", {}).get("collapses", 0),
+            "last_collapse": fo.get("context", {}).get("last_collapse"), "warn": [w for w in fo.get("warnings", []) if w.get("distinct")],
+            "heritage_top": fo.get("context", {}).get("heritage_top", []), "circles": [c[0] for c in d.get("circles", [])[:5]],
+        }
+        shapes[ri["id"]] = shape_path(f["geometry"])
+    # أقرب الدول تصويتاً (في آخر دورة مشتركة)
+    for n, c in countries.items():
+        me = RI["countries"][n]["unga"]
+        if not me or me[0] is None:
+            c["near"] = []
+            continue
+        cand = sorted((abs(o["unga"][1] - me[1]), on) for on, o in RI["countries"].items() if on != n and on in countries and o["unga"] and o["unga"][0] == me[0])
+        c["near"] = [[countries[on]["id"], round(dd, 3)] for dd, on in cand[:TOP]]
+    ents = {k: {"ar": e.get("ar") or e.get("en"), "pol": e.get("political")} for k, e in DEP["entities"].items()
+            if any(k in (c["dna"] + (c["dna_pop"] or [])) for c in countries.values())}
+    # بطاقات الموجز: قوائم مرتّبة من البيانات، لا نص من خارجها
+    # القوائم بين الدول التي يبلغ سكانها مليوناً فأكثر، فلا تتصدرها جزر وأقاليم صغيرة
+    C = {n: c for n, c in countries.items() if c["pop"] and c["pop"][0] >= MIN_POP}
+    def top(key, n=5, rev=True, cond=lambda c: True):
+        xs = [(key(c), name) for name, c in C.items() if cond(c) and key(c) is not None]
+        return [[C[name]["id"], round(v, 3) if isinstance(v, float) else v] for v, name in sorted(xs, reverse=rev)[:n]]
+    pairs = {}
+    for n, rc in rel_files.items():
+        a = countries[n]["id"]
+        for pid, v in rc["trade"]["partners"].items():
+            k = tuple(sorted((a, pid)))
+            pairs[k] = v[1] + v[3]
+    big = sorted(pairs.items(), key=lambda x: -x[1])[:5]
+    knots_ch = sorted(((k["changes"], k["id"], k["ar"]) for k in jl("knots.json")["knots"]), reverse=True)[:4]
+    insights = [
+        {"id": "deep", "title": "الأعمق ذاكرةً", "sub": "أكثر الدول طبقاتِ حكمٍ متمايزة على أرضها عبر خرائط الأطلس", "items": top(lambda c: c["layers"]), "unit": "طبقة"},
+        {"id": "edge", "title": "على الحد بين سيناريوهين", "sub": "دول قريبة من الحد على محوري الدولة والتبادل معاً: أكثرها حساسية لأي تحوّل", "items": [[c["id"], None] for c in sorted(C.values(), key=lambda c: -c["pop"][0]) if len(c["edge"]) == 2][:8], "unit": ""},
+        {"id": "trade", "title": "أكبر العلاقات التجارية", "sub": "أكبر أزواج التجارة السلعية في العالم، 2024 (BACI)", "items": [[f"{a}|{b}", round(v)] for (a, b), v in big], "unit": "kusd"},
+        {"id": "growth", "title": "أسرع نمو في دخل الفرد", "sub": "متوسط النمو السنوي لدخل الفرد في عشرين عاماً (Maddison)", "items": top(lambda c: c["gdppc"][1] if c["gdppc"] else None), "unit": "٪ سنوياً"},
+        {"id": "aging", "title": "أسرع شيخوخة إلى 2050", "sub": "زيادة العمر الوسيط بين 2024 و2050 (الأمم المتحدة، المتغير المتوسط)", "items": top(lambda c: round(c["pop"][4] - c["pop"][3], 1) if c["pop"] else None), "unit": "سنة"},
+        {"id": "unsc", "title": "الأكثر حضوراً في مجلس الأمن", "sub": "عدد القرارات التي تخص الدولة منذ 1946", "items": top(lambda c: c["unsc"]), "unit": "قراراً"},
+        {"id": "knots", "title": "الممرات الأكثر تبدّلاً", "sub": "عدد تبدّلات حائز العقدة عبر خرائط الأطلس", "items": [[kid, ch, ar] for ch, kid, ar in knots_ch], "unit": "تبدّلاً"},
+    ]
+    counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
+    return {
+        "countries.json": {
+            "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
+                      "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
+                      "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
+                      "trade_year": RI["_meta"]["trade_years"][1]},
+            "countries": countries},
+        "shapes.json": shapes,
+    }
+
+
+files = main()
+bad = []
+for rel, doc in files.items():
+    text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n"
+    f = OUT / rel
+    if CHECK:
+        if not f.exists() or f.read_text(encoding="utf-8") != text:
+            bad.append(rel)
+    else:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text, encoding="utf-8")
+if CHECK:
+    if bad:
+        sys.exit(f"web/data/rr لا يطابق المصدر ({', '.join(bad)}): شغّل python3 -I scripts/build_reading_room.py")
+    print(f"غرفة القراءة: مطابقة ({len(files['countries.json']['countries'])} دولة)")
+else:
+    print(f"كُتب web/data/rr: {len(files['countries.json']['countries'])} دولة، {len(files['shapes.json'])} شكلاً")
