@@ -602,10 +602,10 @@ try {
       await mp.evaluate(() => { closeCard(); loadBorders("modern"); });
       await mp.waitForFunction(() => time.key === "modern" && bordersShown?.features.some((f) => f.properties.NAME === "Saudi Arabia"), null, { timeout: 60000 });
       await mp.evaluate(() => { const x = bordersShown.features.find((f) => f.properties.NAME === "Saudi Arabia"); cardCurrent = { c: CLICKABLE.find((c) => c.layer === "borders-fill"), f: x }; cardAlso = []; openEntityCard(x, "state"); });
-      // بطاقة دولة اليوم: شريط استخباري بخلاياه، وخمسة تبويبات، والتبويب يُظهر قسمه ويُخفي غيره
+      // بطاقة دولة اليوم: شريط استخباري بخلاياه، وستة تبويبات، والتبويب يُظهر قسمه ويُخفي غيره
       await mp.waitForFunction(() => document.querySelectorAll("#card-body .in-cell").length >= 3, null, { timeout: 60000 });
       const ctab = await mp.evaluate(() => { const n = document.querySelectorAll("#card-body .ctabs [data-ctab]").length; showCardTab("depth"); const ok = !document.querySelector('#card-body [data-ctabp="depth"]').hidden && document.querySelector('#card-body [data-ctabp="foresight"]').hidden; return { n, ok }; });
-      counts.cardIntel = ctab.n === 5 && ctab.ok ? 1 : 0;
+      counts.cardIntel = ctab.n === 6 && ctab.ok ? 1 : 0;
       if (!counts.cardIntel) problems.push(`[${name}] تبويبات بطاقة دولة اليوم: ${JSON.stringify(ctab)}`);
       await mp.waitForFunction(() => document.querySelector("#card-body .lineage .lin-btn") !== null, null, { timeout: 60000 });
       const strong = await mp.$$eval("#card-body .lin-btn", (b) => b.length);

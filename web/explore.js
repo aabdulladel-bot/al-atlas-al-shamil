@@ -23,8 +23,8 @@ function stem(w) {
 }
 const stems = (t) => t.split(" ").filter(Boolean).map(stem);
 const SOFT_WORDS = new Set(["بلاد", "اقليم", "منطقه", "ارض"]);
-const ICONS = { knot: "⨂", collapse: "⤓", scenario: "◫", entity: "◼", people: "◩", place: "●", claim: "❝", sunna: "✦", era: "⧗", year: "⌖", journey: "➜", cmd: "›", region: "◎", absent: "◌" };
-const TYPE_AR = { knot: "العُقد: مضائق وممرات", collapse: "رادار الفراغ: الانهيارات", scenario: "عدسة الاستشراف", meaning: "بالمعنى", cmd: "أوامر", region: "الأقاليم التاريخية", absent: "غائبة عن الخرائط", entity: "الدول والكيانات", people: "الشعوب والقبائل", place: "مواقع الحقب", claim: "الشواهد", sunna: "السنن", era: "الحقب", year: "الزمن", journey: "الرحلات" };
+const ICONS = { relation: "⇄", knot: "⨂", collapse: "⤓", scenario: "◫", entity: "◼", people: "◩", place: "●", claim: "❝", sunna: "✦", era: "⧗", year: "⌖", journey: "➜", cmd: "›", region: "◎", absent: "◌" };
+const TYPE_AR = { relation: "مختبر العلاقات", knot: "العُقد: مضائق وممرات", collapse: "رادار الفراغ: الانهيارات", scenario: "عدسة الاستشراف", meaning: "بالمعنى", cmd: "أوامر", region: "الأقاليم التاريخية", absent: "غائبة عن الخرائط", entity: "الدول والكيانات", people: "الشعوب والقبائل", place: "مواقع الحقب", claim: "الشواهد", sunna: "السنن", era: "الحقب", year: "الزمن", journey: "الرحلات" };
 
 // ---------- جواز المستكشف: تقدّم القارئ في متصفحه وحده ----------
 const PASS_KEY = "atlas-passport-v1";
@@ -135,6 +135,7 @@ async function goItem(it) {
   if (it.type === "era") return loadEra(ERAS.find((e) => e.id === it.id));
   if (it.type === "year") return loadBorders(it.key);
   if (it.type === "journey") return startJourney(it.id);
+  if (it.type === "relation") return openRelations(it.a, it.b);
   if (it.type === "knot") { if (!camLock?.on) map.flyTo({ center: it.coords, zoom: 5, duration: camMs(CAM_FAST), essential: true }); return openKnot(it.id); }
   if (it.type === "collapse") return openCollapseCard(it.id);
   if (it.type === "scenario") return openScenarioCard(it.id);
@@ -392,7 +393,16 @@ async function search(q) {
     if (list.length < PER_TYPE) list.push(it);
     byType.set(it.type, list);
   }
-  const order = ["year", "cmd", "region", "entity", "people", "absent", "knot", "scenario", "collapse", "place", "sunna", "claim", "era", "journey"];
+  const order = ["relation", "year", "cmd", "region", "entity", "people", "absent", "knot", "scenario", "collapse", "place", "sunna", "claim", "era", "journey"];
+  // دولتان في البحث («مصر وتركيا»، «السعودية إندونيسيا») تُعرضان علاقةً تفتح مختبر العلاقات
+  try {
+    const RI = typeof relationsIndex === "function" ? await relationsIndex() : null;
+    if (RI) {
+      const nq = ` ${norm(q).replace(/ و/g, " ")} `;
+      const hits = Object.entries(RI.countries).map(([n, c]) => [n, c, nq.indexOf(` ${norm(c.ar)} `)]).filter(([, , i]) => i >= 0).sort((x, y) => x[2] - y[2]);
+      if (hits.length >= 2 && hits[0][0] !== hits[1][0]) byType.set("relation", [{ type: "relation", a: hits[0][0], b: hits[1][0], title: `${hits[0][1].ar} و${hits[1][1].ar}`, sub: "التجارة والتصويت والمواثيق والذاكرة والمآلات في صفحة واحدة" }]);
+    }
+  } catch {}
   const yh = yearHit(q);
   if (yh) byType.set("year", [yh]);
   // الأوامر المطابقة تظهر في البحث العادي أيضاً، قليلةً: ثلاثة أوامر على الأكثر
@@ -439,7 +449,7 @@ async function search(q) {
   for (const c of cmdHits) best.set("cmd", Math.max(best.get("cmd") ?? 0, score(c, toks)));
   // السُّنّة قبل شواهدها إن ظهرتا معاً: الفرضية ثم ما يشهد لها («ابن خلدون»، «الضرائب»)
   if (best.has("sunna") && best.has("claim")) best.set("sunna", Math.max(best.get("sunna"), best.get("claim") + 0.01));
-  const rank = (t) => (t === "year" ? Infinity : best.get(t) ?? 0);
+  const rank = (t) => (t === "year" || t === "relation" ? Infinity : best.get(t) ?? 0);
   return order.filter((t) => byType.has(t)).sort((a, b) => rank(b) - rank(a) || order.indexOf(a) - order.indexOf(b)).map((t) => [t, byType.get(t)]);
 }
 function highlight(text, q) {

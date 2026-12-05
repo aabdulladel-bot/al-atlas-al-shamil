@@ -1,0 +1,250 @@
+{
+  "_note": "معاملات مختبر العلاقات (scripts/build_relations.py): مطابقة الأسماء بين المصادر، وأقسام النظام المنسق للسلع بالعربية، وسنوات المقارنة. منهج معلن لا نتائج.",
+  "trade_years": [
+    "2022",
+    "2024"
+  ],
+  "unga_from": 1991,
+  "unsc_aliases": {
+    "SYRIAN ARAB REPUBLIC": "Syria",
+    "IRAN (ISLAMIC REPUBLIC OF)": "Iran",
+    "IRAN": "Iran",
+    "RUSSIAN FEDERATION": "Russia",
+    "REPUBLIC OF KOREA": "South Korea",
+    "DEMOCRATIC PEOPLE'S REPUBLIC OF KOREA": "North Korea",
+    "KOREA (DEMOCRATIC PEOPLE'S REPUBLIC OF)": "North Korea",
+    "VIET NAM": "Vietnam",
+    "LAO PEOPLE'S DEMOCRATIC REPUBLIC": "Laos",
+    "UNITED REPUBLIC OF TANZANIA": "Tanzania",
+    "LIBYAN ARAB JAMAHIRIYA": "Libya",
+    "DEMOCRATIC REPUBLIC OF THE CONGO": "Dem. Rep. Congo",
+    "ZAIRE": "Dem. Rep. Congo",
+    "CONGO": "Congo",
+    "COTE D'IVOIRE": "Côte d'Ivoire",
+    "CÔTE D'IVOIRE": "Côte d'Ivoire",
+    "TURKEY": "Turkey",
+    "TÜRKIYE": "Turkey",
+    "CENTRAL AFRICAN REPUBLIC": "Central African Rep.",
+    "SOUTH SUDAN": "S. Sudan",
+    "BOSNIA AND HERZEGOVINA": "Bosnia and Herz.",
+    "THE FORMER YUGOSLAV REPUBLIC OF MACEDONIA": "North Macedonia",
+    "NORTH MACEDONIA": "North Macedonia",
+    "TIMOR-LESTE": "Timor-Leste",
+    "EAST TIMOR": "Timor-Leste",
+    "MYANMAR": "Myanmar",
+    "BURMA": "Myanmar",
+    "CABO VERDE": "Cabo Verde",
+    "CAPE VERDE": "Cabo Verde",
+    "ESWATINI": "eSwatini",
+    "SWAZILAND": "eSwatini",
+    "REPUBLIC OF MOLDOVA": "Moldova",
+    "BOLIVIA (PLURINATIONAL STATE OF)": "Bolivia",
+    "VENEZUELA (BOLIVARIAN REPUBLIC OF)": "Venezuela",
+    "WESTERN SAHARA": "W. Sahara",
+    "PALESTINE": "Palestine",
+    "TERRITORIES OCCUPIED BY ISRAEL": "Palestine",
+    "PALESTINIANS": "Palestine",
+    "UNITED STATES": "United States of America",
+    "UNITED KINGDOM": "United Kingdom",
+    "DOMINICAN REPUBLIC": "Dominican Rep.",
+    "EQUATORIAL GUINEA": "Eq. Guinea",
+    "SOLOMON ISLANDS": "Solomon Is.",
+    "SOUTH AFRICA": "South Africa",
+    "SUDAN": "Sudan",
+    "YUGOSLAVIA": null,
+    "SOVIET UNION": null
+  },
+  "hs_sections": [
+    [
+      1,
+      5,
+      "حيوانات حية ومنتجاتها"
+    ],
+    [
+      6,
+      14,
+      "منتجات نباتية"
+    ],
+    [
+      15,
+      15,
+      "دهون وزيوت"
+    ],
+    [
+      16,
+      24,
+      "أغذية مصنّعة ومشروبات وتبغ"
+    ],
+    [
+      25,
+      27,
+      "منتجات معدنية ووقود"
+    ],
+    [
+      28,
+      38,
+      "منتجات كيميائية"
+    ],
+    [
+      39,
+      40,
+      "لدائن ومطاط"
+    ],
+    [
+      41,
+      43,
+      "جلود"
+    ],
+    [
+      44,
+      46,
+      "خشب"
+    ],
+    [
+      47,
+      49,
+      "ورق"
+    ],
+    [
+      50,
+      63,
+      "نسيج وملابس"
+    ],
+    [
+      64,
+      67,
+      "أحذية وأغطية رأس"
+    ],
+    [
+      68,
+      70,
+      "حجر وخزف وزجاج"
+    ],
+    [
+      71,
+      71,
+      "لؤلؤ وأحجار كريمة ومعادن ثمينة"
+    ],
+    [
+      72,
+      83,
+      "معادن عادية ومصنوعاتها"
+    ],
+    [
+      84,
+      85,
+      "آلات وأجهزة كهربائية"
+    ],
+    [
+      86,
+      89,
+      "معدات نقل"
+    ],
+    [
+      90,
+      92,
+      "أجهزة دقيقة وطبية وساعات"
+    ],
+    [
+      93,
+      93,
+      "أسلحة وذخائر"
+    ],
+    [
+      94,
+      96,
+      "مصنوعات متنوعة"
+    ],
+    [
+      97,
+      99,
+      "تحف وأعمال فنية وأخرى"
+    ]
+  ],
+  "chapter_ar": {
+    "27": "وقود معدني ونفط",
+    "84": "آلات ومعدات",
+    "85": "أجهزة كهربائية وإلكترونية",
+    "87": "سيارات ومركبات",
+    "71": "ذهب ومعادن ثمينة",
+    "30": "أدوية",
+    "10": "حبوب",
+    "15": "زيوت نباتية وحيوانية",
+    "72": "حديد وصلب",
+    "39": "لدائن",
+    "26": "خامات معدنية",
+    "29": "كيماويات عضوية",
+    "31": "أسمدة",
+    "08": "فواكه",
+    "07": "خضروات",
+    "61": "ملابس محبوكة",
+    "62": "ملابس غير محبوكة",
+    "88": "طائرات",
+    "89": "سفن",
+    "93": "أسلحة وذخائر",
+    "40": "مطاط",
+    "44": "خشب",
+    "48": "ورق",
+    "52": "قطن",
+    "73": "مصنوعات حديد وصلب",
+    "74": "نحاس",
+    "76": "ألومنيوم",
+    "90": "أجهزة دقيقة وطبية",
+    "94": "أثاث",
+    "17": "سكر",
+    "02": "لحوم",
+    "04": "ألبان وبيض",
+    "03": "أسماك",
+    "09": "بن وشاي وتوابل",
+    "12": "بذور زيتية",
+    "24": "تبغ",
+    "22": "مشروبات",
+    "21": "أغذية متنوعة",
+    "19": "منتجات حبوب",
+    "20": "مستحضرات خضر وفواكه",
+    "23": "أعلاف",
+    "25": "ملح وأحجار وإسمنت",
+    "28": "كيماويات غير عضوية",
+    "33": "زيوت عطرية ومستحضرات تجميل",
+    "38": "منتجات كيميائية متنوعة",
+    "54": "شعيرات تركيبية",
+    "55": "ألياف تركيبية",
+    "63": "مصنوعات نسيجية أخرى",
+    "64": "أحذية",
+    "69": "خزف",
+    "70": "زجاج",
+    "86": "سكك حديدية",
+    "95": "ألعاب ومعدات رياضة",
+    "99": "سلع غير مصنفة"
+  },
+  "assumptions": [
+    "التجارة من BACI: قيم مُسوّاة بين تصريح المصدِّر والمستورِد، بالدولار الجاري، للسلع وحدها لا الخدمات ولا الاستثمار. وأحدث سنة فيها 2024.",
+    "النقطة المثالية في الجمعية العامة بعدٌ واحد مقدَّر من التصويت الاسمي: تقاربُ دولتين فيه تقاربُ أنماط تصويت، لا تحالفٌ ولا اتفاقٌ على كل شيء.",
+    "المعاهدات من ويكي بيانات سجل جزئي يغلب عليه ما وُثّق بالإنجليزية من معاهدات ثنائية؛ غياب معاهدة منه لا يعني غيابها.",
+    "قرارات مجلس الأمن تُنسب إلى دولة إن ورد اسمها في موضوعات مكتبة الأمم المتحدة للقرار أو في بند جدول أعماله: القرار «يخص» الدولة لا «يدينها» بالضرورة.",
+    "كل ما يُعرض هنا علاقات بين دول اليوم بأسماء الخريطة الحديثة، والإرث المشترك من محرك العمق واقعة تحليلية لا دعوى حق."
+  ],
+  "code_aliases": {
+    "S19": "TWN"
+  },
+  "_codes_why": "S19 في BACI رمز «Other Asia, nes»، وهو تايوان بحسب توثيق CEPII.",
+  "angles": {
+    "_why": "قواعد «زوايا المبادرة»: قوالب ثابتة تُفعَّل بعتبات معلنة على أرقام المصادر، لا نص مولَّد ولا توصية. كل زاوية تذكر الرقم الذي فعّلها.",
+    "age_gap": 8,
+    "low_share": 0.01,
+    "big_trader_kusd": 100000000,
+    "close_unga": 0.5,
+    "far_unga": 1.5,
+    "shared_maps": 3,
+    "trend_years": [
+      [
+        1991,
+        2000
+      ],
+      [
+        2016,
+        2025
+      ]
+    ]
+  }
+}

@@ -718,7 +718,7 @@ async function exportStepImage() {
   const claim = st.items.find((it) => it.statement);
   const plain = journey.title.replace(/^رحلة:\s*/, "");
   const blocks = [
-    { font: (k) => `600 ${k}px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif`, px: 38, lh: 50, color: "#e9b44c", text: `${plain} · ${(index + 1).toLocaleString("ar")} من ${journey.steps.length.toLocaleString("ar")}`, gap: 0 },
+    { font: (k) => `600 ${k}px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif`, px: 38, lh: 50, color: "#2ed3b7", text: `${plain} · ${(index + 1).toLocaleString("ar")} من ${journey.steps.length.toLocaleString("ar")}`, gap: 0 },
     { font: (k) => `700 ${k}px 'Noto Kufi Arabic', 'IBM Plex Sans Arabic', sans-serif`, px: 64, lh: 80, color: "#ffffff", text: st.title, gap: 22 },
     { font: (k) => `500 ${k}px 'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif`, px: 44, lh: 62, color: "rgba(255,255,255,0.92)", text: st.frame, gap: 30 },
   ];
