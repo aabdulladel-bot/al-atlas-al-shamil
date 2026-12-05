@@ -478,8 +478,18 @@ function askHtml(ans, idx) {
     return `<section class="ask"><div class="ask-hd">اسأل الأطلس</div><p class="ask-none">لم أجد شاهداً موثّقاً يجيب عن هذا السؤال بنصه. جرّب كلمة مفتاحية (دولة، مدينة، مفهوم كالجباية أو التجارة)، أو سنة.</p></section>`;
   }
   let n = 0;
+  // تقدير الأطلس للسُّنّة وما يقيّدها يظهران مع الفرضية نفسها: الجواب لا يعرض الفرضية بشواهدها المؤيدة وحدها.
+  // المقيِّد قد لا يكون ادعاءً (نص لابن خلدون نفسه، أو تحفظ، أو اختبار كمي)، فيُعرض هنا لا في قائمة الشواهد
+  const sn = ans.sunna && sunanData?.sunan?.find((x) => x.id === ans.sunna.id);
+  const a = sn?.assessment;
+  const verdict = a ? (a.likelihood_ar ? `تقدير الأطلس: ${a.likelihood_ar}${a.confidence_ar ? ` · ${a.confidence_ar}` : ""}` : "") : "";
+  const limClaims = (sn?.limiting ?? []).filter((l) => l.kind === "claim").length;
+  const caution = (sn?.limiting ?? []).find((l) => l.kind === "caution")?.note;
+  const neg = (sn?.quantitative ?? []).filter((q) => !/^يؤيد/.test(q.verdict ?? "")).map((q) => q.verdict);
+  const limits = !limClaims && (caution || neg.length)
+    ? `<span class="ask-lim">ما يقيّدها: ${escapeHtml([neg.length ? `الاختبار الكمي ${neg.join("، ")}` : "", caution ?? ""].filter(Boolean).join("؛ "))}</span>` : "";
   const lead = ans.sunna
-    ? `<button type="button" class="qr ask-lead" id="qr-${idx(ans.sunna)}" role="option" aria-selected="false" data-i="${idx(ans.sunna)}"><span class="ask-k">${ans.strong ? "أقرب سُنّة" : "سُنّة قريبة من بعض السؤال"}</span><b>${escapeHtml(ans.sunna.title)}</b><span class="ask-hyp">${escapeHtml(ans.sunna.sub)}</span><span class="ask-cite">فرضية لا قانون · افتحها لترى نص ابن خلدون وشواهدها</span></button>`
+    ? `<button type="button" class="qr ask-lead" id="qr-${idx(ans.sunna)}" role="option" aria-selected="false" data-i="${idx(ans.sunna)}"><span class="ask-k">${ans.strong ? "أقرب سُنّة" : "سُنّة قريبة من بعض السؤال"}</span><b>${escapeHtml(ans.sunna.title)}</b><span class="ask-hyp">${escapeHtml(ans.sunna.sub)}</span>${verdict ? `<span class="ask-verdict">${escapeHtml(verdict)}</span>` : ""}${limits}<span class="ask-cite">فرضية لا قانون · افتحها لترى نص ابن خلدون وشواهدها</span></button>`
     : "";
   const rows = ans.claims.map((it) => {
     n++;
