@@ -1811,6 +1811,29 @@
       ],
       "license_verified_at": "2026-12-01",
       "license_evidence": "نص ترخيص ويكيبيديا في تذييل كل صفحة: «Text is available under the Creative Commons Attribution-ShareAlike 4.0 License»؛ وويكي بيانات: «All data in Wikidata has a CC0 license»"
+    },
+    {
+      "id": "wikidata-knots",
+      "file": "data/raw/wikidata/knots.json",
+      "url": "https://query.wikidata.org/sparql (scripts/fetch_knots.py)",
+      "license": "CC0 1.0 (Wikidata)",
+      "tier": "A",
+      "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "attribution": "Wikidata (CC0)",
+      "note": "إحداثيات العُقد (المضائق والبرازخ والممرات) المدرجة في scripts/config/knots.json وتسميتاها، من الخاصية P625، ويُبنى منها web/data/knots.json بلا شبكة.",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/wikidata/knots.json",
+          "sha256": "ad00ae597fcb285833de1fd29eb52faf8330cd50677af98d9c17cb8c0df51f7e",
+          "bytes": 2780
+        }
+      ],
+      "license_verified_at": "2026-12-05",
+      "license_evidence": {
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "quote": "All data in Wikidata has a CC0 license."
+      }
     }
   ]
 }

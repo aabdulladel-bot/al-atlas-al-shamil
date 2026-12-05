@@ -126,10 +126,13 @@
       ${graph(rd)}
       <h4 class="rd-h">اختبار العلاقات</h4>${tests}
       ${vacuumHtml(rid, String(time.key))}
+      <div class="rd-knots" data-rid="${esc(rid)}"></div>
       <h4 class="rd-h">الشواهد</h4>${evHtml}
       <h4 class="rd-h">لا نقيسه بعد</h4><div class="chips">${unknown}</div>
       <details class="rd-assume"><summary>الافتراضات والمنهج</summary><ul>${R._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><p class="sub">${esc(R._meta.thresholds.why)}</p></details>
       <p class="rd-note">قراءة آلية من بيانات الأطلس المرخّصة بقوالب ثابتة، لا نص مولَّد ولا تنبؤ. التزامن ليس سببية، وكل علاقة فرضية من سُنّة.</p>`;
+    const kn = pane.querySelector(".rd-knots");
+    if (kn && typeof knotsReadingHtml === "function") knotsReadingHtml(rid).then((h) => { if (kn.isConnected) kn.innerHTML = h; });
   }
 
   pane.addEventListener("click", (e) => {
