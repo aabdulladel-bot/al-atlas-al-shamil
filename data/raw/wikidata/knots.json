@@ -1,0 +1,123 @@
+{
+ "_meta": {
+  "source": "Wikidata (CC0)، الخاصية P625",
+  "retrieved_at": "2026-12-05T13:14:26+00:00",
+  "query": "SELECT ?item ?coord ?en ?ar WHERE { VALUES ?item { wd:Q35958 wd:Q6514 wd:Q36124 wd:Q83318 wd:Q79883 wd:Q48359 wd:Q192790 wd:Q127031 wd:Q104662 wd:Q159898 wd:Q206975 wd:Q187890 wd:Q46291 wd:Q182139 wd:Q191333 wd:Q128884 wd:Q1165879 wd:Q131416 wd:Q4092 } ?item wdt:P625 ?coord . OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en)=\"en\") } OPTIONAL { ?item rdfs:label ?ar FILTER(LANG(?ar)=\"ar\") } }"
+ },
+ "items": {
+  "Q104662": {
+   "lon": 12.75,
+   "lat": 55.75,
+   "en": "Øresund",
+   "ar": "أوريسند"
+  },
+  "Q1165879": {
+   "lon": 44.6225,
+   "lat": 42.744722222,
+   "en": "Darial Gorge",
+   "ar": "مضيق داريال"
+  },
+  "Q127031": {
+   "lon": 119.928333333,
+   "lat": 24.811111111,
+   "en": "Taiwan Strait",
+   "ar": "مضيق تايوان"
+  },
+  "Q128884": {
+   "lon": 34.786111111,
+   "lat": 37.285277777,
+   "en": "Cilician Gates",
+   "ar": "بوابات قيليقية"
+  },
+  "Q131416": {
+   "lon": 48.288888888,
+   "lat": 42.057777777,
+   "en": "Derbent",
+   "ar": "دربند"
+  },
+  "Q159898": {
+   "lon": 1.45,
+   "lat": 51.0,
+   "en": "Strait of Dover",
+   "ar": "مضيق دوفر"
+  },
+  "Q182139": {
+   "lon": -79.0,
+   "lat": 9.0,
+   "en": "Isthmus of Panama",
+   "ar": "برزخ بنما"
+  },
+  "Q187890": {
+   "lon": 36.65,
+   "lat": 45.35,
+   "en": "Strait of Kerch",
+   "ar": "كيرتش"
+  },
+  "Q191333": {
+   "lon": 71.111666666,
+   "lat": 34.11,
+   "en": "Khyber Pass",
+   "ar": "ممر خيبر"
+  },
+  "Q192790": {
+   "lon": 105.769722222,
+   "lat": -5.970277777,
+   "en": "Sunda Strait",
+   "ar": "مضيق الصند"
+  },
+  "Q206975": {
+   "lon": 11.2,
+   "lat": 37.2,
+   "en": "Strait of Sicily",
+   "ar": "مضيق صقلية"
+  },
+  "Q35958": {
+   "lon": 29.08,
+   "lat": 41.12,
+   "en": "Bosporus Strait",
+   "ar": "البوسفور"
+  },
+  "Q36124": {
+   "lon": -5.516111111,
+   "lat": 35.973888888,
+   "en": "Strait of Gibraltar",
+   "ar": "مضيق جبل طارق"
+  },
+  "Q4092": {
+   "lon": 18.471944444,
+   "lat": -34.358055555,
+   "en": "Cape of Good Hope",
+   "ar": "رأس الرجاء الصالح"
+  },
+  "Q46291": {
+   "lon": 32.70833333,
+   "lat": 30.49166667,
+   "en": "Isthmus of Suez",
+   "ar": "برزخ السويس"
+  },
+  "Q48359": {
+   "lon": 101.037,
+   "lat": 2.833,
+   "en": "Strait of Malacca",
+   "ar": "مضيق ملقا"
+  },
+  "Q6514": {
+   "lon": 26.4,
+   "lat": 40.2,
+   "en": "Dardanelles",
+   "ar": "الدردنيل"
+  },
+  "Q79883": {
+   "lon": 56.5,
+   "lat": 26.6,
+   "en": "Strait of Hormuz",
+   "ar": "مضيق هرمز"
+  },
+  "Q83318": {
+   "lon": 43.333333333,
+   "lat": 12.583333333,
+   "en": "Bab-el-Mandeb",
+   "ar": "مضيق باب المندب"
+  }
+ }
+}

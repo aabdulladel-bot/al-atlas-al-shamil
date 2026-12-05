@@ -222,6 +222,7 @@
     .lc-peoples { background: repeating-linear-gradient(45deg, #7d4f8f 0 2px, transparent 2px 6px); border: 1px dashed #7d4f8f; }
     .lc-places { background: #8a4b2a; clip-path: polygon(50% 8%, 92% 50%, 50% 92%, 8% 50%); border-radius: 0; }
     .lc-claims { background: radial-gradient(circle, var(--evidence) 0 7px, transparent 7px 8px, color-mix(in srgb, var(--evidence) 35%, transparent) 8px 11px, transparent 11px); }
+    .lc-knots { background: radial-gradient(circle, #e9b44c 0 4px, #0b1020 4px 6px, transparent 6px); }
     .lc-crises { background: radial-gradient(circle, #7fb8d6 0 3px, transparent 3px 5px, #c4572a 5px 7px, transparent 7px); }
     .crisis-pop { font-size: 13px; line-height: 1.6; }
     .crisis-pop b { display: block; margin-bottom: 2px; }
@@ -966,7 +967,7 @@
     .ask-hyp { font-size: 13.5px; line-height: 1.7; color: var(--ink); }
     .ask-cite { font-size: 11.5px; color: var(--muted); }
     /* محرك العمق */
-    .dp-strip { display: grid; grid-template-columns: repeat(14, 1fr); gap: 2px; margin: 6px 0; } /* من اليمين كشريط الزمن: الأقدم يميناً */
+    .dp-strip { display: grid; grid-template-columns: repeat(var(--n, 14), 1fr); gap: 2px; margin: 6px 0; } /* من اليمين كشريط الزمن: الأقدم يميناً */
     .dp-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; padding: 0; cursor: pointer; min-width: 0; }
     .dp-cell i { display: block; width: 100%; height: 22px; border-radius: 3px; background: hsl(var(--h) 55% 52%); }
     .dp-cell.ppl i { background: repeating-linear-gradient(135deg, hsl(var(--h) 40% 45%) 0 3px, transparent 3px 6px); outline: 1px solid hsl(var(--h) 40% 50%); outline-offset: -1px; }
@@ -1026,6 +1027,11 @@
     .chip.ghost { background: none; outline: 1px dashed rgba(168, 183, 212, 0.45); outline-offset: -1px; color: var(--muted); }
     .rd-assume { margin-top: 10px; font-size: 12px; }
     .rd-assume ul { margin: 6px 0; padding-inline-start: 18px; line-height: 1.7; color: var(--muted); }
+    .kn-cur { font-size: 12.5px; margin: 6px 0 2px; }
+    .kn-cur small { color: var(--muted); margin-inline-start: 4px; }
+    .dp-cell.kn-now i { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .kn-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+    .kn-list small { color: var(--muted); }
     .vx-list { margin: 4px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
     .vx-h b { font: 700 13px var(--font-d); }
     .vx-h small { color: var(--muted); margin-inline: 4px; }
@@ -1214,6 +1220,7 @@
         <label class="lc"><input type="checkbox" data-group="places" checked><i class="lc-sw lc-places"></i><span class="lc-name">مواقع الحقبة</span><span class="lc-count" id="lc-places"></span></label>
         <label class="lc"><input type="checkbox" data-group="claims" checked><i class="lc-sw lc-claims"></i><span class="lc-name">الشواهد الموثّقة</span><span class="lc-count" id="lc-claims"></span></label>
         <label class="lc"><input type="checkbox" data-group="crises"><i class="lc-sw lc-crises"></i><span class="lc-name">الأوبئة والمجاعات</span><span class="lc-count" id="lc-crises"></span></label>
+        <label class="lc"><input type="checkbox" data-group="knots"><i class="lc-sw lc-knots"></i><span class="lc-name">العُقد: المضائق والممرات</span><span class="lc-count" id="lc-knots"></span></label>
         <label class="lc"><input type="checkbox" data-group="demography"><i class="lc-sw lc-demography"></i><span class="lc-name">السكان (أعمدة)</span><span class="lc-count" id="lc-demography"></span></label>
         <label class="lc"><input type="checkbox" data-group="lights"><i class="lc-sw lc-lights"></i><span class="lc-name">أضواء الليل</span><span class="lc-count" id="lc-lights"></span></label>
       </div>
@@ -1377,6 +1384,7 @@
   <script src="explore.js"></script>
   <script src="depth.js"></script>
   <script src="reading.js"></script>
+  <script src="knots.js"></script>
   <script src="shell.js"></script>
 </body>
 </html>

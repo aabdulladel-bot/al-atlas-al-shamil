@@ -257,6 +257,7 @@ const LAYER_GROUPS = {
   places: ["places"],
   claims: ["claim-halo", "claim-points"],
   crises: ["crises-circle"],
+  knots: ["knots-circle"],
   demography: ["demography"],
   lights: ["lights"],
   labels: [], // أسماء الدول: عناصر HTML لا طبقات خريطة، تُدار في updateLabels
@@ -299,7 +300,7 @@ function ensureCrises() {
 }
 const groupOf = (id) => Object.keys(LAYER_GROUPS).find((g) => LAYER_GROUPS[g].includes(id));
 const wanted = new Map(["hillshade", "lakes", "rivers"].map((id) => [id, true])); // طبقات الأساس ظاهرة ابتداءً
-const userOff = new Set(["demography", "lights", "crises"]); // السكان وأضواء الليل مطفأة ابتداءً، ويشعلها القارئ من بطاقات الطبقات
+const userOff = new Set(["demography", "lights", "crises", "knots"]); // السكان وأضواء الليل مطفأة ابتداءً، ويشعلها القارئ من بطاقات الطبقات
 function setVis(id, on) {
   wanted.set(id, on);
   if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on && !userOff.has(groupOf(id)) ? "visible" : "none");
@@ -526,6 +527,7 @@ document.getElementById("layer-panel").addEventListener("change", (e) => {
     if (!scenePushing) { activeScene = null; markScene(); }
     if (t.checked) userOff.delete(t.dataset.group); else userOff.add(t.dataset.group);
     if (t.dataset.group === "crises" && t.checked) { wanted.set("crises-circle", true); ensureCrises().then(() => setVis("crises-circle", true)); }
+    if (t.dataset.group === "knots" && t.checked && typeof ensureKnots === "function") { wanted.set("knots-circle", true); ensureKnots().then(() => setVis("knots-circle", true)); }
     for (const id of LAYER_GROUPS[t.dataset.group]) if (wanted.has(id)) setVis(id, wanted.get(id));
     if (t.dataset.group === "labels") updateLabels();
   } else if (t.id === "terrain-toggle") {

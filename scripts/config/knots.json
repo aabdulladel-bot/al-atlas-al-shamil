@@ -1,0 +1,28 @@
+{
+  "_note": "سجل العُقد: المضائق والبرازخ والممرات الجبلية التي يمر منها التجارة والجيوش. لكل عقدة معرّفها في ويكي بيانات، وإحداثياتها تُجلب منه (CC0) إلى لقطة data/raw/wikidata/knots.json بسكربت scripts/fetch_knots.py، فلا إحداثية مكتوبة يدوياً. والبرزخ لا القناة: القناتان حديثتان (السويس 1869، وبنما 1914)، والعقدة أقدم منهما. precedent يربط العقدة بسوابقها في scripts/config/precedents.json.",
+  "radius_km": { "strait": 60, "isthmus": 80, "pass": 40, "cape": 100 },
+  "holder_share": 0.15,
+  "sole_share": 0.85,
+  "kinds_ar": { "strait": "مضيق", "isthmus": "برزخ", "pass": "ممر جبلي", "cape": "رأس بحري" },
+  "knots": [
+    { "id": "bosporus", "qid": "Q35958", "ar": "البوسفور", "kind": "strait", "precedent": "bosporus" },
+    { "id": "dardanelles", "qid": "Q6514", "ar": "الدردنيل", "kind": "strait" },
+    { "id": "gibraltar", "qid": "Q36124", "ar": "مضيق جبل طارق", "kind": "strait", "precedent": "gibraltar" },
+    { "id": "bab_el_mandeb", "qid": "Q83318", "ar": "باب المندب", "kind": "strait" },
+    { "id": "hormuz", "qid": "Q79883", "ar": "مضيق هرمز", "kind": "strait" },
+    { "id": "malacca", "qid": "Q48359", "ar": "مضيق ملقا", "kind": "strait" },
+    { "id": "sunda", "qid": "Q192790", "ar": "مضيق سوندا", "kind": "strait" },
+    { "id": "taiwan", "qid": "Q127031", "ar": "مضيق تايوان", "kind": "strait" },
+    { "id": "oresund", "qid": "Q104662", "ar": "مضيق أوريسند", "kind": "strait" },
+    { "id": "dover", "qid": "Q159898", "ar": "مضيق دوفر", "kind": "strait" },
+    { "id": "sicily", "qid": "Q206975", "ar": "مضيق صقلية", "kind": "strait" },
+    { "id": "kerch", "qid": "Q187890", "ar": "مضيق كيرتش", "kind": "strait" },
+    { "id": "suez", "qid": "Q46291", "ar": "برزخ السويس", "kind": "isthmus" },
+    { "id": "panama", "qid": "Q182139", "ar": "برزخ بنما", "kind": "isthmus" },
+    { "id": "khyber", "qid": "Q191333", "ar": "ممر خيبر", "kind": "pass" },
+    { "id": "cilician_gates", "qid": "Q128884", "ar": "البوابات القيليقية", "kind": "pass" },
+    { "id": "darial", "qid": "Q1165879", "ar": "مضيق داريال", "kind": "pass" },
+    { "id": "derbent", "qid": "Q131416", "ar": "دربند (باب الأبواب)", "kind": "pass" },
+    { "id": "good_hope", "qid": "Q4092", "ar": "رأس الرجاء الصالح", "kind": "cape" }
+  ]
+}
