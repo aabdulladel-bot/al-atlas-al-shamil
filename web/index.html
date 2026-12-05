@@ -965,6 +965,51 @@
     .ask-lead b { font-size: 15px; }
     .ask-hyp { font-size: 13.5px; line-height: 1.7; color: var(--ink); }
     .ask-cite { font-size: 11.5px; color: var(--muted); }
+    /* القراءة التكاملية */
+    .rd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 4px 0 8px; }
+    .rd-head b { font: 700 16px var(--font-d); }
+    .rd-k { font-size: 11px; color: var(--accent); font-weight: 600; letter-spacing: 0.2px; }
+    .rd-win { font-size: 12px; color: var(--muted); }
+    .rd-bluf { background: rgba(233, 180, 76, 0.07); border: 1px solid rgba(233, 180, 76, 0.28); border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; }
+    .rd-bluf p { margin: 4px 0 0; font-size: 13px; line-height: 1.75; }
+    .rs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin-bottom: 6px; }
+    .rs-cell { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .rs-cell b { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .rs-v { font: 700 17px var(--font-d); direction: ltr; text-align: right; }
+    .rs-cell small { font-size: 10.5px; color: var(--muted); line-height: 1.4; }
+    .rs-cell.na { opacity: 0.6; }
+    .rs-cell.na small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rs-dir { font-style: normal; margin-inline-end: 3px; }
+    .rs-dir.d1 { color: var(--evidence); } .rs-dir.d-1 { color: var(--limit); } .rs-dir.d0 { color: var(--muted); }
+    .rd-h { margin: 12px 0 4px; font: 700 13px var(--font-d); color: var(--ink); }
+    .mind-graph { width: 100%; height: auto; display: block; max-width: 420px; margin: 0 auto; }
+    .mind-graph .mg-e { fill: none; stroke-width: 1.6; }
+    .mind-graph .mg-head { stroke: none; }
+    .mg-consistent { stroke: var(--evidence); fill: var(--evidence); }
+    .mg-contradicts { stroke: var(--limit); fill: var(--limit); }
+    .mg-loop { stroke: #b48cff; fill: #b48cff; stroke-dasharray: 5 3; }
+    .mg-inconclusive { stroke: var(--muted); fill: var(--muted); stroke-dasharray: 3 3; }
+    .mg-untestable, .mg-unmeasured { stroke: rgba(168, 183, 212, 0.25); fill: rgba(168, 183, 212, 0.35); }
+    .mind-graph .mg-n circle { fill: var(--panel); stroke: rgba(168, 183, 212, 0.5); stroke-width: 1.2; }
+    .mind-graph .mg-meas circle { fill: var(--card2); stroke: var(--accent); stroke-width: 1.6; }
+    .mind-graph .mg-nodata circle { stroke-dasharray: 3 2; }
+    .mind-graph .mg-l { fill: var(--ink); font: 600 11px var(--font-b); text-anchor: middle; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+    .mind-graph .mg-n:not(.mg-meas) .mg-l { fill: var(--muted); font-weight: 400; font-size: 10px; }
+    .mind-graph .mg-dir { fill: var(--accent); font: 700 12px var(--font-b); text-anchor: middle; }
+    .mg-key { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; font-size: 10.5px; margin: 2px 0 4px; }
+    .mg-key span::before { content: ""; display: inline-block; width: 14px; height: 0; border-top: 2px solid currentColor; vertical-align: middle; margin-inline-end: 4px; }
+    .v-ok { color: var(--evidence); } .v-no { color: var(--limit); } .v-loop { color: #b48cff; } .v-mid { color: var(--muted); } .v-none { color: rgba(168, 183, 212, 0.55); }
+    .rd-tests { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; line-height: 1.6; }
+    .rd-v { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; }
+    .rd-tests small { color: var(--muted); }
+    .rd-sn { display: block; margin-top: 2px; background: none; border: 0; padding: 0; color: var(--sky); font-size: 11.5px; cursor: pointer; text-align: start; min-height: 24px; }
+    .chip.rd-sn { display: inline-flex; color: var(--ink); }
+    .chip.ghost { background: none; outline: 1px dashed rgba(168, 183, 212, 0.45); outline-offset: -1px; color: var(--muted); }
+    .rd-assume { margin-top: 10px; font-size: 12px; }
+    .rd-assume ul { margin: 6px 0; padding-inline-start: 18px; line-height: 1.7; color: var(--muted); }
+    .rd-card .rd-bluf p { font-size: 12.5px; }
+    .rd-chips { display: flex; gap: 6px; margin: 0 0 8px; }
+    .rd-note { font-size: 11px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
     .ask-verdict { font-size: 12px; font-weight: 600; color: var(--accent); }
     .ask-lim { font-size: 12px; line-height: 1.6; color: var(--limit); }
     .ask-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
@@ -1075,6 +1120,7 @@
       <div class="tabs" role="tablist" aria-label="الزمن الحالي">
         <button type="button" role="tab" id="tab-over" aria-selected="true" aria-controls="pane-over">نظرة</button>
         <button type="button" role="tab" id="tab-list" aria-selected="false" aria-controls="pane-list">العالم في هذه الحقبة</button>
+        <button type="button" role="tab" id="tab-read" aria-selected="false" aria-controls="pane-read">قراءة</button>
         <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="pane-quiz">التحدي</button>
       </div>
       <div role="tabpanel" id="pane-over" aria-labelledby="tab-over">
@@ -1086,6 +1132,7 @@
         <p class="sub" id="list-note"></p>
         <div id="list-body"></div>
       </div>
+      <div role="tabpanel" id="pane-read" aria-labelledby="tab-read" hidden></div>
       <div role="tabpanel" id="pane-quiz" aria-labelledby="tab-quiz" hidden>
         <div id="quiz-body"></div>
       </div>
@@ -1301,6 +1348,7 @@
   <script src="rewind.js"></script>
   <script src="showcase.js"></script>
   <script src="explore.js"></script>
+  <script src="reading.js"></script>
   <script src="shell.js"></script>
 </body>
 </html>
