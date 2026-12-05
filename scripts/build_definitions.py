@@ -104,6 +104,11 @@ QPFX = ("PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wi
         "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX schema: <http://schema.org/> ")
 
 
+# خدمة ويكي بيانات الرسمية للاستعلام نفسه عن الأسماء البديلة: البيانات نفسها (CC0)، والبحث بالنص الحرفي مفهرس فيها
+# فيُجاب في أقل من ثانية، بينما يرده QLever بحد الطلبات لثقله
+WDQS = "https://query.wikidata.org/sparql"
+
+
 DBPEDIA = "https://qlever.dev/api/dbpedia"
 DPFX = ("PREFIX dbo: <http://dbpedia.org/ontology/> PREFIX owl: <http://www.w3.org/2002/07/owl#> ")
 
@@ -194,7 +199,7 @@ def lookup_titles(titles):
 
 def search_titles(names):
     """احتياط بلا محرك بحث: مطابقة الاسم باسم عنصر في ويكي بيانات أو أحد أسمائه البديلة (حرفياً، بالإنجليزية).
-    --no-search: يُسجَّل ما لم يُطابَق بعد قائمةً فارغة (استعلام الأسماء البديلة ثقيل على QLever ويُرد بحد الطلبات)."""
+    يُسأل عنها خدمة ويكي بيانات الرسمية (WDQS). --no-search: يُسجَّل ما لم يُطابَق بعد قائمةً فارغة، لبناء بلا شبكة لهذه المرحلة."""
     todo = [n for n in names if n not in snap["search"]]
     if "--no-search" in sys.argv:
         for n in todo:
@@ -205,7 +210,7 @@ def search_titles(names):
     for batch in chunks(todo, 60):
         vals = " ".join(json.dumps(n) + "@en" for n in batch)
         got = {n: [] for n in batch}
-        for b in sparql(f"SELECT ?l ?item WHERE {{ VALUES ?l {{ {vals} }} ?item rdfs:label|<http://www.w3.org/2004/02/skos/core#altLabel> ?l }} LIMIT 3000"):
+        for b in sparql(f"SELECT ?l ?item WHERE {{ VALUES ?l {{ {vals} }} ?item rdfs:label|<http://www.w3.org/2004/02/skos/core#altLabel> ?l }} LIMIT 3000", WDQS):
             n = b["l"]["value"]
             q = _q(b["item"]["value"])
             if n in got and q not in got[n]:
