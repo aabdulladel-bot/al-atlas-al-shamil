@@ -1,5 +1,5 @@
 // يتحقق من العدسات (scripts/config/lenses.json) ويبني web/data/lenses.json للواجهة.
-// كل حقل يُفحص مقابل الأطلس نفسه: الطبقات من وسوم data-group في index.html، والأزمنة من ملفات الحدود،
+// كل حقل يُفحص مقابل الأطلس نفسه: الطبقات من وسوم data-group في map.html، والأزمنة من ملفات الحدود،
 // والسُّنن من sunan/sunan.json. فشل أي حقل يوقف البناء.
 // الاستعمال: node scripts/build_lenses.mjs [--check]
 import fs from "node:fs";
@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/config/lenses.json"), "utf8"));
-const html = fs.readFileSync(path.join(ROOT, "web/index.html"), "utf8");
+const html = fs.readFileSync(path.join(ROOT, "web/map.html"), "utf8");
 const groups = new Set([...html.matchAll(/data-group="([a-z]+)"/g)].map((m) => m[1]));
 const bordersDir = path.join(ROOT, "web/data/borders");
 const times = new Set(fs.readdirSync(bordersDir).map((f) => /^borders_(-?\d+)\.geojson$/.exec(f)?.[1]).filter(Boolean));
@@ -26,7 +26,7 @@ for (const L of cfg.lenses ?? []) {
   if (!L.ar?.trim()) errors.push(`${where}: الاسم العربي فارغ`);
   if (!L.about?.trim()) errors.push(`${where}: الوصف فارغ`);
   for (const [g, on] of Object.entries(L.layers ?? {})) {
-    if (!groups.has(g)) errors.push(`${where}: طبقة «${g}» غير موجودة في index.html`);
+    if (!groups.has(g)) errors.push(`${where}: طبقة «${g}» غير موجودة في map.html`);
     if (typeof on !== "boolean") errors.push(`${where}: قيمة الطبقة «${g}» ليست true أو false`);
   }
   if (!L.layers || Object.keys(L.layers).length < 3) errors.push(`${where}: يلزم تحديد ثلاث طبقات على الأقل`);

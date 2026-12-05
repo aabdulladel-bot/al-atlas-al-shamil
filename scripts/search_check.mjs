@@ -36,7 +36,7 @@ try {
   const page = await browser.newPage();
   await page.addInitScript(() => { try { localStorage.setItem("atlas-intro-seen", "1"); } catch {} });
   for (let i = 0; i < 30; i++) {
-    try { await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle", timeout: 60000 }); break; } catch { await new Promise((r) => setTimeout(r, 500)); }
+    try { await page.goto(`http://127.0.0.1:${PORT}/map.html`, { waitUntil: "networkidle", timeout: 60000 }); break; } catch { await new Promise((r) => setTimeout(r, 500)); }
   }
   await page.waitForFunction(() => typeof search === "function" && document.querySelectorAll("#sunan-list button").length > 0, null, { timeout: 90000 });
   for (const [q, type, re] of CASES) {

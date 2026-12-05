@@ -11,7 +11,7 @@
 
 | المسار | المصدر | الترخيص | شروط الاستخدام | تاريخ التحقق | الحالة |
 |---|---|---|---|---|---|
-| `web/*.js`، `web/index.html` | كود المستودع | GNU GPL v3 (ملف `LICENSE`) | نسخ المصدر مع الترخيص عند التوزيع | 2026-11-08 | موثّق |
+| `web/*.js`، `web/*.html`، `web/*.css` | كود المستودع | GNU GPL v3 (ملف `LICENSE`) | نسخ المصدر مع الترخيص عند التوزيع | 2026-11-08 | موثّق |
 | `web/vendor/maplibre-gl.js`، `web/vendor/maplibre-gl.css` | maplibre-gl-js v5.24.0 | BSD-3-Clause (ترويسة الملف) | الإبقاء على نص الترخيص والإسناد | 2026-11-08 | موثّق |
 | `web/vendor/fonts.css`، `web/vendor/fonts/` | IBM Plex Sans Arabic (IBM) وNoto Kufi Arabic (The Noto Project Authors)، الملفات من Google Fonts | SIL Open Font License 1.1 (النصان في `web/vendor/fonts/OFL-*.txt`) | الإبقاء على نص الترخيص مع الخطوط، ولا تُباع الخطوط وحدها | 2026-11-27 | موثّق |
 | `web/vendor/deck.gl.min.js`، `web/vendor/deck.gl.LICENSE` | deck.gl (vis.gl) | MIT (نص الترخيص في `deck.gl.LICENSE`) | الإبقاء على نص الترخيص | 2026-11-08 | موثّق |
@@ -49,6 +49,7 @@
 | `web/data/knots.json` | `wikidata-knots` (الإحداثيات)، و`historical-basemaps` و`naturalearth-countries-50m` بتقاطع الحدود (دوال `scripts/build_transitions.py`)، وتصنيف الكيانات من `wikidata-entity-defs`، بسكربت `scripts/build_knots.py` | CC0 (ويكي بيانات)؛ GPL-3 (Historical Basemaps)؛ ملك عام (Natural Earth) | إسناد كل مصدر، وGPL-3 عند التوزيع | 2026-12-05 | موثّق |
 | `web/data/foresight.json` | `un-wpp-2024-medium` (السكان وإسقاطه)، و`maddison-2023-owid` (دخل الفرد)، و`web/data/khaldun.json` و`observatory.json` (مصادرهما في صفهما)، و`web/data/mind.json` و`vacuum.json` و`depth.json` و`knots.json` (مصادرها في صفوفها)، و`naturalearth-countries-50m` لمطابقة الأسماء، والسيناريوهات من `analysis/foresight/scenarios.json` (ملف المشروع)، بسكربت `scripts/build_foresight.py` | CC BY 3.0 IGO (UN WPP)؛ CC BY 4.0 (Maddison)؛ وما يتبع الملفات المشتقة في صفوفها؛ GNU GPL v3 لملف المشروع | إسناد كل مصدر، وإسناد IGO كما يطلبه UN، وGPL-3 عند التوزيع، وغير تجاري لما يتبع Seshat | 2026-12-05 | موثّق |
 | `web/data/relations/` | `cepii-baci-hs22` (التجارة الثنائية)، و`unga-ideal-points-voeten` (التصويت في الجمعية العامة)، و`unsc-resolutions-agenda` (قرارات مجلس الأمن)، و`wikidata-treaties` (المعاهدات)، و`naturalearth-countries-50m` لمطابقة الأسماء، بسكربت `scripts/build_relations.py` | Etalab 2.0 (BACI)؛ CC0 (Voeten، وقرارات مجلس الأمن، وويكي بيانات)؛ ملك عام (Natural Earth) | إسناد CEPII ومرجع BACI، وإسناد Voeten وزميليه، وإسناد المجموعات | 2026-12-05 | موثّق |
+| `web/data/rr/` | مشتق من `web/data/depth.json` و`foresight.json` و`relations/` (مصادرها في صفوفها)، وأشكال الدول من `naturalearth-countries-50m`، بسكربت `scripts/build_reading_room.py` | ما يتبع الملفات المشتقة في صفوفها؛ ملك عام (Natural Earth) | إسناد كل مصدر كما في صفوف أصوله | 2026-12-05 | موثّق |
 | `web/data/claims_*.json`، `web/data/library/`، `web/data/journeys/`، `web/data/precedents.json`، `web/data/domains.json`، `web/data/layers_info.json`، `web/data/lenses.json` | نصوص الشواهد في `verification/era1` إلى `era8` (القسم ب)؛ ومسارات `dynasty` وknowledge وtrade تشير إلى اختبارات Seshat | تابعة لكل نص في القسم ب (كلها موثّقة)؛ Seshat: CC BY-NC-SA | إسناد كل نص وكل مصدر؛ غير تجاري لما فيه Seshat | 2026-11-09 | موثّق |
 
 ## تنبيه قانوني قبل الإطلاق

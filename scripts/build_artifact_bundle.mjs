@@ -101,7 +101,7 @@ packs.geojsonSuffix = GEOJSON_SUFFIX;
 fs.writeFileSync(path.join(OUT, "tilepacks.js"), `// بلاطات محزومة مع النسخة المنشورة (scripts/build_artifact_bundle.mjs)\nwindow.TILE_PACKS = ${JSON.stringify(packs)};\n` +
   `(() => { const f = window.fetch.bind(window); window.fetch = (u, o) => f(typeof u === "string" && /\\.geojson$/.test(u) ? u + "${GEOJSON_SUFFIX}" : u, o); })();\n`);
 
-let html = fs.readFileSync(path.join(ROOT, "web/index.html"), "utf8");
+let html = fs.readFileSync(path.join(ROOT, "web/map.html"), "utf8");
 const css = fs.readFileSync(path.join(ROOT, "web/vendor/maplibre-gl.css"), "utf8");
 const bodyAttr = /<body([^>]*)>/i.exec(html)?.[1] ?? "";
 const mode = /data-mode="([^"]*)"/.exec(bodyAttr)?.[1];
