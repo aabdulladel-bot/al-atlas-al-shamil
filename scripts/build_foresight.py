@@ -103,6 +103,7 @@ PRE = {(p["node"], p["dir"]): p for p in VAC["precursors"]}
 
 def build_country(c):
     iso = ISO.get(c)
+    dp = DEPTH["countries"].get(c, {})
     state, exch = axis(c, "u_state"), axis(c, "u_exchange")
     sc = scenario_of(state, exch)
     edge = [k for k, v in (("u_state", state), ("u_exchange", exch)) if v is not None and abs(v - CFG["split"]) < CFG["edge_band"]]
@@ -139,16 +140,16 @@ def build_country(c):
         if node == "state":
             continue  # مستوى الأمن اليوم لا يُقارن باتجاه استمرار الكيانات في الماضي
         p = PRE.get((node, d))
-        if p and p["of"]:
+        if p and p["of"] and p["base"] and p["rate"] >= p["base"] * CFG["warn_lift"]:
             warn.append({"node": node, "dir": d, "events": p["events"], "of": p["of"], "rate": p["rate"], "base": p["base"]})
     # السياق: العمق والعُقد والفراغ على أرضها
-    dp = DEPTH["countries"].get(c, {})
     her = {h[0] for h in dp.get("heritage", [])}
     vac = sorted((e for e in VAC["events"] if e["key"] in her), key=lambda e: int(e["from"]) if e["from"].lstrip("-").isdigit() else 0)
     kar = {k["id"]: k["ar"] for k in KNOTS["knots"]}
     knots = [[k, kar.get(k, k)] for k in KNOTS["held"].get("modern", {}).get(c, [])]
     out = {
-        "ar": AR.get(c) or c, "iso3": iso,
+        # الاسم العربي من سجل العمق (حدود اليوم بالتعديلات التحريرية المعلنة في scripts/config/label_overrides.json) كبقية الأطلس
+        "ar": dp.get("ar") or AR.get(c) or c, "iso3": iso,
         "axes": {"u_state": state, "u_exchange": exch}, "scenario": sc["id"] if sc else None, "edge": edge,
         "signals": sig, "dirs": dirs, "warnings": warn,
         # المسارات من المتغيرات ذات الاتجاه وحدها: قوة الدولة هنا مستوى أمن لا اتجاه، فلا يبدأ منها مسار
@@ -179,7 +180,7 @@ def bluf(c, r, sc):
     g = r["signals"].get("gdppc")
     if g:
         lines.append(f"ودخل الفرد {g['annual']:+.2f}٪ سنوياً بين {g['from']} و{g['to']} (Maddison).")
-    hot = [w for w in r["warnings"] if w["base"] and w["rate"] > w["base"] * 1.2]
+    hot = r["warnings"]
     if hot:
         w = max(hot, key=lambda x: x["rate"] / x["base"])
         lines.append(f"من إشاراته اليوم ما سبق انهيارات تاريخية أكثر من غيره: {DIRN[w['dir']]} {NODE[w['node']]['ar']} سبق {round(w['rate'] * 100)}٪ من الانهيارات الكبرى بين خرائط الأطلس، مقابل {round(w['base'] * 100)}٪ من كل النوافذ ({w['events']} من {w['of']}). قياس من أقاليم الماضي، لا تنبؤ.")
