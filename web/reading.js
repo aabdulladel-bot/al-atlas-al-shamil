@@ -71,16 +71,37 @@
   // رادار الفراغ في نافذة القراءة: نصيب أرض الإقليم الذي انهار كيانه، وكل انهيار كبير بنوعه وورثته ومتى امتلأ فراغه
   const TYPE_CLS = { fragmented: "v-no", split_heir: "v-mid", absorbed_neighbor: "v-loop", absorbed_new: "v-loop", vanished: "v-none" };
   const TYPE_SHORT = { fragmented: "تفكّك بلا وارث غالب", split_heir: "تفكّك بوارث غالب", absorbed_neighbor: "ابتلاع جار", absorbed_new: "ابتلاع قوة صاعدة", vanished: "زوال بلا وارث مسمّى" };
+  // صف انهيار واحد: اسمه ومساحته ونوعه، وورثته، ومتى امتلأ فراغه
+  function eventRow(e) {
+    const heirs = e.heirs.map(([n, ar, sh, existed]) => `<span class="chip${existed ? "" : " vx-new"}" title="${existed ? "كان قائماً قبله" : "قوة صاعدة: لم يكن على الخريطة السابقة"}">${esc(ar || n)} ${Math.round(sh * 100)}٪</span>`).join("");
+    const rf = e.refill ? (e.refill.at === e.to ? `امتلأ في الخريطة نفسها: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.` : `امتلأ في ${esc(yearText(e.refill.at))}: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.`) : "لم يجمع كيان واحد نصف أرضه حتى 2010.";
+    return `<li><div class="vx-h"><b>${esc(e.ar || e.name)}</b> <small>${Math.round(e.area / 1000).toLocaleString("ar-u-nu-latn")} ألف كم²</small> <span class="rd-v ${TYPE_CLS[e.type]}" title="${esc(V._meta.types[e.type])}">${TYPE_SHORT[e.type]}</span></div>${heirs ? `<div class="chips vx-heirs">${heirs}</div>` : ""}<p class="sub">${rf}</p></li>`;
+  }
+
+  // بطاقة انهيار واحد (من البحث): النافذة، والنوع وتعريفه، والورثة، والامتلاء، وزرّا الخريطتين قبله وبعده
+  window.openCollapseCard = async (id) => {
+    await load();
+    const e = V?.events.find((x) => x.id === id);
+    if (!e || typeof openCard !== "function") return;
+    const NN = Object.fromEntries(M.nodes.map((n) => [n.id, n.ar]));
+    const sig = (o) => Object.entries(o ?? {}).filter(([, d]) => d).map(([k, d]) => `${esc(NN[k] ?? k)} ${d > 0 ? "↑" : "↓"}`).join("، ");
+    openCard(`<header class="card-head"><h2>انهيار ${esc(e.ar || e.name)}</h2><div class="chips"><span class="chip">رادار الفراغ</span><span class="chip">${esc(yearText(e.from))} ← ${esc(yearText(e.to))}</span></div></header>
+      <section class="card-sec"><ol class="vx-list">${eventRow(e)}</ol><p class="sub">${esc(V._meta.types[e.type])}</p>
+      <div class="card-actions"><button type="button" class="chip dp-cell-btn" data-vyear="${esc(e.from)}">خريطة ${esc(yearText(e.from))}: قبله</button><button type="button" class="chip dp-cell-btn" data-vyear="${esc(e.to)}">خريطة ${esc(yearText(e.to))}: بعده</button></div></section>
+      <section class="card-sec"><h3>الإشارات في إقليمه</h3><p class="sub">قبله: ${sig(e.pre) || "لا إشارة مقيسة"}<br>في نافذته: ${sig(e.during) || "لا إشارة مقيسة"}</p><p class="sub">من القراءة التكاملية لإقليمه. التزامن ليس سببية.</p></section>
+      <section class="card-sec"><details class="dp-about"><summary>المنهج والافتراضات</summary><p class="sub">${esc(V._meta.why)}</p><ul>${V._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></details></section>`);
+  };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-vyear]");
+    if (b && typeof loadBorders === "function") loadBorders(/^-?\d+$/.test(b.dataset.vyear) ? Number(b.dataset.vyear) : b.dataset.vyear);
+  });
+
   function vacuumHtml(rid, stop) {
     if (!V) return "";
     const w = V.windows[`${rid}|${stop}`];
     if (!w) return `<h4 class="rd-h">رادار الفراغ</h4><p class="sub">لا نافذة انهيار لهذه المحطة (البداية، أو خريطة اليوم من مصدر آخر).</p>`;
     const evs = w.events.map((id) => V.events.find((e) => e.id === id)).filter(Boolean);
-    const rows = evs.map((e) => {
-      const heirs = e.heirs.map(([n, ar, sh, existed]) => `<span class="chip${existed ? "" : " vx-new"}" title="${existed ? "كان قائماً قبله" : "قوة صاعدة: لم يكن على الخريطة السابقة"}">${esc(ar || n)} ${Math.round(sh * 100)}٪</span>`).join("");
-      const rf = e.refill ? (e.refill.at === e.to ? `امتلأ في الخريطة نفسها: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.` : `امتلأ في ${esc(yearText(e.refill.at))}: ${esc(e.refill.ar || e.refill.by)} جمع ${Math.round(e.refill.share * 100)}٪ من أرضه.`) : "لم يجمع كيان واحد نصف أرضه حتى 2010.";
-      return `<li><div class="vx-h"><b>${esc(e.ar || e.name)}</b> <small>${Math.round(e.area / 1000).toLocaleString("ar-u-nu-latn")} ألف كم²</small> <span class="rd-v ${TYPE_CLS[e.type]}" title="${esc(V._meta.types[e.type])}">${TYPE_SHORT[e.type]}</span></div>${heirs ? `<div class="chips vx-heirs">${heirs}</div>` : ""}<p class="sub">${rf}</p></li>`;
-    }).join("");
+    const rows = evs.map(eventRow).join("");
     const share = Math.round(w.collapsed_share * 100);
     const P = V.precursors.filter((p) => p.events >= 3).map((p) => ({ ...p, lift: p.base ? p.rate / p.base : 0 })).sort((a, b) => b.lift - a.lift).slice(0, 4);
     const NN = Object.fromEntries(M.nodes.map((n) => [n.id, n.ar]));

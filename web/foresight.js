@@ -60,9 +60,48 @@
       <p class="rd-note">تحليل لا نبوءة: العدسة تعرض أين يقف البلد بين دول اليوم وما يستحق المراقبة، ولا تقول ما سيحدث.</p>`;
   }
 
+  // الشريط الاستخباري أعلى بطاقة دولة اليوم: خلاصة الطبقات في سطر واحد، وكل خلية تفتح تبويبها
+  const AXS = { u_state: "محور الدولة", u_exchange: "محور التبادل" };
+  function strip(name) {
+    const c = F.countries[name];
+    if (!c) return "";
+    const sc = F._meta.scenarios.find((x) => x.id === c.scenario);
+    const cell = (k, v, sub, attrs) => `<button type="button" class="in-cell" ${attrs}><span class="in-k">${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ""}</button>`;
+    const cx = c.context, out = [];
+    out.push(cell("السيناريو الأقرب", sc ? esc(sc.name) : "غير محدد", sc ? (c.edge.length ? `قريب من الحد على ${c.edge.map((a) => AXS[a]).join(" و")}` : "رتبة بين دول اليوم") : "أحد المحورين بلا قياس", `data-ctab="foresight"`));
+    if (c.move) out.push(cell("أقرب ما يغيّر موقعه", esc(AXS[c.move.axis]), `${esc(c.move.part_ar)} ${c.move.part_score.toFixed(2)} · الحد على بعد ${c.move.dist.toFixed(2)}`, `data-ctab="foresight"`));
+    const ht = cx.heritage_top ?? [];
+    if (ht.length) out.push(cell("أعمق طبقات الإرث", esc(ht[0].ar), ht[1] ? `ثم ${esc(ht[1].ar)}` : `${ht[0].maps} من خرائط الأطلس`, `data-ctab="depth"`));
+    const lc = cx.last_collapse;
+    if (lc) out.push(cell("آخر انهيار على أرضه", esc(lc.ar || lc.name), `${esc(lc.from)}←${esc(lc.to)}${lc.refill ? "" : " · لم يمتلئ فراغه"}`, `data-ctab="depth"`));
+    if (cx.knots.length) out.push(cell("العُقد التي يحوزها", esc(cx.knots[0][1]), cx.knots.length > 1 ? `و${cx.knots.length - 1} غيرها` : "", `data-knot="${esc(cx.knots[0][0])}"`));
+    const w = c.warnings.find((x) => x.distinct) ?? c.warnings[0];
+    if (w) out.push(cell("إشارة إنذار", `${DIRN[w.dir]} ${esc(nodeAr(w.node))}`, w.distinct ? "مميّزة إحصائياً" : "عينة لا تكفي", `data-ctab="foresight"`));
+    return `<div class="in-grid">${out.join("")}</div>`;
+  }
+
   function fill() {
     if (!F) return;
+    for (const el of document.querySelectorAll("[data-intel]")) { el.innerHTML = strip(el.dataset.intel); el.removeAttribute("data-intel"); }
     for (const el of document.querySelectorAll("[data-foresight]")) { el.querySelector(".dp-body").innerHTML = html(el.dataset.foresight); el.removeAttribute("data-foresight"); }
   }
+  // بطاقة سيناريو (من البحث): وصفه، ودول اليوم الأقرب إليه مرتّبة ببعدها عن الحد، وكل دولة تفتح بطاقتها؛ و"all" للمصفوفة كلها
+  window.openScenarioCard = async (id) => {
+    await load();
+    if (!F || typeof openCard !== "function") return;
+    const S = F._meta.scenarios;
+    const list = (sid) => Object.entries(F.countries).filter(([, c]) => c.scenario === sid)
+      .sort((a, b) => Math.min(Math.abs(b[1].axes.u_state - F._meta.split), Math.abs(b[1].axes.u_exchange - F._meta.split)) - Math.min(Math.abs(a[1].axes.u_state - F._meta.split), Math.abs(a[1].axes.u_exchange - F._meta.split)));
+    const chips = (sid) => list(sid).map(([n, c]) => `<button type="button" class="chip dp-partner" data-country="${esc(n)}"${c.edge.length ? ` title="قريب من الحد"` : ""}>${esc(c.ar)}${c.edge.length ? " ·" : ""}</button>`).join(" ");
+    const exp = F._meta.experimental?.on ? `<p class="fs-exp"><span class="chip fs-tag weak">تجريبية</span> ${esc(F._meta.experimental.why)}</p>` : "";
+    const secs = (id === "all" ? S : S.filter((s) => s.id === id)).map((s) => `<section class="card-sec"><h3>${esc(s.name)} <small>(${list(s.id).length} دولة)</small></h3><p class="sub">${esc(s.narrative)}</p><div class="chips">${chips(s.id)}</div></section>`).join("");
+    const one = S.find((s) => s.id === id);
+    openCard(`<header class="card-head"><h2>${one ? `سيناريو «${esc(one.name)}»` : "مصفوفة السيناريوهات الأربعة"}</h2><div class="chips"><span class="chip">عدسة الاستشراف</span><span class="chip">${F._meta.counts.placed} دولة على المصفوفة</span></div></header>${exp}${secs}
+      <section class="card-sec"><p class="sub">الدول مرتّبة من الأبعد عن الحد إلى الأقرب منه، والنقطة بعد الاسم تعني أنها قريبة من الحد على محور. الموقع رتبة بين دول اليوم لا مستوى مطلق. اضغط دولة لتفتح بطاقتها وعدستها.</p>
+      <details class="dp-about"><summary>المنهج والافتراضات</summary><ul>${F._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></details></section>`);
+  };
+  window.foresightIndex = async () => { await load(); return F ? { scenarios: F._meta.scenarios, counts: F._meta.counts } : null; };
+
+  window.intelStripHtml = (name) => { setTimeout(() => (F ? fill() : load()), 0); return `<section class="card-sec in-sec" aria-label="الشريط الاستخباري"><div data-intel="${esc(name)}"><p class="sub">جارٍ التحميل…</p></div></section>`; };
   window.foresightHtml = (name) => { setTimeout(() => (F ? fill() : load()), 0); return `<section class="card-sec dp-sec fs-sec" data-foresight="${esc(name)}"><h3>عدسة الاستشراف</h3><div class="dp-body"><p class="sub">جارٍ التحميل…</p></div></section>`; };
 })();

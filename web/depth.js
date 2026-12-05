@@ -16,12 +16,16 @@
     const c = D.countries[name];
     if (!c) return `<p class="sub">لا سجل عمق لهذه الدولة.</p>`;
     const Y = D._meta.years;
-    const strip = Y.map((y) => {
-      const k = c.dominant[y], layer = c.layers[y]?.[0];
+    // شريطان: الحاكم بالمساحة، والحاكم بثقل العمران (سكان مدن اليوم في أرضه)، فيُرى أين تخدع المساحة
+    const stripOf = (dom, layers, unit) => Y.map((y) => {
+      const k = dom[y], layer = layers[y]?.[0];
       const pol = k && D.entities[k]?.political;
-      const tip = k ? `${yearText(y)}: ${nameOf(k)} (${pct(layer[1])})` : `${yearText(y)}: لا كيان يغطي ربع الأرض${c.layers[y]?.length ? ` · أكبرها ${nameOf(c.layers[y][0][0])} ${pct(c.layers[y][0][1])}` : ""}`;
+      const tip = k ? `${yearText(y)}: ${nameOf(k)} (${pct(layer[1])} ${unit})` : `${yearText(y)}: لا كيان يبلغ الربع ${unit}${layers[y]?.length ? ` · أكبرها ${nameOf(layers[y][0][0])} ${pct(layers[y][0][1])}` : ""}`;
       return `<button type="button" class="dp-cell${k ? (pol ? " pol" : " ppl") : " none"}" data-year="${esc(y)}" style="${k ? `--h:${hue(k)}` : ""}" title="${esc(tip)}" aria-label="${esc(tip)}"><i></i><span>${esc(String(y).startsWith("-") ? `${-y}ق` : y)}</span></button>`;
     }).join("");
+    const strip = stripOf(c.dominant, c.layers, "من الأرض");
+    const diff = c.pop ? Y.filter((y) => (c.pop.dominant[y] ?? null) !== (c.dominant[y] ?? null)).length : 0;
+    const popStrip = c.pop ? `<p class="dp-lab">بثقل العمران <small>(سكان ${c.pop.cities} من مدنها اليوم${diff ? `؛ يختلف عن المساحة في ${diff} من ${Y.length} خريطة` : "؛ يطابق المساحة في كل الخرائط"})</small></p><div class="dp-strip" role="group" aria-label="الكيان الحاكم بثقل العمران في كل خريطة">${stripOf(c.pop.dominant, c.pop.layers, "من سكان مدنها")}</div>` : "";
     const her = c.heritage.slice(0, 7).map(([k, maps, max, a, b]) => {
       const pol = D.entities[k]?.political;
       return `<li><span class="dp-dot${pol ? " pol" : " ppl"}" style="--h:${hue(k)}"></span><b>${esc(nameOf(k))}</b> <small>${pol ? "كيان سياسي" : "شعب أو ثقافة"} · على ${maps} من ${Y.length} خريطة · أقصى نصيب ${pct(max)}${maps > 1 ? ` · ${esc(yearText(a))}–${esc(yearText(b))}` : ` · ${esc(yearText(a))}`}</small></li>`;
@@ -31,12 +35,12 @@
       ? `<div class="chips">${c.circles.map(([o, n, ks]) => `<button type="button" class="chip dp-partner" data-country="${esc(o)}" title="${esc(ks.map(nameOf).join("، "))}">${esc(D.countries[o]?.ar ?? o)} <small>${n}</small></button>`).join("")}</div><p class="sub">العدد: خرائط حكم فيها الكيان السياسي نفسه أرض الدولتين معاً. مرّر على الاسم لترى الكيانات المشتركة.</p>`
       : `<p class="sub">لا كيان سياسي حكم أرضها وأرض دولة أخرى في خريطة واحدة بنصيب الربع فأكثر.</p>`;
     return `<p class="sub">الكيان الذي غطّى ربع أرضها فأكثر في كل خريطة من خرائط الأطلس. اضغط خريطة لتنتقل إليها.</p>
-      <div class="dp-strip" role="group" aria-label="الكيان الحاكم في كل خريطة">${strip}</div>
+      ${c.pop ? `<p class="dp-lab">بالمساحة</p>` : ""}<div class="dp-strip" role="group" aria-label="الكيان الحاكم في كل خريطة">${strip}</div>${popStrip}
       <div class="dp-sum"><span><b>${c.distinct}</b> طبقة حاكمة</span><span><b>${c.states}</b> منها كيانات سياسية</span></div>
       ${run}
       <h4 class="dp-h">طبقات الإرث</h4><ul class="dp-her">${her}</ul>
       <h4 class="dp-h">دوائر الإرث المشترك</h4>${circles}
-      <details class="dp-about"><summary>المنهج والافتراضات</summary><p class="sub">${esc(D._meta.why)}</p><ul>${D._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></details>`;
+      <details class="dp-about"><summary>المنهج والافتراضات</summary><p class="sub">${esc(D._meta.why)}</p>${D._meta.pop_why ? `<p class="sub">${esc(D._meta.pop_why)}</p>` : ""}<ul>${D._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></details>`;
   }
 
   function footprintHtml(src) {

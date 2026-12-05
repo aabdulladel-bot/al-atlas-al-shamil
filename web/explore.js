@@ -23,8 +23,8 @@ function stem(w) {
 }
 const stems = (t) => t.split(" ").filter(Boolean).map(stem);
 const SOFT_WORDS = new Set(["بلاد", "اقليم", "منطقه", "ارض"]);
-const ICONS = { entity: "◼", people: "◩", place: "●", claim: "❝", sunna: "✦", era: "⧗", year: "⌖", journey: "➜", cmd: "›", region: "◎", absent: "◌" };
-const TYPE_AR = { meaning: "بالمعنى", cmd: "أوامر", region: "الأقاليم التاريخية", absent: "غائبة عن الخرائط", entity: "الدول والكيانات", people: "الشعوب والقبائل", place: "مواقع الحقب", claim: "الشواهد", sunna: "السنن", era: "الحقب", year: "الزمن", journey: "الرحلات" };
+const ICONS = { knot: "⨂", collapse: "⤓", scenario: "◫", entity: "◼", people: "◩", place: "●", claim: "❝", sunna: "✦", era: "⧗", year: "⌖", journey: "➜", cmd: "›", region: "◎", absent: "◌" };
+const TYPE_AR = { knot: "العُقد: مضائق وممرات", collapse: "رادار الفراغ: الانهيارات", scenario: "عدسة الاستشراف", meaning: "بالمعنى", cmd: "أوامر", region: "الأقاليم التاريخية", absent: "غائبة عن الخرائط", entity: "الدول والكيانات", people: "الشعوب والقبائل", place: "مواقع الحقب", claim: "الشواهد", sunna: "السنن", era: "الحقب", year: "الزمن", journey: "الرحلات" };
 
 // ---------- جواز المستكشف: تقدّم القارئ في متصفحه وحده ----------
 const PASS_KEY = "atlas-passport-v1";
@@ -135,6 +135,9 @@ async function goItem(it) {
   if (it.type === "era") return loadEra(ERAS.find((e) => e.id === it.id));
   if (it.type === "year") return loadBorders(it.key);
   if (it.type === "journey") return startJourney(it.id);
+  if (it.type === "knot") { if (!camLock?.on) map.flyTo({ center: it.coords, zoom: 5, duration: camMs(CAM_FAST), essential: true }); return openKnot(it.id); }
+  if (it.type === "collapse") return openCollapseCard(it.id);
+  if (it.type === "scenario") return openScenarioCard(it.id);
 }
 
 // ---------- فهرس البحث: يُبنى عند أول تركيز على الخانة ----------
@@ -218,6 +221,22 @@ function buildIndex() {
     for (const e of ERAS) items.push({ type: "era", id: e.id, title: `الحقبة ${e.id}: ${e.label}`, sub: e.desc, text: [e.label, `الحقبة ${e.id}`], weight: 6 });
     try {
       for (const j of await getJson("data/journeys/index.json")) items.push({ type: "journey", id: j.id, title: j.title, sub: "رحلة سردية بشواهد موثّقة", text: [j.title], weight: 6 });
+    } catch {}
+    // أدوات المسار الاستراتيجي: العُقد، وانهيارات رادار الفراغ، وسيناريوهات عدسة الاستشراف
+    try {
+      const K = await getJson("data/knots.json");
+      for (const k of K.knots) items.push({ type: "knot", id: k.id, title: k.ar, sub: `${K._meta.kinds_ar[k.kind]} · سجل العُقد · تبدّل حائزه ${k.changes} مرات`, text: [k.ar, K._meta.kinds_ar[k.kind], "عقدة", "العقد", "سجل العقد"], coords: [k.lon, k.lat], weight: 6.5 });
+    } catch {}
+    try {
+      const V = await getJson("data/vacuum.json");
+      for (const e of V.events) items.push({ type: "collapse", id: e.id, title: `انهيار ${e.ar || e.name}`, sub: `${yearText(e.from)} ← ${yearText(e.to)} · رادار الفراغ`, text: [e.ar || e.name, e.name, "انهيار", "سقوط", "تفكك", "فراغ", "رادار الفراغ"], weight: 4 });
+    } catch {}
+    try {
+      const fi = typeof foresightIndex === "function" ? await foresightIndex() : null;
+      if (fi) {
+        items.push({ type: "scenario", id: "all", title: "مصفوفة السيناريوهات الأربعة", sub: `عدسة الاستشراف · ${fi.counts.placed} دولة على المصفوفة`, text: ["عدسة الاستشراف", "الاستشراف", "السيناريوهات", "سيناريو", "مستقبل"], weight: 7 });
+        for (const sc of fi.scenarios) items.push({ type: "scenario", id: sc.id, title: `سيناريو «${sc.name}»`, sub: `عدسة الاستشراف · ${fi.counts[sc.id] ?? 0} دولة`, text: [sc.name, "سيناريو", "الاستشراف"], weight: 6.5 });
+      }
     } catch {}
     for (const it of items) {
       it.n = it.text.filter(Boolean).map(norm);
@@ -373,7 +392,7 @@ async function search(q) {
     if (list.length < PER_TYPE) list.push(it);
     byType.set(it.type, list);
   }
-  const order = ["year", "cmd", "region", "entity", "people", "absent", "place", "sunna", "claim", "era", "journey"];
+  const order = ["year", "cmd", "region", "entity", "people", "absent", "knot", "scenario", "collapse", "place", "sunna", "claim", "era", "journey"];
   const yh = yearHit(q);
   if (yh) byType.set("year", [yh]);
   // الأوامر المطابقة تظهر في البحث العادي أيضاً، قليلةً: ثلاثة أوامر على الأكثر

@@ -81,17 +81,22 @@ def main():
         r = rows[k["id"]]
         holder = {y: (r[y][0][0] if r[y] else None) for y in KEYS}
         sole = {y: bool(r[y]) and r[y][0][1] >= SOLE for y in KEYS}
-        seq = [holder[y] for y in KEYS if holder[y] in political]
+        # الهوية عبر الخرائط: دولة اليوم (اسمها في Natural Earth) تُقابَل بمعرّفها في ويكي بيانات إن حمل كيانٌ في
+        # Historical Basemaps اسمَها نفسه، فلا تُعدّ «إيران» في 2010 و«Iran» اليوم حائزَين مختلفين
+        ident = lambda y, h: key_of(h) if y == "modern" else h
+        seq = [ident(y, holder[y]) for y in KEYS if holder[y] in political]
         changes = sum(1 for a, b in zip(seq, seq[1:]) if a != b)
+        # أطول حيازة بعدد الخرائط المتتالية؛ وعند التعادل الأحدث، لأن الخرائط القديمة متباعدة (آلاف السنين بين أوائلها)
         best, cur = None, None
         for y in KEYS:
             h = holder[y]
-            if h and h in political and cur and cur[0] == h:
-                cur = [h, cur[1] + 1, cur[2], y]
+            if h and h in political and cur and cur[4] == ident(y, h):
+                cur = [cur[0], cur[1] + 1, cur[2], y, cur[4]]
             else:
-                cur = [h, 1, y, y] if h and h in political else None
-            if cur and (best is None or cur[1] > best[1]):
+                cur = [h, 1, y, y, ident(y, h)] if h and h in political else None
+            if cur and (best is None or cur[1] >= best[1]):
                 best = list(cur)
+        best = best[:4] if best else None
         out_knots.append({
             "id": k["id"], "qid": k["qid"], "ar": k["ar"], "kind": k["kind"], "lon": k["lon"], "lat": k["lat"],
             "region": region_of(k["lon"], k["lat"]), "precedent": k.get("precedent"), "radius_km": CFG["radius_km"][k["kind"]],

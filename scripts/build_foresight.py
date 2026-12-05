@@ -115,6 +115,21 @@ def move_of(state, exch, why):
     return {"axis": a, "dist": round(dist, 3), "above": above, "part": part["id"], "part_ar": part["ar"], "part_score": part["score"]}
 
 
+def heritage_top(c, dp):
+    """أبرز طبقتين سياسيتين في إرث أرضه غير الدولة نفسها: بعدد الخرائط ثم بأقصى نصيب (ترتيب سجل العمق)."""
+    ents = DEPTH["entities"]
+    own = {c, dp.get("ar")}
+    out = []
+    for k, n, share, a, b in dp.get("heritage", []):
+        e = ents.get(k) or {}
+        if not e.get("political") or e.get("en") in own or e.get("ar") in own:
+            continue
+        out.append({"key": k, "ar": e.get("ar") or e.get("en") or k, "maps": n, "from": a, "to": b})
+        if len(out) == 2:
+            break
+    return out
+
+
 def check_plausibility(countries):
     bad = []
     for it in CFG["plausibility"]["items"]:
@@ -230,7 +245,7 @@ def build_country(c):
         "signals": sig, "dirs": dirs, "warnings": warn,
         # المسارات من المتغيرات ذات الاتجاه وحدها: قوة الدولة هنا مستوى أمن لا اتجاه، فلا يبدأ منها مسار
         "paths": chains_from({k: v for k, v in dirs.items() if k != "state"}),
-        "context": {"layers": dp.get("distinct"), "circles": [x[0] for x in dp.get("circles", [])[:3]], "knots": knots,
+        "context": {"layers": dp.get("distinct"), "heritage_top": heritage_top(c, dp), "circles": [x[0] for x in dp.get("circles", [])[:3]], "knots": knots,
                     "collapses": len(vac), "last_collapse": ({k: vac[-1][k] for k in ("ar", "name", "from", "to", "type")} | {"refill": vac[-1]["refill"]}) if vac else None},
     }
     out["bluf"] = bluf(c, out, sc)
