@@ -259,15 +259,16 @@ def reading(rid, i):
         fm, tm = NODE[e["from"]]["measure"], NODE[e["to"]]["measure"]
         if not fm or not tm:
             continue
+        why = None
         if e["from"] not in dirs or e["to"] not in dirs:
-            verdict = "untestable"
+            verdict, why = "untestable", {"missing": [n for n in (e["from"], e["to"]) if n not in dirs]}
         elif dirs[e["from"]] == 0:
-            verdict = "untestable"
+            verdict, why = "untestable", {"static": [e["from"]]}
         else:
             exp = dirs[e["from"]] * (1 if e["sign"] == "+" else -1)
             got = dirs[e["to"]]
             verdict = "consistent" if got == exp else "contradicts" if got == -exp else "inconclusive"
-        tests.append({"edge": e["id"], "verdict": verdict})
+        tests.append({"edge": e["id"], "verdict": verdict} | ({"why": why} if why else {}))
     # حلقة تغذية راجعة (أ←ب وب←أ): إن اتسقت إحداهما وتعارضت الأخرى في النافذة نفسها، فالتزامن لا يفصل الاتجاه،
     # فتُعدّ المتعارضة «حلقة لا تُفصل» لا نقضاً للسُّنّة
     E = {e["id"]: e for e in EDGES}
@@ -282,6 +283,18 @@ def reading(rid, i):
     # ما لا نقيسه: المتغيرات غير المقيسة المتصلة مباشرة بمتغير مقيس
     near = sorted({x for e in EDGES for a, x in ((e["from"], e["to"]), (e["to"], e["from"])) if NODE[a]["measure"] and not NODE[x]["measure"]})
     out["unmeasured"] = near
+    # ما يحجب الاختبار: متغير مقيس عادةً لا قيمة له في هذه النافذة (وسببه)، أو ساكن فيها؛ وعدد العلاقات التي ينتظرها كلٌّ منهما
+    NM = {v: k for k, v in MEASURE_NODE.items()}
+    miss, static = Counter(), Counter()
+    for t in tests:
+        for n in (t.get("why") or {}).get("missing", []):
+            miss[n] += 1
+        for n in (t.get("why") or {}).get("static", []):
+            static[n] += 1
+    out["blocked"] = {
+        "missing": [[n, k, (sig.get(NM.get(n)) or {}).get("why")] for n, k in sorted(miss.items(), key=lambda x: (-x[1], x[0]))],
+        "static": [[n, k] for n, k in sorted(static.items(), key=lambda x: (-x[1], x[0]))],
+    }
     out["bluf"] = bluf(out)
     return out
 
@@ -347,7 +360,13 @@ def bluf(r):
             e = contra[0]
             lines.append(f"وما يتعارض: {e['label']} {seen(e)}؛ فإما أن السُّنّة لا تصدق هنا، وإما أن عاملاً غير مقيس غلب أثرها.")
     else:
-        lines.append("لا علاقة قابلة للاختبار في هذه النافذة: أحد طرفي كل علاقة ساكن أو غير مقيس.")
+        b = r.get("blocked") or {}
+        parts = []
+        if b.get("static"):
+            parts.append("ساكن فيها: " + "، ".join(NODE[n]["ar"] for n, _ in b["static"]))
+        if b.get("missing"):
+            parts.append("بلا قياس فيها: " + "، ".join(NODE[n]["ar"] for n, _, _ in b["missing"]))
+        lines.append("لا علاقة قابلة للاختبار في هذه النافذة" + (f" ({'؛ و'.join(parts)})" if parts else "") + ". ما يلزم لاختبارها مذكور في قسم «ما يلزم للاختبار».")
     ev = r["evidence"]
     if ev["claims"]:
         lines.append(f"وفي {r['region_ar']} من هذه الحقبة شواهد موثّقة بموضع عددها {ev['claims']}، أكثرها في {DOM_AR.get(ev['domains'][0][0], ev['domains'][0][0])}.")
@@ -368,7 +387,7 @@ def build():
             "note": "القراءة التكاملية: إشارات مجالات مختلفة في نافذة واحدة، واختبار اتساقها مع حواف عقل الأطلس. قراءة آلية من بيانات مرخّصة بقوالب ثابتة، لا نص مولَّد ولا تنبؤ. التزامن ليس سببية.",
             "built_by": "scripts/build_readings.py من scripts/config/readings.json وweb/data/mind.json وبيانات الأطلس",
             "verdicts": {"consistent": "تتسق: تحرك المتغيران كما تفترض الحافة", "contradicts": "تتعارض: تحركا عكس ما تفترض", "inconclusive": "غير حاسمة: المصدر تحرك والأثر ساكن", "untestable": "لا تُختبر: المصدر ساكن أو أحد الطرفين بلا قياس", "loop": "حلقة لا تُفصل: حافتان متعاكستان، اتسقت إحداهما وتعارضت الأخرى في النافذة نفسها، والتزامن لا يفصل الاتجاه"},
-            "assumptions": CFG["assumptions"], "thresholds": T, "stops": [str(k) for k in STOPS], "regions": regions,
+            "assumptions": CFG["assumptions"], "needs": CFG["needs"], "thresholds": T, "stops": [str(k) for k in STOPS], "regions": regions,
             "counts": {"readings": len(readings), **verdicts},
         },
         "readings": readings,

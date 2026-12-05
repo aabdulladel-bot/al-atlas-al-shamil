@@ -138,6 +138,14 @@
       ? `<p class="sub">${ev.claims} شاهداً بموضع في الحقبة ${ev.era}${ev.domains.length ? ` · ${ev.domains.map((d) => `${esc(d[1])} ${d[2]}`).join("، ")}` : ""}</p>${ev.sunan.length ? `<div class="chips">${ev.sunan.map(([id, sup, lim]) => { const sn = sunanData?.sunan?.find((x) => x.id === id); return `<button type="button" class="chip rd-sn" data-sunna="${esc(id)}">${esc(sn?.name ?? id)} · مؤيد ${sup}${lim ? ` · مقيِّد ${lim}` : ""}</button>`; }).join("")}</div>` : ""}`
       : `<p class="sub">لا شاهد موثّقاً بموضع في هذا الإقليم من هذه الحقبة.</p>`;
     const unknown = rd.unmeasured.map((id) => `<span class="chip ghost">${esc(N[id].ar)}</span>`).join("");
+    // ما يلزم للاختبار: ما حجب العلاقات في هذه النافذة (متغير بلا قيمة فيها وسببه، أو ساكن)، والمصادر المرشحة لما لا يُقاس بعد
+    const B = rd.blocked ?? { missing: [], static: [] }, NEED = R._meta.needs ?? {};
+    const needRows = [
+      ...B.missing.map(([n, k, why]) => `<li><b>${esc(N[n].ar)}</b> بلا قيمة في هذه النافذة${why ? ` (${esc(why)})` : ""}: تنتظره ${k} ${k > 2 ? "علاقات" : k === 2 ? "علاقتان" : "علاقة"}.</li>`),
+      ...B.static.map(([n, k]) => `<li><b>${esc(N[n].ar)}</b> ساكن في هذه النافذة: لا يُختبر أثره حتى يتحرك، وتنتظره ${k} ${k > 2 ? "علاقات" : k === 2 ? "علاقتان" : "علاقة"}.</li>`),
+      ...rd.unmeasured.filter((id) => NEED[id]).map((id) => `<li><b>${esc(N[id].ar)}</b> لا يقيسه الأطلس بعد. مصدر مرشح: ${esc(NEED[id])}</li>`),
+    ].join("");
+    const needs = needRows ? `<h4 class="rd-h">ما يلزم للاختبار</h4><ul class="fs-list">${needRows}</ul><p class="sub">${esc(NEED._why ?? "")}</p>` : "";
     const win = rd.prev ? `${esc(yearText(rd.prev))} ← ${esc(yearText(rd.stop))}` : esc(yearText(rd.stop));
     pane.innerHTML = `
       <div class="rd-head"><span class="rd-k">القراءة التكاملية</span><b>${esc(rd.region_ar)}</b><span class="rd-win">${win}</span></div>
@@ -150,6 +158,7 @@
       <div class="rd-knots" data-rid="${esc(rid)}"></div>
       <h4 class="rd-h">الشواهد</h4>${evHtml}
       <h4 class="rd-h">لا نقيسه بعد</h4><div class="chips">${unknown}</div>
+      ${needs}
       <details class="rd-assume"><summary>الافتراضات والمنهج</summary><ul>${R._meta.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul><p class="sub">${esc(R._meta.thresholds.why)}</p></details>
       <p class="rd-note">قراءة آلية من بيانات الأطلس المرخّصة بقوالب ثابتة، لا نص مولَّد ولا تنبؤ. التزامن ليس سببية، وكل علاقة فرضية من سُنّة.</p>`;
     const kn = pane.querySelector(".rd-knots");
