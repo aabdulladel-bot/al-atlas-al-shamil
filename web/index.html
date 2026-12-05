@@ -1146,7 +1146,10 @@
       .calm-doors3 button { padding: 9px 8px; text-align: center; }
       .calm-doors3 button span { display: none; }
       .calm-doors3 button b { font-size: 15px; }
-      body.calm .calm-try, body.calm .calm-sub { display: none; }
+      body.calm .calm-sub { display: none; }
+      /* أسئلة التجربة على الجوال: صف واحد يُمرَّر أفقياً بدل ثلاثة أسطر تزاحم الكرة */
+      .calm-try { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+      .calm-try button { flex: none; white-space: nowrap; }
       .calm-doors button { padding: 8px 14px; font-size: 13px; }
     }
     /* مختبر العلاقات: صفحة كاملة فوق الخريطة */
