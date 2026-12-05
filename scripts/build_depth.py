@@ -21,9 +21,25 @@ YEARS = [str(y) for y in bt.YEARS]
 DOM, KEEP = CFG["dominant_share"], CFG["keep_share"]
 
 
+def city_weights(modern):
+    """مدن Natural Earth (50m) بسكانها اليوم داخل كل دولة: [(النقطة، الوزن)]. وكيل لموضع العمران لا تعداد تاريخي."""
+    import shapely
+    from shapely.geometry import Point
+    src = json.loads((ROOT / CFG["cities"]["file"]).read_text(encoding="utf-8"))
+    pts = [(Point(f["geometry"]["coordinates"]), max(float(f["properties"].get("POP_MAX") or 0), 1.0)) for f in src["features"]]
+    out = defaultdict(list)
+    for p, w in pts:
+        for i in modern["tree"].query(p, predicate="intersects"):
+            out[int(i)].append((p, w))
+            break
+    return out
+
+
 def main():
     modern = bt.load("modern")
     M = modern["ents"]
+    cities = city_weights(modern)
+    pop_shares = defaultdict(dict)  # البلد ← السنة ← [(المفتاح، نصيب سكان مدنه اليوم)]
     shares = defaultdict(dict)      # البلد ← السنة ← [(المفتاح، النصيب)]
     ent_ar = defaultdict(Counter)   # المفتاح ← الأسماء العربية المرئية
     ent_en = {}
@@ -43,6 +59,19 @@ def main():
                 political_keys.add(k)
             if e.get("name_ar"):
                 ent_ar[k][e["name_ar"]] += 1
+        # ثقل العمران: نصيب كل كيان من سكان مدن الدولة اليوم الواقعة في أرضه في تلك الخريطة
+        for i, pts in cities.items():
+            if len(pts) < CFG["cities"]["min_cities"]:
+                continue
+            tot = sum(w for _, w in pts)
+            acc = defaultdict(float)
+            for pnt, w in pts:
+                for j in B["tree"].query(pnt, predicate="intersects"):
+                    k = key_of(B["ents"][int(j)]["name"])
+                    acc[k] += w
+                    break
+            row = sorted(((k, v / tot) for k, v in acc.items() if v / tot >= KEEP), key=lambda x: (-x[1], x[0]))
+            pop_shares[M[i]["name"]][y] = row
         for i, ks in per.items():
             a = M[i]["area_km2"]
             if not a:
@@ -53,7 +82,7 @@ def main():
     ar_of = lambda k: (NAMES.get(ent_en.get(k, ""), {}) or {}).get("ar") or (ent_ar[k].most_common(1)[0][0] if ent_ar[k] else None)
 
     countries, foot = {}, defaultdict(dict)
-    for e in M:
+    for idx, e in enumerate(M):
         c = e["name"]
         ys = shares.get(c, {})
         dominant = {y: (ys[y][0][0] if y in ys and ys[y][0][1] >= DOM else None) for y in YEARS}
@@ -85,6 +114,11 @@ def main():
             "states": len({k for k in dominant.values() if k and k in political_keys}),
             "run": best,
         }
+        ps = pop_shares.get(c)
+        if ps:
+            countries[c]["pop"] = {"cities": len(cities.get(idx, [])),
+                                   "layers": {y: [[k, round(v, 3)] for k, v in ps[y][:CFG["layers_per_year"]]] for y in YEARS if y in ps},
+                                   "dominant": {y: (ps[y][0][0] if ps.get(y) and ps[y][0][1] >= DOM else None) for y in YEARS}}
     # دوائر الإرث المشترك: الدول التي شاركتها كياناً حاكماً في الخريطة نفسها، بعدد الأزواج (كيان، خريطة) المشتركة
     by_ky = defaultdict(set)
     for c, d in countries.items():
@@ -101,6 +135,7 @@ def main():
                 via[o][k] += 1
         d["circles"] = [[o, n, [k for k, _ in via[o].most_common(3)]] for o, n in sorted(w.items(), key=lambda x: (-x[1], x[0]))[:CFG["circle_partners"]]]
     used = {k for d in countries.values() for row in d["layers"].values() for k, _ in row}
+    used |= {k for d in countries.values() for row in (d.get("pop") or {}).get("layers", {}).values() for k, _ in row}
     entities = {}
     for k in sorted(used):
         fp = sorted(foot.get(k, {}).items(), key=lambda x: (-x[1], x[0]))
@@ -109,8 +144,8 @@ def main():
     return {
         "_meta": {
             "note": "محرك العمق: طبقات الإرث التاريخي لكل دولة اليوم عبر خرائط الأطلس، بتقاطع الحدود بالمساحة الجيوديسية. الإرث واقعة تحليلية لا دعوى حق.",
-            "built_by": "scripts/build_depth.py بدوال scripts/build_transitions.py، من حدود Historical Basemaps (GPL-3) وNatural Earth (ملك عام)، والأسماء والمعرّفات من web/data/names/hb_names.json (ويكي بيانات، CC0)",
-            "years": YEARS, "dominant_share": DOM, "keep_share": KEEP, "why": CFG["why"], "assumptions": CFG["assumptions"],
+            "built_by": "scripts/build_depth.py بدوال scripts/build_transitions.py، من حدود Historical Basemaps (GPL-3) وNatural Earth (ملك عام)، وثقل العمران من مدن Natural Earth بسكانها (ملك عام)، والأسماء والمعرّفات من web/data/names/hb_names.json (ويكي بيانات، CC0)",
+            "years": YEARS, "dominant_share": DOM, "keep_share": KEEP, "why": CFG["why"], "assumptions": CFG["assumptions"], "pop_why": CFG["cities"]["why"],
             "counts": {"countries": len(countries), "entities": len(entities), "most_layers": [deep[0][0], deep[0][1]["distinct"]] if deep else None},
         },
         "entities": entities,

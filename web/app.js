@@ -678,6 +678,37 @@ let cardAlso = []; // ما تحت المؤشر غير المعروض، لروا�
 let cardEntity = null; // { name, kind }: الكيان المعروض، لتتبّعه عبر الزمن
 // التركيز ينتقل إلى عنوان البطاقة عند فتحها، ويعود إلى حيث كان عند إغلاقها
 let cardReturnFocus = null;
+// تبويبات داخل البطاقة: يُحفظ آخر تبويب اختاره القارئ فيبقى عند الانتقال بين الدول وعند إعادة رسم البطاقة
+let cardTabSel = "foresight";
+function cardTabsHtml(tabs) {
+  const ok = tabs.filter(([, , html]) => html);
+  if (!ok.length) return "";
+  const sel = ok.some(([id]) => id === cardTabSel) ? cardTabSel : ok[0][0];
+  return `<div class="ctabs" role="tablist" aria-label="أقسام البطاقة">${ok.map(([id, label]) => `<button type="button" role="tab" id="ctab-${id}" data-ctab="${id}" aria-controls="ctabp-${id}" aria-selected="${id === sel}" tabindex="${id === sel ? 0 : -1}">${label}</button>`).join("")}</div>` +
+    ok.map(([id, , html]) => `<div class="ctab-p" role="tabpanel" id="ctabp-${id}" aria-labelledby="ctab-${id}" data-ctabp="${id}"${id === sel ? "" : " hidden"}>${html}</div>`).join("");
+}
+function showCardTab(id, focus) {
+  const bar = cardBody.querySelector(".ctabs");
+  if (!bar || !bar.querySelector(`[data-ctab="${id}"]`)) return false;
+  cardTabSel = id;
+  for (const b of bar.querySelectorAll("[data-ctab]")) { const on = b.dataset.ctab === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }
+  for (const p of cardBody.querySelectorAll("[data-ctabp]")) p.hidden = p.dataset.ctabp !== id;
+  return true;
+}
+cardBody.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ctab]");
+  if (!b) return;
+  if (showCardTab(b.dataset.ctab) && !b.closest(".ctabs")) cardBody.querySelector(".ctabs")?.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+});
+cardBody.addEventListener("keydown", (e) => {
+  const b = e.target.closest(".ctabs [data-ctab]");
+  if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const all = [...b.parentElement.querySelectorAll("[data-ctab]")], i = all.indexOf(b);
+  // الاتجاه من اليمين إلى اليسار: السهم الأيسر إلى التالي
+  const j = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowLeft" ? 1 : -1) + all.length) % all.length;
+  e.preventDefault();
+  showCardTab(all[j].dataset.ctab, true);
+});
 function openCard(html) {
   if (isNarrow()) setPanelCollapsed(true); // على الجوال: البطاقة أو القائمة، لا الاثنتان
   if (cardEl.hidden) cardReturnFocus = document.activeElement;
@@ -956,7 +987,20 @@ function openEntityCard(f, kind) {
     if (cardEntity) cardEntity.dossier = links ? () => entityExportText({ p, key, title, info, kind, links, span, gaps: gapsArr }) : null;
     // مقارنة السلسلتين تظهر مع المثبّت من الكيانات السياسية وحدها، وتحتاج بيانات السلسلة المحمّلة
     const lineageCmp = pinned && !pinnedHere && kind !== "people" && pinned.kind !== "people" ? lineageCompareHtml(pinned, { name: p.NAME, key, title }) : "";
-    return head() + disputedNote(p.NAME) + defineHtml(p.NAME) + top + pinBtn + exportBtn + (pinned && !pinnedHere ? compareHtml(pinned, cardEntity.facts) : "") + lineageCmp + lineage + (typeof depthCountryHtml === "function" && kind !== "people" ? (modern ? depthCountryHtml(p.NAME) + (typeof foresightHtml === "function" ? foresightHtml(p.NAME) : "") : depthEntityHtml(p.NAME)) : "") + (links ? linkedEvidenceHtml(p.NAME, links) : `<section class="card-sec"><h3>الشواهد على أرضه</h3><p class="sub">جارٍ التحميل…</p></section>`) + gaps + (modern && kind !== "people" ? `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + observatoryHtml(p.NAME) + khaldunHtml(p.NAME) : "") + econ + about + alsoHtml();
+    const evidence = links ? linkedEvidenceHtml(p.NAME, links) : `<section class="card-sec"><h3>الشواهد على أرضه</h3><p class="sub">جارٍ التحميل…</p></section>`;
+    const lead = head() + disputedNote(p.NAME) + defineHtml(p.NAME);
+    const compare = pinBtn + exportBtn + (pinned && !pinnedHere ? compareHtml(pinned, cardEntity.facts) : "") + lineageCmp;
+    // دولة اليوم: شريط استخباري ثم تبويبات، فلا تُدفن العدسة والعمق تحت عشرين قسماً
+    if (modern && kind !== "people" && typeof foresightHtml === "function") {
+      return head() + disputedNote(p.NAME) + intelStripHtml(p.NAME) + defineHtml(p.NAME) + top + compare + cardTabsHtml([
+        ["foresight", "الاستشراف", foresightHtml(p.NAME)],
+        ["depth", "العمق والسلسلة", depthCountryHtml(p.NAME) + lineage],
+        ["evidence", "الشواهد", evidence + gaps],
+        ["data", "المؤشرات", `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + khaldunHtml(p.NAME) + observatoryHtml(p.NAME) + econ],
+        ["source", "المصدر", about],
+      ]) + alsoHtml();
+    }
+    return lead + top + compare + lineage + (typeof depthCountryHtml === "function" && kind !== "people" ? (modern ? depthCountryHtml(p.NAME) : depthEntityHtml(p.NAME)) : "") + evidence + gaps + (modern && kind !== "people" ? `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + observatoryHtml(p.NAME) + khaldunHtml(p.NAME) : "") + econ + about + alsoHtml();
   };
   // جزء التعريف يُطلب قبل فتح البطاقة، ويُحدَّث قسمه وحده عند وصوله، فلا ينتظر الشواهد والسلسلة
   const defsLoad = loadDefs(p.NAME);
@@ -970,7 +1014,7 @@ function openEntityCard(f, kind) {
   });
   // الناتج للفرد للدول على خريطة اليوم وحدها: سلاسل Maddison لدول اليوم، ولا تُنسب إلى كيانات الخرائط التاريخية
   // الإغلاق قبل وصول البيانات يُلغي التحديث: لا تُبنى البطاقة المغلقة (كان ذلك يرمي خطأ «facts» عند إغلاق سريع)
-  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), observatoryReady, khaldunReady, dossierReady, entityInfoReady, entityDefsReady, gradingReady]).then(([links, econ]) => {
+  Promise.all([loadLinks(key), modern ? countryEconHtml(p.NAME) : "", ensureLineage(), modern && observatoryReady(), modern && khaldunReady(), modern && dossierReady(), entityInfoReady, entityDefsReady, gradingReady]).then(([links, econ]) => {
     if (token !== cardToken || cardEl.hidden) return;
     updateCard(token, render(links, econ));
   });
@@ -2406,7 +2450,9 @@ const precedentsReady = getJson("data/precedents.json").then((d) => { precedents
 // ---------- المرصد: مؤشرات حالية لكل دولة اليوم (web/data/observatory.json، من scripts/build_observatory.py) ----------
 // كل مؤشر يُحسب من ملف خام مرخّص، ويُعرض معه مصدره وترخيصه والسُّنّة التي يُختبر بها بوصفها فرضية
 let observatoryData = null;
-const observatoryReady = getJson("data/observatory.json").then((d) => { observatoryData = d; return d; }).catch(() => null);
+// يُحمَّل عند أول بطاقة دولة اليوم لا عند فتح الأطلس (تخفيف الحمولة الأولى)
+let observatoryReadyP = null;
+const observatoryReady = () => (observatoryReadyP ??= getJson("data/observatory.json").then((d) => { observatoryData = d; return d; }).catch(() => null));
 function observatoryHtml(name) {
   if (!observatoryData?.indicators?.length) return "";
   const rows = observatoryData.indicators.map((ind) => {
@@ -2424,7 +2470,9 @@ function observatoryHtml(name) {
 
 // ملف الدولة (web/data/dossier.json، من scripts/build_dossier.py): طبقات الأطلس لدولة اليوم في صفحة واحدة
 let dossierData = null;
-const dossierReady = getJson("data/dossier.json").then((d) => { dossierData = d; return d; }).catch(() => null);
+// يُحمَّل عند أول بطاقة دولة اليوم لا عند فتح الأطلس (تخفيف الحمولة الأولى)
+let dossierReadyP = null;
+const dossierReady = () => (dossierReadyP ??= getJson("data/dossier.json").then((d) => { dossierData = d; return d; }).catch(() => null));
 function openDossierCard(name) {
   const c = dossierData?.countries?.[name];
   if (!c) return;
@@ -2454,7 +2502,9 @@ function openDossierCard(name) {
 }
 // مؤشر الشروط الخلدونية (web/data/khaldun.json، من scripts/build_khaldun.py): درجات الشروط المتاحة للدولة، وما ينقصه
 let khaldunData = null;
-const khaldunReady = getJson("data/khaldun.json").then((d) => { khaldunData = d; return d; }).catch(() => null);
+// يُحمَّل عند أول بطاقة دولة اليوم لا عند فتح الأطلس (تخفيف الحمولة الأولى)
+let khaldunReadyP = null;
+const khaldunReady = () => (khaldunReadyP ??= getJson("data/khaldun.json").then((d) => { khaldunData = d; return d; }).catch(() => null));
 
 // البطاقة التعريفية: وصف الكيان ونوعه كما في ويكي بيانات (CC0)، بعد تصحيحات الهوية (scripts/build_entity_info.py).
 // لا يكتب الأطلس وصفاً من عنده: يعرض وصف ويكي بيانات كما هو، ويحيل إلى ويكيبيديا للاستزادة دون نقل نصها.

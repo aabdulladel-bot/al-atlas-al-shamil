@@ -602,6 +602,11 @@ try {
       await mp.evaluate(() => { closeCard(); loadBorders("modern"); });
       await mp.waitForFunction(() => time.key === "modern" && bordersShown?.features.some((f) => f.properties.NAME === "Saudi Arabia"), null, { timeout: 60000 });
       await mp.evaluate(() => { const x = bordersShown.features.find((f) => f.properties.NAME === "Saudi Arabia"); cardCurrent = { c: CLICKABLE.find((c) => c.layer === "borders-fill"), f: x }; cardAlso = []; openEntityCard(x, "state"); });
+      // بطاقة دولة اليوم: شريط استخباري بخلاياه، وخمسة تبويبات، والتبويب يُظهر قسمه ويُخفي غيره
+      await mp.waitForFunction(() => document.querySelectorAll("#card-body .in-cell").length >= 3, null, { timeout: 60000 });
+      const ctab = await mp.evaluate(() => { const n = document.querySelectorAll("#card-body .ctabs [data-ctab]").length; showCardTab("depth"); const ok = !document.querySelector('#card-body [data-ctabp="depth"]').hidden && document.querySelector('#card-body [data-ctabp="foresight"]').hidden; return { n, ok }; });
+      counts.cardIntel = ctab.n === 5 && ctab.ok ? 1 : 0;
+      if (!counts.cardIntel) problems.push(`[${name}] تبويبات بطاقة دولة اليوم: ${JSON.stringify(ctab)}`);
       await mp.waitForFunction(() => document.querySelector("#card-body .lineage .lin-btn") !== null, null, { timeout: 60000 });
       const strong = await mp.$$eval("#card-body .lin-btn", (b) => b.length);
       await mp.evaluate(() => document.querySelector('#card-body [data-lmode="all"]').click());
@@ -610,8 +615,10 @@ try {
       if (!(strong >= 1 && all > strong && all <= 80)) problems.push(`[${name}] سلسلة الكيان: أقوى صلة ${strong} وكل الصلات ${all}`);
       await mp.evaluate(() => document.querySelector('#card-body [data-lmode="strong"]').click());
       await mp.waitForFunction((n) => document.querySelectorAll("#card-body .lin-btn").length === n, strong, { timeout: 60000 });
-      // ما لا نعرفه يظهر بعد وصول الشواهد والسلسلة معاً
+      // ما لا نعرفه يظهر بعد وصول الشواهد والسلسلة معاً، في تبويب الشواهد
+      await mp.evaluate(() => showCardTab("evidence"));
       await mp.waitForSelector("#card-body .gaps", { timeout: 60000 });
+      await mp.evaluate(() => showCardTab("depth"));
       // زر النسخ مع الإسناد موجود في القسم
       if (!(await mp.$("#card-body .lineage [data-lcopy]"))) problems.push(`[${name}] سلسلة الكيان: لا زر نسخ مع الإسناد`);
       if (!(await mp.$("#card-body [data-ecopy]"))) problems.push(`[${name}] البطاقة: لا زر نسخ البطاقة مع إسنادها`);
@@ -641,7 +648,7 @@ try {
       // قبلها فتحت المقارنة كياناً تاريخياً من السلسلة، فتُعاد خريطة اليوم وتُفتح بطاقة السعودية الحديثة نفسها
       await mp.evaluate(() => { pinned = null; closeCard(); loadBorders("modern"); });
       await mp.waitForFunction(() => time.key === "modern" && bordersShown?.features.some((f) => f.properties.NAME === "Saudi Arabia"), null, { timeout: 60000 });
-      await mp.evaluate(() => openEntityCard(bordersShown.features.find((f) => f.properties.NAME === "Saudi Arabia"), "state"));
+      await mp.evaluate(() => { openEntityCard(bordersShown.features.find((f) => f.properties.NAME === "Saudi Arabia"), "state"); showCardTab("data"); });
       const tabsOk = await mp.waitForSelector("#card-body .etabbed", { timeout: 60000 }).then(() => mp.evaluate(() => {
         const box = document.querySelector("#card-body .etabbed");
         const pane = (k) => box.querySelector(`.etab-p[data-p="${k}"]`);
@@ -697,7 +704,7 @@ try {
       counts.lensCommands = await mp.$$eval("#q-results .qr", (b) => b.filter((x) => x.textContent.includes("عدسة")).length);
       if (counts.lensCommands < 6) problems.push(`[${name}] الأوامر لا تعرض العدسات الست: ${counts.lensCommands}`);
       await mp.evaluate(() => closeCard());
-      console.log(`${name} حركة: ${JSON.stringify({ arrivePulse: counts.arrivePulse, frames: counts.frames, frameP95Ms: counts.frameP95Ms, idleSpin: counts.idleSpin, prefetch: counts.prefetch, quality: counts.quality, idleStable: counts.idleStable, layerInfo: counts.layerInfo, commands: counts.commands, shareLink: counts.shareLink, playSpeed: counts.playSpeed, lens: counts.lens, lensLink: counts.lensLink, lensCommands: counts.lensCommands, lineageStrong: counts.lineageStrong, lineageAll: counts.lineageAll })}`);
+      console.log(`${name} حركة: ${JSON.stringify({ arrivePulse: counts.arrivePulse, frames: counts.frames, frameP95Ms: counts.frameP95Ms, idleSpin: counts.idleSpin, prefetch: counts.prefetch, quality: counts.quality, idleStable: counts.idleStable, layerInfo: counts.layerInfo, commands: counts.commands, shareLink: counts.shareLink, playSpeed: counts.playSpeed, lens: counts.lens, lensLink: counts.lensLink, lensCommands: counts.lensCommands, lineageStrong: counts.lineageStrong, lineageAll: counts.lineageAll, cardIntel: counts.cardIntel, econTabs: counts.econTabs })}`);
       await mp.close();
     }
     await visualCheck(browser, name, viewport);
