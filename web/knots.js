@@ -12,8 +12,10 @@
 
   // طبقة الخريطة: نقطة لكل عقدة، تُضاف عند أول تشغيل من لوحة الطبقات
   let layerReady = null;
+  // إن فشلت الإضافة (كأن يكون نمط الخريطة قيد التحميل) لا يُحفظ الفشل: يُعاد المحاولة في الطلب التالي
   window.ensureKnots = () => (layerReady ??= load().then((d) => {
-    if (!d || map.getSource("knots")) return !!d;
+    if (!d) { layerReady = null; return false; }
+    if (map.getSource("knots")) return true;
     const fc = { type: "FeatureCollection", features: d.knots.map((k) => ({ type: "Feature", geometry: { type: "Point", coordinates: [k.lon, k.lat] }, properties: { id: k.id, ar: k.ar, kind: k.kind } })) };
     map.addSource("knots", { type: "geojson", data: fc });
     map.addLayer({ id: "knots-circle", type: "circle", source: "knots", layout: { visibility: "none" },
@@ -22,7 +24,7 @@
     map.on("click", "knots-circle", (e) => openKnot(e.features[0].properties.id));
     if (typeof setLayerCount === "function") setLayerCount("knots", String(d.knots.length));
     return true;
-  }));
+  }).catch(() => { layerReady = null; return false; }));
 
   function knotHtml(k) {
     const Y = K._meta.years, now = keyNow();
@@ -37,7 +39,7 @@
       : `<p class="sub">لا يابسة مسمّاة حولها في ${esc(yearText(now))}.</p>`;
     const longest = k.longest && k.longest[1] > 1 ? `<p class="dp-run">أطول حيازة: <b>${esc(nameOf(k.longest[0]))}</b> في ${k.longest[1]} خرائط متتالية (${esc(yearText(k.longest[2]))}–${esc(yearText(k.longest[3]))}).</p>` : "";
     const prec = k.precedent ? `<p class="sub">لهذه العقدة سوابق موثّقة بنصوصها في لوحة السوابق.</p>` : "";
-    return `<header class="card-head"><h2>${esc(k.ar)}</h2><div class="chips"><span class="chip">${esc(K._meta.kinds_ar[k.kind])}</span><span class="chip">دائرة ${k.radius_km} كم</span><span class="chip">تبدّل الحائز ${k.changes} مرات</span><span class="chip">${k.holders} حائزاً سياسياً</span></div></header>
+    return `<header class="card-head"><h2>${esc(k.ar)}</h2><div class="chips"><span class="chip">${esc(K._meta.kinds_ar[k.kind])}</span><span class="chip">دائرة ${k.radius_km} كم</span><span class="chip">تبدّلات الحائز: ${k.changes}</span><span class="chip">حائزون سياسيون: ${k.holders}</span></div></header>
       <section class="card-sec"><h3>من حازها عبر الخرائط</h3><p class="sub">الحائز من يملك ${Math.round(K._meta.holder_share * 100)}٪ فأكثر من اليابسة المسمّاة في الدائرة، ومنفرد إن ملك ${Math.round(K._meta.sole_share * 100)}٪. اضغط خريطة لتنتقل إليها.</p>
       <div class="dp-strip" style="--n:${Y.length}" role="group" aria-label="الحائز في كل خريطة">${strip}</div>${curHtml}${longest}${prec}</section>
       ${testHtml()}
