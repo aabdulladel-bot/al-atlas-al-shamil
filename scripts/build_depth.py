@@ -45,10 +45,32 @@ def is_political(name, year):
     return bool(types & POLITICAL) and not (types & NON_POLITICAL)
 
 
+# اسم بلا معرّف يُوحَّد مع كيان له معرّف إذا حمل الاسمَ العربي نفسه (تسمية معلنة في المصدر أو تعديل تحريري)، وكان
+# لهذا الاسم العربي معرّف واحد، ومدة ذلك المعرّف في ويكي بيانات تغطي سنوات ظهور الاسم (بتسامح نصف قرن).
+# فيتوحد «Eastern Roman Empire» (700) مع الإمبراطورية البيزنطية، ولا يتوحد «Tunis» (القرنان 17 و18) مع تونس الحديثة (1956)
+AR2Q = defaultdict(set)
+QSPAN = {}
+for _n, _v in NAMES.items():
+    if _v.get("qid") and _v.get("ar"):
+        AR2Q[_v["ar"]].add(_v["qid"])
+        QSPAN[_v["qid"]] = (_v.get("inception"), _v.get("dissolved"))
+TOL = 50
+
+
 def key_of(name):
     # هوية الكيان عبر الخرائط: معرّف ويكي بيانات إن وُجد، وإلا الاسم
-    q = (NAMES.get(name) or {}).get("qid")
-    return q or f"n:{name}"
+    v = NAMES.get(name) or {}
+    if v.get("qid"):
+        return v["qid"]
+    ar = v.get("ar") or (v.get("fill") or {}).get("ar")
+    qs = AR2Q.get(ar, set()) if ar else set()
+    ys = v.get("years") or []
+    if len(qs) == 1 and ys:
+        q = next(iter(qs))
+        a, b = QSPAN.get(q, (None, None))
+        if (a is None or a <= min(ys) + TOL) and (b is None or b >= max(ys) - TOL):
+            return q
+    return f"n:{name}"
 
 
 def main():
