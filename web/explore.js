@@ -607,6 +607,7 @@ function setRegion(id) {
     if (region.token === cardToken) closeCard();
   }
   renderList();
+  document.dispatchEvent(new CustomEvent("atlas:region"));
   writeHash();
 }
 getJson("data/base/regions.json").then((d) => {
@@ -628,13 +629,14 @@ function railCounts() {
 railEl.addEventListener("click", (e) => { const b = e.target.closest("button[data-region]"); if (b) setRegion(b.dataset.region === "world" ? null : b.dataset.region); });
 
 // ---------- التبويبات: نظرة، والعالم في هذه الحقبة، والتحدي ----------
-const tabs = ["over", "list", "quiz"];
+const tabs = ["over", "list", "read", "quiz"];
 function showTab(id) {
   for (const t of tabs) {
     document.getElementById(`tab-${t}`).setAttribute("aria-selected", String(t === id));
     document.getElementById(`pane-${t}`).hidden = t !== id;
   }
   if (id === "list") renderList();
+  if (id === "read" && typeof renderReading === "function") renderReading();
   if (id === "quiz" && !quiz.q) nextQuestion();
 }
 for (const t of tabs) document.getElementById(`tab-${t}`).addEventListener("click", () => showTab(t));
@@ -898,7 +900,9 @@ async function renderRegionCard(r, refresh = false) {
   const live = cardHead({ title: r.ar, chips: [chip(`خريطة ${yearText(time.key)}`), chip(`الكيانات المسمّاة: ${fmtInt(cur?.n ?? 0)}`), chip(`دول اليوم في المصدر: ${fmtInt(r.countries)}`)], note: "المنطقة مستطيل محسوب من Natural Earth، فيدخل فيه ما حول حدوده." }) +
     `<section class="card-sec"><h3>عدد الكيانات المسمّاة عبر الزمن</h3><div class="rg-chart" role="group" aria-label="الكيانات في كل محطة زمنية">${bars}</div><div class="rg-yrs" aria-hidden="true">${yrs}</div></section>`;
   const econ = await regionEconHtml(r.id);
-  const rest = (top ? `<section class="card-sec"><h3>أكبر كياناتها على هذه الخريطة</h3>${top}</section>` : "") +
+  // القراءة التكاملية أولاً: خلاصة الإشارات واختبار عقل الأطلس لهذا الإقليم في هذه النافذة (web/reading.js)
+  const reading = typeof regionReadingHtml === "function" ? await regionReadingHtml(r.id).catch(() => "") : "";
+  const rest = reading + (top ? `<section class="card-sec"><h3>أكبر كياناتها على هذه الخريطة</h3>${top}</section>` : "") +
     change + econ +
     (eras ? `<section class="card-sec"><h3>شواهدها الموثّقة بحسب الحقبة</h3>${eras}</section>` : `<section class="card-sec"><h3>شواهدها الموثّقة</h3><p class="sub">لا شاهد له مكان في هذه المنطقة بعد.</p></section>`) +
     aboutHtml([["المنطقة", "Natural Earth (ملك عام): نقاط تسمية الدول بين المئين 5 و95 وهامش 4 درجات (scripts/build_regions.mjs)"], ["الكيانات", "نقاط تسمية الكيانات داخل المستطيل، من خرائط Historical Basemaps وNatural Earth"]]);
