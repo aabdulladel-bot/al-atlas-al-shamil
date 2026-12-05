@@ -17,9 +17,7 @@
    "followed_by": "تلاه",
    "sources": "مذكور في"
   },
-  "collective_unexplained": [
-   "Andean states and chiefdoms"
-  ],
+  "collective_unexplained": [],
   "overrides": {
    "reject_items": {
     "Azerbaijan": {
@@ -56,19 +54,19 @@
      "Q130285434": "السيكسيكا، وهم البلاكفوت بالمعنى الأخص"
     }
    },
-   "pinned_years": 48,
-   "explained_gaps": 21
+   "pinned_years": 246,
+   "explained_gaps": 107
   },
   "counts": {
    "names_without_info": 1115,
-   "names_defined": 402,
+   "names_defined": 550,
    "collective": 41,
-   "map_years_defined": 739,
-   "map_years_undefined": 24,
-   "undefined_explained": 21,
-   "names_with_several_items": 33,
+   "map_years_defined": 871,
+   "map_years_undefined": 112,
+   "undefined_explained": 94,
+   "names_with_several_items": 35,
    "ambiguous_years": 45,
-   "items": 431
+   "items": 534
   }
  },
  "items": {
@@ -101,6 +99,71 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q307697": {
+   "q": "Q307697",
+   "ar": "بنو زيان",
+   "en": "Zayyanid Dynasty",
+   "d_ar": "سلالة حكمت المغرب الأوسط",
+   "d_en": "Amazigh (Berber) dynasty that ruled Kingdom of Tlemcen",
+   "arwiki": "بنو زيان",
+   "enwiki": "Zayyanid dynasty",
+   "inc": 1236,
+   "dis": 1556,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     },
+     {
+      "ar": "بلد سابق أو حالي",
+      "en": "former or current state"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "السلطوية",
+      "en": "sultanism"
+     },
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "تلمسان",
+      "en": "Tlemcen"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "دينار",
+      "en": "dinar"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إمارة الجزائر",
+      "en": "Emirate of Algiers"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "الدولة الموحدية",
+      "en": "Almohad Caliphate"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة الأمريكية (طبعة 1920)",
+      "en": "The Encyclopedia Americana"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
+  },
   "Q265730": {
    "q": "Q265730",
    "ar": "تاسمانيون أصليون",
@@ -123,6 +186,22 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q338230": {
+   "q": "Q338230",
+   "en": "Acaxee",
+   "d_en": "tribe or group of tribes in the Sierra Madre Occidental in eastern Sinaloa and NW Durango",
+   "enwiki": "Acaxee",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q340520": {
@@ -633,6 +712,22 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q359882": {
+   "q": "Q359882",
+   "en": "Adnyamathanha",
+   "d_en": "Indigenous Australian people from the Flinders Ranges, South Australia",
+   "enwiki": "Adnyamathanha",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q557936": {
    "q": "Q557936",
    "en": "Anmatyerre",
@@ -834,6 +929,45 @@
    },
    "kind": "polity",
    "class": "مملكة"
+  },
+  "Q96028967": {
+   "q": "Q96028967",
+   "ar": "إمارة نجد والأحساء",
+   "en": "Emirate of Nejd and Hasa",
+   "d_ar": "الدولة السعودية الثالثة",
+   "d_en": "third Saudi state",
+   "arwiki": "إمارة نجد والأحساء",
+   "enwiki": "Emirate of Nejd and Hasa",
+   "inc": 1902,
+   "dis": 1921,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "الرياض",
+      "en": "Riyadh"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "إمارة الرياض",
+      "en": "Emirate of Riyadh"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q40632742": {
    "q": "Q40632742",
@@ -1332,6 +1466,14 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q17080165": {
+   "q": "Q17080165",
+   "en": "Imamate of Awsa",
+   "d_en": "former sovereign state in Ethiopia",
+   "enwiki": "Imamate of Aussa",
+   "kind": "polity",
+   "class": "كيان سياسي"
+  },
   "Q139377": {
    "q": "Q139377",
    "ar": "مملكة أكسوم",
@@ -1394,6 +1536,61 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q793575": {
+   "q": "Q793575",
+   "ar": "أزاندي",
+   "en": "Zande people",
+   "d_ar": "مجموعة عرقية سودانية",
+   "d_en": "ethnic group",
+   "arwiki": "أزاندي (قومية)",
+   "enwiki": "Azande people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "المسيحية",
+      "en": "Christianity"
+     },
+     {
+      "ar": "الديانات الأفريقية التقليدية",
+      "en": "traditional African religion"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة أكسفورد للفكر الأفريقي (طبعة 2010)",
+      "en": "The Oxford Encyclopedia of African Thought"
+     },
+     {
+      "ar": "المعجم الموسوعي الجديد",
+      "en": "New Encyclopedic Dictionary"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "موسوعة أزبكستان الوطنية",
+      "en": "National Encyclopedia of Uzbekistan"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q206411": {
    "q": "Q206411",
@@ -3265,6 +3462,78 @@
    "kind": "people",
    "class": "ثقافة أثرية"
   },
+  "Q185488": {
+   "q": "Q185488",
+   "ar": "بلغار الفولغا",
+   "en": "Volga Bulgaria",
+   "d_en": "600s–1200s Bulgar state on the Volga River",
+   "arwiki": "بلغار الفولغا",
+   "enwiki": "Volga Bulgaria",
+   "inc": 601,
+   "dis": 1240,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بلغار",
+      "en": "Bolghar Gord"
+     },
+     {
+      "ar": "بيلار",
+      "en": "Bilär"
+     },
+     {
+      "ar": "بولغار",
+      "en": "Bolgar"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "لغة البلغار",
+      "en": "Bulgar"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "لغة البلغار",
+      "en": "Bulgar"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "دينار",
+      "en": "dinar"
+     },
+     {
+      "ar": "سوم",
+      "en": "som"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": null,
+      "en": "Meyer’s Universum, Einundzwanzigster Band"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q48767841": {
    "q": "Q48767841",
    "ar": "بوندجالونغ",
@@ -3486,6 +3755,24 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q547748": {
+   "q": "Q547748",
+   "ar": "كاويا",
+   "en": "Cahuilla people",
+   "d_en": "Native American people of Southern California",
+   "arwiki": "كاويا",
+   "enwiki": "Cahuilla",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q1027416": {
    "q": "Q1027416",
@@ -3728,6 +4015,73 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q918153": {
+   "q": "Q918153",
+   "ar": "سيلان البريطانية",
+   "en": "British Ceylon",
+   "d_ar": "سيلان البريطانية ‏ ، المعروف تاريخيا باسم سيلان، كانت مستعمرة التاج للإمبراطورية البريطانية في الفترة ما بين 1802 و 1948. في البداية المنطقة التي كانت تغطيها لم تشتمل على مملكة كاندي التي كانت محمية منذ عام 1815، وفي الفترة ما بين 1817-1948 أصبحت كام",
+   "d_en": "Sri Lankan British Crown colony",
+   "arwiki": "سيلان البريطانية",
+   "enwiki": "British Ceylon",
+   "inc": 1815,
+   "dis": 1948,
+   "dims": {
+    "type": [
+     {
+      "ar": "مستعمرة التاج",
+      "en": "crown colony"
+     },
+     {
+      "ar": "كيان إقليمي إداري",
+      "en": "administrative territorial entity"
+     },
+     {
+      "ar": "كيان سابق",
+      "en": "former entity"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "كولمبو",
+      "en": "Colombo"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     },
+     {
+      "ar": "السنهالية",
+      "en": "Sinhala"
+     },
+     {
+      "ar": "التملية",
+      "en": "Tamil"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "مملكة كاندي",
+      "en": "Kingdom of Kandy"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "دومينيون سيلان",
+      "en": "Dominion of Ceylon"
+     }
+    ],
+    "sources": [
+     {
+      "ar": null,
+      "en": "Meyer’s Universum, Fünfzehnter Band"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مستعمرة التاج"
+  },
   "Q1395011": {
    "q": "Q1395011",
    "ar": "سلالة تشالوكيا الحاكمة",
@@ -3789,6 +4143,69 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q216786": {
+   "q": "Q216786",
+   "ar": "تشامبا",
+   "en": "Champa",
+   "d_ar": "مملكة قديمة والتي تشكل اليوم جزء من فيتنام",
+   "d_en": "Cham polities on the coast of central and southern Vietnam (2nd century–1832)",
+   "arwiki": "تشامبا",
+   "enwiki": "Champa",
+   "inc": 192,
+   "dis": 1832,
+   "dims": {
+    "type": [
+     {
+      "ar": "منطقة تاريخية",
+      "en": "historical region"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     },
+     {
+      "ar": "حكم الأقلية",
+      "en": "oligarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Vijaya"
+     }
+    ],
+    "lang": [
+     {
+      "ar": null,
+      "en": "Old Cham"
+     },
+     {
+      "ar": "السنسكريتية",
+      "en": "Sanskrit"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": null,
+      "en": "Old Cham"
+     },
+     {
+      "ar": "السنسكريتية",
+      "en": "Sanskrit"
+     }
+    ],
+    "sources": [
+     {
+      "ar": null,
+      "en": "New Book of Tang"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "منطقة تاريخية"
   },
   "Q105405": {
    "q": "Q105405",
@@ -4001,6 +4418,26 @@
    "kind": "people",
    "class": "ثقافة أثرية"
   },
+  "Q56188": {
+   "q": "Q56188",
+   "en": "Chitimacha",
+   "d_en": "Native American tribe",
+   "enwiki": "Chitimacha",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     },
+     {
+      "ar": "الأمريكيون الأصليون في الولايات المتحدة",
+      "en": "Indigenous peoples of the United States in North America"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q106991": {
    "q": "Q106991",
    "ar": "شعب تشوكشي",
@@ -4094,6 +4531,64 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q1104182": {
+   "q": "Q1104182",
+   "en": "Coahuiltecan people",
+   "d_en": "ethnic group in the USA",
+   "enwiki": "Coahuiltecan",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q1334322": {
+   "q": "Q1334322",
+   "ar": "مقاطعة تولوز",
+   "en": "County of Toulouse",
+   "d_en": "countship",
+   "arwiki": "مقاطعة تولوز",
+   "enwiki": "County of Toulouse",
+   "inc": 778,
+   "dis": 1271,
+   "dims": {
+    "type": [
+     {
+      "ar": "كونتية",
+      "en": "countship"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "تولوز",
+      "en": "Toulouse"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الكنيسة الرومانية الكاثوليكية",
+      "en": "Catholic Church"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "صوليدوس",
+      "en": "solidus"
+     },
+     {
+      "ar": "ديناريوس",
+      "en": "denarius"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "كونتية"
   },
   "Q640090": {
    "q": "Q640090",
@@ -4513,6 +5008,121 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q2576305": {
+   "q": "Q2576305",
+   "en": "Duchy of Croatia",
+   "d_en": "medieval state in the former Roman province of Dalmatia",
+   "enwiki": "Duchy of Croatia",
+   "inc": 700,
+   "dis": 925,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Duchy of Pannonian Croatia"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "مملكة كرواتيا (925–1102)",
+      "en": "Kingdom of Croatia"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q2039931": {
+   "q": "Q2039931",
+   "ar": "القيادة العامة لكوبا",
+   "en": "Captaincy General of Cuba",
+   "d_ar": "الاستعمار الإسباني في منطقة البحر الكاريبي 1607-1898",
+   "d_en": "Spanish 1607–1898 possession in the Caribbean",
+   "enwiki": "Captaincy General of Cuba",
+   "inc": 1607,
+   "dis": 1898,
+   "dims": {
+    "type": [
+     {
+      "ar": "رئاسات الإمبراطورية الإسبانية",
+      "en": "Captaincies of the Spanish Empire"
+     },
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "هافانا",
+      "en": "Havana"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "United States Protectorate over Cuba"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "كوبا",
+      "en": "Cuba"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "رئاسات الإمبراطورية الإسبانية"
+  },
+  "Q1122052": {
+   "q": "Q1122052",
+   "ar": "قمانية",
+   "en": "Cumania",
+   "d_ar": "دولة اتحادية من القبائل التركية وقعت في الجزء الغربي من سهول أوراسيا",
+   "d_en": "900s–1241 Turkic confederation in Central Asia and Europe",
+   "arwiki": "قمانية",
+   "enwiki": "Cumania",
+   "inc": 1000,
+   "dis": 1241,
+   "dims": {
+    "type": [
+     {
+      "ar": "تقسيم إداري تاريخي",
+      "en": "historical administrative division"
+     },
+     {
+      "ar": null,
+      "en": "nomadic confederacy"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "اللغة القفجاقية",
+      "en": "Kipchak"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "تقسيم إداري تاريخي"
+  },
   "Q756922": {
    "q": "Q756922",
    "en": "Curonians",
@@ -4538,6 +5148,32 @@
    },
    "kind": "people",
    "class": "قبيلة"
+  },
+  "Q2065086": {
+   "q": "Q2065086",
+   "en": "Cushitic peoples",
+   "d_en": "group of Horner ethnicities who speak the Afroasiatic Cushitic (Baisaric) languages",
+   "enwiki": "Cushitic-speaking peoples",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q213638": {
    "q": "Q213638",
@@ -4706,6 +5342,68 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q16953965": {
+   "q": "Q16953965",
+   "ar": "ليبيا تحت الإدارة البريطانية",
+   "en": "British Military Administration",
+   "d_en": "1942-1951 military administration in Northern Africa",
+   "arwiki": "ليبيا تحت الإدارة البريطانية",
+   "enwiki": "British Military Administration (Libya)",
+   "inc": 1943,
+   "dis": 1951,
+   "dims": {
+    "type": [
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "طرابلس",
+      "en": "Tripoli"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "ليرة طرابلسية",
+      "en": "Tripolitanian lira"
+     },
+     {
+      "ar": "جنيه مصري",
+      "en": "Egyptian pound"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "ليبيا الإيطالية",
+      "en": "Italian Libya"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إمارة برقة",
+      "en": "Emirate of Cyrenaica"
+     },
+     {
+      "ar": "المملكة الليبية",
+      "en": "Kingdom of Libya"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q213": {
    "q": "Q213",
@@ -5551,6 +6249,118 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q188161": {
+   "q": "Q188161",
+   "ar": "الهند الشرقية الهولندية",
+   "en": "Dutch East Indies",
+   "d_en": "Dutch colony in Southeast Asia and Oceania (1800–1949)",
+   "arwiki": "الهند الشرقية الهولندية",
+   "enwiki": "Dutch East Indies",
+   "inc": 1800,
+   "dis": 1949,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "باتافيا",
+      "en": "Batavia"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الهولندية",
+      "en": "Dutch"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الهولندية",
+      "en": "Dutch"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "جيلدر جزر الهند الهولندية",
+      "en": "Netherlands Indies guilder"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "سلطنة تيدور",
+      "en": "Sultanate of Tidore"
+     },
+     {
+      "ar": null,
+      "en": "Kingdom of Bolaang Mongondow"
+     },
+     {
+      "ar": "كوتاي",
+      "en": "Kutai"
+     },
+     {
+      "ar": "سلطنة جيلولو",
+      "en": "Sultanate of Jailolo"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إندونيسيا",
+      "en": "Indonesia"
+     },
+     {
+      "ar": "الولايات المتحدة الإندونيسية",
+      "en": "United States of Indonesia"
+     }
+    ],
+    "follows": [
+     {
+      "ar": null,
+      "en": "Lanfang Republic"
+     },
+     {
+      "ar": null,
+      "en": "Soppeng Sultanate"
+     },
+     {
+      "ar": "سلطنة آتشيه",
+      "en": "Aceh Sultanate"
+     },
+     {
+      "ar": "مملكة بالي",
+      "en": "Bali Kingdom"
+     },
+     {
+      "ar": null,
+      "en": "British Bencoolen"
+     },
+     {
+      "ar": null,
+      "en": "Company rule in the Dutch East Indies"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "المعجم الموسوعي الجديد",
+      "en": "New Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q170072": {
    "q": "Q170072",
    "ar": "جمهورية هولندا",
@@ -6334,6 +7144,47 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q1385649": {
+   "q": "Q1385649",
+   "en": "Eyak people",
+   "d_en": "ethnic group",
+   "enwiki": "Eyak",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q3518801": {
+   "q": "Q3518801",
+   "ar": "الإدارة العسكرية الفرنسية في فزان",
+   "en": "Fezzan-Ghadames",
+   "d_en": "French part of the allied administration of Libya",
+   "arwiki": "الإدارة العسكرية الفرنسية في فزان",
+   "enwiki": "Fezzan-Ghadames Military Territory",
+   "inc": 1943,
+   "dims": {
+    "type": [
+     {
+      "ar": "حكومة عسكرية",
+      "en": "military government"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "سبها",
+      "en": "Sabha"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "حكومة عسكرية"
+  },
   "Q5148320": {
    "q": "Q5148320",
    "ar": "مستعمرة فيجي",
@@ -6732,6 +7583,22 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q29325992": {
+   "q": "Q29325992",
+   "en": "Kabalbara",
+   "d_en": "Australian aboriginal tribe of northern Queensland",
+   "enwiki": "Gabulbarra",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q1317329": {
    "q": "Q1317329",
    "en": "Gadubanud",
@@ -6763,6 +7630,58 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q3557236": {
+   "q": "Q3557236",
+   "ar": "مستعمرة ومحمية غامبيا",
+   "en": "Gambia Colony and Protectorate",
+   "d_en": "British colony and protectorate in Africa from 1821 until 1965",
+   "arwiki": "مستعمرة ومحمية غامبيا",
+   "enwiki": "Gambia Colony and Protectorate",
+   "inc": 1821,
+   "dis": 1965,
+   "dims": {
+    "type": [
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     },
+     {
+      "ar": "محمية",
+      "en": "protectorate"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بانجول",
+      "en": "Banjul"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "جنيه غرب أفريقيا البريطاني",
+      "en": "British West African pound"
+     },
+     {
+      "ar": "جنيه إسترليني",
+      "en": "pound sterling"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مستعمرة"
   },
   "Q25340043": {
    "q": "Q25340043",
@@ -7246,6 +8165,165 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q199389": {
+   "q": "Q199389",
+   "en": "Principality of Iberia",
+   "d_en": "early medieval aristocratic regime in a core Georgian region of Kartli",
+   "enwiki": "Principality of Iberia",
+   "inc": 588,
+   "dis": 888,
+   "dims": {
+    "type": [
+     {
+      "ar": "إمارة",
+      "en": "principality"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": null,
+      "en": "feudal monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "تبليسي",
+      "en": "Tbilisi"
+     },
+     {
+      "ar": "أبليستسيخ",
+      "en": "Uplistsikhe"
+     },
+     {
+      "ar": null,
+      "en": "Ardanuç Castle"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الجورجية",
+      "en": "Georgian"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "إيبيريا الساسانية",
+      "en": "Sasanian Iberia"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "مملكة الأيبيريين",
+      "en": "Kingdom of the Iberians"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الأرمينية",
+      "en": "Armenian Soviet Encyclopedia"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "إمارة"
+  },
+  "Q153963": {
+   "q": "Q153963",
+   "ar": "شرق إفريقيا الألمانية",
+   "en": "German East Africa",
+   "d_ar": "الحيازة الألمانية السابقة في منطقة البحيرات الكبرى الإفريقية بين 1884-1919",
+   "d_en": "German colonial territory (1885–1919) in the African Great Lakes region, comprising present-day Burundi, Rwanda, mainland Tanzania, and the Kionga Triangle later incorporated into Mozambique; administered by German Empire until defeat in World War I",
+   "arwiki": "شرق إفريقيا الألمانية",
+   "enwiki": "German East Africa",
+   "inc": 1885,
+   "dis": 1919,
+   "dims": {
+    "type": [
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     },
+     {
+      "ar": "تبعية",
+      "en": "dependent territory"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "منطقة تاريخية",
+      "en": "historical region"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "باجامويو",
+      "en": "Bagamoyo"
+     },
+     {
+      "ar": "دار السلام",
+      "en": "Dar es Salaam"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الألمانية",
+      "en": "German"
+     },
+     {
+      "ar": "السواحلية",
+      "en": "Swahili"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الإسلام",
+      "en": "Islam"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "روبية شرق أفريقيا الألمانية",
+      "en": "German East African rupie"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إقليم تنجانيقا",
+      "en": "Tanganyika Territory"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": "موسوعة بريتانيكا 1922",
+      "en": "1922 Encyclopædia Britannica"
+     },
+     {
+      "ar": "الموسوعة الأمريكية (طبعة 1920)",
+      "en": "The Encyclopedia Americana"
+     },
+     {
+      "ar": "المرجع الجديد للطلاب",
+      "en": "The New Student's Reference Work"
+     },
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q153665": {
    "q": "Q153665",
    "ar": "جنوب غرب إفريقيا الألمانية",
@@ -7310,6 +8388,221 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q55309": {
+   "q": "Q55309",
+   "ar": "منطقة الاحتلال الفرنسي في ألمانيا",
+   "en": "French occupation zone in Germany",
+   "d_ar": "إحدى المناطق الأربع لألمانيا بعد تقسيمها من قبل الحلفاء بعد الحرب العالمية الثانية",
+   "d_en": "zone of French occupation in postwar Germany",
+   "enwiki": "French occupation zone in Germany",
+   "inc": 1945,
+   "dis": 1955,
+   "dims": {
+    "type": [
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بادن بادن",
+      "en": "Baden-Baden"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الألمانية",
+      "en": "German"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "ألمانيا النازية",
+      "en": "Nazi Germany"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Trizone"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "أرض محتلة"
+  },
+  "Q55300": {
+   "q": "Q55300",
+   "ar": "منطقة الاحتلال السوفييتي",
+   "en": "Soviet occupation zone of Germany",
+   "d_ar": "إحدى أربعة مناطق مناطق لقوات التحالف في ألمانيا تأسست عند نهاية الحرب العالمية الثانية",
+   "d_en": "zone of Soviet occupation in postwar Germany",
+   "arwiki": "منطقة الاحتلال السوفيتي",
+   "enwiki": "Soviet occupation zone in Germany",
+   "inc": 1945,
+   "dis": 1949,
+   "dims": {
+    "type": [
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "الإدارة العسكرية السوفيتية في ألمانيا",
+      "en": "Soviet Military Administration in Germany"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "برلين الشرقية",
+      "en": "East Berlin"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "ألمانيا النازية",
+      "en": "Nazi Germany"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "ألمانيا الشرقية",
+      "en": "East Germany"
+     }
+    ],
+    "sources": [
+     {
+      "ar": null,
+      "en": "Dresdner Hefte"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "أرض محتلة"
+  },
+  "Q55306": {
+   "q": "Q55306",
+   "ar": "منطقة الاحتلال البريطاني في ألمانيا",
+   "en": "British occupation zone in Germany",
+   "d_ar": "إحدى المناطق الأربع لألمانيا بعد تقسيمها من قبل الحلفاء بعد الحرب العالمية الثانية",
+   "d_en": "zone of British occupation in postwar Germany",
+   "arwiki": "منطقة الاحتلال البريطاني في ألمانيا",
+   "enwiki": "British occupation zone in Germany",
+   "inc": 1945,
+   "dis": 1949,
+   "dims": {
+    "type": [
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     }
+    ],
+    "gov": [
+     {
+      "ar": null,
+      "en": "military administration"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "باد أوينهاوزن",
+      "en": "Bad Oeynhausen"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الألمانية",
+      "en": "German"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "ألمانيا النازية",
+      "en": "Nazi Germany"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "أرض محتلة"
+  },
+  "Q55304": {
+   "q": "Q55304",
+   "ar": "المنطقة المحتلة أمريكيًّا من ألمانيا",
+   "en": "American occupation zone in Germany",
+   "d_ar": "إحدى المناطق الألمانية التي تقاسمها الحُلفاء بُعيد انتصارهم في الحرب العالمية الثانية",
+   "d_en": "zone of American occupation in postwar Germany",
+   "enwiki": "American occupation zone in Germany",
+   "inc": 1945,
+   "dims": {
+    "type": [
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     },
+     {
+      "ar": "تبعية",
+      "en": "dependent territory"
+     },
+     {
+      "ar": "احتلال",
+      "en": "military occupation"
+     },
+     {
+      "ar": "منطقة تاريخية",
+      "en": "historical region"
+     },
+     {
+      "ar": "مكان",
+      "en": "geographic location"
+     }
+    ],
+    "gov": [
+     {
+      "ar": null,
+      "en": "military administration"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "فرانكفورت",
+      "en": "Frankfurt"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الألمانية",
+      "en": "German"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "ألمانيا النازية",
+      "en": "Nazi Germany"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "أرض محتلة"
+  },
+  "Q5564119": {
+   "q": "Q5564119",
+   "en": "Girai wurrung",
+   "d_en": "Indigenous Australian tribe",
+   "enwiki": "Girai wurrung",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q7561298": {
    "q": "Q7561298",
@@ -7619,6 +8912,38 @@
    "kind": "polity",
    "class": "مملكة"
   },
+  "Q1258619": {
+   "q": "Q1258619",
+   "en": "Guamare",
+   "d_en": "Indigenous people of Mexico",
+   "enwiki": "Guamare",
+   "dims": {
+    "type": [
+     {
+      "ar": "الشعوب الأصلية في المكسيك",
+      "en": "indigenous peoples of Mexico"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "الشعوب الأصلية في المكسيك"
+  },
+  "Q3118725": {
+   "q": "Q3118725",
+   "en": "Guanajatabey",
+   "d_en": "native people of western Cuba",
+   "enwiki": "Guanahatabey",
+   "dims": {
+    "type": [
+     {
+      "ar": "شعب",
+      "en": "people"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "شعب"
+  },
   "Q219995": {
    "q": "Q219995",
    "ar": "غوانش",
@@ -7754,6 +9079,68 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q2002279": {
+   "q": "Q2002279",
+   "ar": "غينيا البرتغالية",
+   "en": "Portuguese Guinea",
+   "d_en": "1474–1974 Portuguese possession in West Africa",
+   "arwiki": "غينيا البرتغالية",
+   "enwiki": "Portuguese Guinea",
+   "inc": 1474,
+   "dis": 1974,
+   "dims": {
+    "type": [
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     },
+     {
+      "ar": null,
+      "en": "overseas province of Portugal"
+     },
+     {
+      "ar": "تقسيم إداري سابق",
+      "en": "former administrative territorial entity"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بيساو",
+      "en": "Bissau"
+     }
+    ],
+    "currency": [
+     {
+      "ar": null,
+      "en": "Portuguese Guinean escudo"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "غينيا بيساو",
+      "en": "Guinea-Bissau"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مستعمرة"
+  },
   "Q1554625": {
    "q": "Q1554625",
    "ar": "غونديتجمارا",
@@ -7786,6 +9173,22 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q5285273": {
+   "q": "Q5285273",
+   "en": "Djeebbana people",
+   "d_en": "Aboriginal Australian people of Arnhem Land",
+   "enwiki": "Gunavidji",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q48769238": {
@@ -8073,6 +9476,39 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q2919465": {
+   "q": "Q2919465",
+   "ar": "القيادة العامة لسانتو دومينغو",
+   "en": "Captaincy General of Santo Domingo",
+   "d_ar": "حيازة إسبانية في منطقة البحر الكاريبي من عام 1493 إلى عام 1821",
+   "d_en": "Spanish 1493-1821 possession in the Caribbean",
+   "arwiki": "القيادة العامة لسانتو دومينغو",
+   "enwiki": "Captaincy General of Santo Domingo",
+   "inc": 1493,
+   "dis": 1821,
+   "dims": {
+    "type": [
+     {
+      "ar": "رئاسات الإمبراطورية الإسبانية",
+      "en": "Captaincies of the Spanish Empire"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "سانتو دومينغو",
+      "en": "Santo Domingo"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "سانتو دومينغو",
+      "en": "Saint-Domingue"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "رئاسات الإمبراطورية الإسبانية"
   },
   "Q1542882": {
    "q": "Q1542882",
@@ -8363,6 +9799,41 @@
    },
    "kind": "polity",
    "class": "دولة مدينة"
+  },
+  "Q117255": {
+   "q": "Q117255",
+   "ar": "هوبي",
+   "en": "Hopi people",
+   "d_ar": "إحدى قبائل سكان أمريكا الأصليين",
+   "d_en": "ethnic group",
+   "arwiki": "هوبي",
+   "enwiki": "Hopi",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "هوبي",
+      "en": "Hopi"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q51716": {
    "q": "Q51716",
@@ -8929,6 +10400,149 @@
    "kind": "polity",
    "class": "مملكة"
   },
+  "Q2526023": {
+   "q": "Q2526023",
+   "ar": "مستعمرة جامايكا",
+   "en": "Colony of Jamaica",
+   "d_en": "British colony on the island of Jamaica, 1655–1962",
+   "arwiki": "مستعمرة جامايكا",
+   "enwiki": "Colony of Jamaica",
+   "inc": 1655,
+   "dis": 1962,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "كينغستون",
+      "en": "Kingston"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "الجنيه الجامايكي",
+      "en": "Jamaican pound"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Spanish Jamaica"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "اتحاد جزر الهند الغربية",
+      "en": "West Indies Federation"
+     },
+     {
+      "ar": "جامايكا",
+      "en": "Jamaica"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "كتاب العائلة الشمالي",
+      "en": "Nordisk familjebok"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q696251": {
+   "q": "Q696251",
+   "ar": "احتلال اليابان",
+   "en": "Occupation of Japan",
+   "d_ar": "هو مصطلح لوصف الحملة العسكرية التي قادتها أميركا بعد هزيمة اليابان بالحرب العالمية الثانية",
+   "d_en": "1945 Allied occupation of Japan following WWII",
+   "arwiki": "احتلال اليابان",
+   "enwiki": "Occupation of Japan",
+   "inc": 1945,
+   "dis": 1952,
+   "dims": {
+    "type": [
+     {
+      "ar": "احتلال",
+      "en": "military occupation"
+     },
+     {
+      "ar": "تقسيم إداري سابق",
+      "en": "former administrative territorial entity"
+     },
+     {
+      "ar": "أرض محتلة",
+      "en": "occupied territory"
+     },
+     {
+      "ar": "كيان سياسي إقليمي",
+      "en": "political territorial entity"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية دستورية",
+      "en": "constitutional monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "طوكيو",
+      "en": "Tokyo"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "اليابانية",
+      "en": "Japanese"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "اليابانية",
+      "en": "Japanese"
+     },
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "ين ياباني",
+      "en": "yen"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "اليابان خلال الحرب العالمية الثانية",
+      "en": "Japan during World War II"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "اليابان ما بعد الاحتلال",
+      "en": "postwar Japan"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "احتلال"
+  },
   "Q1683456": {
    "q": "Q1683456",
    "en": "Jardwadjali",
@@ -9282,6 +10896,55 @@
    "kind": "people",
    "class": "قبيلة"
   },
+  "Q862304": {
+   "q": "Q862304",
+   "ar": "الدولة القراخطائية",
+   "en": "Qara Khitai",
+   "d_ar": "دولة سابقة",
+   "d_en": "former country in Central Asia",
+   "arwiki": "الدولة القراخطائية",
+   "enwiki": "Qara Khitai",
+   "inc": 1124,
+   "dis": 1218,
+   "dims": {
+    "type": [
+     {
+      "ar": "خانية",
+      "en": "khanate"
+     },
+     {
+      "ar": null,
+      "en": "historical Chinese state"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بلاساغون",
+      "en": "Balasagun"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "البوذية",
+      "en": "Buddhism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "مملكة لياو",
+      "en": "Liao dynasty"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إمبراطورية المغول",
+      "en": "Mongol Empire"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "خانية"
+  },
   "Q28219748": {
    "q": "Q28219748",
    "en": "Karajarri",
@@ -9400,6 +11063,26 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1737166": {
+   "q": "Q1737166",
+   "en": "Kaurna people",
+   "d_en": "Original inhabitants of the Adelaide area in South Australia",
+   "enwiki": "Kaurna",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     },
+     {
+      "ar": "سكان أصليون",
+      "en": "indigenous people"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q218332": {
    "q": "Q218332",
    "ar": "شعب الخيتان",
@@ -9466,6 +11149,137 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q2450853": {
+   "q": "Q2450853",
+   "en": "Klickitat",
+   "d_en": "People",
+   "enwiki": "Klickitat people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q2477776": {
+   "q": "Q2477776",
+   "en": "Kimek Khanate",
+   "d_en": "Medieval Turkic state formed by the Kimek and Kipchak people",
+   "enwiki": "Kimak–Kipchak confederation",
+   "inc": 743,
+   "dis": 1220,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Khakan-Kimak"
+     },
+     {
+      "ar": null,
+      "en": "Imakia"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الأتراكية",
+      "en": "Turkic"
+     },
+     {
+      "ar": "لغات منغولية",
+      "en": "Mongolic"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q3185305": {
+   "q": "Q3185305",
+   "ar": "القدس الشريف",
+   "en": "United Kingdom of Israel",
+   "d_ar": "القدس الشريف، في عهد الملوك شيول وداود وسليمان",
+   "d_en": "a Israelite kingdom of Israel and Judah that might have existed (c. 1047–930 BCE)",
+   "arwiki": "مملكة إسرائيل الموحدة",
+   "enwiki": "Kingdom of Israel (united monarchy)",
+   "inc": -1050,
+   "dis": -930,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "مملكة",
+      "en": "kingdom"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     },
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "الجعبة",
+      "en": "Gibeah"
+     },
+     {
+      "ar": "القدس",
+      "en": "Jerusalem"
+     },
+     {
+      "ar": "الخليل",
+      "en": "Hebron"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "العبرانية",
+      "en": "Biblical Hebrew"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "العبرانية",
+      "en": "Biblical Hebrew"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "مملكة إسرائيل",
+      "en": "Kingdom of Israel"
+     },
+     {
+      "ar": "مملكة يهوذا",
+      "en": "Kingdom of Judah"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة اليهودية لبروكهوس وإيفرون",
+      "en": "Jewish Encyclopedia of Brockhaus and Efron"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q215530": {
    "q": "Q215530",
@@ -9815,6 +11629,62 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q15156207": {
+   "q": "Q15156207",
+   "ar": "براهمة السند",
+   "en": "Brahmin dynasty of Sindh",
+   "d_en": "dynasty based in Sindh",
+   "arwiki": "براهمة السند",
+   "enwiki": "Chach dynasty",
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "هندوسية",
+      "en": "Hinduism"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "سلالة راي",
+      "en": "Rai dynasty"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "ولاية السند",
+      "en": "Sind"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
+  },
+  "Q229780": {
+   "q": "Q229780",
+   "ar": "زنبل",
+   "en": "Zunbils",
+   "d_en": "royal dynasty south of the Hindu Kush",
+   "arwiki": "سلالة رتبيل",
+   "enwiki": "Zunbil dynasty",
+   "inc": 650,
+   "dis": 870,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
+  },
   "Q180393": {
    "q": "Q180393",
    "ar": "مملكة الصقليتين",
@@ -9992,6 +11862,278 @@
    "kind": "people",
    "class": "شعب"
   },
+  "Q484104": {
+   "q": "Q484104",
+   "ar": "حكومة الجيش العسكري الأمريكي في كوريا",
+   "en": "United States Army Military Government in Korea",
+   "d_en": "1945–1950 US administration of southern Korea",
+   "arwiki": "الحكومة العسكرية لجيش الولايات المتحدة في كوريا",
+   "enwiki": "United States Army Military Government in Korea",
+   "inc": 1945,
+   "dis": 1948,
+   "dims": {
+    "type": [
+     {
+      "ar": "تقسيم إداري تاريخي",
+      "en": "historical administrative division"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "دولة علمانية",
+      "en": "secular state"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "سول",
+      "en": "Seoul"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     },
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     },
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "وون كوريا الجنوبية (1945–1953)",
+      "en": "South Korean won (1945–1953)"
+     },
+     {
+      "ar": "وون كوري جنوبي",
+      "en": "won"
+     },
+     {
+      "ar": "دولار للولايات المتحدة",
+      "en": "United States dollar"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "كوريا اليابانية",
+      "en": "Korea under Japanese rule"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "جمهورية كوريا الأولى",
+      "en": "First Republic of South Korea"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q15242873": {
+   "q": "Q15242873",
+   "ar": "الإدارة المدنية السوفيتية",
+   "en": "Soviet Civil Administration",
+   "d_ar": "الإدارة السوفيتية لكوريا الشمالية بعد الحرب العالمية الثانية",
+   "d_en": "Soviet administration of North Korea after WWII",
+   "arwiki": "الإدارة المدنية السوفيتية",
+   "enwiki": "Soviet Civil Administration",
+   "inc": 1945,
+   "dis": 1946,
+   "dims": {
+    "type": [
+     {
+      "ar": "حكومة مؤقتة",
+      "en": "provisional government"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بيونغيانغ",
+      "en": "Pyongyang"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الروسية",
+      "en": "Russian"
+     },
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     },
+     {
+      "ar": "الروسية",
+      "en": "Russian"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "شامانية كورية",
+      "en": "Korean shamanism"
+     },
+     {
+      "ar": "كاثوليكية",
+      "en": "Catholicism"
+     },
+     {
+      "ar": "التشيندوية",
+      "en": "Cheondoism"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "الين الكوري",
+      "en": "Korean yen"
+     },
+     {
+      "ar": "وون قيادة الجيش الأحمر",
+      "en": "won of the Red Army Command"
+     },
+     {
+      "ar": "وون كوري شمالي",
+      "en": "North Korean won"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "كوريا اليابانية",
+      "en": "Korea under Japanese rule"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "اللجنة الشعبية لكوريا الشمالية",
+      "en": "People's Committee of North Korea"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q423": {
+   "q": "Q423",
+   "ar": "كوريا الشمالية",
+   "en": "North Korea",
+   "d_ar": "دولة في شرق آسيا",
+   "d_en": "sovereign state in East Asia",
+   "arwiki": "كوريا الشمالية",
+   "enwiki": "North Korea",
+   "inc": 1948,
+   "demonym": "كوري شمالي",
+   "dims": {
+    "type": [
+     {
+      "ar": "دولة ذات سيادة",
+      "en": "sovereign state"
+     },
+     {
+      "ar": "بلد",
+      "en": "country"
+     },
+     {
+      "ar": "جمهورية شعبية",
+      "en": "people's republic"
+     },
+     {
+      "ar": "مملكة هيرمت",
+      "en": "hermit kingdom"
+     },
+     {
+      "ar": "دولة منبوذة",
+      "en": "pariah state"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "نظام الحزب الواحد",
+      "en": "one-party state"
+     },
+     {
+      "ar": "ديكتاتورية عائلية",
+      "en": "family dictatorship"
+     },
+     {
+      "ar": "جوتشي",
+      "en": "Juche"
+     },
+     {
+      "ar": null,
+      "en": "communist dictatorship"
+     },
+     {
+      "ar": "دولة مركزية",
+      "en": "unitary state"
+     },
+     {
+      "ar": "دولة اشتراكية",
+      "en": "socialist state"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بيونغيانغ",
+      "en": "Pyongyang"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "لغة كوريا الشمالية القياسية",
+      "en": "North Korean standard language"
+     },
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الكورية",
+      "en": "Korean"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "وون كوري شمالي",
+      "en": "North Korean won"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "اللجنة الشعبية لكوريا الشمالية",
+      "en": "People's Committee of North Korea"
+     },
+     {
+      "ar": "كوريا",
+      "en": "Korea"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "بلد"
+  },
   "Q281117": {
    "q": "Q281117",
    "en": "Koryaks",
@@ -10048,6 +12190,40 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q48287": {
+   "q": "Q48287",
+   "en": "Krivich",
+   "d_en": "ethnic group",
+   "enwiki": "Krivichs",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة السوفيتية الأرمينية، المجلد الخامس",
+      "en": "Armenian Soviet Encyclopedia, vol. 5"
+     },
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q48818098": {
@@ -10489,6 +12665,45 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q52824": {
+   "q": "Q52824",
+   "ar": "فترة جومون",
+   "en": "Jōmon period",
+   "d_ar": "فترة في التاريخ الياباني",
+   "d_en": "Japanese prehistorical period",
+   "arwiki": "فترة جومون",
+   "enwiki": "Jōmon period",
+   "dims": {
+    "type": [
+     {
+      "ar": "ثقافة أثرية",
+      "en": "archaeological culture"
+     },
+     {
+      "ar": "الفترة الأثرية",
+      "en": "archaeological period"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "العصر الحجري الياباني القديم",
+      "en": "Japanese Paleolithic"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "فترة يايوي",
+      "en": "Yayoi period"
+     },
+     {
+      "ar": null,
+      "en": "Epi-Jōmon period"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "ثقافة أثرية"
+  },
   "Q211": {
    "q": "Q211",
    "ar": "لاتفيا",
@@ -10834,6 +13049,118 @@
    "kind": "polity",
    "class": "مملكة"
   },
+  "Q175276": {
+   "q": "Q175276",
+   "ar": "مملكة ليون",
+   "en": "Kingdom of Leon",
+   "d_en": "independent medieval kingdom in the northwest of the Iberian Peninsula (910–1230), capital León",
+   "arwiki": "مملكة ليون",
+   "enwiki": "Kingdom of León",
+   "inc": 910,
+   "dis": 1833,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "ليون",
+      "en": "León"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     },
+     {
+      "ar": "الإسبانية",
+      "en": "Spanish"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الإسبانية",
+      "en": "Spanish"
+     },
+     {
+      "ar": null,
+      "en": "Asturleonese"
+     },
+     {
+      "ar": "اللغة الجاليكية-البرتغالية",
+      "en": "Galician–Portuguese"
+     },
+     {
+      "ar": "الإسبانية القديمة",
+      "en": "Old Spanish"
+     },
+     {
+      "ar": "البشكنشية",
+      "en": "Basque"
+     },
+     {
+      "ar": "المستعربية",
+      "en": "Andalusi Romance"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الكنيسة الرومانية الكاثوليكية",
+      "en": "Catholic Church"
+     },
+     {
+      "ar": "اليهودية",
+      "en": "Judaism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "مملكة أشتوريش",
+      "en": "Kingdom of Asturias"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "تاج قشتالة",
+      "en": "Crown of Castile"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "الدولة الموحدية",
+      "en": "Almohad Caliphate"
+     },
+     {
+      "ar": "مملكة أشتوريش",
+      "en": "Kingdom of Asturias"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "تاج قشتالة",
+      "en": "Crown of Castile"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة اليهودية لبروكهوس وإيفرون",
+      "en": "Jewish Encyclopedia of Brockhaus and Efron"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q4958": {
    "q": "Q4958",
    "ar": "مملكة لياو",
@@ -10945,55 +13272,6 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
-  },
-  "Q862304": {
-   "q": "Q862304",
-   "ar": "الدولة القراخطائية",
-   "en": "Qara Khitai",
-   "d_ar": "دولة سابقة",
-   "d_en": "former country in Central Asia",
-   "arwiki": "الدولة القراخطائية",
-   "enwiki": "Qara Khitai",
-   "inc": 1124,
-   "dis": 1218,
-   "dims": {
-    "type": [
-     {
-      "ar": "خانية",
-      "en": "khanate"
-     },
-     {
-      "ar": null,
-      "en": "historical Chinese state"
-     }
-    ],
-    "capital": [
-     {
-      "ar": "بلاساغون",
-      "en": "Balasagun"
-     }
-    ],
-    "religion": [
-     {
-      "ar": "البوذية",
-      "en": "Buddhism"
-     }
-    ],
-    "replaces": [
-     {
-      "ar": "مملكة لياو",
-      "en": "Liao dynasty"
-     }
-    ],
-    "replaced_by": [
-     {
-      "ar": "إمبراطورية المغول",
-      "en": "Mongol Empire"
-     }
-    ]
-   },
-   "kind": "polity",
-   "class": "خانية"
   },
   "Q1014": {
    "q": "Q1014",
@@ -11223,6 +13501,138 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q1402468": {
+   "q": "Q1402468",
+   "en": "Lipan Apache people",
+   "d_en": "ethnic group",
+   "enwiki": "Lipan Apache people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": null,
+      "en": "Native American Church"
+     },
+     {
+      "ar": "المسيحية",
+      "en": "Christianity"
+     },
+     {
+      "ar": "أرواحية",
+      "en": "animism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q213353": {
+   "q": "Q213353",
+   "ar": "الجمهورية الألبية",
+   "en": "Cisalpine Republic",
+   "d_en": "French client republic in Northern Italy (1797-1802)",
+   "arwiki": "الجمهورية الألبية",
+   "enwiki": "Cisalpine Republic",
+   "inc": 1797,
+   "dis": 1802,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "ميلانو",
+      "en": "Milan"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإيطالية",
+      "en": "Italian"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "اللغات الغالية الإيطالقية",
+      "en": "Gallo-Italic"
+     }
+    ],
+    "currency": [
+     {
+      "ar": null,
+      "en": "Milanese scudo"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Republic of Brescia"
+     },
+     {
+      "ar": "فلتلينة",
+      "en": "Valtellina"
+     },
+     {
+      "ar": "جمهورية البندقية",
+      "en": "Republic of Venice"
+     },
+     {
+      "ar": "دوقية بارما",
+      "en": "Duchy of Parma and Piacenza"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "جمهورية إيطاليا النابوليونية",
+      "en": "Italian Republic"
+     },
+     {
+      "ar": "دوقية ميلانو",
+      "en": "Duchy of Milan"
+     }
+    ],
+    "follows": [
+     {
+      "ar": null,
+      "en": "Transpadane Republic"
+     },
+     {
+      "ar": null,
+      "en": "Cispadane Republic"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "كتاب العائلة الشمالي",
+      "en": "Nordisk familjebok"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q1267805": {
    "q": "Q1267805",
    "ar": "شعب لوزي",
@@ -11254,6 +13664,39 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q748300": {
+   "q": "Q748300",
+   "ar": "لويزيانا (إسبانيا الجديدة)",
+   "en": "Louisiana",
+   "d_ar": "مقاطعة إسبانية سابقة في أمريكا الشمالية",
+   "d_en": "province of New Spain",
+   "arwiki": "لويزيانا (إسبانيا الجديدة)",
+   "enwiki": "Louisiana (New Spain)",
+   "inc": 1762,
+   "dis": 1801,
+   "dims": {
+    "type": [
+     {
+      "ar": "إقليم",
+      "en": "province"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "نيو أورلينز",
+      "en": "New Orleans"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "لويزيانا الفرنسية",
+      "en": "Louisiana"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "إقليم"
   },
   "Q1292932": {
    "q": "Q1292932",
@@ -11472,6 +13915,34 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q950240": {
+   "q": "Q950240",
+   "en": "Free and Hanseatic City of Lübeck",
+   "d_en": "city-state in Germany (1226–1937)",
+   "enwiki": "Free City of Lübeck",
+   "inc": 1226,
+   "dis": 1937,
+   "dims": {
+    "type": [
+     {
+      "ar": "دولة مدينة",
+      "en": "city-state"
+     },
+     {
+      "ar": "وصف تاريخ",
+      "en": "aspect of history"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "لوبيك",
+      "en": "Lübeck"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة مدينة"
+  },
   "Q221": {
    "q": "Q221",
    "ar": "مقدونيا الشمالية",
@@ -11586,6 +14057,71 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q5501842": {
+   "q": "Q5501842",
+   "ar": "مدغشقر الفرنسية",
+   "en": "French Madagascar",
+   "d_en": "former French colony in Southeast Africa",
+   "enwiki": "French Madagascar",
+   "inc": 1897,
+   "dis": 1958,
+   "dims": {
+    "type": [
+     {
+      "ar": "مستعمرة",
+      "en": "colony"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "أنتانانريفو",
+      "en": "Antananarivo"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الملغاشية",
+      "en": "Malagasy"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Sultanate of Mohéli"
+     },
+     {
+      "ar": null,
+      "en": "Colony of Mayotte and Dependencies"
+     },
+     {
+      "ar": "مملكة ميرينا",
+      "en": "Merina Kingdom"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "مدغشقر",
+      "en": "Madagascar"
+     },
+     {
+      "ar": "إقليم جزر القمر",
+      "en": "Territory of the Comores"
+     },
+     {
+      "ar": "أراض فرنسية جنوبية وأنتارتيكية",
+      "en": "French Southern and Antarctic Lands"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "جزر القمر",
+      "en": "Comoros"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مستعمرة"
   },
   "Q133032": {
    "q": "Q133032",
@@ -11703,6 +14239,39 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1885093": {
+   "q": "Q1885093",
+   "ar": "سلطنة المهرة",
+   "en": "Mahra Sultanate",
+   "d_ar": "الدولة المهرية",
+   "d_en": "1432–1967 sultanate in modern-day Yemen",
+   "arwiki": "سلطنة المهرة",
+   "enwiki": "Mahra Sultanate",
+   "inc": 1432,
+   "dis": 1967,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "قشن",
+      "en": "Qishn"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q47633254": {
    "q": "Q47633254",
    "en": "Maiawali",
@@ -11740,6 +14309,59 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q239462": {
+   "q": "Q239462",
+   "ar": "مقاطعة مليبار",
+   "en": "Malabar District",
+   "d_ar": "منطقة إدارية في الهند البريطانية",
+   "d_en": "Administrative district of British India",
+   "arwiki": "مقاطعة مليبار",
+   "enwiki": "Malabar District",
+   "inc": 1792,
+   "dis": 1957,
+   "dims": {
+    "type": [
+     {
+      "ar": null,
+      "en": "district of British India"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "قاليقوط",
+      "en": "Kozhikode"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "مليبار الهولندية",
+      "en": "Dutch Malabar"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "منطقة كوريكود",
+      "en": "Kozhikode district"
+     },
+     {
+      "ar": "منطقة كانور",
+      "en": "Kannur district"
+     },
+     {
+      "ar": "ضاحية بلكاد",
+      "en": "Palakkad district"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "district of British India"
   },
   "Q310983": {
    "q": "Q310983",
@@ -11841,6 +14463,42 @@
    },
    "kind": "people",
    "class": "شعب"
+  },
+  "Q871091": {
+   "q": "Q871091",
+   "ar": "مالايا البريطانية",
+   "en": "British Malaya",
+   "d_en": "set of states on Peninsular Malaysia and island of Singapore under British dominance from 18th to 20th centuries",
+   "arwiki": "مالايا البريطانية",
+   "enwiki": "British Malaya",
+   "inc": 1826,
+   "dis": 1957,
+   "dims": {
+    "type": [
+     {
+      "ar": "تقسيم إداري سابق",
+      "en": "former administrative territorial entity"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "كوالالمبور",
+      "en": "Kuala Lumpur"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "اتحاد الملايو",
+      "en": "Malayan Union"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q6743863": {
    "q": "Q6743863",
@@ -12000,6 +14658,22 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q30682041": {
+   "q": "Q30682041",
+   "en": "Malyangapa",
+   "d_en": "indigenous Tribe of Australia",
+   "enwiki": "Malyangapa",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q510048": {
    "q": "Q510048",
    "ar": "ماندان",
@@ -12051,6 +14725,31 @@
    },
    "kind": "people",
    "class": "شعب"
+  },
+  "Q1407391": {
+   "q": "Q1407391",
+   "ar": "شعوب ماندي",
+   "en": "Mandé peoples",
+   "d_ar": "هم مجموعة لغوية من تلك الأمم الأفريقية التي تتحدث لغات الماندي. تتركز مختلف الشعوب الناطقة بلغة الماندي في المناطق الغربية من غرب إفريقيا",
+   "d_en": "ethnic group",
+   "arwiki": "شعوب ماندي",
+   "enwiki": "Mandé peoples",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q48801298": {
    "q": "Q48801298",
@@ -12437,6 +15136,54 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q28567": {
+   "q": "Q28567",
+   "ar": "مايا",
+   "en": "Maya civilization",
+   "d_en": "Mesoamerican former civilization",
+   "arwiki": "حضارة المايا",
+   "enwiki": "Maya civilization",
+   "inc": -2000,
+   "dis": 1521,
+   "dims": {
+    "type": [
+     {
+      "ar": "حضارة",
+      "en": "civilization"
+     },
+     {
+      "ar": "مجموعة",
+      "en": "group"
+     },
+     {
+      "ar": "حضارة قديمة",
+      "en": "ancient civilization"
+     },
+     {
+      "ar": "عصر قبل كولومبي",
+      "en": "pre-Columbian era"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Kingdom of New Spain"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "حضارة"
+  },
   "Q2884627": {
    "q": "Q2884627",
    "ar": "شعب باغيرمي",
@@ -12493,6 +15240,107 @@
      {
       "ar": "مدغشقر الفرنسية",
       "en": "French Madagascar"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q582861": {
+   "q": "Q582861",
+   "ar": "الدولة المرينية",
+   "en": "Marinid dynasty",
+   "d_ar": "دولة إسلامية قامت في المغرب الأقصى (1244-1465)",
+   "d_en": "Muslim Berber dynasty (1244–1465)",
+   "arwiki": "السلطنة المرينية",
+   "enwiki": "Marinid dynasty",
+   "inc": 1215,
+   "dis": 1465,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "فاس",
+      "en": "Fez"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "العربية",
+      "en": "Arabic"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "العربية",
+      "en": "Arabic"
+     },
+     {
+      "ar": "الأمازيغية",
+      "en": "Berber"
+     },
+     {
+      "ar": "المستعربية",
+      "en": "Andalusi Romance"
+     },
+     {
+      "ar": "اللدينوية",
+      "en": "Judaeo-Spanish"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "أهل السنة والجماعة",
+      "en": "Sunni Islam"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "دينار",
+      "en": "dinar"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "الدولة الموحدية",
+      "en": "Almohad Caliphate"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "الدولة الوطاسية",
+      "en": "Wattasid dynasty"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "الدولة الموحدية",
+      "en": "Almohad Caliphate"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس الأعلام الأفارقة",
+      "en": "Dictionary of African Biography"
+     },
+     {
+      "ar": null,
+      "en": "Encyclopaedia of Islam, 2nd edition"
      }
     ]
    },
@@ -12970,6 +15818,25 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q464899": {
+   "q": "Q464899",
+   "ar": "مونه ايه",
+   "en": "Monte Albán",
+   "d_ar": "موقع أثري في سانتا كروز خوخوكوتلان، المكسيك",
+   "d_en": "pre-Columbian archaeological site in Mexico",
+   "arwiki": "مونتي ألبان",
+   "enwiki": "Monte Albán",
+   "dims": {
+    "type": [
+     {
+      "ar": "موقع أثري",
+      "en": "archaeological site"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "موقع أثري"
+  },
   "Q386496": {
    "q": "Q386496",
    "ar": "مملكة الجبل الأسود",
@@ -13212,6 +16079,22 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q948949": {
+   "q": "Q948949",
+   "en": "Murrinh-Patha people",
+   "d_en": "Aboriginal Australian people",
+   "enwiki": "Murrinh-Patha",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q48790436": {
    "q": "Q48790436",
    "en": "Muruwari",
@@ -13427,6 +16310,116 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q26472": {
+   "q": "Q26472",
+   "ar": "مملكة دالي",
+   "en": "Dali Kingdom",
+   "d_en": "former kingdom, situated roughly in modern Yunnan province, China, from 937 to 1254",
+   "arwiki": "مملكة دالي",
+   "enwiki": "Dali Kingdom",
+   "inc": 937,
+   "dis": 1253,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "دالي",
+      "en": "Dali"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "البوذية",
+      "en": "Buddhism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": null,
+      "en": "History of Song"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q1045322": {
+   "q": "Q1045322",
+   "en": "Kingdom of Nanzhao",
+   "d_en": "ancient kingdom situated in southeast Asian (including current day Yunnanm Guizhou, Sichuan provinces of China, Tibet, Vietnam, Cambodia) (738–902)",
+   "enwiki": "Nanzhao",
+   "inc": 738,
+   "dis": 902,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "دالي",
+      "en": "Dali"
+     }
+    ],
+    "lang": [
+     {
+      "ar": null,
+      "en": "Bai"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "كتاب التانغ القديم",
+      "en": "Old Book of Tang"
+     },
+     {
+      "ar": null,
+      "en": "New Book of Tang"
+     },
+     {
+      "ar": null,
+      "en": "New History of the Five Dynasties"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q495753": {
+   "q": "Q495753",
+   "en": "Naskapi",
+   "d_en": "indigenous ethnic group of North America",
+   "enwiki": "Naskapi",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة سيكلوبيديا الأمريكية",
+      "en": "The American Cyclopædia"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q56389": {
@@ -13776,118 +16769,6 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
-  "Q188161": {
-   "q": "Q188161",
-   "ar": "الهند الشرقية الهولندية",
-   "en": "Dutch East Indies",
-   "d_en": "Dutch colony in Southeast Asia and Oceania (1800–1949)",
-   "arwiki": "الهند الشرقية الهولندية",
-   "enwiki": "Dutch East Indies",
-   "inc": 1800,
-   "dis": 1949,
-   "dims": {
-    "type": [
-     {
-      "ar": "بلد سابق",
-      "en": "historical country"
-     }
-    ],
-    "capital": [
-     {
-      "ar": "باتافيا",
-      "en": "Batavia"
-     }
-    ],
-    "lang": [
-     {
-      "ar": "الهولندية",
-      "en": "Dutch"
-     }
-    ],
-    "lang_used": [
-     {
-      "ar": "الهولندية",
-      "en": "Dutch"
-     }
-    ],
-    "currency": [
-     {
-      "ar": "جيلدر جزر الهند الهولندية",
-      "en": "Netherlands Indies guilder"
-     }
-    ],
-    "replaces": [
-     {
-      "ar": "سلطنة تيدور",
-      "en": "Sultanate of Tidore"
-     },
-     {
-      "ar": null,
-      "en": "Kingdom of Bolaang Mongondow"
-     },
-     {
-      "ar": "كوتاي",
-      "en": "Kutai"
-     },
-     {
-      "ar": "سلطنة جيلولو",
-      "en": "Sultanate of Jailolo"
-     }
-    ],
-    "replaced_by": [
-     {
-      "ar": "إندونيسيا",
-      "en": "Indonesia"
-     },
-     {
-      "ar": "الولايات المتحدة الإندونيسية",
-      "en": "United States of Indonesia"
-     }
-    ],
-    "follows": [
-     {
-      "ar": null,
-      "en": "Lanfang Republic"
-     },
-     {
-      "ar": null,
-      "en": "Soppeng Sultanate"
-     },
-     {
-      "ar": "سلطنة آتشيه",
-      "en": "Aceh Sultanate"
-     },
-     {
-      "ar": "مملكة بالي",
-      "en": "Bali Kingdom"
-     },
-     {
-      "ar": null,
-      "en": "British Bencoolen"
-     },
-     {
-      "ar": null,
-      "en": "Company rule in the Dutch East Indies"
-     }
-    ],
-    "sources": [
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
-      "en": "Brockhaus and Efron Encyclopedic Dictionary"
-     },
-     {
-      "ar": "المعجم الموسوعي الجديد",
-      "en": "New Encyclopedic Dictionary"
-     },
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
-      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
-     }
-    ]
-   },
-   "kind": "polity",
-   "class": "دولة تاريخية"
-  },
   "Q1123923": {
    "q": "Q1123923",
    "ar": "نيز بيرس",
@@ -14125,6 +17006,22 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q39090887": {
+   "q": "Q39090887",
+   "en": "Ngadjunmaia",
+   "d_en": "Indigenous people of Western Australia",
+   "enwiki": "Ngadjumaya",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q28224440": {
    "q": "Q28224440",
    "en": "Nguburinji",
@@ -14266,6 +17163,125 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q1240096": {
+   "q": "Q1240096",
+   "ar": "دولة حيدر آباد",
+   "en": "Hyderabad State",
+   "d_ar": "دولة هندية إسلامية شيعية وراثية ظهرت في منطقة جنوب وسط الهند",
+   "d_en": "princely state in British India",
+   "arwiki": "دولة حيدر آباد",
+   "enwiki": "Hyderabad State",
+   "inc": 1724,
+   "dis": 1948,
+   "dims": {
+    "type": [
+     {
+      "ar": "تقسيم إداري سابق",
+      "en": "former administrative territorial entity"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "حيدر آباد",
+      "en": "Hyderabad"
+     },
+     {
+      "ar": "أورنك آباد",
+      "en": "Aurangabad"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الأردية",
+      "en": "Urdu"
+     },
+     {
+      "ar": "التيلوغوية",
+      "en": "Telugu"
+     },
+     {
+      "ar": "الفارسية",
+      "en": "Persian"
+     },
+     {
+      "ar": "المراثية",
+      "en": "Marathi"
+     },
+     {
+      "ar": "الكنادية",
+      "en": "Kannada"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الأردية",
+      "en": "Urdu"
+     },
+     {
+      "ar": "التيلوغوية",
+      "en": "Telugu"
+     },
+     {
+      "ar": "الفارسية",
+      "en": "Persian"
+     },
+     {
+      "ar": "المراثية",
+      "en": "Marathi"
+     },
+     {
+      "ar": "الكنادية",
+      "en": "Kannada"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "روبية حيدر آباد",
+      "en": "Hyderabadi rupee"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Hyderabad State (1948-1956)"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q631210": {
    "q": "Q631210",
    "en": "Nogai Horde",
@@ -14379,6 +17395,22 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q17315090": {
+   "q": "Q17315090",
+   "en": "Nyaki Nyaki",
+   "d_en": "Indigenous people of Western Australia",
+   "enwiki": "Njakinjaki",
+   "dims": {
+    "type": [
+     {
+      "ar": "لهجة",
+      "en": "dialect"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "لهجة"
+  },
   "Q28220115": {
    "q": "Q28220115",
    "en": "Nyamal",
@@ -14409,6 +17441,65 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q255872": {
+   "q": "Q255872",
+   "ar": "أجيبوي",
+   "en": "Ojibwe",
+   "d_ar": "إحدى القبائل الهندية في أميركا الشمالية",
+   "d_en": "group of indigenous peoples in North America",
+   "arwiki": "أجيبوي",
+   "enwiki": "Ojibwe",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "بروتستانتية",
+      "en": "Protestantism"
+     },
+     {
+      "ar": "كاثوليكية",
+      "en": "Catholicism"
+     },
+     {
+      "ar": "أرواحية",
+      "en": "animism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "المعجم الموسوعي الجديد",
+      "en": "New Encyclopedic Dictionary"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "موسوعة أزبكستان الوطنية",
+      "en": "National Encyclopedia of Uzbekistan"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": "المرجع الجديد للطلاب",
+      "en": "The New Student's Reference Work"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q697084": {
@@ -14452,6 +17543,50 @@
      {
       "ar": null,
       "en": "County of Oldenburg"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q48726517": {
+   "q": "Q48726517",
+   "en": "Somavaṃśī dynasty",
+   "d_en": "9th-12th century Indian dynasty",
+   "enwiki": "Somavamshi dynasty",
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
+  },
+  "Q250515": {
+   "q": "Q250515",
+   "en": "Eastern Ganga dynasty",
+   "d_en": "Indian dynasty that ruled Kalinga (1078–1434)",
+   "enwiki": "Eastern Ganga dynasty",
+   "inc": 1078,
+   "dis": 1434,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إمبراطورية غاجاباتي",
+      "en": "Gajapati Empire"
      }
     ]
    },
@@ -14538,6 +17673,66 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q466803": {
+   "q": "Q466803",
+   "ar": "سلالة بالافا",
+   "en": "Pallava dynasty",
+   "d_en": "Indian dynasty between the 3rd and 9th centuries CE",
+   "arwiki": "سلالة بالافا",
+   "enwiki": "Pallava dynasty",
+   "inc": 275,
+   "dis": 897,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     },
+     {
+      "ar": "فترة تاريخية",
+      "en": "historical period"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "كانتشيبورام",
+      "en": "Kanchipuram"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "هندوسية",
+      "en": "Hinduism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "كلبرائيون",
+      "en": "Kalabhra"
+     },
+     {
+      "ar": "ساتافاهانا",
+      "en": "Satavahana dynasty"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "سلالة تشولا الحاكمة",
+      "en": "Chola dynasty"
+     },
+     {
+      "ar": null,
+      "en": "Eastern Chalukyas"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q804": {
    "q": "Q804",
@@ -14877,6 +18072,106 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q165040": {
+   "q": "Q165040",
+   "ar": "دوقية بارما",
+   "en": "Duchy of Parma and Piacenza",
+   "d_en": "former Italian state (1545–1802; 1814–1859)",
+   "arwiki": "دوقية بارما",
+   "enwiki": "Duchy of Parma and Piacenza",
+   "inc": 1545,
+   "dis": 1859,
+   "dims": {
+    "type": [
+     {
+      "ar": null,
+      "en": "historic state of Italy"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بارما",
+      "en": "Parma"
+     },
+     {
+      "ar": "بِيَشِنزة",
+      "en": "Piacenza"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     },
+     {
+      "ar": "الإيطالية",
+      "en": "Italian"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     },
+     {
+      "ar": "الإيطالية",
+      "en": "Italian"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الكنيسة الرومانية الكاثوليكية",
+      "en": "Catholic Church"
+     }
+    ],
+    "currency": [
+     {
+      "ar": null,
+      "en": "Parman lira"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Count of San Secondo"
+     },
+     {
+      "ar": null,
+      "en": "Italian United Provinces"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "المقاطعات المتحدة في إيطاليا الوسطى",
+      "en": "United Provinces of Central Italy"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "المقاطعات المتحدة في إيطاليا الوسطى",
+      "en": "United Provinces of Central Italy"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "historic state of Italy"
+  },
   "Q7166908": {
    "q": "Q7166908",
    "en": "Peramangk",
@@ -14968,6 +18263,55 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q181752": {
+   "q": "Q181752",
+   "ar": "البجناك",
+   "en": "Pechenegs",
+   "d_ar": "بالتركية العثمانية: الپچنـگ",
+   "d_en": "extinct Turkic people",
+   "arwiki": "بجناك",
+   "enwiki": "Pechenegs",
+   "inc": 860,
+   "dis": 1091,
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة عرقية قديمة",
+      "en": "historical ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "التنغرية",
+      "en": "Tengrism"
+     },
+     {
+      "ar": "وثنية",
+      "en": "paganism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة بلوتو",
+      "en": "Otto's encyclopedia"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية تاريخية"
+  },
   "Q209148": {
    "q": "Q209148",
    "ar": "شعب بيما",
@@ -15035,6 +18379,22 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q7208116": {
+   "q": "Q7208116",
+   "en": "Point Peninsula Complex",
+   "d_en": "archaeological culture in North America",
+   "enwiki": "Point Peninsula complex",
+   "dims": {
+    "type": [
+     {
+      "ar": "ثقافة أثرية",
+      "en": "archaeological culture"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "ثقافة أثرية"
   },
   "Q172107": {
    "q": "Q172107",
@@ -15436,6 +18796,54 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1627675": {
+   "q": "Q1627675",
+   "ar": "دول مدينة بيو",
+   "en": "Pyu city-states",
+   "d_en": "group of city-states in present-day Myanmar",
+   "arwiki": "دول مدينة بيو",
+   "enwiki": "Pyu city-states",
+   "inc": -200,
+   "dis": 1050,
+   "dims": {
+    "type": [
+     {
+      "ar": "حضارة",
+      "en": "civilization"
+     },
+     {
+      "ar": "شعب",
+      "en": "people"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "تيرافادا",
+      "en": "Theravāda"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة غوجين توشو جيتشينغ",
+      "en": "Gujin Tushu Jicheng"
+     },
+     {
+      "ar": "كتاب التانغ القديم",
+      "en": "Old Book of Tang"
+     },
+     {
+      "ar": null,
+      "en": "New Book of Tang"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "شعب"
+  },
   "Q846": {
    "q": "Q846",
    "ar": "قطر",
@@ -15692,6 +19100,151 @@
    "kind": "people",
    "class": "قبيلة"
   },
+  "Q1433867": {
+   "q": "Q1433867",
+   "ar": "خانية القازاق",
+   "en": "Kazakh Khanate",
+   "d_ar": "مملكة إسلامية من شعوب القازاق قامت في أواسط آسيا خلفًا لحكم القبيلة الذهبية.",
+   "d_en": "former Islamic monarchy in Central Asia, a successor to the Golden Horde",
+   "arwiki": "خانية القازاق",
+   "enwiki": "Kazakh Khanate",
+   "inc": 1465,
+   "dis": 1847,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "خانية",
+      "en": "khanate"
+     }
+    ],
+    "gov": [
+     {
+      "ar": null,
+      "en": "aristocratic monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Sozak"
+     },
+     {
+      "ar": "سغناق",
+      "en": "Sighnaq"
+     },
+     {
+      "ar": "ساراي جوك",
+      "en": "Saray-Jük"
+     },
+     {
+      "ar": "تركستان",
+      "en": "Turkistan"
+     },
+     {
+      "ar": "طشقند",
+      "en": "Tashkent"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "القزاقية",
+      "en": "Kazakh"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "القزاقية",
+      "en": "Kazakh"
+     },
+     {
+      "ar": "التركية",
+      "en": "Turki"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الإسلام",
+      "en": "Islam"
+     },
+     {
+      "ar": "أهل السنة والجماعة",
+      "en": "Sunni Islam"
+     }
+    ],
+    "currency": [
+     {
+      "ar": null,
+      "en": "Bukharan tenga"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "الجزء الأكبر",
+      "en": "Senior jüz"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q856691": {
+   "q": "Q856691",
+   "ar": "سلالة راشتراكوتا",
+   "en": "Rashtrakuta dynasty",
+   "d_en": "early medieval period Indian dynasty (r. mid-6th to 10th century)",
+   "arwiki": "سلالة راشتراكوتا",
+   "enwiki": "Rashtrakuta Empire",
+   "inc": 753,
+   "dis": 982,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Manyakheta"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "هندوسية",
+      "en": "Hinduism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "سلالة تشالوكيا الحاكمة",
+      "en": "Chalukya dynasty"
+     },
+     {
+      "ar": "إمبراطورية جوبتا",
+      "en": "Gupta Empire"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "إمبراطورية تشالوكيا الغربية",
+      "en": "Western Chalukya Empire"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q1155700": {
    "q": "Q1155700",
    "ar": "مملكة راتاناكوسين (1782–1932)",
@@ -15753,6 +19306,47 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q39091289": {
+   "q": "Q39091289",
+   "en": "Rembarrnga",
+   "d_en": "Austalian aboriginal group",
+   "enwiki": "Rembarrnga",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q929147": {
+   "q": "Q929147",
+   "ar": "وادي الذهب",
+   "en": "Río de Oro",
+   "d_ar": "منطقة في الصحرا الغربية",
+   "d_en": "former Spanish colony in Western Sahara",
+   "arwiki": "وادي الذهب",
+   "enwiki": "Río de Oro",
+   "dims": {
+    "type": [
+     {
+      "ar": "منطقة",
+      "en": "region"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "منطقة"
   },
   "Q1037": {
    "q": "Q1037",
@@ -16660,6 +20254,51 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q941253": {
+   "q": "Q941253",
+   "ar": "ساموديون",
+   "en": "Samoyeds",
+   "d_ar": "المجموعات العرقية اللغوية الأصلية التي تعيش في المقام الأول في جميع أنحاء سيبيريا",
+   "d_en": "indigenous ethnolinguistic groups primarily residing throughout Siberia",
+   "arwiki": "ساموديون",
+   "enwiki": "Samoyedic peoples",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "قاموس غرانات الموسوعي",
+      "en": "Granat Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q16148367": {
    "q": "Q16148367",
    "ar": "قبيلة داكوتا",
@@ -16691,6 +20330,71 @@
    },
    "kind": "people",
    "class": "قبيلة"
+  },
+  "Q5257": {
+   "q": "Q5257",
+   "ar": "ساتافاهانا",
+   "en": "Satavahana dynasty",
+   "d_ar": "سلالة هندية ملكية",
+   "d_en": "Indian dynasty (2nd century BCE–Early 3rd century CE)",
+   "arwiki": "ساتافاهانا",
+   "enwiki": "Satavahana dynasty",
+   "inc": -230,
+   "dis": 220,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "أمراوتي",
+      "en": "Amaravathi"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "براكريت",
+      "en": "Prakrit"
+     },
+     {
+      "ar": "الكنادية",
+      "en": "Kannada"
+     },
+     {
+      "ar": "التيلوغوية",
+      "en": "Telugu"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "هندوسية",
+      "en": "Hinduism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "الإمبراطورية الماورية",
+      "en": "Maurya empire"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Vakataka empire"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q426025": {
    "q": "Q426025",
@@ -17130,6 +20834,22 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q617532": {
+   "q": "Q617532",
+   "en": "Serrano people",
+   "d_en": "Native American people of California",
+   "enwiki": "Serrano people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q13107370": {
    "q": "Q13107370",
    "ar": "إمارة صربيا (العصور الوسطى الباكرة)",
@@ -17408,6 +21128,68 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q736839": {
+   "q": "Q736839",
+   "en": "Kamakura shogunate",
+   "d_en": "feudal military government of Japan",
+   "enwiki": "Kamakura shogunate",
+   "inc": 1200,
+   "dis": 1333,
+   "dims": {
+    "type": [
+     {
+      "ar": null,
+      "en": "feudal monarchy"
+     },
+     {
+      "ar": null,
+      "en": "shogunate"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": null,
+      "en": "feudal monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Kamakura"
+     }
+    ],
+    "religion": [
+     {
+      "ar": null,
+      "en": "shinbutsu-shūgō"
+     }
+    ],
+    "currency": [
+     {
+      "ar": null,
+      "en": "ryō"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Taira administration"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "حركة كينمو الإصلاحية",
+      "en": "Kenmu Restoration"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q26774": {
    "q": "Q26774",
@@ -17764,6 +21546,171 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q28456": {
+   "q": "Q28456",
+   "ar": "مملكة شلا",
+   "en": "Silla",
+   "d_en": "kingdom on the Korean Peninsula (c.57 BCE-935 CE)",
+   "arwiki": "مملكة شلا",
+   "enwiki": "Silla",
+   "inc": -57,
+   "dis": 892,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "غيونغجو",
+      "en": "Gyeongju"
+     }
+    ],
+    "lang": [
+     {
+      "ar": null,
+      "en": "Sillan"
+     },
+     {
+      "ar": "الصينية الكلاسيكية",
+      "en": "Classical Chinese"
+     },
+     {
+      "ar": null,
+      "en": "Old Korean"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "البوذية",
+      "en": "Buddhism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "كونفدرالية بيونهان",
+      "en": "Byeonhan confederacy"
+     },
+     {
+      "ar": "مملكة شلا اللاحقة",
+      "en": "Later Silla"
+     },
+     {
+      "ar": "كونفدرالية جنهان",
+      "en": "Jinhan confederacy"
+     },
+     {
+      "ar": null,
+      "en": "Geumgwan Gaya"
+     },
+     {
+      "ar": null,
+      "en": "Goryeong Gaya"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "ممالك كوريا الثلاث اللاحقة",
+      "en": "Later Three Kingdoms"
+     },
+     {
+      "ar": "مملكة شلا اللاحقة",
+      "en": "Later Silla"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة غوجين توشو جيتشينغ",
+      "en": "Gujin Tushu Jicheng"
+     },
+     {
+      "ar": null,
+      "en": "Book of Liang"
+     },
+     {
+      "ar": null,
+      "en": "History of Southern Dynasties"
+     },
+     {
+      "ar": null,
+      "en": "History of Northern Dynasties"
+     },
+     {
+      "ar": null,
+      "en": "Book of Sui"
+     },
+     {
+      "ar": "كتاب التانغ القديم",
+      "en": "Old Book of Tang"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q5636647": {
+   "q": "Q5636647",
+   "ar": "الإمارة الهبارية",
+   "en": "Habbari dynasty",
+   "d_en": "9th century Muslim dynasty in Sindh",
+   "arwiki": "الإمارة الهبارية",
+   "enwiki": "Habbari Emirate",
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "ولاية السند",
+      "en": "Sind"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
+  },
+  "Q19569014": {
+   "q": "Q19569014",
+   "ar": "سلالة تالبور",
+   "en": "Talpur dynasty",
+   "d_en": "dynasty that ruled Sindh (1783–1843)",
+   "arwiki": "سلالة تالبور",
+   "enwiki": "Talpur dynasty",
+   "inc": 1783,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "أسرة كلهورا",
+      "en": "Kalhora dynasty"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Bombay Presidency"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "سلالة حاكمة"
   },
   "Q40477": {
    "q": "Q40477",
@@ -18123,6 +22070,43 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1542471": {
+   "q": "Q1542471",
+   "ar": "جنوب الكاميرون",
+   "en": "Southern Cameroons",
+   "d_ar": "مقاطعة في الإنتداب البريطانية",
+   "d_en": "southern part of the British Cameroons",
+   "arwiki": "جنوب الكاميرون",
+   "enwiki": "Southern Cameroons",
+   "inc": 1922,
+   "dis": 1961,
+   "dims": {
+    "type": [
+     {
+      "ar": "منطقة",
+      "en": "region"
+     },
+     {
+      "ar": "كيان إقليمي إداري",
+      "en": "administrative territorial entity"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "بويا",
+      "en": "Buea"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الإنجليزية",
+      "en": "English"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "منطقة"
+  },
   "Q12635135": {
    "q": "Q12635135",
    "en": "Southern Paiute",
@@ -18160,73 +22144,6 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
-  },
-  "Q918153": {
-   "q": "Q918153",
-   "ar": "سيلان البريطانية",
-   "en": "British Ceylon",
-   "d_ar": "سيلان البريطانية ‏ ، المعروف تاريخيا باسم سيلان، كانت مستعمرة التاج للإمبراطورية البريطانية في الفترة ما بين 1802 و 1948. في البداية المنطقة التي كانت تغطيها لم تشتمل على مملكة كاندي التي كانت محمية منذ عام 1815، وفي الفترة ما بين 1817-1948 أصبحت كام",
-   "d_en": "Sri Lankan British Crown colony",
-   "arwiki": "سيلان البريطانية",
-   "enwiki": "British Ceylon",
-   "inc": 1815,
-   "dis": 1948,
-   "dims": {
-    "type": [
-     {
-      "ar": "مستعمرة التاج",
-      "en": "crown colony"
-     },
-     {
-      "ar": "كيان إقليمي إداري",
-      "en": "administrative territorial entity"
-     },
-     {
-      "ar": "كيان سابق",
-      "en": "former entity"
-     }
-    ],
-    "capital": [
-     {
-      "ar": "كولمبو",
-      "en": "Colombo"
-     }
-    ],
-    "lang_used": [
-     {
-      "ar": "الإنجليزية",
-      "en": "English"
-     },
-     {
-      "ar": "السنهالية",
-      "en": "Sinhala"
-     },
-     {
-      "ar": "التملية",
-      "en": "Tamil"
-     }
-    ],
-    "replaces": [
-     {
-      "ar": "مملكة كاندي",
-      "en": "Kingdom of Kandy"
-     }
-    ],
-    "replaced_by": [
-     {
-      "ar": "دومينيون سيلان",
-      "en": "Dominion of Ceylon"
-     }
-    ],
-    "sources": [
-     {
-      "ar": null,
-      "en": "Meyer’s Universum, Fünfzehnter Band"
-     }
-    ]
-   },
-   "kind": "polity",
-   "class": "مستعمرة التاج"
   },
   "Q854": {
    "q": "Q854",
@@ -18468,6 +22385,30 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q1279673": {
+   "q": "Q1279673",
+   "ar": "سسكويهانوك",
+   "en": "Susquehannock",
+   "d_ar": "مجموعة من السكان الأصليين لأمريكا الشمالية",
+   "d_en": "group of indigenous people native to North America",
+   "enwiki": "Susquehannock",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q435583": {
    "q": "Q435583",
    "ar": "الاتحاد السويسري القديم",
@@ -18632,6 +22573,61 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q48199": {
+   "q": "Q48199",
+   "ar": "قومية سامي",
+   "en": "Sámi people",
+   "d_ar": "سكان أصليون في شمال أوروبا",
+   "d_en": "Finno-Ugric peoples",
+   "arwiki": "قومية سامي",
+   "enwiki": "Sámi people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     },
+     {
+      "ar": "سكان أصليون",
+      "en": "indigenous people"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "لايستادينية",
+      "en": "Laestadianism"
+     },
+     {
+      "ar": "مسيحية أرثوذكسية",
+      "en": "Eastern Orthodoxy"
+     },
+     {
+      "ar": "شامانية",
+      "en": "shamanism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس غرانات الموسوعي",
+      "en": "Granat Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q210623": {
    "q": "Q210623",
@@ -19132,6 +23128,24 @@
    },
    "kind": "people",
    "class": "شعب"
+  },
+  "Q2025212": {
+   "q": "Q2025212",
+   "ar": "تيبيوان (شعب)",
+   "en": "Tepehucho people",
+   "d_ar": "السكان الأصليون في المكسيك",
+   "d_en": "indigenous people of Mexico",
+   "enwiki": "Tepehuán",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q333049": {
    "q": "Q333049",
@@ -19839,6 +23853,84 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q2431480": {
+   "q": "Q2431480",
+   "ar": "الإمبراطورية التبتية",
+   "en": "Tibetan Empire",
+   "d_en": "former empire (618–842) centered on the Tibetan Plateau",
+   "arwiki": "الإمبراطورية التبتية",
+   "enwiki": "Tibetan Empire",
+   "inc": 618,
+   "dis": 842,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "لاسا",
+      "en": "Lhasa"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "بون",
+      "en": "Bon"
+     },
+     {
+      "ar": "بوذية تبتية",
+      "en": "Tibetan Buddhism"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Tuyuhun"
+     },
+     {
+      "ar": null,
+      "en": "Zhangzhung"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "موسوعة غوجين توشو جيتشينغ",
+      "en": "Gujin Tushu Jicheng"
+     },
+     {
+      "ar": "كتاب التانغ القديم",
+      "en": "Old Book of Tang"
+     },
+     {
+      "ar": null,
+      "en": "New Book of Tang"
+     },
+     {
+      "ar": null,
+      "en": "Old History of the Five Dynasties"
+     },
+     {
+      "ar": null,
+      "en": "New History of the Five Dynasties"
+     },
+     {
+      "ar": null,
+      "en": "History of Song"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q21556468": {
    "q": "Q21556468",
    "en": "Tunis",
@@ -19859,6 +23951,80 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q23681": {
+   "q": "Q23681",
+   "ar": "قبرص الشمالية",
+   "en": "Northern Cyprus",
+   "d_ar": "هي دولة تقع في الجزء الشمالي من جزيرة قبرص بحكم أمر الواقع ، ذات أغلبية سكانية من أصول تركية ولا يعترف بها أحد سوى تركيا",
+   "d_en": "de facto state on the island of Cyprus",
+   "arwiki": "قبرص الشمالية",
+   "enwiki": "Northern Cyprus",
+   "inc": 1983,
+   "dims": {
+    "type": [
+     {
+      "ar": "دولة ذات اعتراف محدود",
+      "en": "state with limited recognition"
+     },
+     {
+      "ar": "دولة جزرية",
+      "en": "island country"
+     },
+     {
+      "ar": "منطقة متنازع عليها",
+      "en": "disputed territory"
+     },
+     {
+      "ar": "حكومة عميلة",
+      "en": "puppet state"
+     },
+     {
+      "ar": "بلد",
+      "en": "country"
+     },
+     {
+      "ar": "نظام فعلي",
+      "en": "de facto regime"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "دولة مركزية",
+      "en": "unitary state"
+     },
+     {
+      "ar": "نظام شبه رئاسي",
+      "en": "semi-presidential system"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "شمال نيقوسيا",
+      "en": "North Nicosia"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "التركية",
+      "en": "Turkish"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "ليرة تركية",
+      "en": "Turkish lira"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "دولة قبرص الاتحادية التركية",
+      "en": "Turkish Federated State of Cyprus"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "بلد"
   },
   "Q842390": {
    "q": "Q842390",
@@ -20341,6 +24507,22 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q2379418": {
+   "q": "Q2379418",
+   "en": "Classic Veracruz culture",
+   "d_en": "cultural area of the present-day Mexican state of Veracruz",
+   "enwiki": "Classic Veracruz culture",
+   "dims": {
+    "type": [
+     {
+      "ar": "ثقافة أثرية",
+      "en": "archaeological culture"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "ثقافة أثرية"
+  },
   "Q126936": {
    "q": "Q126936",
    "ar": "مملكة القوط الغربيين",
@@ -20475,6 +24657,26 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q16211864": {
+   "q": "Q16211864",
+   "en": "Wakka Wakka",
+   "d_en": "Aboriginal Australian people of Queensland",
+   "enwiki": "Wakka Wakka",
+   "dims": {
+    "type": [
+     {
+      "ar": "سكان أصليون",
+      "en": "indigenous people"
+     },
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q48785048": {
    "q": "Q48785048",
    "en": "Wakabunga",
@@ -20601,6 +24803,22 @@
    "kind": "polity",
    "class": "إمارة"
   },
+  "Q1811930": {
+   "q": "Q1811930",
+   "en": "Wappinger",
+   "d_en": "Native American tribe",
+   "enwiki": "Wappinger",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة بشرية منعزلة",
+      "en": "isolated human group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مجموعة بشرية منعزلة"
+  },
   "Q7969102": {
    "q": "Q7969102",
    "en": "Wardaman",
@@ -20665,6 +24883,91 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1136188": {
+   "q": "Q1136188",
+   "ar": "الدولة السعدية",
+   "en": "Saadi dynasty",
+   "d_ar": "دولة إسلامية عربية قامت في المغرب الأقصى (1549 إلى 1659م)",
+   "d_en": "ruling dynasty (1549-1659)",
+   "arwiki": "السلطنة السعدية",
+   "enwiki": "Saadi Sultanate",
+   "inc": 1549,
+   "dis": 1659,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "إمارة",
+      "en": "principality"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "فاس",
+      "en": "Fez"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "العربية",
+      "en": "Arabic"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "العربية",
+      "en": "Arabic"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "أهل السنة والجماعة",
+      "en": "Sunni Islam"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "الدولة الوطاسية",
+      "en": "Wattasid dynasty"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "الزاوية الدلائية",
+      "en": "Zawiya Dila'iya"
+     },
+     {
+      "ar": "السلطنة العلوية",
+      "en": "Alawi Sultanate"
+     },
+     {
+      "ar": "إمارة إليغ",
+      "en": "Kingdom of Tazeroualt"
+     },
+     {
+      "ar": "جمهورية بورقراق",
+      "en": "Republic of Salé"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "الدولة الوطاسية",
+      "en": "Wattasid dynasty"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q39091101": {
    "q": "Q39091101",
    "en": "Wajarri",
@@ -20695,6 +24998,34 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q1537653": {
+   "q": "Q1537653",
+   "ar": "هو-تشانك",
+   "en": "Ho-Chunk",
+   "d_ar": "السكان الأصليون الأمريكيون الناطقون بلغة سيوا",
+   "d_en": "Siouan-speaking Native American people",
+   "enwiki": "Ho-Chunk",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     },
+     {
+      "ar": null,
+      "en": "Native American tribe"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q957298": {
@@ -20795,6 +25126,38 @@
    },
    "kind": "people",
    "class": "شعب"
+  },
+  "Q48791753": {
+   "q": "Q48791753",
+   "en": "Wulili",
+   "d_en": "Aboriginal Australian people",
+   "enwiki": "Wulli Wulli",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
+  "Q48798003": {
+   "q": "Q48798003",
+   "en": "Wunambal",
+   "d_en": "aboriginal Australian people of the Kimberley region in Western Australia",
+   "enwiki": "Wunambal",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q1492906": {
    "q": "Q1492906",
@@ -20924,6 +25287,22 @@
     ]
    },
    "kind": "people",
+   "class": "جماعة عرقية"
+  },
+  "Q48817438": {
+   "q": "Q48817438",
+   "en": "Yalarnnga",
+   "d_en": "Indigenous Australian people of Queensland",
+   "enwiki": "Yalarnnga",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
    "class": "جماعة عرقية"
   },
   "Q29325997": {
@@ -21183,6 +25562,24 @@
    "kind": "people",
    "class": "قبيلة"
   },
+  "Q37014": {
+   "q": "Q37014",
+   "ar": "شعب يوبيك",
+   "en": "Yupik peoples",
+   "d_ar": "مجموعة من الشعوب الأصلية في ألاسكا والشرق الأقصى الروسي",
+   "d_en": "group of indigenous peoples of Alaska and the Russian Far East",
+   "enwiki": "Yupik peoples",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
+  },
   "Q29325988": {
    "q": "Q29325988",
    "en": "Juipera",
@@ -21198,6 +25595,41 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q22684779": {
+   "q": "Q22684779",
+   "ar": "الإمبراطورية العمانية",
+   "en": "Omani Empire",
+   "d_ar": "دولة سابقة",
+   "d_en": "Omani maritime empire (1696–1856)",
+   "arwiki": "الإمبراطورية العمانية",
+   "enwiki": "Omani Empire",
+   "inc": 1696,
+   "dis": 1856,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "ولاية الرستاق",
+      "en": "Rustaq"
+     },
+     {
+      "ar": "مسقط",
+      "en": "Muscat"
+     },
+     {
+      "ar": "مدينة زنجبار الحجرية",
+      "en": "Stone Town"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q231317": {
    "q": "Q231317",
@@ -21568,6 +26000,16 @@
     }
    }
   },
+  "Abdelouadides": {
+   "by_year": {
+    "1279": {
+     "q": "Q307697",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Aboriginal Tasmanians": {
    "by_year": {
     "-4000": {
@@ -21579,6 +26021,16 @@
      "q": "Q265730",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Acaxea": {
+   "by_year": {
+    "1600": {
+     "q": "Q338230",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -21768,6 +26220,14 @@
     }
    }
   },
+  "Andean states and chiefdoms": {
+   "by_year": {
+    "1279": null
+   },
+   "gaps": {
+    "1279": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
   "Andorra": {
    "by_year": {
     "1945": {
@@ -21779,6 +26239,22 @@
      "q": "Q228",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Andyamathanha": {
+   "by_year": {
+    "1600": {
+     "q": "Q359882",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q359882",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -21817,6 +26293,16 @@
     }
    }
   },
+  "Arabia (Nejd)": {
+   "by_year": {
+    "1914": {
+     "q": "Q96028967",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
   "Arakan": {
    "by_year": {
     "-1": {
@@ -21834,6 +26320,26 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Arctic marine mammal hunters": {
+   "by_year": {
+    "-1000": null,
+    "-1": null,
+    "700": null,
+    "800": null,
+    "900": null,
+    "1000": null,
+    "1200": null
+   },
+   "gaps": {
+    "-1000": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "-1": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "700": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "800": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "900": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1000": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1200": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد"
    }
   },
   "Arrernte": {
@@ -21924,6 +26430,16 @@
     }
    }
   },
+  "Awsa": {
+   "by_year": {
+    "1800": {
+     "q": "Q17080165",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Axum": {
    "by_year": {
     "-1": {
@@ -21945,6 +26461,16 @@
      "q": "Q139377",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Azandes": {
+   "by_year": {
+    "900": {
+     "q": "Q793575",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -22310,6 +26836,18 @@
     }
    }
   },
+  "Britany": {
+   "by_year": {
+    "800": null,
+    "900": null,
+    "1000": null,
+    "1200": null,
+    "1279": null
+   },
+   "gaps": {
+    "800": "مملكة بريتاني قامت سنة 851، وقبلها إمارات بريتونية متعددة"
+   }
+  },
   "Brunei": {
    "by_year": {
     "1800": {
@@ -22341,6 +26879,21 @@
      "n": 1,
      "match": "hb_qid"
     }
+   }
+  },
+  "Bulgar Khanate": {
+   "by_year": {
+    "1000": null,
+    "1200": {
+     "q": "Q185488",
+     "n": 1,
+     "match": "pin",
+     "why": "خانية البلغار على الفولغا: فولغا بلغاريا"
+    },
+    "1279": null
+   },
+   "gaps": {
+    "1279": "فولغا بلغاريا سقطت في الغزو المغولي (1236–1240)، ورسمها في خريطة 1279 مفارقة زمنية في المصدر"
    }
   },
   "Bundjalung": {
@@ -22405,6 +26958,16 @@
     }
    }
   },
+  "Cahulia": {
+   "by_year": {
+    "1600": {
+     "q": "Q547748",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Caloosahatchee culture": {
    "by_year": {
     "700": {
@@ -22462,12 +27025,30 @@
     }
    }
   },
+  "Caucasian Albania": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "سجل ألبانيا القوقازية في ويكي بيانات ينتهي 461، فلا يُثبَّت تعريفه لسنة 700"
+   }
+  },
   "Cayuse": {
    "by_year": {
     "1600": {
      "q": "Q494691",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Ceylon (Dutch)": {
+   "by_year": {
+    "1800": {
+     "q": "Q918153",
+     "n": 1,
+     "match": "pin",
+     "why": "الإقليم انتقل من الهولنديين إلى البريطانيين سنة 1796، فهو سنة 1800 سيلان البريطانية"
     }
    }
   },
@@ -22478,6 +27059,25 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Champa City States": {
+   "by_year": {
+    "1200": {
+     "q": "Q216786",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "Chen-La": {
+   "by_year": {
+    "700": null,
+    "800": null
+   },
+   "gaps": {
+    "800": "سجل تشنلا في ويكي بيانات ينتهي 706 حين انقسمت، ولا عنصر لقسميها بهذا الاسم"
    }
   },
   "Cherokee": {
@@ -22517,6 +27117,14 @@
     }
    }
   },
+  "Chinchoros": {
+   "by_year": {
+    "-1000": null
+   },
+   "gaps": {
+    "-1000": "سجل ثقافة تشينتشورو ينتهي نحو 1500 ق.م، ورسمها في خريطة 1000 ق.م مفارقة زمنية في المصدر"
+   }
+  },
   "Chola Empire": {
    "by_year": {
     "1000": {
@@ -22542,6 +27150,16 @@
      "q": "Q1076565",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Chtimacha": {
+   "by_year": {
+    "1600": {
+     "q": "Q56188",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -22574,6 +27192,34 @@
      "q": "Q726722",
      "n": 1,
      "match": "hb_qid"
+    }
+   }
+  },
+  "Circars": {
+   "by_year": {
+    "1800": null
+   },
+   "gaps": {
+    "1800": "عنصر السركارات الشمالية في ويكي بيانات يبدأ 1823 قسماً من رئاسة مدراس، ولا عنصر لها قبله"
+   }
+  },
+  "Coahuiltec": {
+   "by_year": {
+    "1600": {
+     "q": "Q1104182",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Comté de Toulouse": {
+   "by_year": {
+    "1200": {
+     "q": "Q1334322",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -22649,12 +27295,52 @@
     }
    }
   },
+  "Croatian kingdom": {
+   "by_year": {
+    "900": {
+     "q": "Q2576305",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "Cuba (Spain)": {
+   "by_year": {
+    "1600": {
+     "q": "Q2039931",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Cuman Khanates": {
+   "by_year": {
+    "1200": {
+     "q": "Q1122052",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
   "Curonians": {
    "by_year": {
     "-1": {
      "q": "Q756922",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Cushites": {
+   "by_year": {
+    "900": {
+     "q": "Q2065086",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -22680,6 +27366,16 @@
     "800": "قبرص تحت الحكم المشترك العربي البيزنطي، ولا عنصر سياسي لها في ويكي بيانات",
     "900": "قبرص تحت الحكم المشترك العربي البيزنطي، ولا عنصر سياسي لها في ويكي بيانات",
     "1000": "قبرص ولاية بيزنطية، ولا عنصر سياسي مستقل لها في ويكي بيانات"
+   }
+  },
+  "Cyraneica (UK Lybia)": {
+   "by_year": {
+    "1945": {
+     "q": "Q16953965",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
    }
   },
   "Czech Republic": {
@@ -22834,12 +27530,31 @@
     }
    }
   },
+  "Duchy of Benevento": {
+   "by_year": {
+    "1000": null,
+    "1200": null
+   },
+   "gaps": {
+    "1200": "بينيفنتو صارت للبابوية سنة 1077، ورسم الدوقية في خريطة 1200 مفارقة زمنية في المصدر"
+   }
+  },
   "Dumnonia": {
    "by_year": {
     "700": {
      "q": "Q313136",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Dutch Guinea": {
+   "by_year": {
+    "1945": {
+     "q": "Q188161",
+     "n": 1,
+     "match": "pin",
+     "why": "غينيا الهولندية (1949–1962) لم تقم بعد، والإقليم سنة 1945 جزء من جزر الهند الشرقية الهولندية"
     }
    }
   },
@@ -22850,6 +27565,14 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Dutch settlements": {
+   "by_year": {
+    "1800": null
+   },
+   "gaps": {
+    "1800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
   "Eastern Roman Empire": {
@@ -22903,6 +27626,14 @@
     }
    }
   },
+  "England and Ireland": {
+   "by_year": {
+    "1600": null
+   },
+   "gaps": {
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
   "Eora": {
    "by_year": {
     "1600": {
@@ -22942,6 +27673,32 @@
      "q": "Q191",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Eyaq": {
+   "by_year": {
+    "1600": {
+     "q": "Q1385649",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q1385649",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Fezzan (Frech Lybia)": {
+   "by_year": {
+    "1945": {
+     "q": "Q3518801",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
     }
    }
   },
@@ -23002,6 +27759,22 @@
     }
    }
   },
+  "Gabalbara": {
+   "by_year": {
+    "1600": {
+     "q": "Q29325992",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q29325992",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Gadubanud": {
    "by_year": {
     "1600": {
@@ -23028,6 +27801,18 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Gambia, The": {
+   "by_year": {
+    "1914": {
+     "q": "Q3557236",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    },
+    "1945": null,
+    "2010": null
    }
   },
   "Gananggalinda": {
@@ -23130,12 +27915,88 @@
     }
    }
   },
+  "Georgian Kingdom": {
+   "by_year": {
+    "700": {
+     "q": "Q199389",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "German E. Africa (Tanganyika)": {
+   "by_year": {
+    "1914": {
+     "q": "Q153963",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
   "German South-West Africa": {
    "by_year": {
     "1914": {
      "q": "Q153665",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Germany (France)": {
+   "by_year": {
+    "1945": {
+     "q": "Q55309",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Germany (Soviet)": {
+   "by_year": {
+    "1945": {
+     "q": "Q55300",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Germany (UK)": {
+   "by_year": {
+    "1945": {
+     "q": "Q55306",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Germany (USA)": {
+   "by_year": {
+    "1945": {
+     "q": "Q55304",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Giraiwurung": {
+   "by_year": {
+    "1600": {
+     "q": "Q5564119",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q5564119",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -23215,6 +28076,38 @@
     }
    }
   },
+  "Guamar / Pecchichitane": {
+   "by_year": {
+    "1600": {
+     "q": "Q1258619",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Guanahatabeyes": {
+   "by_year": {
+    "1000": {
+     "q": "Q3118725",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1200": {
+     "q": "Q3118725",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1279": {
+     "q": "Q3118725",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Guanches": {
    "by_year": {
     "-1000": {
@@ -23287,6 +28180,16 @@
     }
    }
   },
+  "Guinea-Bissau (Portugal)": {
+   "by_year": {
+    "1945": {
+     "q": "Q2002279",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
   "Gunditjmara": {
    "by_year": {
     "1600": {
@@ -23312,6 +28215,22 @@
      "q": "Q3120839",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Gunibidji": {
+   "by_year": {
+    "1600": {
+     "q": "Q5285273",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q5285273",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -23403,6 +28322,38 @@
     }
    }
   },
+  "Hindu kingdoms": {
+   "by_year": {
+    "-1": null,
+    "700": null
+   },
+   "gaps": {
+    "-1": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Hindu states": {
+   "by_year": {
+    "700": null,
+    "800": null,
+    "900": null
+   },
+   "gaps": {
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "900": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Hispaniola (Spain)": {
+   "by_year": {
+    "1600": {
+     "q": "Q2919465",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
   "Hitchiti": {
    "by_year": {
     "1600": {
@@ -23444,6 +28395,16 @@
    },
    "gaps": {
     "1800": "هونغ كونغ البريطانية قامت سنة 1841، وفي 1800 كانت الأرض ضمن إمبراطورية تشينغ"
+   }
+  },
+  "Hopie": {
+   "by_year": {
+    "1600": {
+     "q": "Q117255",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
    }
   },
   "Houma": {
@@ -23490,6 +28451,22 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Hurrian Kingdoms": {
+   "by_year": {
+    "-4000": null
+   },
+   "gaps": {
+    "-4000": "أقدم ذكر للحوريين نحو 2300 ق.م، ورسم ممالكهم في خريطة 4000 ق.م مفارقة زمنية في المصدر"
+   }
+  },
+  "Indus valley civilization": {
+   "by_year": {
+    "-4000": null
+   },
+   "gaps": {
+    "-4000": "سجل حضارة وادي السند يبدأ نحو 3000 ق.م، ورسمها في خريطة 4000 ق.م مفارقة زمنية في المصدر"
    }
   },
   "Iningai": {
@@ -23558,6 +28535,28 @@
     }
    }
   },
+  "Islamic and Hindu states": {
+   "by_year": {
+    "1600": null
+   },
+   "gaps": {
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Islamic city-states": {
+   "by_year": {
+    "1000": null,
+    "1200": null,
+    "1279": null,
+    "1600": null
+   },
+   "gaps": {
+    "1000": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1200": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1279": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
   "Israel": {
    "by_year": {
     "1945": {
@@ -23607,6 +28606,34 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Jamaica (UK)": {
+   "by_year": {
+    "1945": {
+     "q": "Q2526023",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Japan (USA)": {
+   "by_year": {
+    "1945": {
+     "q": "Q696251",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Japan (Warring States)": {
+   "by_year": {
+    "1600": null
+   },
+   "gaps": {
+    "1600": "اليابان بين حكم تويوتومي وقيام شوغونية توكوغاوا 1603، ولا عنصر سياسي واحد لسنة 1600"
    }
   },
   "Jardwadjali": {
@@ -23756,6 +28783,16 @@
     }
    }
   },
+  "Kara Khitai Khaganate": {
+   "by_year": {
+    "1200": {
+     "q": "Q862304",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Karajarri": {
    "by_year": {
     "1600": {
@@ -23816,6 +28853,30 @@
     }
    }
   },
+  "Kashmir and Ladakh": {
+   "by_year": {
+    "1279": null
+   },
+   "gaps": {
+    "1279": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Kaurna Pangkarra": {
+   "by_year": {
+    "1600": {
+     "q": "Q1737166",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q1737166",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Khitans": {
    "by_year": {
     "900": {
@@ -23836,6 +28897,36 @@
      "q": "Q17051198",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Kijkitat": {
+   "by_year": {
+    "1600": {
+     "q": "Q2450853",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Kimek-Kipchak khaganate": {
+   "by_year": {
+    "1000": {
+     "q": "Q2477776",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
+  "Kingdom of David and Solomon": {
+   "by_year": {
+    "-1000": {
+     "q": "Q3185305",
+     "n": 1,
+     "match": "pin",
+     "why": "المملكة الموحدة بحسب الرواية التوراتية، وتاريخيتها ومداها محل خلاف بين المؤرخين وعلماء الآثار"
     }
    }
   },
@@ -23863,6 +28954,26 @@
      "q": "Q165154",
      "n": 3,
      "match": "label"
+    }
+   }
+  },
+  "Kingdom of Sind": {
+   "by_year": {
+    "700": {
+     "q": "Q15156207",
+     "n": 1,
+     "match": "pin",
+     "why": "مملكة السند سنة 700 تحت أسرة تشاتش (632–712)"
+    }
+   }
+  },
+  "Kingdom of Zunbil": {
+   "by_year": {
+    "700": {
+     "q": "Q229780",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -23926,12 +29037,52 @@
     }
    }
   },
+  "Korea (USA)": {
+   "by_year": {
+    "1945": {
+     "q": "Q484104",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Korea (USSR)": {
+   "by_year": {
+    "1945": {
+     "q": "Q15242873",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
+  "Korea, Democratic People's Republic of": {
+   "by_year": {
+    "2010": {
+     "q": "Q423",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم مختصر في Natural Earth للكيان نفسه"
+    }
+   }
+  },
   "Koryaks": {
    "by_year": {
     "1600": {
      "q": "Q281117",
      "n": 1,
      "match": "hb_qid"
+    }
+   }
+  },
+  "Kryvichs": {
+   "by_year": {
+    "700": {
+     "q": "Q48287",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -24109,6 +29260,16 @@
     }
    }
   },
+  "Late Jomon culture": {
+   "by_year": {
+    "-1000": {
+     "q": "Q52824",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Latvia": {
    "by_year": {
     "2010": {
@@ -24150,6 +29311,22 @@
      "q": "Q1013",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "León": {
+   "by_year": {
+    "1000": {
+     "q": "Q175276",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    },
+    "1200": {
+     "q": "Q175276",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -24196,12 +29373,50 @@
     }
    }
   },
+  "Lipan": {
+   "by_year": {
+    "1600": {
+     "q": "Q1402468",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Lombard principalities": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Lombardy": {
+   "by_year": {
+    "1800": {
+     "q": "Q213353",
+     "n": 1,
+     "match": "pin",
+     "why": "لومبارديا سنة 1800 ضمن الجمهورية الكيزالبينية"
+    }
+   }
+  },
   "Lozi": {
    "by_year": {
     "1800": {
      "q": "Q1267805",
      "n": 2,
      "match": "label"
+    }
+   }
+  },
+  "Luisiana": {
+   "by_year": {
+    "1800": {
+     "q": "Q748300",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
     }
    }
   },
@@ -24258,12 +29473,38 @@
     }
    }
   },
+  "Lübeck": {
+   "by_year": {
+    "1800": {
+     "q": "Q950240",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Macedonia": {
    "by_year": {
     "2010": {
      "q": "Q221",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Madagascar (France)": {
+   "by_year": {
+    "1914": {
+     "q": "Q5501842",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    },
+    "1945": {
+     "q": "Q5501842",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
     }
    }
   },
@@ -24300,6 +29541,16 @@
     }
    }
   },
+  "Mahra": {
+   "by_year": {
+    "1600": {
+     "q": "Q1885093",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Maiawali": {
    "by_year": {
     "1600": {
@@ -24320,6 +29571,16 @@
      "q": "Q129254753",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Malabar": {
+   "by_year": {
+    "1800": {
+     "q": "Q239462",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
     }
    }
   },
@@ -24351,6 +29612,20 @@
     }
    }
   },
+  "Malaya": {
+   "by_year": {
+    "1800": null,
+    "1914": {
+     "q": "Q871091",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   },
+   "gaps": {
+    "1800": "لا كيان سياسي واحد باسم الملايو سنة 1800، بل سلطنات متعددة"
+   }
+  },
   "Malays": {
    "by_year": {
     "1200": {
@@ -24358,6 +29633,14 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Malaysian Islamic states": {
+   "by_year": {
+    "1600": null
+   },
+   "gaps": {
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
   "Malkana": {
@@ -24389,6 +29672,22 @@
     }
    }
   },
+  "Malyangaba": {
+   "by_year": {
+    "1600": {
+     "q": "Q30682041",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q30682041",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Mandan": {
    "by_year": {
     "1600": {
@@ -24409,6 +29708,16 @@
      "q": "Q12636147",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Mandes": {
+   "by_year": {
+    "900": {
+     "q": "Q1407391",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -24561,6 +29870,16 @@
     }
    }
   },
+  "Maya states": {
+   "by_year": {
+    "700": {
+     "q": "Q28567",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
   "Mayas": {
    "by_year": {
     "1600": {
@@ -24603,6 +29922,16 @@
    "gaps": {
     "1000": "مملكة ميرينا قامت في القرن السادس عشر، ورسمها في خريطة 1000 مفارقة زمنية في المصدر",
     "1200": "مملكة ميرينا قامت في القرن السادس عشر، ورسمها في خريطة 1200 مفارقة زمنية في المصدر"
+   }
+  },
+  "Merinides": {
+   "by_year": {
+    "1279": {
+     "q": "Q582861",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
    }
   },
   "Meru": {
@@ -24738,6 +30067,42 @@
     }
    }
   },
+  "Mon state": {
+   "by_year": {
+    "800": null,
+    "1200": null
+   },
+   "gaps": {
+    "800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1200": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Montagnais Innu": {
+   "by_year": {
+    "1600": {
+     "q": "Q497568",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Monte Albán": {
+   "by_year": {
+    "-1": {
+     "q": "Q464899",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    },
+    "700": {
+     "q": "Q464899",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
   "Montenegro": {
    "by_year": {
     "1914": {
@@ -24767,6 +30132,22 @@
      "q": "Q33543",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Murrinh-patha": {
+   "by_year": {
+    "1600": {
+     "q": "Q948949",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q948949",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -24836,6 +30217,44 @@
      "q": "Q48801295",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Nan Chao": {
+   "by_year": {
+    "800": null,
+    "900": null,
+    "1000": {
+     "q": "Q26472",
+     "n": 1,
+     "match": "pin",
+     "why": "نانتشاو زالت سنة 902، والكيان القائم على أرضها في هذه السنة مملكة دالي"
+    },
+    "1200": {
+     "q": "Q26472",
+     "n": 1,
+     "match": "pin",
+     "why": "نانتشاو زالت سنة 902، والكيان القائم على أرضها في هذه السنة مملكة دالي"
+    }
+   }
+  },
+  "Nan-Zhao": {
+   "by_year": {
+    "700": {
+     "q": "Q1045322",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
+  "Naskapi Innu": {
+   "by_year": {
+    "1600": {
+     "q": "Q495753",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -25100,6 +30519,22 @@
     }
    }
   },
+  "Ngatjumay": {
+   "by_year": {
+    "1600": {
+     "q": "Q39090887",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q39090887",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Nguburinji": {
    "by_year": {
     "1600": {
@@ -25171,6 +30606,16 @@
     "1945": "نييوي تابعة لنيوزيلندا منذ 1901، ولا عنصر مستقل لها في ويكي بيانات قبل الحكم الذاتي 1974"
    }
   },
+  "Nizam's Dominions": {
+   "by_year": {
+    "1800": {
+     "q": "Q1240096",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Nogai Horde": {
    "by_year": {
     "1600": {
@@ -25178,6 +30623,14 @@
      "n": 1,
      "match": "hb_qid"
     }
+   }
+  },
+  "Norte Chico": {
+   "by_year": {
+    "-4000": null
+   },
+   "gaps": {
+    "-4000": "سجل حضارة كارال سوبي (نورتي تشيكو) يبدأ نحو 3500 ق.م، ورسمها في خريطة 4000 ق.م مفارقة زمنية في المصدر"
    }
   },
   "Northern Paiute": {
@@ -25212,6 +30665,22 @@
     }
    }
   },
+  "Nyaki-nyaki": {
+   "by_year": {
+    "1600": {
+     "q": "Q17315090",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q17315090",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Nyamal": {
    "by_year": {
     "1600": {
@@ -25240,6 +30709,16 @@
     }
    }
   },
+  "Obiwa": {
+   "by_year": {
+    "1600": {
+     "q": "Q255872",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Oldenburg": {
    "by_year": {
     "1800": {
@@ -25247,6 +30726,26 @@
      "n": 2,
      "match": "label"
     }
+   }
+  },
+  "Orissa": {
+   "by_year": {
+    "1000": {
+     "q": "Q48726517",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    },
+    "1279": {
+     "q": "Q250515",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    },
+    "1600": null
+   },
+   "gaps": {
+    "1600": "أوريسا سنة 1600 تحت المغول بعد سقوط دولة الغاجاباتي سنة 1568، ولا كيان باسمها"
    }
   },
   "Oromo": {
@@ -25263,12 +30762,30 @@
     }
    }
   },
+  "Other Rus Principalities": {
+   "by_year": {
+    "1200": null
+   },
+   "gaps": {
+    "1200": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
   "Oto": {
    "by_year": {
     "1600": {
      "q": "Q1790907",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Pallava state": {
+   "by_year": {
+    "800": {
+     "q": "Q466803",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -25353,6 +30870,42 @@
     }
    }
   },
+  "Parma": {
+   "by_year": {
+    "1800": {
+     "q": "Q165040",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
+  "Patagonian shellfish and marine mammal hunters": {
+   "by_year": {
+    "-1000": null,
+    "-1": null,
+    "700": null,
+    "800": null,
+    "900": null,
+    "1000": null,
+    "1200": null,
+    "1279": null,
+    "1600": null,
+    "1800": null
+   },
+   "gaps": {
+    "-1000": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "-1": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "700": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "800": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "900": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1000": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1200": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1279": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1600": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد",
+    "1800": "تسمية جامعة لنمط عيش، لا كيان سياسي ولا شعب واحد"
+   }
+  },
   "Peramangk": {
    "by_year": {
     "1600": {
@@ -25390,6 +30943,16 @@
     }
    }
   },
+  "Peshemegs": {
+   "by_year": {
+    "1000": {
+     "q": "Q181752",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Pima": {
    "by_year": {
     "1600": {
@@ -25424,6 +30987,24 @@
      "q": "Q1375066",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Plain-Pottery culture": {
+   "by_year": {
+    "-1": null
+   },
+   "gaps": {
+    "-1": "فترة الفخار العادي (مومون) تنتهي نحو 300 ق.م في سجلها، ورسمها سنة 1 ق.م مفارقة زمنية في المصدر"
+   }
+  },
+  "Point Peninsula": {
+   "by_year": {
+    "-1": {
+     "q": "Q7208116",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -25524,6 +31105,20 @@
     }
    }
   },
+  "Pyu state": {
+   "by_year": {
+    "800": {
+     "q": "Q1627675",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    },
+    "1200": null
+   },
+   "gaps": {
+    "1200": "دول البيو انتهت نحو 1050، ورسمها في خريطة 1200 مفارقة زمنية في المصدر"
+   }
+  },
   "Qatar": {
    "by_year": {
     "1914": {
@@ -25561,6 +31156,36 @@
     }
    }
   },
+  "Quazaq Khanate": {
+   "by_year": {
+    "1600": {
+     "q": "Q1433867",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
+  "Rajput kingdoms": {
+   "by_year": {
+    "1000": null,
+    "1200": null
+   },
+   "gaps": {
+    "1000": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1200": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Rashtrakuta state": {
+   "by_year": {
+    "800": {
+     "q": "Q856691",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Rattanakosin Kingdom": {
    "by_year": {
     "1800": {
@@ -25572,6 +31197,40 @@
      "q": "Q1155700",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Rembarnga": {
+   "by_year": {
+    "1600": {
+     "q": "Q39091289",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q39091289",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Rift Valley States": {
+   "by_year": {
+    "1800": null
+   },
+   "gaps": {
+    "1800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Rio De Oro": {
+   "by_year": {
+    "1914": {
+     "q": "Q929147",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -25727,12 +31386,40 @@
     }
    }
   },
+  "Samoyèdes": {
+   "by_year": {
+    "700": {
+     "q": "Q941253",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Santee": {
    "by_year": {
     "1600": {
      "q": "Q16148367",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Sasanian dependencies": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Satavahanihara": {
+   "by_year": {
+    "-1": {
+     "q": "Q5257",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -25796,6 +31483,16 @@
     }
    }
   },
+  "Serano": {
+   "by_year": {
+    "1600": {
+     "q": "Q617532",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Serbia": {
    "by_year": {
     "900": {
@@ -25827,6 +31524,24 @@
      "q": "Q640444",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Shan states": {
+   "by_year": {
+    "1600": null
+   },
+   "gaps": {
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Shogun Japan (Kamakura)": {
+   "by_year": {
+    "1279": {
+     "q": "Q736839",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -25897,6 +31612,40 @@
     }
    }
   },
+  "Silia": {
+   "by_year": {
+    "800": {
+     "q": "Q28456",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
+  "Sindh": {
+   "by_year": {
+    "900": {
+     "q": "Q5636647",
+     "n": 1,
+     "match": "pin",
+     "why": "السند سنة 900 تحت الإمارة الهبّارية"
+    },
+    "1800": {
+     "q": "Q19569014",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "Sinic": {
+   "by_year": {
+    "-1000": null
+   },
+   "gaps": {
+    "-1000": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
   "Slavs": {
    "by_year": {
     "700": {
@@ -25947,6 +31696,16 @@
     }
    }
   },
+  "Southern Cameroon": {
+   "by_year": {
+    "1945": {
+     "q": "Q1542471",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
   "Southern Paiute": {
    "by_year": {
     "1600": {
@@ -25980,6 +31739,14 @@
     }
    }
   },
+  "Sui Empire": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "أسرة سوي زالت سنة 618، والصين سنة 700 تحت أسرة تانغ؛ اسم المصدر مفارقة زمنية"
+   }
+  },
   "Sultanate of Delhi": {
    "by_year": {
     "1200": {
@@ -25991,6 +31758,16 @@
      "q": "Q229411",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Susquehanna": {
+   "by_year": {
+    "1600": {
+     "q": "Q1279673",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -26019,6 +31796,28 @@
      "q": "Q39",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Sámi": {
+   "by_year": {
+    "800": {
+     "q": "Q48199",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1200": {
+     "q": "Q48199",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1279": {
+     "q": "Q48199",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -26121,6 +31920,16 @@
     }
    }
   },
+  "Tepehuane": {
+   "by_year": {
+    "1600": {
+     "q": "Q2025212",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Teton": {
    "by_year": {
     "1600": {
@@ -26137,6 +31946,14 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Thai Kingdoms": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
   "Tharawal": {
@@ -26160,6 +31977,26 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Thuringia": {
+   "by_year": {
+    "1800": null
+   },
+   "gaps": {
+    "1800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "Tiahuanaco Empire": {
+   "by_year": {
+    "700": null,
+    "800": null,
+    "900": null,
+    "1000": null,
+    "1200": null
+   },
+   "gaps": {
+    "1200": "تيواناكو انتهت نحو سنة 1000، ورسمها في خريطة 1200 مفارقة زمنية في المصدر"
    }
   },
   "Timucua": {
@@ -26257,6 +32094,16 @@
     }
    }
   },
+  "Tripolitana (UK Lybia)": {
+   "by_year": {
+    "1945": {
+     "q": "Q16953965",
+     "n": 1,
+     "match": "pin",
+     "why": "الشكل الاستعماري أو الإداري للإقليم في هذه السنة"
+    }
+   }
+  },
   "Tsardom of Muscovy": {
    "by_year": {
     "1600": {
@@ -26275,12 +32122,32 @@
     }
    }
   },
+  "Tufan Empire": {
+   "by_year": {
+    "700": {
+     "q": "Q2431480",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Tunis": {
    "by_year": {
     "1800": {
      "q": "Q21556468",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Turkish Cypriot-administered area": {
+   "by_year": {
+    "2010": {
+     "q": "Q23681",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم مختصر في Natural Earth للكيان نفسه"
     }
    }
   },
@@ -26368,6 +32235,14 @@
     }
    }
   },
+  "Ur": {
+   "by_year": {
+    "-4000": null
+   },
+   "gaps": {
+    "-4000": "سجل مدينة أور يبدأ نحو 3800 ق.م، ورسمها في خريطة 4000 ق.م يسبق ذلك"
+   }
+  },
   "Ute": {
    "by_year": {
     "1600": {
@@ -26391,6 +32266,14 @@
     }
    }
   },
+  "Valdivia": {
+   "by_year": {
+    "-4000": null
+   },
+   "gaps": {
+    "-4000": "سجل ثقافة فالديفيا يبدأ نحو 3500 ق.م، ورسمها في خريطة 4000 ق.م يسبق ذلك"
+   }
+  },
   "Vazimba": {
    "by_year": {
     "700": {
@@ -26406,6 +32289,16 @@
      "q": "Q37556",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Veracruz civilization": {
+   "by_year": {
+    "700": {
+     "q": "Q2379418",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -26474,6 +32367,22 @@
     }
    }
   },
+  "Waka Waka": {
+   "by_year": {
+    "1600": {
+     "q": "Q16211864",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q16211864",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Wakabunga": {
    "by_year": {
     "1600": {
@@ -26508,6 +32417,16 @@
      "q": "Q165763",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Wappynger": {
+   "by_year": {
+    "1600": {
+     "q": "Q1811930",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -26567,6 +32486,16 @@
     }
    }
   },
+  "Watassid Morocco": {
+   "by_year": {
+    "1600": {
+     "q": "Q1136188",
+     "n": 1,
+     "match": "pin",
+     "why": "الوطاسيون زالوا سنة 1554، والمغرب سنة 1600 تحت السعديين"
+    }
+   }
+  },
   "Watjarri": {
    "by_year": {
     "1600": {
@@ -26581,6 +32510,14 @@
     }
    }
   },
+  "Western Gokturk Khaganate": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "سجل الخاقانية التركية الغربية ينتهي 659، ورسمها في خريطة 700 مفارقة زمنية في المصدر"
+   }
+  },
   "Wiilman": {
    "by_year": {
     "1600": {
@@ -26592,6 +32529,16 @@
      "q": "Q39090910",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Winebago": {
+   "by_year": {
+    "1600": {
+     "q": "Q1537653",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
     }
    }
   },
@@ -26679,6 +32626,38 @@
     }
    }
   },
+  "Wuli-wuli": {
+   "by_year": {
+    "1600": {
+     "q": "Q48791753",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q48791753",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
+  "Wunambul": {
+   "by_year": {
+    "1600": {
+     "q": "Q48798003",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q48798003",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Wurundjeri": {
    "by_year": {
     "1600": {
@@ -26736,6 +32715,22 @@
      "q": "Q1540453",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Yalarrnga": {
+   "by_year": {
+    "1600": {
+     "q": "Q48817438",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q48817438",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -26934,6 +32929,22 @@
     }
    }
   },
+  "Yup'ik & Cup'ik": {
+   "by_year": {
+    "1600": {
+     "q": "Q37014",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    },
+    "1800": {
+     "q": "Q37014",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
+    }
+   }
+  },
   "Yuwi": {
    "by_year": {
     "1600": {
@@ -26948,6 +32959,16 @@
     }
    }
   },
+  "Zanzibar": {
+   "by_year": {
+    "1800": {
+     "q": "Q22684779",
+     "n": 1,
+     "match": "pin",
+     "why": "زنجبار تابعة لسلطنة عُمان حتى انفصال سلطنتها سنة 1856"
+    }
+   }
+  },
   "Zuni": {
    "by_year": {
     "1600": {
@@ -26955,6 +32976,54 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "central Asian khanates": {
+   "by_year": {
+    "1600": null,
+    "1800": null
+   },
+   "gaps": {
+    "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "minor Hindu and Buddhist states": {
+   "by_year": {
+    "800": null,
+    "900": null,
+    "1000": null,
+    "1200": null
+   },
+   "gaps": {
+    "800": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "900": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1000": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها",
+    "1200": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "minor Hindu kingdoms": {
+   "by_year": {
+    "1279": null
+   },
+   "gaps": {
+    "1279": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "minor states under Indian influence": {
+   "by_year": {
+    "700": null
+   },
+   "gaps": {
+    "700": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
+   }
+  },
+  "state societies and Aramaean kingdoms": {
+   "by_year": {
+    "-1000": null
+   },
+   "gaps": {
+    "-1000": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
   "Đại Việt": {
