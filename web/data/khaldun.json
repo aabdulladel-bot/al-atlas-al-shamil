@@ -1,16 +1,16 @@
 {
   "_meta": {
-    "note": "مؤشر الشروط الخلدونية (المرحلة 15): شروط تُقاس بمؤشرات مرخّصة من المرصد، كل شرط مربوط بسُنّة من sunan/sunan.json هي فرضية لا قانون. المؤشر المركّب لا يُحسب إلا إن توفّرت لدولة شروط كافية (min_conditions)، وإلا تُعرض الدرجات الجزئية مع بيان النقص. الأوزان متساوية حتى يُقرّر منهجياً غيرها، والمعايرة التاريخية على Seshat لم تُنجز بعد. الدرجات رتب مئينية بين الدول، ولا تعني مستوى مطلقاً.",
+    "note": "مؤشر الشروط الخلدونية (المرحلة 15): شروط تُقاس بمؤشرات مرخّصة من المرصد، كل شرط مربوط بسُنّة من sunan/sunan.json هي فرضية لا قانون. المؤشر المركّب لا يُحسب إلا إن توفّرت لدولة شروط كافية (min_conditions)، وإلا تُعرض الدرجات الجزئية مع بيان النقص. الأوزان متساوية حتى يُقرّر منهجياً غيرها، والمعايرة التاريخية على Seshat لم تُنجز بعد. الدرجات رتب مئينية بين الدول، ولا تعني مستوى مطلقاً. المتعادلون في مؤشر ينالون منتصف رتبتهم المشتركة (لا يُعطى كل من لم يُسجَّل فيه قتيل الدرجة القصوى). ولكل مؤشر وزن داخل شرطه (الأصل 1).",
     "min_conditions": 3,
     "total_conditions": 3
   },
   "conditions": [
     {
       "id": "cond_security",
-      "name_ar": "العنف المسجّل",
+      "name_ar": "العنف المسجّل: المسلح والإجرامي",
       "sunna": "sn_security",
       "hypothesis": "العدوان على الأموال يذهب بآمال الناس في الكسب فيخرب العمران، والأمن على الطرق والأموال يجلب التجار والقوافل.",
-      "proxy_note_ar": "السُّنّة تتحدث عن الأموال والطرق، والمؤشرات تقيس العنف المسجّل على الأرض. الربط قرابة في المعنى لا قياس للأمن على الأموال.",
+      "proxy_note_ar": "السُّنّة تتحدث عن الأموال والطرق، والمؤشرات تقيس العنف المسجّل على الأرض في مجموعتين: النزاع المسلح (UCDP، متوسط ثلاثة مؤشرات) والقتل العمد (UNODC)، لأن قاعدة UCDP لا تسجّل العنف الإجرامي، وإحصاء القتل العمد لا يحسب قتلى الحرب. الدرجة متوسط توافقي للمجموعتين، فيغلب عليها الأسوأ منهما: بلد في حرب لا ينقذه انخفاض القتل الجنائي، وبلد بلا حرب لا ينقذه غياب النزاع إن ارتفع فيه القتل. الربط قرابة في المعنى لا قياس للأمن على الأموال.",
       "gap_ar": "",
       "scored": true,
       "indicators": [
@@ -18,21 +18,32 @@
           "indicator": "onesided_deaths_2016_2025",
           "per": "population_2024",
           "direction": "lower_is_better",
-          "countries": 225
+          "countries": 225,
+          "group": "armed"
         },
         {
           "indicator": "battle_deaths_2016_2025",
           "per": "population_2024",
           "direction": "lower_is_better",
-          "countries": 225
+          "countries": 225,
+          "group": "armed"
         },
         {
           "indicator": "conflict_years_2016_2025",
           "per": null,
           "direction": "lower_is_better",
-          "countries": 242
+          "countries": 242,
+          "group": "armed"
+        },
+        {
+          "indicator": "homicide_latest",
+          "per": null,
+          "direction": "lower_is_better",
+          "countries": 201,
+          "group": "crime"
         }
-      ]
+      ],
+      "combine": "harmonic"
     },
     {
       "id": "cond_taxation",
@@ -54,24 +65,31 @@
       "name_ar": "التجارة",
       "sunna": "sn_trade",
       "hypothesis": "تتركز التجارة في مراكز على تقاطع الطرق البرية والبحرية، وتزدهر المراكز بازدهار طرقها وتتراجع بتحوّلها.",
-      "proxy_note_ar": "",
+      "proxy_note_ar": "قيمة تجارة السلع المطلقة (وزن الدولة في التبادل) وقيمتها للفرد (اندماج المجتمع فيه)، بوزن متساوٍ. لا تُستعمل نسبة التجارة من الناتج: تعاقب الاقتصادات الكبيرة وتكافئ مراكز إعادة التصدير والدول النفطية.",
       "gap_ar": "",
       "scored": true,
       "indicators": [
         {
-          "indicator": "trade_latest",
+          "indicator": "trade_volume_latest",
           "per": null,
           "direction": "higher_is_better",
-          "countries": 203
+          "countries": 200
+        },
+        {
+          "indicator": "trade_volume_latest",
+          "per": "population_2024",
+          "direction": "higher_is_better",
+          "countries": 200
         }
-      ]
+      ],
+      "combine": "mean"
     },
     {
       "id": "cond_knowledge",
       "name_ar": "المعرفة",
       "sunna": "sn_knowledge",
       "hypothesis": "الصنائع تكمل بكمال العمران الحضري، وتنتقل المعارف التقنية بين الحضارات عبر وسطاء من رهبان وتجار وبحارة.",
-      "proxy_note_ar": "",
+      "proxy_note_ar": "الإلمام بالقراءة ومستخدمو الإنترنت. الإلمام بالقراءة لا تنشره UNESCO لمعظم الدول الغنية، فيُقرأ الشرط لها من الإنترنت وحده.",
       "gap_ar": "",
       "scored": true,
       "indicators": [
@@ -80,2025 +98,3528 @@
           "per": null,
           "direction": "higher_is_better",
           "countries": 118
+        },
+        {
+          "indicator": "internet_latest",
+          "per": null,
+          "direction": "higher_is_better",
+          "countries": 201
         }
-      ]
+      ],
+      "combine": "mean"
     }
   ],
   "countries": {
     "Afghanistan": {
       "conditions": {
-        "cond_security": 0.054,
-        "cond_trade": 0.039,
-        "cond_knowledge": 0.034
+        "cond_security": 0.067,
+        "cond_trade": 0.117,
+        "cond_knowledge": 0.028
       },
       "available": 3,
-      "composite": 0.042
+      "composite": 0.071,
+      "groups": {
+        "cond_security": {
+          "armed": 0.037,
+          "crime": 0.333
+        }
+      }
     },
     "Albania": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.438,
-        "cond_knowledge": 0.771
+        "cond_security": 0.561,
+        "cond_trade": 0.364,
+        "cond_knowledge": 0.68
       },
       "available": 3,
-      "composite": 0.736
+      "composite": 0.535,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.53
+        }
+      }
     },
     "Algeria": {
       "conditions": {
-        "cond_security": 0.451,
-        "cond_trade": 0.207
+        "cond_security": 0.435,
+        "cond_trade": 0.503,
+        "cond_knowledge": 0.443
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.46,
+      "groups": {
+        "cond_security": {
+          "armed": 0.304,
+          "crime": 0.765
+        }
+      }
     },
     "American Samoa": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.916
+        "cond_security": 0.526,
+        "cond_trade": 0.45
       },
       "available": 2,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.47
+        }
+      }
     },
     "Andorra": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.527
+        "cond_security": 0.716,
+        "cond_trade": 0.524,
+        "cond_knowledge": 0.838
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.693,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.895
+        }
+      }
     },
     "Angola": {
       "conditions": {
-        "cond_security": 0.438,
-        "cond_trade": 0.493
+        "cond_security": 0.352,
+        "cond_trade": 0.486,
+        "cond_knowledge": 0.175
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.338,
+      "groups": {
+        "cond_security": {
+          "armed": 0.292,
+          "crime": 0.443
+        }
+      }
     },
     "Anguilla": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.597
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
     },
     "Antarctica": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.608
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
     },
     "Antigua and Barb.": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.281
+        "cond_security": 0.538,
+        "cond_trade": 0.361,
+        "cond_knowledge": 0.377
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.425,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.49
+        }
+      }
     },
     "Argentina": {
       "conditions": {
-        "cond_security": 0.699,
-        "cond_trade": 0.044,
-        "cond_knowledge": 0.864
+        "cond_security": 0.439,
+        "cond_trade": 0.59,
+        "cond_knowledge": 0.779
       },
       "available": 3,
-      "composite": 0.536
+      "composite": 0.603,
+      "groups": {
+        "cond_security": {
+          "armed": 0.436,
+          "crime": 0.443
+        }
+      }
     },
     "Armenia": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.906,
-        "cond_knowledge": 0.941
+        "cond_security": 0.606,
+        "cond_trade": 0.543,
+        "cond_knowledge": 0.711
       },
       "available": 3,
-      "composite": 0.949
+      "composite": 0.62,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.615
+        }
+      }
     },
     "Aruba": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.266
+        "cond_security": 0.597,
+        "cond_trade": 0.437,
+        "cond_knowledge": 0.912
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.649,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
     },
     "Ashmore and Cartier Is.": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.608
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
     },
     "Australia": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.241
+        "cond_security": 0.693,
+        "cond_trade": 0.882,
+        "cond_knowledge": 0.895
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.823,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
     },
     "Austria": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.754
+        "cond_security": 0.716,
+        "cond_trade": 0.899,
+        "cond_knowledge": 0.76
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.792,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.895
+        }
+      }
     },
     "Azerbaijan": {
       "conditions": {
-        "cond_security": 0.392,
-        "cond_trade": 0.645,
-        "cond_knowledge": 0.941
+        "cond_security": 0.341,
+        "cond_trade": 0.548,
+        "cond_knowledge": 0.827
       },
       "available": 3,
-      "composite": 0.659
+      "composite": 0.572,
+      "groups": {
+        "cond_security": {
+          "armed": 0.248,
+          "crime": 0.547
+        }
+      }
     },
     "Bahamas": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.217
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Bahrain": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.803,
+        "cond_security": 0.066,
+        "cond_trade": 0.497,
         "cond_knowledge": 0.78
       },
       "available": 3,
-      "composite": 0.861
+      "composite": 0.448,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.035
+        }
+      }
+    },
+    "Bahrain": {
+      "conditions": {
+        "cond_security": 0.661,
+        "cond_trade": 0.724,
+        "cond_knowledge": 0.885
+      },
+      "available": 3,
+      "composite": 0.757,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.74
+        }
+      }
     },
     "Bangladesh": {
       "conditions": {
-        "cond_security": 0.183,
-        "cond_trade": 0.084,
-        "cond_knowledge": 0.305
+        "cond_security": 0.27,
+        "cond_trade": 0.435,
+        "cond_knowledge": 0.267
       },
       "available": 3,
-      "composite": 0.191
+      "composite": 0.324,
+      "groups": {
+        "cond_security": {
+          "armed": 0.174,
+          "crime": 0.6
+        }
+      }
     },
     "Barbados": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.192
+        "cond_security": 0.282,
+        "cond_trade": 0.407,
+        "cond_knowledge": 0.36
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.35,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.185
+        }
+      }
     },
     "Belarus": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.887,
-        "cond_knowledge": 0.975
+        "cond_security": 0.571,
+        "cond_trade": 0.673,
+        "cond_knowledge": 0.893
       },
       "available": 3,
-      "composite": 0.954
+      "composite": 0.712,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.547
+        }
+      }
     },
     "Belgium": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.966
+        "cond_security": 0.693,
+        "cond_trade": 0.952,
+        "cond_knowledge": 0.883
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.843,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
     },
     "Belize": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.581,
-        "cond_knowledge": 0.407
+        "cond_security": 0.141,
+        "cond_trade": 0.319,
+        "cond_knowledge": 0.436
       },
       "available": 3,
-      "composite": 0.663
+      "composite": 0.299,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.08
+        }
+      }
     },
     "Benin": {
       "conditions": {
-        "cond_security": 0.434,
-        "cond_trade": 0.32,
-        "cond_knowledge": 0.093
+        "cond_security": 0.289,
+        "cond_trade": 0.246,
+        "cond_knowledge": 0.113
       },
       "available": 3,
-      "composite": 0.282
+      "composite": 0.216,
+      "groups": {
+        "cond_security": {
+          "armed": 0.288,
+          "crime": 0.29
+        }
+      }
     },
     "Bermuda": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.01
+        "cond_security": 0.532,
+        "cond_trade": 0.456,
+        "cond_knowledge": 0.96
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.649,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.48
+        }
+      }
     },
     "Bhutan": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.66,
-        "cond_knowledge": 0.161
+        "cond_security": 0.681,
+        "cond_trade": 0.266,
+        "cond_knowledge": 0.451
       },
       "available": 3,
-      "composite": 0.607
+      "composite": 0.466,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.792
+        }
+      }
     },
     "Bolivia": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.187,
-        "cond_knowledge": 0.619
+        "cond_security": 0.451,
+        "cond_trade": 0.324,
+        "cond_knowledge": 0.54
       },
       "available": 3,
-      "composite": 0.602
+      "composite": 0.438,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.363
+        }
+      }
     },
     "Bosnia and Herz.": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.798
+        "cond_security": 0.681,
+        "cond_trade": 0.525,
+        "cond_knowledge": 0.605
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.604,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.792
+        }
+      }
     },
     "Botswana": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.591
+        "cond_security": 0.352,
+        "cond_trade": 0.447,
+        "cond_knowledge": 0.255
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.351,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.25
+        }
+      }
     },
     "Br. Indian Ocean Ter.": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.608
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
     },
     "Brazil": {
       "conditions": {
-        "cond_security": 0.707,
-        "cond_trade": 0.118,
-        "cond_knowledge": 0.593
+        "cond_security": 0.15,
+        "cond_trade": 0.643,
+        "cond_knowledge": 0.58
       },
       "available": 3,
-      "composite": 0.473
+      "composite": 0.458,
+      "groups": {
+        "cond_security": {
+          "armed": 0.443,
+          "crime": 0.09
+        }
+      }
     },
     "British Virgin Is.": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.597,
+        "cond_knowledge": 0.45
       },
-      "available": 1,
-      "composite": null
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
     },
     "Brunei": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.931
+        "cond_security": 0.693,
+        "cond_trade": 0.704,
+        "cond_knowledge": 0.9
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.766,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
     },
     "Bulgaria": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.818
+        "cond_security": 0.641,
+        "cond_trade": 0.687,
+        "cond_knowledge": 0.53
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.619,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.693
+        }
+      }
     },
     "Burkina Faso": {
       "conditions": {
-        "cond_security": 0.064,
-        "cond_trade": 0.478,
-        "cond_knowledge": 0.051
+        "cond_security": 0.093,
+        "cond_trade": 0.229,
+        "cond_knowledge": 0.069
       },
       "available": 3,
-      "composite": 0.198
+      "composite": 0.13,
+      "groups": {
+        "cond_security": {
+          "armed": 0.058,
+          "crime": 0.235
+        }
+      }
     },
     "Burundi": {
       "conditions": {
-        "cond_security": 0.105,
-        "cond_trade": 0.281,
-        "cond_knowledge": 0.212
+        "cond_security": 0.174,
+        "cond_trade": 0.082,
+        "cond_knowledge": 0.103
       },
       "available": 3,
-      "composite": 0.199
+      "composite": 0.12,
+      "groups": {
+        "cond_security": {
+          "armed": 0.1,
+          "crime": 0.67
+        }
+      }
     },
     "Cabo Verde": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.685,
-        "cond_knowledge": 0.432
+        "cond_security": 0.308,
+        "cond_trade": 0.299,
+        "cond_knowledge": 0.417
       },
       "available": 3,
-      "composite": 0.706
+      "composite": 0.341,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.208
+        }
+      }
     },
     "Cambodia": {
       "conditions": {
-        "cond_security": 0.741,
-        "cond_trade": 0.921,
-        "cond_knowledge": 0.22
+        "cond_security": 0.512,
+        "cond_trade": 0.513,
+        "cond_knowledge": 0.274
       },
       "available": 3,
-      "composite": 0.627
+      "composite": 0.433,
+      "groups": {
+        "cond_security": {
+          "armed": 0.46,
+          "crime": 0.578
+        }
+      }
     },
     "Cameroon": {
       "conditions": {
-        "cond_security": 0.076,
-        "cond_trade": 0.099,
-        "cond_knowledge": 0.237
+        "cond_security": 0.101,
+        "cond_trade": 0.254,
+        "cond_knowledge": 0.217
       },
       "available": 3,
-      "composite": 0.137
+      "composite": 0.191,
+      "groups": {
+        "cond_security": {
+          "armed": 0.059,
+          "crime": 0.333
+        }
+      }
     },
     "Canada": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.458
+        "cond_security": 0.641,
+        "cond_trade": 0.907,
+        "cond_knowledge": 0.838
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.795,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.693
+        }
+      }
     },
     "Cayman Is.": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.094
+        "cond_security": 0.597,
+        "cond_trade": 0.5,
+        "cond_knowledge": 0.485
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.527,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
     },
     "Central African Rep.": {
       "conditions": {
-        "cond_security": 0.054,
-        "cond_trade": 0.064,
-        "cond_knowledge": 0.059
+        "cond_security": 0.075,
+        "cond_trade": 0.04,
+        "cond_knowledge": 0.033
       },
       "available": 3,
-      "composite": 0.059
+      "composite": 0.049,
+      "groups": {
+        "cond_security": {
+          "armed": 0.048,
+          "crime": 0.175
+        }
+      }
     },
     "Chad": {
       "conditions": {
-        "cond_security": 0.413,
-        "cond_trade": 0.177,
-        "cond_knowledge": 0.008
+        "cond_security": 0.227,
+        "cond_trade": 0.176,
+        "cond_knowledge": 0.005
       },
       "available": 3,
-      "composite": 0.199
+      "composite": 0.136,
+      "groups": {
+        "cond_security": {
+          "armed": 0.267,
+          "crime": 0.198
+        }
+      }
     },
     "Chile": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.512,
-        "cond_knowledge": 0.686
+        "cond_security": 0.553,
+        "cond_trade": 0.734,
+        "cond_knowledge": 0.776
       },
       "available": 3,
-      "composite": 0.733
+      "composite": 0.688,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.515
+        }
+      }
     },
     "China": {
       "conditions": {
-        "cond_security": 0.741,
-        "cond_trade": 0.158,
-        "cond_knowledge": 0.72
+        "cond_security": 0.616,
+        "cond_trade": 0.751,
+        "cond_knowledge": 0.736
       },
       "available": 3,
-      "composite": 0.54
+      "composite": 0.701,
+      "groups": {
+        "cond_security": {
+          "armed": 0.46,
+          "crime": 0.93
+        }
+      }
     },
     "Colombia": {
       "conditions": {
-        "cond_security": 0.091,
-        "cond_trade": 0.108,
-        "cond_knowledge": 0.61
+        "cond_security": 0.063,
+        "cond_trade": 0.525,
+        "cond_knowledge": 0.533
       },
       "available": 3,
-      "composite": 0.27
+      "composite": 0.374,
+      "groups": {
+        "cond_security": {
+          "armed": 0.074,
+          "crime": 0.055
+        }
+      }
     },
     "Comoros": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.103,
-        "cond_knowledge": 0.271
-      },
-      "available": 3,
-      "composite": 0.458
-    },
-    "Congo": {
-      "conditions": {
-        "cond_security": 0.458,
-        "cond_trade": 0.793
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Cook Is.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Costa Rica": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.453
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Croatia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.734
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Cuba": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.005,
-        "cond_knowledge": 0.771
-      },
-      "available": 3,
-      "composite": 0.592
-    },
-    "Curaçao": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Cyprus": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.409
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Czechia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.951
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Côte d'Ivoire": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.335,
-        "cond_knowledge": 0.076
-      },
-      "available": 3,
-      "composite": 0.47
-    },
-    "Dem. Rep. Congo": {
-      "conditions": {
-        "cond_security": 0.059,
-        "cond_trade": 0.754,
-        "cond_knowledge": 0.169
-      },
-      "available": 3,
-      "composite": 0.327
-    },
-    "Denmark": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.576
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Djibouti": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.995
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Dominica": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.325
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Dominican Rep.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.197,
-        "cond_knowledge": 0.559
-      },
-      "available": 3,
-      "composite": 0.585
-    },
-    "Ecuador": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.463,
-        "cond_knowledge": 0.678
-      },
-      "available": 3,
-      "composite": 0.714
-    },
-    "Egypt": {
-      "conditions": {
-        "cond_security": 0.42,
-        "cond_trade": 0.167,
-        "cond_knowledge": 0.322
-      },
-      "available": 3,
-      "composite": 0.303
-    },
-    "El Salvador": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.635,
-        "cond_knowledge": 0.458
-      },
-      "available": 3,
-      "composite": 0.698
-    },
-    "Eq. Guinea": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.207
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Eritrea": {
-      "conditions": {
-        "cond_security": 0.741,
-        "cond_trade": 0.138
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Estonia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.842
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Ethiopia": {
-      "conditions": {
-        "cond_security": 0.059,
-        "cond_trade": 0.025,
-        "cond_knowledge": 0.136
-      },
-      "available": 3,
-      "composite": 0.073
-    },
-    "Faeroe Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.759
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Falkland Is.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Fiji": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.704
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Finland": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.488
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Fr. Polynesia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.271
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Fr. S. Antarctic Lands": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "France": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.36
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Gabon": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.773,
-        "cond_knowledge": 0.449
-      },
-      "available": 3,
-      "composite": 0.741
-    },
-    "Gambia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.714,
-        "cond_knowledge": 0.102
-      },
-      "available": 3,
-      "composite": 0.605
-    },
-    "Georgia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.68,
-        "cond_knowledge": 0.915
-      },
-      "available": 3,
-      "composite": 0.865
-    },
-    "Germany": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.665
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Ghana": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.35,
-        "cond_knowledge": 0.28
-      },
-      "available": 3,
-      "composite": 0.543
-    },
-    "Greece": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.547
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Greenland": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.562
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Grenada": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.424
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Guam": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.03
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Guatemala": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.315,
-        "cond_knowledge": 0.347
-      },
-      "available": 3,
-      "composite": 0.554
-    },
-    "Guernsey": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Guinea": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.616,
-        "cond_knowledge": 0.042
-      },
-      "available": 3,
-      "composite": 0.553
-    },
-    "Guinea-Bissau": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.167,
-        "cond_knowledge": 0.153
-      },
-      "available": 3,
-      "composite": 0.44
-    },
-    "Guyana": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.877,
-        "cond_knowledge": 0.364
-      },
-      "available": 3,
-      "composite": 0.747
-    },
-    "Haiti": {
-      "conditions": {
-        "cond_security": 0.094,
-        "cond_trade": 0.015,
-        "cond_knowledge": 0.178
-      },
-      "available": 3,
-      "composite": 0.096
-    },
-    "Heard I. and McDonald Is.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Honduras": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.739,
-        "cond_knowledge": 0.424
-      },
-      "available": 3,
-      "composite": 0.721
-    },
-    "Hong Kong": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 1.0
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Hungary": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.941
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Iceland": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.443
-      },
-      "available": 2,
-      "composite": null
-    },
-    "India": {
-      "conditions": {
-        "cond_security": 0.136,
-        "cond_trade": 0.133,
-        "cond_knowledge": 0.331
-      },
-      "available": 3,
-      "composite": 0.2
-    },
-    "Indian Ocean Ter.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Indonesia": {
-      "conditions": {
-        "cond_security": 0.157,
-        "cond_trade": 0.222,
-        "cond_knowledge": 0.653
-      },
-      "available": 3,
-      "composite": 0.344
-    },
-    "Iran": {
-      "conditions": {
-        "cond_security": 0.116,
-        "cond_trade": 0.261,
-        "cond_knowledge": 0.449
-      },
-      "available": 3,
-      "composite": 0.275
-    },
-    "Iraq": {
-      "conditions": {
-        "cond_security": 0.072,
-        "cond_trade": 0.67,
-        "cond_knowledge": 0.356
-      },
-      "available": 3,
-      "composite": 0.366
-    },
-    "Ireland": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.631
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Isle of Man": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Israel": {
-      "conditions": {
-        "cond_security": 0.052,
-        "cond_trade": 0.123
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Italy": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.498,
-        "cond_knowledge": 0.89
-      },
-      "available": 3,
-      "composite": 0.796
-    },
-    "Jamaica": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.315
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Japan": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.236
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Jersey": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Jordan": {
-      "conditions": {
-        "cond_security": 0.471,
-        "cond_trade": 0.724,
-        "cond_knowledge": 0.593
-      },
-      "available": 3,
-      "composite": 0.596
-    },
-    "Kazakhstan": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.429
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Kenya": {
-      "conditions": {
-        "cond_security": 0.119,
-        "cond_trade": 0.059
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Kiribati": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.911,
-        "cond_knowledge": 0.839
-      },
-      "available": 3,
-      "composite": 0.917
-    },
-    "Kosovo": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Kuwait": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.7,
-        "cond_knowledge": 0.703
-      },
-      "available": 3,
-      "composite": 0.801
-    },
-    "Kyrgyzstan": {
-      "conditions": {
-        "cond_security": 0.73,
-        "cond_trade": 0.833
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Laos": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.882,
-        "cond_knowledge": 0.263
-      },
-      "available": 3,
-      "composite": 0.715
-    },
-    "Latvia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.872
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Lebanon": {
-      "conditions": {
-        "cond_security": 0.457,
-        "cond_trade": 0.764,
-        "cond_knowledge": 0.508
-      },
-      "available": 3,
-      "composite": 0.576
-    },
-    "Lesotho": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.936,
-        "cond_knowledge": 0.466
-      },
-      "available": 3,
-      "composite": 0.801
-    },
-    "Liberia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.611
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Libya": {
-      "conditions": {
-        "cond_security": 0.398,
-        "cond_trade": 0.852
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Liechtenstein": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Lithuania": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.862
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Luxembourg": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.369
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Macao": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.227,
-        "cond_knowledge": 0.703
-      },
-      "available": 3,
-      "composite": 0.643
-    },
-    "Madagascar": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.335,
-        "cond_knowledge": 0.254
-      },
-      "available": 3,
-      "composite": 0.53
-    },
-    "Malawi": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.251,
+        "cond_security": 0.377,
+        "cond_trade": 0.059,
         "cond_knowledge": 0.195
       },
       "available": 3,
-      "composite": 0.482
+      "composite": 0.21,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.275
+        }
+      }
     },
-    "Malaysia": {
+    "Congo": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.961,
-        "cond_knowledge": 0.636
+        "cond_security": 0.341,
+        "cond_trade": 0.3,
+        "cond_knowledge": 0.215
       },
       "available": 3,
-      "composite": 0.866
+      "composite": 0.285,
+      "groups": {
+        "cond_security": {
+          "armed": 0.308,
+          "crime": 0.382
+        }
+      }
     },
-    "Maldives": {
+    "Cook Is.": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.547,
-        "cond_knowledge": 0.805
+        "cond_security": 0.671
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.765
+        }
+      }
+    },
+    "Costa Rica": {
+      "conditions": {
+        "cond_security": 0.316,
+        "cond_trade": 0.631,
+        "cond_knowledge": 0.615
       },
       "available": 3,
-      "composite": 0.784
+      "composite": 0.521,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.215
+        }
+      }
     },
-    "Mali": {
+    "Croatia": {
       "conditions": {
-        "cond_security": 0.056,
-        "cond_trade": 0.399,
-        "cond_knowledge": 0.017
+        "cond_security": 0.703,
+        "cond_trade": 0.704,
+        "cond_knowledge": 0.555
       },
       "available": 3,
-      "composite": 0.157
+      "composite": 0.654,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.855
+        }
+      }
     },
-    "Malta": {
+    "Cuba": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.483
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Marshall Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.547,
-        "cond_knowledge": 0.636
+        "cond_security": 0.461,
+        "cond_trade": 0.241,
+        "cond_knowledge": 0.563
       },
       "available": 3,
-      "composite": 0.728
+      "composite": 0.422,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.375
+        }
+      }
     },
-    "Mauritania": {
+    "Curaçao": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.783,
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Cyprus": {
+      "conditions": {
+        "cond_security": 0.681,
+        "cond_trade": 0.573,
+        "cond_knowledge": 0.69
+      },
+      "available": 3,
+      "composite": 0.648,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.792
+        }
+      }
+    },
+    "Czechia": {
+      "conditions": {
+        "cond_security": 0.71,
+        "cond_trade": 0.874,
+        "cond_knowledge": 0.627
+      },
+      "available": 3,
+      "composite": 0.737,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.875
+        }
+      }
+    },
+    "Côte d'Ivoire": {
+      "conditions": {
+        "cond_security": 0.332,
+        "cond_trade": 0.41,
         "cond_knowledge": 0.127
       },
       "available": 3,
-      "composite": 0.637
+      "composite": 0.29,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.23
+        }
+      }
     },
-    "Mauritius": {
+    "Dem. Rep. Congo": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.601,
-        "cond_knowledge": 0.568
+        "cond_security": 0.075,
+        "cond_trade": 0.397,
+        "cond_knowledge": 0.116
       },
       "available": 3,
-      "composite": 0.723
+      "composite": 0.196,
+      "groups": {
+        "cond_security": {
+          "armed": 0.041,
+          "crime": 0.402
+        }
+      }
     },
-    "Mexico": {
+    "Denmark": {
       "conditions": {
-        "cond_security": 0.708,
-        "cond_trade": 0.675,
-        "cond_knowledge": 0.644
+        "cond_security": 0.727,
+        "cond_trade": 0.887,
+        "cond_knowledge": 0.98
       },
       "available": 3,
-      "composite": 0.676
+      "composite": 0.865,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
     },
-    "Micronesia": {
+    "Djibouti": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.867
+        "cond_security": 0.262,
+        "cond_trade": 0.526,
+        "cond_knowledge": 0.3
+      },
+      "available": 3,
+      "composite": 0.363,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.167
+        }
+      }
+    },
+    "Dominica": {
+      "conditions": {
+        "cond_security": 0.322,
+        "cond_trade": 0.273,
+        "cond_knowledge": 0.512
+      },
+      "available": 3,
+      "composite": 0.369,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.22
+        }
+      }
+    },
+    "Dominican Rep.": {
+      "conditions": {
+        "cond_security": 0.243,
+        "cond_trade": 0.535,
+        "cond_knowledge": 0.645
+      },
+      "available": 3,
+      "composite": 0.474,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.152
+        }
+      }
+    },
+    "Ecuador": {
+      "conditions": {
+        "cond_security": 0.149,
+        "cond_trade": 0.56,
+        "cond_knowledge": 0.553
+      },
+      "available": 3,
+      "composite": 0.421,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.085
+        }
+      }
+    },
+    "Egypt": {
+      "conditions": {
+        "cond_security": 0.408,
+        "cond_trade": 0.528,
+        "cond_knowledge": 0.358
+      },
+      "available": 3,
+      "composite": 0.431,
+      "groups": {
+        "cond_security": {
+          "armed": 0.274,
+          "crime": 0.792
+        }
+      }
+    },
+    "El Salvador": {
+      "conditions": {
+        "cond_security": 0.0,
+        "cond_trade": 0.457,
+        "cond_knowledge": 0.384
+      },
+      "available": 3,
+      "composite": 0.28,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.0
+        }
+      }
+    },
+    "Eq. Guinea": {
+      "conditions": {
+        "cond_security": 0.523,
+        "cond_trade": 0.27,
+        "cond_knowledge": 0.285
+      },
+      "available": 3,
+      "composite": 0.359,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.465
+        }
+      }
+    },
+    "Eritrea": {
+      "conditions": {
+        "cond_security": 0.106,
+        "cond_knowledge": 0.02
       },
       "available": 2,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.46,
+          "crime": 0.06
+        }
+      }
     },
-    "Moldova": {
+    "Estonia": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.69
+        "cond_security": 0.592,
+        "cond_trade": 0.693,
+        "cond_knowledge": 0.775
       },
-      "available": 2,
-      "composite": null
+      "available": 3,
+      "composite": 0.687,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.588
+        }
+      }
     },
-    "Monaco": {
+    "Ethiopia": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.084,
+        "cond_trade": 0.274,
+        "cond_knowledge": 0.104
+      },
+      "available": 3,
+      "composite": 0.154,
+      "groups": {
+        "cond_security": {
+          "armed": 0.053,
+          "crime": 0.198
+        }
+      }
+    },
+    "Faeroe Is.": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_trade": 0.583,
+        "cond_knowledge": 0.93
+      },
+      "available": 3,
+      "composite": 0.703,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Falkland Is.": {
+      "conditions": {
+        "cond_security": 0.597
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
     },
-    "Mongolia": {
+    "Fiji": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.892,
-        "cond_knowledge": 0.839
-      },
-      "available": 3,
-      "composite": 0.91
-    },
-    "Montenegro": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.596,
-        "cond_knowledge": 0.822
-      },
-      "available": 3,
-      "composite": 0.806
-    },
-    "Montserrat": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Morocco": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.719
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Mozambique": {
-      "conditions": {
-        "cond_security": 0.085,
-        "cond_trade": 0.729,
-        "cond_knowledge": 0.144
-      },
-      "available": 3,
-      "composite": 0.319
-    },
-    "Myanmar": {
-      "conditions": {
-        "cond_security": 0.062,
-        "cond_trade": 0.246,
-        "cond_knowledge": 0.542
-      },
-      "available": 3,
-      "composite": 0.283
-    },
-    "N. Cyprus": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "N. Mariana Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.453
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Namibia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.901,
-        "cond_knowledge": 0.398
-      },
-      "available": 3,
-      "composite": 0.766
-    },
-    "Nauru": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.571,
-        "cond_knowledge": 0.712
-      },
-      "available": 3,
-      "composite": 0.761
-    },
-    "Nepal": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.148,
-        "cond_knowledge": 0.186
-      },
-      "available": 3,
-      "composite": 0.445
-    },
-    "Netherlands": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.946
-      },
-      "available": 2,
-      "composite": null
-    },
-    "New Caledonia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.3
-      },
-      "available": 2,
-      "composite": null
-    },
-    "New Zealand": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.182
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Nicaragua": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.847
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Niger": {
-      "conditions": {
-        "cond_security": 0.383,
-        "cond_trade": 0.054,
-        "cond_knowledge": 0.025
-      },
-      "available": 3,
-      "composite": 0.154
-    },
-    "Nigeria": {
-      "conditions": {
-        "cond_security": 0.094,
-        "cond_trade": 0.256,
-        "cond_knowledge": 0.203
-      },
-      "available": 3,
-      "composite": 0.184
-    },
-    "Niue": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_knowledge": 0.898
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Norfolk Island": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "North Korea": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "North Macedonia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.926
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Norway": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.502
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Oman": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.857,
-        "cond_knowledge": 0.746
-      },
-      "available": 3,
-      "composite": 0.868
-    },
-    "Pakistan": {
-      "conditions": {
-        "cond_security": 0.105,
-        "cond_trade": 0.069,
-        "cond_knowledge": 0.119
-      },
-      "available": 3,
-      "composite": 0.098
-    },
-    "Palau": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.35,
-        "cond_knowledge": 1.0
-      },
-      "available": 3,
-      "composite": 0.783
-    },
-    "Palestine": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Panama": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.394,
-        "cond_knowledge": 0.678
-      },
-      "available": 3,
-      "composite": 0.691
-    },
-    "Papua New Guinea": {
-      "conditions": {
-        "cond_security": 0.705,
-        "cond_trade": 0.547,
-        "cond_knowledge": 0.381
-      },
-      "available": 3,
-      "composite": 0.544
-    },
-    "Paraguay": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.631,
-        "cond_knowledge": 0.602
-      },
-      "available": 3,
-      "composite": 0.744
-    },
-    "Peru": {
-      "conditions": {
-        "cond_security": 1.0,
+        "cond_security": 0.571,
         "cond_trade": 0.369,
-        "cond_knowledge": 0.551
+        "cond_knowledge": 0.407
       },
       "available": 3,
-      "composite": 0.64
+      "composite": 0.449,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.547
+        }
+      }
     },
-    "Philippines": {
+    "Finland": {
       "conditions": {
-        "cond_security": 0.113,
-        "cond_trade": 0.384,
-        "cond_knowledge": 0.822
+        "cond_security": 0.661,
+        "cond_trade": 0.829,
+        "cond_knowledge": 0.81
       },
       "available": 3,
-      "composite": 0.44
+      "composite": 0.767,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.74
+        }
+      }
     },
-    "Pitcairn Is.": {
+    "Fr. Polynesia": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.597,
+        "cond_trade": 0.436,
+        "cond_knowledge": 0.377
+      },
+      "available": 3,
+      "composite": 0.47,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Fr. S. Antarctic Lands": {
+      "conditions": {
+        "cond_security": 0.608
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
     },
-    "Poland": {
+    "France": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.788
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Portugal": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.65
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Puerto Rico": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_knowledge": 0.517
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Qatar": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.567
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Romania": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.606,
-        "cond_knowledge": 0.873
+        "cond_security": 0.693,
+        "cond_trade": 0.894,
+        "cond_knowledge": 0.655
       },
       "available": 3,
-      "composite": 0.826
+      "composite": 0.747,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
     },
-    "Russia": {
+    "Gabon": {
       "conditions": {
-        "cond_security": 0.432,
-        "cond_trade": 0.172,
-        "cond_knowledge": 0.975
-      },
-      "available": 3,
-      "composite": 0.526
-    },
-    "Rwanda": {
-      "conditions": {
-        "cond_security": 0.124,
-        "cond_trade": 0.655,
-        "cond_knowledge": 0.297
-      },
-      "available": 3,
-      "composite": 0.359
-    },
-    "S. Geo. and the Is.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "S. Sudan": {
-      "conditions": {
-        "cond_security": 0.136
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Saint Helena": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Saint Lucia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.305
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Samoa": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.389,
-        "cond_knowledge": 0.797
-      },
-      "available": 3,
-      "composite": 0.729
-    },
-    "San Marino": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_knowledge": 0.975
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Saudi Arabia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.355,
-        "cond_knowledge": 0.788
-      },
-      "available": 3,
-      "composite": 0.714
-    },
-    "Senegal": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.512,
-        "cond_knowledge": 0.085
-      },
-      "available": 3,
-      "composite": 0.532
-    },
-    "Serbia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.778,
-        "cond_knowledge": 0.89
-      },
-      "available": 3,
-      "composite": 0.889
-    },
-    "Seychelles": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.837
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Siachen Glacier": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Sierra Leone": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.468,
-        "cond_knowledge": 0.068
-      },
-      "available": 3,
-      "composite": 0.512
-    },
-    "Singapore": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.98,
-        "cond_knowledge": 0.771
-      },
-      "available": 3,
-      "composite": 0.917
-    },
-    "Sint Maarten": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.768
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Slovakia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.97
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Slovenia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.99
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Solomon Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.744
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Somalia": {
-      "conditions": {
-        "cond_security": 0.368,
-        "cond_trade": 0.34,
-        "cond_knowledge": 0.11
-      },
-      "available": 3,
-      "composite": 0.273
-    },
-    "Somaliland": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "South Africa": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.557,
-        "cond_knowledge": 0.5
-      },
-      "available": 3,
-      "composite": 0.686
-    },
-    "South Korea": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.695
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Spain": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.473,
-        "cond_knowledge": 0.915
-      },
-      "available": 3,
-      "composite": 0.796
-    },
-    "Sri Lanka": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.153,
-        "cond_knowledge": 0.525
-      },
-      "available": 3,
-      "composite": 0.559
-    },
-    "St-Barthélemy": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "St-Martin": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.956
-      },
-      "available": 2,
-      "composite": null
-    },
-    "St. Kitts and Nevis": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.217
-      },
-      "available": 2,
-      "composite": null
-    },
-    "St. Pierre and Miquelon": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "St. Vin. and Gren.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.433
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Sudan": {
-      "conditions": {
-        "cond_security": 0.046,
-        "cond_trade": 0.02
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Suriname": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.709
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Sweden": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.64
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Switzerland": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.808
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Syria": {
-      "conditions": {
-        "cond_security": 0.038,
-        "cond_trade": 0.379,
-        "cond_knowledge": 0.576
-      },
-      "available": 3,
-      "composite": 0.331
-    },
-    "São Tomé and Principe": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.049,
+        "cond_security": 0.532,
+        "cond_trade": 0.492,
         "cond_knowledge": 0.39
       },
       "available": 3,
-      "composite": 0.48
+      "composite": 0.471,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.48
+        }
+      }
     },
-    "Taiwan": {
+    "Gambia": {
       "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Tajikistan": {
-      "conditions": {
-        "cond_security": 0.442,
-        "cond_trade": 0.621
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Tanzania": {
-      "conditions": {
-        "cond_security": 0.172,
-        "cond_trade": 0.128,
-        "cond_knowledge": 0.288
+        "cond_security": 0.583,
+        "cond_trade": 0.152,
+        "cond_knowledge": 0.16
       },
       "available": 3,
-      "composite": 0.196
+      "composite": 0.298,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.57
+        }
+      }
     },
-    "Thailand": {
+    "Georgia": {
       "conditions": {
-        "cond_security": 0.133,
-        "cond_trade": 0.901,
-        "cond_knowledge": 0.492
+        "cond_security": 0.612,
+        "cond_trade": 0.495,
+        "cond_knowledge": 0.735
       },
       "available": 3,
-      "composite": 0.509
+      "composite": 0.614,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.627
+        }
+      }
     },
-    "Timor-Leste": {
+    "Germany": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.522,
-        "cond_knowledge": 0.237
+        "cond_security": 0.745,
+        "cond_trade": 0.942,
+        "cond_knowledge": 0.802
       },
       "available": 3,
-      "composite": 0.586
+      "composite": 0.83,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.99
+        }
+      }
     },
-    "Togo": {
+    "Ghana": {
       "conditions": {
-        "cond_security": 0.436,
-        "cond_trade": 0.419,
-        "cond_knowledge": 0.246
+        "cond_security": 0.372,
+        "cond_trade": 0.402,
+        "cond_knowledge": 0.322
       },
       "available": 3,
-      "composite": 0.367
+      "composite": 0.365,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.27
+        }
+      }
     },
-    "Tonga": {
+    "Greece": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.404,
-        "cond_knowledge": 0.483
+        "cond_security": 0.71,
+        "cond_trade": 0.746,
+        "cond_knowledge": 0.61
       },
       "available": 3,
-      "composite": 0.629
+      "composite": 0.689,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.875
+        }
+      }
     },
-    "Trinidad and Tobago": {
+    "Greenland": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.586
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Tunisia": {
-      "conditions": {
-        "cond_security": 0.463,
-        "cond_trade": 0.823,
-        "cond_knowledge": 0.373
+        "cond_security": 0.362,
+        "cond_trade": 0.538,
+        "cond_knowledge": 0.345
       },
       "available": 3,
-      "composite": 0.553
+      "composite": 0.415,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.26
+        }
+      }
     },
-    "Turkey": {
+    "Grenada": {
       "conditions": {
-        "cond_security": 0.391,
-        "cond_trade": 0.374,
-        "cond_knowledge": 0.746
+        "cond_security": 0.516,
+        "cond_trade": 0.31,
+        "cond_knowledge": 0.355
       },
       "available": 3,
-      "composite": 0.504
+      "composite": 0.394,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.455
+        }
+      }
     },
-    "Turkmenistan": {
+    "Guam": {
       "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.143,
-        "cond_knowledge": 0.975
-      },
-      "available": 3,
-      "composite": 0.706
-    },
-    "Turks and Caicos Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.094
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Tuvalu": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.286,
-        "cond_knowledge": 1.0
-      },
-      "available": 3,
-      "composite": 0.762
-    },
-    "U.S. Virgin Is.": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Uganda": {
-      "conditions": {
-        "cond_security": 0.445,
-        "cond_trade": 0.296,
-        "cond_knowledge": 0.314
-      },
-      "available": 3,
-      "composite": 0.352
-    },
-    "Ukraine": {
-      "conditions": {
-        "cond_security": 0.078,
-        "cond_trade": 0.552
-      },
-      "available": 2,
-      "composite": null
-    },
-    "United Arab Emirates": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.985,
-        "cond_knowledge": 0.847
-      },
-      "available": 3,
-      "composite": 0.944
-    },
-    "United Kingdom": {
-      "conditions": {
-        "cond_security": 0.73,
-        "cond_trade": 0.236
-      },
-      "available": 2,
-      "composite": null
-    },
-    "United States of America": {
-      "conditions": {
-        "cond_security": 0.452,
-        "cond_trade": 0.034
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Uruguay": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.118,
-        "cond_knowledge": 0.856
-      },
-      "available": 3,
-      "composite": 0.658
-    },
-    "Uzbekistan": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.414,
-        "cond_knowledge": 1.0
-      },
-      "available": 3,
-      "composite": 0.805
-    },
-    "Vanuatu": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.522,
-        "cond_knowledge": 0.415
-      },
-      "available": 3,
-      "composite": 0.646
-    },
-    "Vatican": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Venezuela": {
-      "conditions": {
-        "cond_security": 0.696,
-        "cond_trade": 0.079,
-        "cond_knowledge": 0.729
-      },
-      "available": 3,
-      "composite": 0.501
-    },
-    "Vietnam": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.975,
-        "cond_knowledge": 0.661
-      },
-      "available": 3,
-      "composite": 0.879
-    },
-    "W. Sahara": {
-      "conditions": {
-        "cond_security": 1.0
-      },
-      "available": 1,
-      "composite": null
-    },
-    "Wallis and Futuna Is.": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_knowledge": 0.941
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Yemen": {
-      "conditions": {
-        "cond_security": 0.071,
-        "cond_trade": 0.074
-      },
-      "available": 2,
-      "composite": null
-    },
-    "Zambia": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.813,
-        "cond_knowledge": 0.339
-      },
-      "available": 3,
-      "composite": 0.717
-    },
-    "Zimbabwe": {
-      "conditions": {
-        "cond_security": 1.0,
-        "cond_trade": 0.291,
-        "cond_knowledge": 0.534
-      },
-      "available": 3,
-      "composite": 0.608
-    },
-    "eSwatini": {
-      "conditions": {
-        "cond_security": 0.683,
-        "cond_trade": 0.828,
+        "cond_security": 0.474,
+        "cond_trade": 0.353,
         "cond_knowledge": 0.475
       },
       "available": 3,
-      "composite": 0.662
+      "composite": 0.434,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.392
+        }
+      }
+    },
+    "Guatemala": {
+      "conditions": {
+        "cond_security": 0.168,
+        "cond_trade": 0.465,
+        "cond_knowledge": 0.308
+      },
+      "available": 3,
+      "composite": 0.314,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.098
+        }
+      }
+    },
+    "Guernsey": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Guinea": {
+      "conditions": {
+        "cond_security": 0.347,
+        "cond_trade": 0.276,
+        "cond_knowledge": 0.082
+      },
+      "available": 3,
+      "composite": 0.235,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.245
+        }
+      }
+    },
+    "Guinea-Bissau": {
+      "conditions": {
+        "cond_security": 0.252,
+        "cond_trade": 0.072,
+        "cond_knowledge": 0.125
+      },
+      "available": 3,
+      "composite": 0.15,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.16
+        }
+      }
+    },
+    "Guyana": {
+      "conditions": {
+        "cond_security": 0.243,
+        "cond_trade": 0.751,
+        "cond_knowledge": 0.451
+      },
+      "available": 3,
+      "composite": 0.482,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.152
+        }
+      }
+    },
+    "Haiti": {
+      "conditions": {
+        "cond_security": 0.018,
+        "cond_trade": 0.111,
+        "cond_knowledge": 0.195
+      },
+      "available": 3,
+      "composite": 0.108,
+      "groups": {
+        "cond_security": {
+          "armed": 0.086,
+          "crime": 0.01
+        }
+      }
+    },
+    "Heard I. and McDonald Is.": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Honduras": {
+      "conditions": {
+        "cond_security": 0.092,
+        "cond_trade": 0.43,
+        "cond_knowledge": 0.339
+      },
+      "available": 3,
+      "composite": 0.287,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.05
+        }
+      }
+    },
+    "Hong Kong": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_trade": 0.98,
+        "cond_knowledge": 0.883
+      },
+      "available": 3,
+      "composite": 0.82,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Hungary": {
+      "conditions": {
+        "cond_security": 0.681,
+        "cond_trade": 0.844,
+        "cond_knowledge": 0.815
+      },
+      "available": 3,
+      "composite": 0.78,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.792
+        }
+      }
+    },
+    "Iceland": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.656,
+        "cond_knowledge": 0.95
+      },
+      "available": 3,
+      "composite": 0.778,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "India": {
+      "conditions": {
+        "cond_security": 0.194,
+        "cond_trade": 0.575,
+        "cond_knowledge": 0.337
+      },
+      "available": 3,
+      "composite": 0.369,
+      "groups": {
+        "cond_security": {
+          "armed": 0.119,
+          "crime": 0.53
+        }
+      }
+    },
+    "Indian Ocean Ter.": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Indonesia": {
+      "conditions": {
+        "cond_security": 0.251,
+        "cond_trade": 0.583,
+        "cond_knowledge": 0.519
+      },
+      "available": 3,
+      "composite": 0.451,
+      "groups": {
+        "cond_security": {
+          "armed": 0.151,
+          "crime": 0.74
+        }
+      }
+    },
+    "Iran": {
+      "conditions": {
+        "cond_security": 0.17,
+        "cond_trade": 0.587,
+        "cond_knowledge": 0.515
+      },
+      "available": 3,
+      "composite": 0.424,
+      "groups": {
+        "cond_security": {
+          "armed": 0.099,
+          "crime": 0.578
+        }
+      }
+    },
+    "Iraq": {
+      "conditions": {
+        "cond_security": 0.08,
+        "cond_trade": 0.595,
+        "cond_knowledge": 0.423
+      },
+      "available": 3,
+      "composite": 0.366,
+      "groups": {
+        "cond_security": {
+          "armed": 0.055,
+          "crime": 0.145
+        }
+      }
+    },
+    "Ireland": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.91,
+        "cond_knowledge": 0.912
+      },
+      "available": 3,
+      "composite": 0.853,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "Isle of Man": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Israel": {
+      "conditions": {
+        "cond_security": 0.085,
+        "cond_trade": 0.744,
+        "cond_knowledge": 0.64
+      },
+      "available": 3,
+      "composite": 0.49,
+      "groups": {
+        "cond_security": {
+          "armed": 0.046,
+          "crime": 0.655
+        }
+      }
+    },
+    "Italy": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.889,
+        "cond_knowledge": 0.776
+      },
+      "available": 3,
+      "composite": 0.801,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "Jamaica": {
+      "conditions": {
+        "cond_security": 0.084,
+        "cond_trade": 0.342,
+        "cond_knowledge": 0.715
+      },
+      "available": 3,
+      "composite": 0.38,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.045
+        }
+      }
+    },
+    "Japan": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.864,
+        "cond_knowledge": 0.595
+      },
+      "available": 3,
+      "composite": 0.732,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "Jersey": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Jordan": {
+      "conditions": {
+        "cond_security": 0.418,
+        "cond_trade": 0.523,
+        "cond_knowledge": 0.726
+      },
+      "available": 3,
+      "composite": 0.556,
+      "groups": {
+        "cond_security": {
+          "armed": 0.321,
+          "crime": 0.6
+        }
+      }
+    },
+    "Kazakhstan": {
+      "conditions": {
+        "cond_security": 0.503,
+        "cond_trade": 0.663,
+        "cond_knowledge": 0.795
+      },
+      "available": 3,
+      "composite": 0.654,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.435
+        }
+      }
+    },
+    "Kenya": {
+      "conditions": {
+        "cond_security": 0.116,
+        "cond_trade": 0.339,
+        "cond_knowledge": 0.147
+      },
+      "available": 3,
+      "composite": 0.201,
+      "groups": {
+        "cond_security": {
+          "armed": 0.102,
+          "crime": 0.135
+        }
+      }
+    },
+    "Kiribati": {
+      "conditions": {
+        "cond_security": 0.716,
+        "cond_trade": 0.195,
+        "cond_knowledge": 0.755
+      },
+      "available": 3,
+      "composite": 0.555,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.895
+        }
+      }
+    },
+    "Kosovo": {
+      "conditions": {
+        "cond_security": 0.608,
+        "cond_knowledge": 0.677
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Kuwait": {
+      "conditions": {
+        "cond_security": 0.703,
+        "cond_trade": 0.749,
+        "cond_knowledge": 0.845
+      },
+      "available": 3,
+      "composite": 0.766,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.855
+        }
+      }
+    },
+    "Kyrgyzstan": {
+      "conditions": {
+        "cond_security": 0.521,
+        "cond_trade": 0.3,
+        "cond_knowledge": 0.767
+      },
+      "available": 3,
+      "composite": 0.529,
+      "groups": {
+        "cond_security": {
+          "armed": 0.452,
+          "crime": 0.615
+        }
+      }
+    },
+    "Laos": {
+      "conditions": {
+        "cond_security": 0.451,
+        "cond_trade": 0.482,
+        "cond_knowledge": 0.281
+      },
+      "available": 3,
+      "composite": 0.405,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.363
+        }
+      }
+    },
+    "Latvia": {
+      "conditions": {
+        "cond_security": 0.532,
+        "cond_trade": 0.681,
+        "cond_knowledge": 0.785
+      },
+      "available": 3,
+      "composite": 0.666,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.48
+        }
+      }
+    },
+    "Lebanon": {
+      "conditions": {
+        "cond_security": 0.429,
+        "cond_trade": 0.54,
+        "cond_knowledge": 0.492
+      },
+      "available": 3,
+      "composite": 0.487,
+      "groups": {
+        "cond_security": {
+          "armed": 0.306,
+          "crime": 0.715
+        }
+      }
+    },
+    "Lesotho": {
+      "conditions": {
+        "cond_security": 0.039,
+        "cond_trade": 0.229,
+        "cond_knowledge": 0.346
+      },
+      "available": 3,
+      "composite": 0.205,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.02
+        }
+      }
+    },
+    "Liberia": {
+      "conditions": {
+        "cond_security": 0.493,
+        "cond_trade": 0.157,
+        "cond_knowledge": 0.12
+      },
+      "available": 3,
+      "composite": 0.257,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.42
+        }
+      }
+    },
+    "Libya": {
+      "conditions": {
+        "cond_security": 0.356,
+        "cond_trade": 0.653,
+        "cond_knowledge": 0.512
+      },
+      "available": 3,
+      "composite": 0.507,
+      "groups": {
+        "cond_security": {
+          "armed": 0.253,
+          "crime": 0.6
+        }
+      }
+    },
+    "Liechtenstein": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_knowledge": 0.955
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Lithuania": {
+      "conditions": {
+        "cond_security": 0.579,
+        "cond_trade": 0.746,
+        "cond_knowledge": 0.667
+      },
+      "available": 3,
+      "composite": 0.664,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.562
+        }
+      }
+    },
+    "Luxembourg": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.769,
+        "cond_knowledge": 0.975
+      },
+      "available": 3,
+      "composite": 0.827,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "Macao": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_trade": 0.658,
+        "cond_knowledge": 0.701
+      },
+      "available": 3,
+      "composite": 0.652,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Madagascar": {
+      "conditions": {
+        "cond_security": 0.571,
+        "cond_trade": 0.166,
+        "cond_knowledge": 0.151
+      },
+      "available": 3,
+      "composite": 0.296,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.547
+        }
+      }
+    },
+    "Malawi": {
+      "conditions": {
+        "cond_security": 0.182,
+        "cond_trade": 0.158,
+        "cond_knowledge": 0.127
+      },
+      "available": 3,
+      "composite": 0.156,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.108
+        }
+      }
+    },
+    "Malaysia": {
+      "conditions": {
+        "cond_security": 0.641,
+        "cond_trade": 0.859,
+        "cond_knowledge": 0.784
+      },
+      "available": 3,
+      "composite": 0.761,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.693
+        }
+      }
+    },
+    "Maldives": {
+      "conditions": {
+        "cond_security": 0.661,
+        "cond_trade": 0.417,
+        "cond_knowledge": 0.694
+      },
+      "available": 3,
+      "composite": 0.591,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.74
+        }
+      }
+    },
+    "Mali": {
+      "conditions": {
+        "cond_security": 0.066,
+        "cond_trade": 0.255,
+        "cond_knowledge": 0.084
+      },
+      "available": 3,
+      "composite": 0.135,
+      "groups": {
+        "cond_security": {
+          "armed": 0.038,
+          "crime": 0.225
+        }
+      }
+    },
+    "Malta": {
+      "conditions": {
+        "cond_security": 0.71,
+        "cond_trade": 0.616,
+        "cond_knowledge": 0.82
+      },
+      "available": 3,
+      "composite": 0.715,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.875
+        }
+      }
+    },
+    "Marshall Is.": {
+      "conditions": {
+        "cond_security": 0.516,
+        "cond_trade": 0.202,
+        "cond_knowledge": 0.469
+      },
+      "available": 3,
+      "composite": 0.396,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.455
+        }
+      }
+    },
+    "Mauritania": {
+      "conditions": {
+        "cond_security": 0.445,
+        "cond_trade": 0.291,
+        "cond_knowledge": 0.16
+      },
+      "available": 3,
+      "composite": 0.299,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.355
+        }
+      }
+    },
+    "Mauritius": {
+      "conditions": {
+        "cond_security": 0.693,
+        "cond_trade": 0.481,
+        "cond_knowledge": 0.48
+      },
+      "available": 3,
+      "composite": 0.551,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
+    },
+    "Mexico": {
+      "conditions": {
+        "cond_security": 0.113,
+        "cond_trade": 0.774,
+        "cond_knowledge": 0.596
+      },
+      "available": 3,
+      "composite": 0.494,
+      "groups": {
+        "cond_security": {
+          "armed": 0.444,
+          "crime": 0.065
+        }
+      }
+    },
+    "Micronesia": {
+      "conditions": {
+        "cond_security": 0.421,
+        "cond_trade": 0.212,
+        "cond_knowledge": 0.167
+      },
+      "available": 3,
+      "composite": 0.267,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.325
+        }
+      }
+    },
+    "Moldova": {
+      "conditions": {
+        "cond_security": 0.543,
+        "cond_trade": 0.319,
+        "cond_knowledge": 0.443
+      },
+      "available": 3,
+      "composite": 0.435,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.498
+        }
+      }
+    },
+    "Monaco": {
+      "conditions": {
+        "cond_security": 0.745,
+        "cond_knowledge": 0.968
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.99
+        }
+      }
+    },
+    "Mongolia": {
+      "conditions": {
+        "cond_security": 0.474,
+        "cond_trade": 0.53,
+        "cond_knowledge": 0.707
+      },
+      "available": 3,
+      "composite": 0.57,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.392
+        }
+      }
+    },
+    "Montenegro": {
+      "conditions": {
+        "cond_security": 0.617,
+        "cond_trade": 0.381,
+        "cond_knowledge": 0.738
+      },
+      "available": 3,
+      "composite": 0.579,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.637
+        }
+      }
+    },
+    "Montserrat": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Morocco": {
+      "conditions": {
+        "cond_security": 0.703,
+        "cond_trade": 0.57,
+        "cond_knowledge": 0.74
+      },
+      "available": 3,
+      "composite": 0.671,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.855
+        }
+      }
+    },
+    "Mozambique": {
+      "conditions": {
+        "cond_security": 0.121,
+        "cond_trade": 0.309,
+        "cond_knowledge": 0.106
+      },
+      "available": 3,
+      "composite": 0.179,
+      "groups": {
+        "cond_security": {
+          "armed": 0.079,
+          "crime": 0.26
+        }
+      }
+    },
+    "Myanmar": {
+      "conditions": {
+        "cond_security": 0.083,
+        "cond_trade": 0.334,
+        "cond_knowledge": 0.367
+      },
+      "available": 3,
+      "composite": 0.261,
+      "groups": {
+        "cond_security": {
+          "armed": 0.044,
+          "crime": 0.647
+        }
+      }
+    },
+    "N. Cyprus": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "N. Mariana Is.": {
+      "conditions": {
+        "cond_security": 0.441,
+        "cond_trade": 0.389
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.35
+        }
+      }
+    },
+    "Namibia": {
+      "conditions": {
+        "cond_security": 0.057,
+        "cond_trade": 0.475,
+        "cond_knowledge": 0.344
+      },
+      "available": 3,
+      "composite": 0.292,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.03
+        }
+      }
+    },
+    "Nauru": {
+      "conditions": {
+        "cond_security": 0.408,
+        "cond_trade": 0.345,
+        "cond_knowledge": 0.626
+      },
+      "available": 3,
+      "composite": 0.46,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.31
+        }
+      }
+    },
+    "Nepal": {
+      "conditions": {
+        "cond_security": 0.631,
+        "cond_trade": 0.246,
+        "cond_knowledge": 0.193
+      },
+      "available": 3,
+      "composite": 0.357,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.67
+        }
+      }
+    },
+    "Netherlands": {
+      "conditions": {
+        "cond_security": 0.716,
+        "cond_trade": 0.977,
+        "cond_knowledge": 0.905
+      },
+      "available": 3,
+      "composite": 0.866,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.895
+        }
+      }
+    },
+    "New Caledonia": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_knowledge": 0.512
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "New Zealand": {
+      "conditions": {
+        "cond_security": 0.617,
+        "cond_trade": 0.731,
+        "cond_knowledge": 0.802
+      },
+      "available": 3,
+      "composite": 0.717,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.637
+        }
+      }
+    },
+    "Nicaragua": {
+      "conditions": {
+        "cond_security": 0.39,
+        "cond_trade": 0.397,
+        "cond_knowledge": 0.28
+      },
+      "available": 3,
+      "composite": 0.356,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.29
+        }
+      }
+    },
+    "Niger": {
+      "conditions": {
+        "cond_security": 0.201,
+        "cond_trade": 0.133,
+        "cond_knowledge": 0.021
+      },
+      "available": 3,
+      "composite": 0.118,
+      "groups": {
+        "cond_security": {
+          "armed": 0.227,
+          "crime": 0.18
+        }
+      }
+    },
+    "Nigeria": {
+      "conditions": {
+        "cond_security": 0.122,
+        "cond_trade": 0.51,
+        "cond_knowledge": 0.188
+      },
+      "available": 3,
+      "composite": 0.273,
+      "groups": {
+        "cond_security": {
+          "armed": 0.077,
+          "crime": 0.29
+        }
+      }
+    },
+    "Niue": {
+      "conditions": {
+        "cond_security": 0.543,
+        "cond_knowledge": 0.897
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.498
+        }
+      }
+    },
+    "Norfolk Island": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "North Korea": {
+      "conditions": {
+        "cond_security": 0.592
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.588
+        }
+      }
+    },
+    "North Macedonia": {
+      "conditions": {
+        "cond_security": 0.651,
+        "cond_trade": 0.55,
+        "cond_knowledge": 0.79
+      },
+      "available": 3,
+      "composite": 0.664,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.715
+        }
+      }
+    },
+    "Norway": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.894,
+        "cond_knowledge": 0.968
+      },
+      "available": 3,
+      "composite": 0.863,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Oman": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.761,
+        "cond_knowledge": 0.797
+      },
+      "available": 3,
+      "composite": 0.762,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Pakistan": {
+      "conditions": {
+        "cond_security": 0.152,
+        "cond_trade": 0.41,
+        "cond_knowledge": 0.181
+      },
+      "available": 3,
+      "composite": 0.248,
+      "groups": {
+        "cond_security": {
+          "armed": 0.088,
+          "crime": 0.562
+        }
+      }
+    },
+    "Palau": {
+      "conditions": {
+        "cond_security": 0.435,
+        "cond_trade": 0.293,
+        "cond_knowledge": 0.778
+      },
+      "available": 3,
+      "composite": 0.502,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.343
+        }
+      }
+    },
+    "Palestine": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Panama": {
+      "conditions": {
+        "cond_security": 0.227,
+        "cond_trade": 0.636,
+        "cond_knowledge": 0.529
+      },
+      "available": 3,
+      "composite": 0.464,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.14
+        }
+      }
+    },
+    "Papua New Guinea": {
+      "conditions": {
+        "cond_security": 0.403,
+        "cond_trade": 0.364,
+        "cond_knowledge": 0.218
+      },
+      "available": 3,
+      "composite": 0.328,
+      "groups": {
+        "cond_security": {
+          "armed": 0.441,
+          "crime": 0.37
+        }
+      }
+    },
+    "Paraguay": {
+      "conditions": {
+        "cond_security": 0.262,
+        "cond_trade": 0.528,
+        "cond_knowledge": 0.549
+      },
+      "available": 3,
+      "composite": 0.446,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.167
+        }
+      }
+    },
+    "Peru": {
+      "conditions": {
+        "cond_security": 0.498,
+        "cond_trade": 0.58,
+        "cond_knowledge": 0.53
+      },
+      "available": 3,
+      "composite": 0.536,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.427
+        }
+      }
+    },
+    "Philippines": {
+      "conditions": {
+        "cond_security": 0.146,
+        "cond_trade": 0.562,
+        "cond_knowledge": 0.568
+      },
+      "available": 3,
+      "composite": 0.425,
+      "groups": {
+        "cond_security": {
+          "armed": 0.096,
+          "crime": 0.302
+        }
+      }
+    },
+    "Pitcairn Is.": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Poland": {
+      "conditions": {
+        "cond_security": 0.693,
+        "cond_trade": 0.819,
+        "cond_knowledge": 0.65
+      },
+      "available": 3,
+      "composite": 0.721,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
+    },
+    "Portugal": {
+      "conditions": {
+        "cond_security": 0.671,
+        "cond_trade": 0.779,
+        "cond_knowledge": 0.645
+      },
+      "available": 3,
+      "composite": 0.698,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.765
+        }
+      }
+    },
+    "Puerto Rico": {
+      "conditions": {
+        "cond_security": 0.168,
+        "cond_knowledge": 0.513
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.098
+        }
+      }
+    },
+    "Qatar": {
+      "conditions": {
+        "cond_security": 0.745,
+        "cond_trade": 0.834,
+        "cond_knowledge": 0.945
+      },
+      "available": 3,
+      "composite": 0.841,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.99
+        }
+      }
+    },
+    "Romania": {
+      "conditions": {
+        "cond_security": 0.661,
+        "cond_trade": 0.716,
+        "cond_knowledge": 0.81
+      },
+      "available": 3,
+      "composite": 0.729,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.74
+        }
+      }
+    },
+    "Russia": {
+      "conditions": {
+        "cond_security": 0.273,
+        "cond_trade": 0.676,
+        "cond_knowledge": 0.9
+      },
+      "available": 3,
+      "composite": 0.616,
+      "groups": {
+        "cond_security": {
+          "armed": 0.286,
+          "crime": 0.26
+        }
+      }
+    },
+    "Rwanda": {
+      "conditions": {
+        "cond_security": 0.183,
+        "cond_trade": 0.283,
+        "cond_knowledge": 0.203
+      },
+      "available": 3,
+      "composite": 0.223,
+      "groups": {
+        "cond_security": {
+          "armed": 0.117,
+          "crime": 0.412
+        }
+      }
+    },
+    "S. Geo. and the Is.": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "S. Sudan": {
+      "conditions": {
+        "cond_security": 0.124
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.124
+        }
+      }
+    },
+    "Saint Helena": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Saint Lucia": {
+      "conditions": {
+        "cond_security": 0.207,
+        "cond_trade": 0.32,
+        "cond_knowledge": 0.33
+      },
+      "available": 3,
+      "composite": 0.286,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.125
+        }
+      }
+    },
+    "Samoa": {
+      "conditions": {
+        "cond_security": 0.498,
+        "cond_trade": 0.216,
+        "cond_knowledge": 0.795
+      },
+      "available": 3,
+      "composite": 0.503,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.427
+        }
+      }
+    },
+    "San Marino": {
+      "conditions": {
+        "cond_security": 0.748,
+        "cond_knowledge": 0.943
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 1.0
+        }
+      }
+    },
+    "Saudi Arabia": {
+      "conditions": {
+        "cond_security": 0.671,
+        "cond_trade": 0.786,
+        "cond_knowledge": 0.889
+      },
+      "available": 3,
+      "composite": 0.782,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.765
+        }
+      }
+    },
+    "Senegal": {
+      "conditions": {
+        "cond_security": 0.631,
+        "cond_trade": 0.332,
+        "cond_knowledge": 0.173
+      },
+      "available": 3,
+      "composite": 0.379,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.67
+        }
+      }
+    },
+    "Serbia": {
+      "conditions": {
+        "cond_security": 0.651,
+        "cond_trade": 0.628,
+        "cond_knowledge": 0.756
+      },
+      "available": 3,
+      "composite": 0.678,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.715
+        }
+      }
+    },
+    "Seychelles": {
+      "conditions": {
+        "cond_security": 0.561,
+        "cond_trade": 0.469,
+        "cond_knowledge": 0.635
+      },
+      "available": 3,
+      "composite": 0.555,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.53
+        }
+      }
+    },
+    "Siachen Glacier": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Sierra Leone": {
+      "conditions": {
+        "cond_security": 0.308,
+        "cond_trade": 0.229,
+        "cond_knowledge": 0.072
+      },
+      "available": 3,
+      "composite": 0.203,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.208
+        }
+      }
+    },
+    "Singapore": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.957,
+        "cond_knowledge": 0.799
+      },
+      "available": 3,
+      "composite": 0.828,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Sint Maarten": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_trade": 0.509
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Slovakia": {
+      "conditions": {
+        "cond_security": 0.651,
+        "cond_trade": 0.859,
+        "cond_knowledge": 0.705
+      },
+      "available": 3,
+      "composite": 0.738,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.715
+        }
+      }
+    },
+    "Slovenia": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.862,
+        "cond_knowledge": 0.722
+      },
+      "available": 3,
+      "composite": 0.77,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Solomon Is.": {
+      "conditions": {
+        "cond_security": 0.549,
+        "cond_trade": 0.205,
+        "cond_knowledge": 0.1
+      },
+      "available": 3,
+      "composite": 0.285,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.508
+        }
+      }
+    },
+    "Somalia": {
+      "conditions": {
+        "cond_security": 0.111,
+        "cond_trade": 0.146,
+        "cond_knowledge": 0.096
+      },
+      "available": 3,
+      "composite": 0.118,
+      "groups": {
+        "cond_security": {
+          "armed": 0.212,
+          "crime": 0.075
+        }
+      }
+    },
+    "Somaliland": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "South Africa": {
+      "conditions": {
+        "cond_security": 0.075,
+        "cond_trade": 0.641,
+        "cond_knowledge": 0.475
+      },
+      "available": 3,
+      "composite": 0.397,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.04
+        }
+      }
+    },
+    "South Korea": {
+      "conditions": {
+        "cond_security": 0.703,
+        "cond_trade": 0.932,
+        "cond_knowledge": 0.935
+      },
+      "available": 3,
+      "composite": 0.857,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.855
+        }
+      }
+    },
+    "Spain": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.852,
+        "cond_knowledge": 0.896
+      },
+      "available": 3,
+      "composite": 0.825,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Sri Lanka": {
+      "conditions": {
+        "cond_security": 0.631,
+        "cond_trade": 0.41,
+        "cond_knowledge": 0.381
+      },
+      "available": 3,
+      "composite": 0.474,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.67
+        }
+      }
+    },
+    "St-Barthélemy": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "St-Martin": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "St. Kitts and Nevis": {
+      "conditions": {
+        "cond_security": 0.214,
+        "cond_trade": 0.369,
+        "cond_knowledge": 0.43
+      },
+      "available": 3,
+      "composite": 0.338,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.13
+        }
+      }
+    },
+    "St. Pierre and Miquelon": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "St. Vin. and Gren.": {
+      "conditions": {
+        "cond_security": 0.182,
+        "cond_trade": 0.296,
+        "cond_knowledge": 0.415
+      },
+      "available": 3,
+      "composite": 0.298,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.108
+        }
+      }
+    },
+    "Sudan": {
+      "conditions": {
+        "cond_security": 0.076,
+        "cond_trade": 0.141,
+        "cond_knowledge": 0.05
+      },
+      "available": 3,
+      "composite": 0.089,
+      "groups": {
+        "cond_security": {
+          "armed": 0.04,
+          "crime": 0.715
+        }
+      }
+    },
+    "Suriname": {
+      "conditions": {
+        "cond_security": 0.342,
+        "cond_trade": 0.383,
+        "cond_knowledge": 0.62
+      },
+      "available": 3,
+      "composite": 0.448,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.24
+        }
+      }
+    },
+    "Sweden": {
+      "conditions": {
+        "cond_security": 0.693,
+        "cond_trade": 0.889,
+        "cond_knowledge": 0.883
+      },
+      "available": 3,
+      "composite": 0.822,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.825
+        }
+      }
+    },
+    "Switzerland": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.95,
+        "cond_knowledge": 0.92
+      },
+      "available": 3,
+      "composite": 0.869,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "Syria": {
+      "conditions": {
+        "cond_security": 0.039,
+        "cond_trade": 0.191,
+        "cond_knowledge": 0.354
+      },
+      "available": 3,
+      "composite": 0.195,
+      "groups": {
+        "cond_security": {
+          "armed": 0.021,
+          "crime": 0.455
+        }
+      }
+    },
+    "São Tomé and Principe": {
+      "conditions": {
+        "cond_security": 0.481,
+        "cond_trade": 0.067,
+        "cond_knowledge": 0.325
+      },
+      "available": 3,
+      "composite": 0.291,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.402
+        }
+      }
+    },
+    "Taiwan": {
+      "conditions": {
+        "cond_security": 0.703
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.855
+        }
+      }
+    },
+    "Tajikistan": {
+      "conditions": {
+        "cond_security": 0.399,
+        "cond_trade": 0.299,
+        "cond_knowledge": 0.245
+      },
+      "available": 3,
+      "composite": 0.314,
+      "groups": {
+        "cond_security": {
+          "armed": 0.295,
+          "crime": 0.615
+        }
+      }
+    },
+    "Tanzania": {
+      "conditions": {
+        "cond_security": 0.218,
+        "cond_trade": 0.302,
+        "cond_knowledge": 0.196
+      },
+      "available": 3,
+      "composite": 0.239,
+      "groups": {
+        "cond_security": {
+          "armed": 0.159,
+          "crime": 0.343
+        }
+      }
+    },
+    "Thailand": {
+      "conditions": {
+        "cond_security": 0.181,
+        "cond_trade": 0.761,
+        "cond_knowledge": 0.609
+      },
+      "available": 3,
+      "composite": 0.517,
+      "groups": {
+        "cond_security": {
+          "armed": 0.116,
+          "crime": 0.412
+        }
+      }
+    },
+    "Timor-Leste": {
+      "conditions": {
+        "cond_security": 0.556,
+        "cond_trade": 0.147,
+        "cond_knowledge": 0.187
+      },
+      "available": 3,
+      "composite": 0.297,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.52
+        }
+      }
+    },
+    "Togo": {
+      "conditions": {
+        "cond_security": 0.285,
+        "cond_trade": 0.201,
+        "cond_knowledge": 0.203
+      },
+      "available": 3,
+      "composite": 0.23,
+      "groups": {
+        "cond_security": {
+          "armed": 0.289,
+          "crime": 0.28
+        }
+      }
+    },
+    "Tonga": {
+      "conditions": {
+        "cond_security": 0.671,
+        "cond_trade": 0.178,
+        "cond_knowledge": 0.402
+      },
+      "available": 3,
+      "composite": 0.417,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.765
+        }
+      }
+    },
+    "Trinidad and Tobago": {
+      "conditions": {
+        "cond_security": 0.125,
+        "cond_trade": 0.56,
+        "cond_knowledge": 0.525
+      },
+      "available": 3,
+      "composite": 0.403,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.07
+        }
+      }
+    },
+    "Tunisia": {
+      "conditions": {
+        "cond_security": 0.448,
+        "cond_trade": 0.55,
+        "cond_knowledge": 0.394
+      },
+      "available": 3,
+      "composite": 0.464,
+      "groups": {
+        "cond_security": {
+          "armed": 0.312,
+          "crime": 0.792
+        }
+      }
+    },
+    "Turkey": {
+      "conditions": {
+        "cond_security": 0.344,
+        "cond_trade": 0.749,
+        "cond_knowledge": 0.722
+      },
+      "available": 3,
+      "composite": 0.605,
+      "groups": {
+        "cond_security": {
+          "armed": 0.234,
+          "crime": 0.647
+        }
+      }
+    },
+    "Turkmenistan": {
+      "conditions": {
+        "cond_security": 0.549,
+        "cond_trade": 0.442,
+        "cond_knowledge": 0.503
+      },
+      "available": 3,
+      "composite": 0.498,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.508
+        }
+      }
+    },
+    "Turks and Caicos Is.": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_trade": 0.433
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Tuvalu": {
+      "conditions": {
+        "cond_security": 0.417,
+        "cond_trade": 0.0,
+        "cond_knowledge": 0.573
+      },
+      "available": 3,
+      "composite": 0.33,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.32
+        }
+      }
+    },
+    "U.S. Virgin Is.": {
+      "conditions": {
+        "cond_security": 0.01
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.005
+        }
+      }
+    },
+    "Uganda": {
+      "conditions": {
+        "cond_security": 0.233,
+        "cond_trade": 0.312,
+        "cond_knowledge": 0.156
+      },
+      "available": 3,
+      "composite": 0.234,
+      "groups": {
+        "cond_security": {
+          "armed": 0.3,
+          "crime": 0.19
+        }
+      }
+    },
+    "Ukraine": {
+      "conditions": {
+        "cond_security": 0.105,
+        "cond_trade": 0.44,
+        "cond_knowledge": 0.535
+      },
+      "available": 3,
+      "composite": 0.36,
+      "groups": {
+        "cond_security": {
+          "armed": 0.061,
+          "crime": 0.382
+        }
+      }
+    },
+    "United Arab Emirates": {
+      "conditions": {
+        "cond_security": 0.716,
+        "cond_trade": 0.967,
+        "cond_knowledge": 0.919
+      },
+      "available": 3,
+      "composite": 0.867,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.895
+        }
+      }
+    },
+    "United Kingdom": {
+      "conditions": {
+        "cond_security": 0.738,
+        "cond_trade": 0.887,
+        "cond_knowledge": 0.86
+      },
+      "available": 3,
+      "composite": 0.828,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.968
+        }
+      }
+    },
+    "United States of America": {
+      "conditions": {
+        "cond_security": 0.412,
+        "cond_trade": 0.859,
+        "cond_knowledge": 0.85
+      },
+      "available": 3,
+      "composite": 0.707,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.315
+        }
+      }
+    },
+    "Uruguay": {
+      "conditions": {
+        "cond_security": 0.402,
+        "cond_trade": 0.52,
+        "cond_knowledge": 0.811
+      },
+      "available": 3,
+      "composite": 0.578,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.302
+        }
+      }
+    },
+    "Uzbekistan": {
+      "conditions": {
+        "cond_security": 0.631,
+        "cond_trade": 0.503,
+        "cond_knowledge": 0.838
+      },
+      "available": 3,
+      "composite": 0.657,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.67
+        }
+      }
+    },
+    "Vanuatu": {
+      "conditions": {
+        "cond_security": 0.727,
+        "cond_trade": 0.176,
+        "cond_knowledge": 0.41
+      },
+      "available": 3,
+      "composite": 0.438,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.93
+        }
+      }
+    },
+    "Vatican": {
+      "conditions": {
+        "cond_security": 0.597
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Venezuela": {
+      "conditions": {
+        "cond_security": 0.029,
+        "cond_trade": 0.235,
+        "cond_knowledge": 0.576
+      },
+      "available": 3,
+      "composite": 0.28,
+      "groups": {
+        "cond_security": {
+          "armed": 0.433,
+          "crime": 0.015
+        }
+      }
+    },
+    "Vietnam": {
+      "conditions": {
+        "cond_security": 0.641,
+        "cond_trade": 0.751,
+        "cond_knowledge": 0.614
+      },
+      "available": 3,
+      "composite": 0.669,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.693
+        }
+      }
+    },
+    "W. Sahara": {
+      "conditions": {
+        "cond_security": 0.608
+      },
+      "available": 1,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
+    },
+    "Wallis and Futuna Is.": {
+      "conditions": {
+        "cond_security": 0.597,
+        "cond_knowledge": 0.932
+      },
+      "available": 2,
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597
+        }
+      }
+    },
+    "Yemen": {
+      "conditions": {
+        "cond_security": 0.098,
+        "cond_trade": 0.195,
+        "cond_knowledge": 0.04
+      },
+      "available": 3,
+      "composite": 0.111,
+      "groups": {
+        "cond_security": {
+          "armed": 0.053,
+          "crime": 0.627
+        }
+      }
+    },
+    "Zambia": {
+      "conditions": {
+        "cond_security": 0.2,
+        "cond_trade": 0.392,
+        "cond_knowledge": 0.184
+      },
+      "available": 3,
+      "composite": 0.259,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.12
+        }
+      }
+    },
+    "Zimbabwe": {
+      "conditions": {
+        "cond_security": 0.193,
+        "cond_trade": 0.264,
+        "cond_knowledge": 0.36
+      },
+      "available": 3,
+      "composite": 0.272,
+      "groups": {
+        "cond_security": {
+          "armed": 0.597,
+          "crime": 0.115
+        }
+      }
+    },
+    "eSwatini": {
+      "conditions": {
+        "cond_security": 0.047,
+        "cond_trade": 0.362,
+        "cond_knowledge": 0.38
+      },
+      "available": 3,
+      "composite": 0.263,
+      "groups": {
+        "cond_security": {
+          "armed": 0.419,
+          "crime": 0.025
+        }
+      }
     },
     "Åland": {
       "conditions": {
-        "cond_security": 1.0
+        "cond_security": 0.608
       },
       "available": 1,
-      "composite": null
+      "composite": null,
+      "groups": {
+        "cond_security": {
+          "armed": 0.608
+        }
+      }
     }
   }
 }

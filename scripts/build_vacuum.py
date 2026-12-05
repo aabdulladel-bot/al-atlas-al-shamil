@@ -68,6 +68,11 @@ def main():
                 tot[rg] += e["area_km2"]
             if fate not in CFG["collapse_fates"]:
                 continue
+            # الاستمرار تحت اسم آخر ليس انهياراً: إن ورث نصفَ الأرض فأكثر كيانٌ له هوية الكيان نفسها (المعرّف نفسه في
+            # ويكي بيانات، كـ«United States of America» في 1800 و«United States» في 1914) فهو تغيّر في تسمية المصدر
+            k0 = key_of(name)
+            if any(sa >= REFILL and key_of(nm) == k0 for nm, sa, _ in e["links"]):
+                continue
             if rg:
                 col[rg] += e["area_km2"]
             if e["area_km2"] < MIN:
