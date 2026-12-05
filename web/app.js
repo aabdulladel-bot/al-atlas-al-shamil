@@ -1158,7 +1158,7 @@ function ensurePlaceData() {
   });
   return placeDataReady;
 }
-const LINEAGE_ORDER = ["-4000", "-1000", "-1", "700", "800", "900", "1000", "1200", "1600", "1800", "1914", "1945", "2010", "modern"];
+const LINEAGE_ORDER = ["-4000", "-1000", "-1", "700", "800", "900", "1000", "1200", "1279", "1600", "1800", "1914", "1945", "2010", "modern"];
 const placeId = (f) => f.properties._id ?? f.id;
 function placeInfoHtml(f) {
   if (!placeInfo || !placeLineage) return `<section class="card-sec"><p class="sub">جارٍ تحميل التعريف والسيرة…</p></section>`;
@@ -1291,7 +1291,7 @@ const ERAS = [
   { id: 8, from: 1914, to: 2025, border: "modern", label: "الحروب العالمية والدولة الحديثة", file: "data/places_era8.geojson", desc: "الحقبة الثامنة: الحروب العالمية والدولة الحديثة (1914-2025م). الخريطة هنا حدود الدول اليوم من Natural Earth (ملك عام)، ويمكن اختيار حدود 1945 من القائمة. المواقع عواصم الدول اليوم من المصدر نفسه." },
 ];
 // سنوات طبقة الحدود المتاحة (web/data/borders)، وتُختار بها الحقبة أو يدوياً من القائمة
-const BORDER_YEARS = [-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1600, 1800, 1914, 1945, 2010];
+const BORDER_YEARS = [-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1279, 1600, 1800, 1914, 1945, 2010];
 const yearLabel = (y) => (y < 0 ? `${-y} ق.م` : `${y}م`);
 const COORD_LABEL = {
   "pleiades-representative": "إحداثيات من Pleiades (نقطة تمثيلية)",

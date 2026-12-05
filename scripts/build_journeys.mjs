@@ -11,7 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECK = process.argv.includes("--check");
 const KINDS = new Set(["khaldun", "evidence", "limits", "quant", "end"]);
 const TITLES = { khaldun: "ابن خلدون", limits: "ما يقيّد السُّنّة", quant: "الاختبار الكمي", end: "خلاصة" };
-const BORDERS = new Set([-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1600, 1800, 1914, 1945, 2010, "modern"]);
+const BORDERS = new Set([-4000, -1000, -1, 700, 800, 900, 1000, 1200, 1279, 1600, 1800, 1914, 1945, 2010, "modern"]);
 const DIGITS = /[0-9٠-٩۰-۹]/;
 const MAX_WORDS = 25;
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -25,7 +25,9 @@ for (const era of claimEras(ROOT)) for (const c of read(`verification/era${era}/
 
 // أسماء الحقب من web/app.js (مصدر واحد للتسميات، لا نسخة ثانية)
 const appJs = fs.readFileSync(path.join(ROOT, "web/app.js"), "utf8");
-const eraLabel = new Map([...appJs.matchAll(/border: (-?\d+|"modern"), label: "([^"]+)"/g)].map((m) => [m[1].replaceAll('"', ""), m[2]]));
+// اسم الحقبة لسنة الحدود: الحقبة التي تقع السنة في مداها (كما في الواجهة)، لا حدود الحقبة وحدها، فلـ 1279 اسم حقبتها
+const ERA_RANGES = [...appJs.matchAll(/from: (-?\d+), to: (-?\d+), border: (-?\d+|"modern"), label: "([^"]+)"/g)].map((m) => ({ from: +m[1], to: +m[2], border: m[3].replaceAll('"', ""), label: m[4] }));
+const eraLabel = { get: (k) => (k === "modern" ? ERA_RANGES.find((e) => e.border === "modern") : ERA_RANGES.find((e) => +k >= e.from && +k < e.to) ?? ERA_RANGES.find((e) => e.border === k))?.label };
 
 const points = read("web/data/claim_points.geojson").features;
 const placesOf = (id) => points.filter((f) => f.properties.claim_ids.includes(`,${id},`));

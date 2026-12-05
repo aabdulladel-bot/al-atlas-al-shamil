@@ -17,7 +17,9 @@
    "followed_by": "تلاه",
    "sources": "مذكور في"
   },
-  "collective_unexplained": [],
+  "collective_unexplained": [
+   "Andean states and chiefdoms"
+  ],
   "overrides": {
    "reject_items": {
     "Azerbaijan": {
@@ -58,15 +60,15 @@
    "explained_gaps": 21
   },
   "counts": {
-   "names_without_info": 1098,
-   "names_defined": 398,
+   "names_without_info": 1115,
+   "names_defined": 402,
    "collective": 41,
-   "map_years_defined": 719,
-   "map_years_undefined": 21,
+   "map_years_defined": 739,
+   "map_years_undefined": 24,
    "undefined_explained": 21,
    "names_with_several_items": 33,
-   "ambiguous_years": 42,
-   "items": 428
+   "ambiguous_years": 45,
+   "items": 431
   }
  },
  "items": {
@@ -3587,6 +3589,123 @@
      {
       "ar": "الموسوعة اليهودية لبروكهوس وإيفرون",
       "en": "Jewish Encyclopedia of Brockhaus and Efron"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
+  "Q179293": {
+   "q": "Q179293",
+   "ar": "مملكة قشتالة",
+   "en": "Kingdom of Castile",
+   "d_ar": "دولة قديمة",
+   "d_en": "European sovereign state (1065–1230)",
+   "arwiki": "مملكة قشتالة",
+   "enwiki": "Kingdom of Castile",
+   "inc": 1065,
+   "dis": 1833,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     },
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "برغش",
+      "en": "Burgos"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإسبانية",
+      "en": "Spanish"
+     },
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "البشكنشية",
+      "en": "Basque"
+     },
+     {
+      "ar": "الإسبانية",
+      "en": "Spanish"
+     },
+     {
+      "ar": "الجليقية",
+      "en": "Galician"
+     },
+     {
+      "ar": "الليونية",
+      "en": "Leonese"
+     },
+     {
+      "ar": "العربية",
+      "en": "Arabic"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الكنيسة الرومانية الكاثوليكية",
+      "en": "Catholic Church"
+     },
+     {
+      "ar": "الإسلام",
+      "en": "Islam"
+     },
+     {
+      "ar": "اليهودية",
+      "en": "Judaism"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "مرافيدي",
+      "en": "Spanish maravedí"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "County of Castilla"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "الدولة الموحدية",
+      "en": "Almohad Caliphate"
+     },
+     {
+      "ar": null,
+      "en": "County of Castilla"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "تاج قشتالة",
+      "en": "Crown of Castile"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "المرجع الجديد للطلاب",
+      "en": "The New Student's Reference Work"
      }
     ]
    },
@@ -11104,125 +11223,6 @@
    "kind": "polity",
    "class": "بلد"
   },
-  "Q37": {
-   "q": "Q37",
-   "ar": "لتوانيا",
-   "en": "Lithuania",
-   "d_ar": "دولة في شمال شرق أوروبا",
-   "d_en": "country in northeastern Europe",
-   "arwiki": "ليتوانيا",
-   "enwiki": "Lithuania",
-   "inc": 1990,
-   "demonym": "ليتواني",
-   "dims": {
-    "type": [
-     {
-      "ar": "دولة ذات سيادة",
-      "en": "sovereign state"
-     },
-     {
-      "ar": "دولة مركزية",
-      "en": "unitary state"
-     },
-     {
-      "ar": "بلد ذو حدود على بحر البلطيق",
-      "en": "country bordering the Baltic Sea"
-     },
-     {
-      "ar": "بلد",
-      "en": "country"
-     }
-    ],
-    "gov": [
-     {
-      "ar": "نظام شبه رئاسي",
-      "en": "semi-presidential system"
-     },
-     {
-      "ar": "جمهورية برلمانية",
-      "en": "parliamentary republic"
-     }
-    ],
-    "capital": [
-     {
-      "ar": "فيلنيوس",
-      "en": "Vilnius"
-     }
-    ],
-    "lang": [
-     {
-      "ar": "اللتوانية",
-      "en": "Lithuanian"
-     }
-    ],
-    "lang_used": [
-     {
-      "ar": "اللهجة الساموغية",
-      "en": "Samogitian"
-     },
-     {
-      "ar": "اللتوانية",
-      "en": "Lithuanian"
-     },
-     {
-      "ar": null,
-      "en": "Lithuanian Sign Language"
-     },
-     {
-      "ar": "الروسية",
-      "en": "Russian"
-     },
-     {
-      "ar": null,
-      "en": "Karaim"
-     }
-    ],
-    "currency": [
-     {
-      "ar": "يورو",
-      "en": "euro"
-     }
-    ],
-    "replaces": [
-     {
-      "ar": "جمهورية ليتوانيا الاشتراكية السوفيتية",
-      "en": "Lithuanian Soviet Socialist Republic"
-     },
-     {
-      "ar": "الاتحاد السوفيتي",
-      "en": "Soviet Union"
-     }
-    ],
-    "sources": [
-     {
-      "ar": "القاموس التاريخي الوطني التشيكي",
-      "en": "Vlastenský slovník historický"
-     },
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
-      "en": "Brockhaus and Efron Encyclopedic Dictionary"
-     },
-     {
-      "ar": "قاموس غرانات الموسوعي",
-      "en": "Granat Encyclopedic Dictionary"
-     },
-     {
-      "ar": "موسوعة ناتال",
-      "en": "The Nuttall Encyclopædia"
-     },
-     {
-      "ar": "الموسوعة اليهودية لبروكهوس وإيفرون",
-      "en": "Jewish Encyclopedia of Brockhaus and Efron"
-     },
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
-      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
-     }
-    ]
-   },
-   "kind": "polity",
-   "class": "بلد"
-  },
   "Q1267805": {
    "q": "Q1267805",
    "ar": "شعب لوزي",
@@ -17560,6 +17560,40 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q4418370": {
+   "q": "Q4418370",
+   "en": "Siberians",
+   "d_en": "demonym for residents of Siberia, as well as the subethnic group of the Russians",
+   "enwiki": "Siberians",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     },
+     {
+      "ar": null,
+      "en": "subethnic group"
+     },
+     {
+      "ar": "شعب",
+      "en": "people"
+     },
+     {
+      "ar": "نسبة",
+      "en": "demonym"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الروسية",
+      "en": "Russian"
+     }
+    ]
+   },
+   "kind": "people",
+   "class": "شعب"
+  },
   "Q30059027": {
    "q": "Q30059027",
    "ar": "سيراليون البريطانية",
@@ -19128,6 +19162,62 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q48189": {
+   "q": "Q48189",
+   "ar": "فرسان تيوتون",
+   "en": "Teutonic Order",
+   "d_ar": "طائفة عسكرية مسيحيّة ألمانية تأسست سنة 1190 كمنظمة تمريضية لكنها تحولت إلى نمط فرسان المعبد وفرسان الإسبتارية وشاركت في الحروب الصليبية مثلهم وكان لها مقر في عكا",
+   "d_en": "medieval military order founded c. 1190",
+   "arwiki": "فرسان تيوتون",
+   "enwiki": "Teutonic Order",
+   "inc": 1190,
+   "dims": {
+    "type": [
+     {
+      "ar": "تنظيم عسكري رهباني",
+      "en": "religious military order"
+     },
+     {
+      "ar": null,
+      "en": "hospitaller order"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "أخوة السيف الليفونيون",
+      "en": "Livonian Brothers of the Sword"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الأرمينية",
+      "en": "Armenian Soviet Encyclopedia"
+     },
+     {
+      "ar": "القاموس التاريخي الوطني التشيكي",
+      "en": "Vlastenský slovník historický"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     },
+     {
+      "ar": null,
+      "en": "Regesta Imperii XIII"
+     }
+    ]
+   },
+   "kind": "people",
+   "class": "جماعة عرقية"
+  },
   "Q7710757": {
    "q": "Q7710757",
    "en": "Tharawal",
@@ -19506,6 +19596,45 @@
    "kind": "people",
    "class": "قبيلة"
   },
+  "Q58843": {
+   "q": "Q58843",
+   "ar": "طوارق",
+   "en": "Tuareg Amazighs",
+   "d_ar": "شعب أزوادي أصيل يستوطن الصحراء الكبرى و يتوزع على عدة بلدان",
+   "d_en": "Amazigh (Berber) people of the Sahara desert with a nomadic pastoralist lifestyle",
+   "arwiki": "طوارق",
+   "enwiki": "Tuareg people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "أهل السنة والجماعة",
+      "en": "Sunni Islam"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": null,
+      "en": "Meyer’s Universum, Zwanzigster Band"
+     }
+    ]
+   },
+   "kind": "people",
+   "class": "جماعة عرقية"
+  },
   "Q150058": {
    "q": "Q150058",
    "ar": "ترافنكور",
@@ -19709,45 +19838,6 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
-  },
-  "Q58843": {
-   "q": "Q58843",
-   "ar": "طوارق",
-   "en": "Tuareg Amazighs",
-   "d_ar": "شعب أزوادي أصيل يستوطن الصحراء الكبرى و يتوزع على عدة بلدان",
-   "d_en": "Amazigh (Berber) people of the Sahara desert with a nomadic pastoralist lifestyle",
-   "arwiki": "طوارق",
-   "enwiki": "Tuareg people",
-   "dims": {
-    "type": [
-     {
-      "ar": "مجموعة إثنية",
-      "en": "ethnic group"
-     }
-    ],
-    "religion": [
-     {
-      "ar": "أهل السنة والجماعة",
-      "en": "Sunni Islam"
-     }
-    ],
-    "sources": [
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
-      "en": "Brockhaus and Efron Encyclopedic Dictionary"
-     },
-     {
-      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
-      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
-     },
-     {
-      "ar": null,
-      "en": "Meyer’s Universum, Zwanzigster Band"
-     }
-    ]
-   },
-   "kind": "people",
-   "class": "جماعة عرقية"
   },
   "Q21556468": {
    "q": "Q21556468",
@@ -21215,6 +21305,74 @@
    "kind": "polity",
    "class": "دولة تاريخية"
   },
+  "Q3111454": {
+   "q": "Q3111454",
+   "ar": "أسرة تران",
+   "en": "Tran dynasty",
+   "d_en": "imperial Vietnamese dynasty (1225–1400)",
+   "arwiki": "أسرة تران",
+   "enwiki": "Trần dynasty",
+   "inc": 1226,
+   "dis": 1400,
+   "dims": {
+    "type": [
+     {
+      "ar": "سلالة حاكمة",
+      "en": "dynasty"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "هانوي",
+      "en": "Hanoi"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "الصينية الوسطى",
+      "en": "Middle Chinese"
+     },
+     {
+      "ar": "الفيتنامية",
+      "en": "Vietnamese"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "البوذية",
+      "en": "Buddhism"
+     },
+     {
+      "ar": "طاوية",
+      "en": "Taoism"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "نقد فيتنامي",
+      "en": "Vietnamese cash"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "سلالة لي",
+      "en": "Ly dynasty"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": null,
+      "en": "Hồ dynasty"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q878276": {
    "q": "Q878276",
    "en": "Later Lê dynasty",
@@ -21426,6 +21584,11 @@
   },
   "Aceh": {
    "by_year": {
+    "1279": {
+     "q": "Q340520",
+     "n": 1,
+     "match": "label"
+    },
     "1600": {
      "q": "Q340520",
      "n": 1,
@@ -21552,6 +21715,11 @@
      "match": "label"
     },
     "1200": {
+     "q": "Q449639",
+     "n": 1,
+     "match": "label"
+    },
+    "1279": {
      "q": "Q449639",
      "n": 1,
      "match": "label"
@@ -22264,6 +22432,11 @@
      "n": 1,
      "match": "label"
     },
+    "1279": {
+     "q": "Q1027416",
+     "n": 1,
+     "match": "label"
+    },
     "1600": {
      "q": "Q1027416",
      "n": 1,
@@ -22276,6 +22449,15 @@
     "1800": {
      "q": "Q370736",
      "n": 1,
+     "match": "label"
+    }
+   }
+  },
+  "Castile": {
+   "by_year": {
+    "1279": {
+     "q": "Q179293",
+     "n": 2,
      "match": "label"
     }
    }
@@ -22327,6 +22509,11 @@
      "q": "Q581741",
      "n": 1,
      "match": "label"
+    },
+    "1279": {
+     "q": "Q581741",
+     "n": 1,
+     "match": "label"
     }
    }
   },
@@ -22338,6 +22525,11 @@
      "match": "hb_qid"
     },
     "1200": {
+     "q": "Q6806806",
+     "n": 1,
+     "match": "hb_qid"
+    },
+    "1279": {
      "q": "Q6806806",
      "n": 1,
      "match": "hb_qid"
@@ -22477,6 +22669,7 @@
      "match": "pin",
      "why": "مملكة قبرص اللاتينية (1192–1489)"
     },
+    "1279": null,
     "2010": {
      "q": "Q229",
      "n": 1,
@@ -22919,6 +23112,11 @@
      "n": 1,
      "match": "label"
     },
+    "1279": {
+     "q": "Q154667",
+     "n": 1,
+     "match": "label"
+    },
     "1914": {
      "q": "Q245160",
      "n": 1,
@@ -23045,6 +23243,11 @@
      "match": "label"
     },
     "1200": {
+     "q": "Q219995",
+     "n": 1,
+     "match": "label"
+    },
+    "1279": {
      "q": "Q219995",
      "n": 1,
      "match": "label"
@@ -23321,6 +23524,11 @@
      "match": "hb_qid"
     },
     "1200": {
+     "q": "Q497568",
+     "n": 1,
+     "match": "hb_qid"
+    },
+    "1279": {
      "q": "Q497568",
      "n": 1,
      "match": "hb_qid"
@@ -23988,15 +24196,6 @@
     }
    }
   },
-  "Lithuania": {
-   "by_year": {
-    "2010": {
-     "q": "Q37",
-     "n": 1,
-     "match": "label"
-    }
-   }
-  },
   "Lozi": {
    "by_year": {
     "1800": {
@@ -24255,6 +24454,15 @@
     }
    }
   },
+  "Maori": {
+   "by_year": {
+    "1279": {
+     "q": "Q6122670",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
   "Maoris": {
    "by_year": {
     "1600": {
@@ -24380,6 +24588,7 @@
    "by_year": {
     "1000": null,
     "1200": null,
+    "1279": null,
     "1600": {
      "q": "Q1071439",
      "n": 1,
@@ -25103,6 +25312,11 @@
      "n": 1,
      "match": "label"
     },
+    "1279": {
+     "q": "Q170174",
+     "n": 1,
+     "match": "label"
+    },
     "1600": {
      "q": "Q170174",
      "n": 1,
@@ -25239,6 +25453,11 @@
      "match": "label"
     },
     "1200": {
+     "q": "Q1042001",
+     "n": 1,
+     "match": "label"
+    },
+    "1279": {
      "q": "Q1042001",
      "n": 1,
      "match": "label"
@@ -25565,6 +25784,11 @@
      "n": 2,
      "match": "label"
     },
+    "1279": {
+     "q": "Q22",
+     "n": 2,
+     "match": "label"
+    },
     "1600": {
      "q": "Q22",
      "n": 2,
@@ -25580,6 +25804,7 @@
      "match": "label"
     },
     "1000": null,
+    "1279": null,
     "1914": {
      "q": "Q241748",
      "n": 1,
@@ -25616,6 +25841,11 @@
   },
   "Shuar": {
    "by_year": {
+    "1279": {
+     "q": "Q1296766",
+     "n": 1,
+     "match": "label"
+    },
     "1600": {
      "q": "Q1296766",
      "n": 1,
@@ -25634,6 +25864,15 @@
      "q": "Q1081620",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Siberians": {
+   "by_year": {
+    "1279": {
+     "q": "Q4418370",
+     "n": 1,
+     "match": "hb_qid"
     }
    }
   },
@@ -25747,6 +25986,11 @@
      "q": "Q229411",
      "n": 1,
      "match": "label"
+    },
+    "1279": {
+     "q": "Q229411",
+     "n": 1,
+     "match": "label"
     }
    }
   },
@@ -25786,6 +26030,11 @@
      "match": "label"
     },
     "1200": {
+     "q": "Q210623",
+     "n": 1,
+     "match": "label"
+    },
+    "1279": {
      "q": "Q210623",
      "n": 1,
      "match": "label"
@@ -25876,6 +26125,15 @@
    "by_year": {
     "1600": {
      "q": "Q333049",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
+  "Teutonic Knights": {
+   "by_year": {
+    "1279": {
+     "q": "Q48189",
      "n": 1,
      "match": "label"
     }
@@ -25981,6 +26239,15 @@
     }
    }
   },
+  "Touareg": {
+   "by_year": {
+    "1279": {
+     "q": "Q58843",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
   "Travancore": {
    "by_year": {
     "1800": {
@@ -26025,6 +26292,11 @@
      "match": "label"
     },
     "1200": {
+     "q": "Q842390",
+     "n": 1,
+     "match": "label"
+    },
+    "1279": {
      "q": "Q842390",
      "n": 1,
      "match": "label"
@@ -26692,6 +26964,11 @@
      "n": 1,
      "match": "hb_qid"
     },
+    "1279": {
+     "q": "Q3111454",
+     "n": 2,
+     "match": "label"
+    },
     "1600": {
      "q": "Q878276",
      "n": 1,
@@ -26795,6 +27072,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -26828,6 +27106,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -26952,6 +27231,7 @@
     900,
     1000,
     1200,
+    1279,
     1600,
     1800
    ],
@@ -27214,6 +27494,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -27250,7 +27531,8 @@
     800,
     900,
     1000,
-    1200
+    1200,
+    1279
    ],
    "region": {
     "ar": "الحوض العظيم",
@@ -27308,7 +27590,8 @@
     800,
     900,
     1000,
-    1200
+    1200,
+    1279
    ],
    "region": {
     "ar": "غابات شرق أمريكا الشمالية",
@@ -27876,7 +28159,8 @@
     800,
     900,
     1000,
-    1200
+    1200,
+    1279
    ],
    "region": {
     "ar": "الشمال الغربي الهادئ",
@@ -27974,6 +28258,7 @@
     900,
     1000,
     1200,
+    1279,
     1600,
     1800
    ],
@@ -28058,7 +28343,8 @@
     800,
     900,
     1000,
-    1200
+    1200,
+    1279
    ],
    "region": {
     "ar": "هضبة كولومبيا",
@@ -28272,6 +28558,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -28509,6 +28796,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -28636,6 +28924,7 @@
     900,
     1000,
     1200,
+    1279,
     1600
    ],
    "region": {
@@ -28858,7 +29147,8 @@
     800,
     900,
     1000,
-    1200
+    1200,
+    1279
    ],
    "region": {
     "ar": "غرب إفريقيا",
