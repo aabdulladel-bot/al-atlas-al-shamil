@@ -19,7 +19,7 @@
     const fc = { type: "FeatureCollection", features: d.knots.map((k) => ({ type: "Feature", geometry: { type: "Point", coordinates: [k.lon, k.lat] }, properties: { id: k.id, ar: k.ar, kind: k.kind } })) };
     map.addSource("knots", { type: "geojson", data: fc });
     map.addLayer({ id: "knots-circle", type: "circle", source: "knots", layout: { visibility: "none" },
-      paint: { "circle-radius": 6.5, "circle-color": "#e9b44c", "circle-stroke-color": "#0b1020", "circle-stroke-width": 2, "circle-opacity": 0.95 } });
+      paint: { "circle-radius": 6.5, "circle-color": "#2ed3b7", "circle-stroke-color": "#0b1020", "circle-stroke-width": 2, "circle-opacity": 0.95 } });
     pointerOn("knots-circle");
     map.on("click", "knots-circle", (e) => openKnot(e.features[0].properties.id));
     if (typeof setLayerCount === "function") setLayerCount("knots", String(d.knots.length));

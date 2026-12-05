@@ -109,7 +109,7 @@ const calmEl = document.getElementById("calm");
 const calmSlot = document.getElementById("calm-slot");
 const searchBoxEl = document.getElementById("search-box");
 const searchHome = { parent: searchBoxEl.parentNode, next: searchBoxEl.nextSibling };
-document.getElementById("calm-sub").textContent = `من ${yearText(TIME_STOPS[0])} إلى اليوم: الدول والشعوب على كرة واحدة، وكل جواب شاهد موثّق باقتباسه.`;
+document.getElementById("calm-sub").textContent = `ذاكرة الدول ومصالحها ومآلاتها، من ${yearText(TIME_STOPS[0])} إلى اليوم، وكل رقم بمصدره وكل شاهد باقتباسه.`;
 const isCalm = () => document.body.classList.contains("calm");
 function enterCalm() {
   if (isCalm()) return;

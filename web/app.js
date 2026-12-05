@@ -996,6 +996,7 @@ function openEntityCard(f, kind) {
         ["foresight", "الاستشراف", foresightHtml(p.NAME)],
         ["depth", "العمق والسلسلة", depthCountryHtml(p.NAME) + lineage],
         ["evidence", "الشواهد", evidence + gaps],
+        ["relations", "علاقاتها", typeof relationsCountryHtml === "function" ? relationsCountryHtml(p.NAME) : ""],
         ["data", "المؤشرات", `<div class="card-actions"><button type="button" class="chip" data-dossier="${escapeHtml(p.NAME)}">ملف الدولة</button></div>` + khaldunHtml(p.NAME) + observatoryHtml(p.NAME) + econ],
         ["source", "المصدر", about],
       ]) + alsoHtml();
@@ -1365,7 +1366,7 @@ async function loadNominal(key) {
   if (map.getSource("nominal")) { map.getSource("nominal").setData(data); }
   else {
     map.addSource("nominal", { type: "geojson", data });
-    map.addLayer({ id: "nominal-line", type: "line", source: "nominal", paint: { "line-color": "#E9B44C", "line-width": 1.6, "line-dasharray": [1.2, 1.6], "line-opacity": 0.9 } });
+    map.addLayer({ id: "nominal-line", type: "line", source: "nominal", paint: { "line-color": "#2ED3B7", "line-width": 1.6, "line-dasharray": [1.2, 1.6], "line-opacity": 0.9 } });
   }
   for (const id of LAYER_GROUPS.borders) setVis(id, true);
 }
@@ -1506,7 +1507,7 @@ async function loadBorders(key) {
     map.addLayer({ id: "borders-line-approx", type: "line", source: "borders", filter: ["all", named, ["!", precise]], paint: { "line-color": ec, "line-width": 1.1, "line-opacity": 0.7, "line-dasharray": [3, 3] } }, before);
     map.addLayer({ id: "borders-line", type: "line", source: "borders", filter: ["all", named, precise], paint: { "line-color": ec, "line-width": 1.4, "line-opacity": 0.85 } }, before);
     // المتنازع عليه: خط منقّط كهرماني فوق الحد، فيُرى أن الحد هنا ادعاء لا حكم
-    map.addLayer({ id: "borders-disputed", type: "line", source: "borders", filter: ["in", ["get", "NAME"], ["literal", disputedNames()]], paint: { "line-color": "#e9b44c", "line-width": 2, "line-opacity": 0.9, "line-dasharray": [1.2, 1.6] } }, before);
+    map.addLayer({ id: "borders-disputed", type: "line", source: "borders", filter: ["in", ["get", "NAME"], ["literal", disputedNames()]], paint: { "line-color": "#2ed3b7", "line-width": 2, "line-opacity": 0.9, "line-dasharray": [1.2, 1.6] } }, before);
     map.addLayer({ id: "borders-highlight", type: "line", source: "borders", filter: ["==", ["get", "NAME"], ""], paint: { "line-color": HIGHLIGHT_COLOR[basemap.mode], "line-width": 3 } }, before);
     pointerOn("borders-fill");
     for (const id of LAYER_GROUPS.borders) setVis(id, true);
