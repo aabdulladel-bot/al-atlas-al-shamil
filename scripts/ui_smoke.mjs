@@ -704,7 +704,7 @@ try {
       counts.lensCommands = await mp.$$eval("#q-results .qr", (b) => b.filter((x) => x.textContent.includes("عدسة")).length);
       if (counts.lensCommands < 6) problems.push(`[${name}] الأوامر لا تعرض العدسات الست: ${counts.lensCommands}`);
       await mp.evaluate(() => closeCard());
-      console.log(`${name} حركة: ${JSON.stringify({ arrivePulse: counts.arrivePulse, frames: counts.frames, frameP95Ms: counts.frameP95Ms, idleSpin: counts.idleSpin, prefetch: counts.prefetch, quality: counts.quality, idleStable: counts.idleStable, layerInfo: counts.layerInfo, commands: counts.commands, shareLink: counts.shareLink, playSpeed: counts.playSpeed, lens: counts.lens, lensLink: counts.lensLink, lensCommands: counts.lensCommands, lineageStrong: counts.lineageStrong, lineageAll: counts.lineageAll })}`);
+      console.log(`${name} حركة: ${JSON.stringify({ arrivePulse: counts.arrivePulse, frames: counts.frames, frameP95Ms: counts.frameP95Ms, idleSpin: counts.idleSpin, prefetch: counts.prefetch, quality: counts.quality, idleStable: counts.idleStable, layerInfo: counts.layerInfo, commands: counts.commands, shareLink: counts.shareLink, playSpeed: counts.playSpeed, lens: counts.lens, lensLink: counts.lensLink, lensCommands: counts.lensCommands, lineageStrong: counts.lineageStrong, lineageAll: counts.lineageAll, cardIntel: counts.cardIntel, econTabs: counts.econTabs })}`);
       await mp.close();
     }
     await visualCheck(browser, name, viewport);
