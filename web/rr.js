@@ -4,9 +4,10 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => escapeHtml(String(t ?? ""));
-  let D = null, SH = null, FOR = null;
+  let D = null, SH = null;
   const ready = Promise.all([getJson("data/rr/countries.json"), getJson("data/rr/shapes.json")]).then(([d, s]) => { D = d; SH = s; });
-  const forReady = () => getJson("data/foresight.json").then((f) => (FOR = f));
+  // تفاصيل ملف الدولة (الخلاصة، وأسباب الموقع، والنظام، والتكتلات، والسنن، والشواهد) في ملف صغير لكل دولة
+  const detail = (id) => getJson(`data/rr/d/${id}.json`);
 
   // ---------- أدوات ----------
   const hue = (k) => { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
@@ -214,7 +215,7 @@
   let regionFilter = "all", textFilter = "";
   function countries() {
     const M = D._meta;
-    $("#v-countries").innerHTML = `<h2 class="sec">الدول</h2><p class="lead">ملف لكل دولة من دول اليوم: شكلها، وبصمة إرثها عبر خرائط الأطلس (من اليمين: 4000 ق.م ← اليوم)، وموقعها على مصفوفة السيناريوهات.</p>
+    $("#v-countries").innerHTML = `<h1 class="sec">الدول</h1><p class="lead">ملف لكل دولة من دول اليوم: شكلها، وبصمة إرثها عبر خرائط الأطلس (من اليمين: 4000 ق.م ← اليوم)، وموقعها على مصفوفة السيناريوهات.</p>
       <div class="filters" id="cf"><button type="button" data-r="all" aria-pressed="${regionFilter === "all"}">الكل</button>${Object.entries(M.regions).map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="${regionFilter === id}">${esc(ar)}</button>`).join("")}
       <input id="cf-q" type="search" placeholder="اسم الدولة" aria-label="صفِّ الدول بالاسم" value="${esc(textFilter)}"></div><div class="grid" id="cg"></div>`;
     const draw = () => {
@@ -233,8 +234,7 @@
     if (!hit) { $("#v-dossier").innerHTML = `<p class="lead">لا ملف لهذه الدولة.</p>`; return; }
     const [name, c] = hit;
     $("#v-dossier").innerHTML = `<p class="lead" style="margin-top:30px">جارٍ فتح الملف…</p>`;
-    await forReady().catch(() => null);
-    const f = FOR?.countries?.[name] ?? {};
+    const f = await detail(id).catch(() => ({}));
     const M = D._meta, sc = scOf(c.sc), p = c.pop, g = c.gdppc;
     const P = c.pct || {};
     const ctx = (k) => (P[k] == null ? "" : `<span class="pct" title="ترتيب الرقم بين الدول"><i style="width:${Math.round(P[k] * 100)}%"></i></span><em>أعلى من ${Math.round(P[k] * 100)}٪ من الدول</em>`);
@@ -247,28 +247,27 @@
       c.unga != null && [`موقعه في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
     ].filter(Boolean).map(([k, v, s2, key]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s2}</small>${ctx(key)}</div>`).join("");
     const entsUsed = [...new Set([...(c.dna || []), ...(c.dna_pop || [])].filter(Boolean))];
-    const why = f.why ? `<div class="why">${["u_state", "u_exchange"].map((a) => `<div><b>${a === "u_state" ? "الدولة تحفظ الأمن" : "التبادل متصل"}: ${f.axes?.[a] == null ? "—" : f.axes[a].toFixed(2)}</b>${f.why[a].map((part) => `<small>${esc(part.ar)} ${part.score == null ? "—" : part.score.toFixed(2)}: ${part.facts.map(([k, v]) => `${esc(k)} ${v == null ? "غير منشور" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 })}`).join(" · ")}</small>`).join("")}</div>`).join("")}</div>` : "";
+    const why = f.why ? `<div class="why">${["u_state", "u_exchange"].map((a) => `<div><b>${a === "u_state" ? "الدولة تحفظ الأمن" : "التبادل متصل"}: ${c.ax[a === "u_state" ? 0 : 1] == null ? "—" : c.ax[a === "u_state" ? 0 : 1].toFixed(2)}</b>${f.why[a].map((part) => `<small>${esc(part.ar)} ${part.score == null ? "—" : part.score.toFixed(2)}: ${part.facts.map(([k, v]) => `${esc(k)} ${v == null ? "غير منشور" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 })}`).join(" · ")}</small>`).join("")}</div>`).join("")}</div>` : "";
     const quadCls = (ps, pe) => (sc && sc.poles.u_state === ps && sc.poles.u_exchange === pe ? "cur" : "");
     const S = M.scenarios, qn = (ps, pe) => esc(S.find((s) => s.poles.u_state === ps && s.poles.u_exchange === pe)?.name ?? "");
     const mini = c.ax[0] != null ? `<div class="mini-mx"><div class="${quadCls("held", "fragmented")}">${qn("held", "fragmented")}</div><div class="${quadCls("held", "connected")}">${qn("held", "connected")}</div><div class="${quadCls("eroded", "fragmented")}">${qn("eroded", "fragmented")}</div><div class="${quadCls("eroded", "connected")}">${qn("eroded", "connected")}</div><i style="inset-inline-start:${(c.ax[1] * 100).toFixed(1)}%;bottom:${(c.ax[0] * 100).toFixed(1)}%"></i></div>` : `<p class="note">أحد المحورين بلا قياس لهذه الدولة.</p>`;
     const flags = [
       c.move && `<div class="flag t">أقرب ما يغيّر موقعه: ${c.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، على بعد ${c.move.dist.toFixed(2)} من الحد، وأضعف مكوّناته ${esc(c.move.part_ar)} (${c.move.part_score.toFixed(2)}).</div>`,
-      ...(c.warn || []).map((w) => `<div class="flag r">إشارة إنذار مميّزة إحصائياً: ${w.dir > 0 ? "ارتفاع" : "تراجع"} ${esc(w.node)} سبق ${Math.round(w.rate * 100)}٪ من الانهيارات الكبرى، مقابل ${Math.round(w.base * 100)}٪ من كل النوافذ.</div>`),
+      ...(f.warn || []).map((w) => `<div class="flag r">إشارة إنذار مميّزة إحصائياً: ${w.dir > 0 ? "ارتفاع" : "تراجع"} ${esc(w.node)} سبق ${Math.round(w.rate * 100)}٪ من الانهيارات الكبرى، مقابل ${Math.round(w.base * 100)}٪ من كل النوافذ.</div>`),
       c.knots.length && `<div class="flag">يحوز اليوم من العُقد: ${c.knots.map(([, ar]) => esc(ar)).join("، ")}.</div>`,
-      c.last_collapse && `<div class="flag">آخر انهيار على أرضه: ${esc(c.last_collapse.ar || c.last_collapse.name)} (${esc(yearText(c.last_collapse.from))} ← ${esc(yearText(c.last_collapse.to))})${c.last_collapse.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.</div>`,
+      f.last_collapse && `<div class="flag">آخر انهيار على أرضه: ${esc(f.last_collapse.ar || f.last_collapse.name)} (${esc(yearText(f.last_collapse.from))} ← ${esc(yearText(f.last_collapse.to))})${f.last_collapse.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.</div>`,
     ].filter(Boolean).join("");
     const maxShare = Math.max(...c.partners.map((x) => x[1]), 0.01);
     const partners = c.partners.map(([pid, sh]) => `<div class="bar"><a href="#/rel/${c.id}-${pid}">${esc(arOf(pid))}</a><div><i style="width:${((sh / maxShare) * 100).toFixed(0)}%"></i></div><b>${(sh * 100).toFixed(1)}٪</b></div>`).join("");
     const near = c.near.map(([pid, d]) => `<a class="chip" href="#/rel/${c.id}-${pid}">${esc(arOf(pid))} <small>${d.toFixed(2)}</small></a>`).join("");
-    const G = c.gov || {}, gl = (k) => (G[k] || []).join("، ");
+    const G = f.gov || {}, gl = (k) => (G[k] || []).join("، ");
     const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
-    const O = M.orgs, orgs = (c.orgs || []).map((q) => [q, O[q]]).filter(([, o]) => o).sort((a, b) => a[1][2] - b[1][2]);
+    const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
     const sel = orgs.filter(([, o]) => o[2] <= 60), wide = orgs.filter(([, o]) => o[2] > 60);
     const orgChip = ([q, o]) => `<span class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل">${esc(o[0])} <small>${o[2]}</small></span>`;
     const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
-    const SN = M.sunan || {};
-    const sunan = (c.sunan || []).filter((sid) => SN[sid]).map((sid) => `<li><a href="map.html#s${SN[sid][3]}">${esc(SN[sid][0])}</a>${SN[sid][1] ? ` <span class="sc-chip">${esc(SN[sid][1])}</span>` : ""}<p class="note">${esc(SN[sid][2])}</p></li>`).join("");
-    const claims = (c.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
+    const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
+    const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
     $("#v-dossier").innerHTML = `
       <nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/countries">الدول</a><span>›</span><b>${esc(c.ar)}</b></nav>
@@ -281,24 +280,24 @@
       <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
       ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
       <div class="nums" id="dz-nums">${nums}</div>
-      <div class="two"><div class="panel" id="dz-gov"><h3>النظام السياسي</h3>${gov}</div>
-        <div class="panel" id="dz-orgs"><h3>التكتلات والمنظمات (${orgs.length})</h3>${orgsHtml}</div></div>
-      <div class="panel" id="dz-dna"><h3>بصمة الإرث: من حكم أرضها عبر ستة آلاف سنة ${help("dna")}</h3>
+      <div class="two"><div class="panel" id="dz-gov"><h2>النظام السياسي</h2>${gov}</div>
+        <div class="panel" id="dz-orgs"><h2>التكتلات والمنظمات (${orgs.length})</h2>${orgsHtml}</div></div>
+      <div class="panel" id="dz-dna"><h2>بصمة الإرث: من حكم أرضها عبر ستة آلاف سنة ${help("dna")}</h2>
         <div class="dna-lab">بالمساحة (من اليمين: 4000 ق.م ← اليوم). اضغط خريطة لتفتحها.</div><div class="dna-big">${dnaCells(c.dna, "a", true)}</div>
         ${c.dna_pop ? `<div class="dna-lab">بثقل العمران (سكان مدنها اليوم) ${help("popweight")}</div><div class="dna-big">${dnaCells(c.dna_pop, "a", true)}</div>` : ""}
         <div class="dna-yrs">${M.years.map((y) => `<span>${y === "modern" ? "اليوم" : String(y).startsWith("-") ? `${-y}ق` : y}</span>`).join("")}</div>
         <div class="ent-list">${entsUsed.map((k) => `<span><i style="--h:${hue(k)}"></i>${esc(ent(k)?.ar ?? k)}</span>`).join("")}</div>
         ${circles ? `<div class="dna-lab">دوائر إرثها المشترك: دول حكم أرضها الكيان نفسه</div><div class="chips">${circles}</div>` : ""}</div>
       <div class="two">
-        <div class="panel" id="dz-pos"><h3>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h3>${mini}${why}</div>
-        <div class="panel" id="dz-watch"><h3>ما يُراقَب</h3><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
-        <div class="panel" id="dz-part"><h3>تجارتها منذ 1995</h3><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h3 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h3><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
-        <div class="panel" id="dz-vote"><h3>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h3><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
+        <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${mini}${why}</div>
+        <div class="panel" id="dz-watch"><h2>ما يُراقَب</h2><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
+        <div class="panel" id="dz-part"><h2>تجارتها منذ 1995</h2><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h2 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h2><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
+        <div class="panel" id="dz-vote"><h2>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
           <p class="note">قراراتُ مجلس الأمن التي تخصها: ${c.unsc} · معاهداتها في سجل ويكي بيانات (جزئي): ${c.treaties}</p></div>
       </div>
       <div class="two" id="dz-sunan">
-        <div class="panel"><h3>الفرضيات التي تبني عليها قراءتها</h3>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
-        <div class="panel"><h3>شواهد موثّقة على أرضها</h3>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
+        <div class="panel"><h2>الفرضيات التي تبني عليها قراءتها</h2>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
+        <div class="panel"><h2>شواهد موثّقة على أرضها</h2>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
       </div>`;
     pick($("#dz-with"), { placeholder: "اقرأها مع دولة… اكتب اسمها", label: "اقرأها مع دولة أخرى", onPick: (n) => { if (n && n !== name) openRelations(name, n); } });
     $("#dz-copy").addEventListener("click", async () => {
@@ -327,12 +326,12 @@
   async function orbit(id) {
     id = byId()[id] ? id : "EGY";
     const [name, c] = byId()[id];
-    $("#v-orbit").innerHTML = `<h2 class="sec">مدار العلاقات ${help("orbit")}</h2><p class="lead">عالم دولة واحدة: الدولة في المركز، وكل دولة أخرى في مدار بُعدُه عنها بُعدُ تصويتها في الجمعية العامة (الأقرب أشبه بها تصويتاً)، وحجمها بتجارتها معها، ولونها بالإرث المشترك. الاتجاه بالإقليم.</p>
-      <div class="orb-wrap"><div class="orb" id="orb"></div><aside class="side">
+    $("#v-orbit").innerHTML = `<h1 class="sec">مدار العلاقات ${help("orbit")}</h1><p class="lead">عالم دولة واحدة: الدولة في المركز، وكل دولة أخرى في مدار بُعدُه عنها بُعدُ تصويتها في الجمعية العامة (الأقرب أشبه بها تصويتاً)، وحجمها بتجارتها معها، ولونها بالإرث المشترك. الاتجاه بالإقليم.</p>
+      <div class="orb-wrap"><div class="orb" id="orb"></div><div class="side">
         <div><span class="note">الدولة في المركز</span><div id="orb-c"></div></div>
-        <div class="panel"><h3>كيف يُقرأ</h3><p class="note">البعد عن المركز: فرق النقطتين المثاليتين في آخر دورة للجمعية العامة. الحجم: التجارة السلعية بين الدولتين ${D._meta.trade_year}. اللون: عدد خرائط الأطلس التي حكم فيها الكيان نفسه أرضَيهما.</p>
+        <div class="panel"><h2>كيف يُقرأ</h2><p class="note">البعد عن المركز: فرق النقطتين المثاليتين في آخر دورة للجمعية العامة. الحجم: التجارة السلعية بين الدولتين ${D._meta.trade_year}. اللون: عدد خرائط الأطلس التي حكم فيها الكيان نفسه أرضَيهما.</p>
           <div class="scale"><span>لا إرث مشترك</span><i></i><span>إرث عميق</span></div></div>
-        <div class="panel" id="orb-top"></div></aside></div>`;
+        <div class="panel" id="orb-top"></div></div></div>`;
     pick($("#orb-c"), { value: name, label: "الدولة في المركز", onPick: (n) => { if (n) location.hash = `#/orbit/${D.countries[n].id}`; } });
     if (c.unga == null) { $("#orb").innerHTML = `<p class="lead" style="padding:20px">لا تقديرات تصويت لهذه الدولة في الجمعية العامة.</p>`; return; }
     const C = await getJson(`data/relations/c/${id}.json`);
@@ -375,9 +374,9 @@
       else openRelations(name, t.dataset.n);
     });
     const li = (arr, f) => arr.map((x) => `<li><a href="#/rel/${id}-${x.o.id}">${esc(x.o.ar)}<b>${f(x)}</b></a></li>`).join("");
-    $("#orb-top").innerHTML = `<div class="card" style="padding:0;border:0;background:none"><h3>الأقرب تصويتاً</h3><ol>${li([...others].sort((a, b) => a.d - b.d).slice(0, 5), (x) => x.d.toFixed(2))}</ol>
-      <h3 style="margin-top:12px">الأكبر تجارةً</h3><ol>${li([...others].sort((a, b) => b.t - a.t).slice(0, 5), (x) => money(x.t))}</ol>
-      <h3 style="margin-top:12px">الأعمق إرثاً مشتركاً</h3><ol>${li([...others].filter((x) => x.sh).sort((a, b) => b.sh - a.sh).slice(0, 5), (x) => `${x.sh} خرائط`)}</ol></div>`;
+    $("#orb-top").innerHTML = `<div class="card" style="padding:0;border:0;background:none"><h2>الأقرب تصويتاً</h2><ol>${li([...others].sort((a, b) => a.d - b.d).slice(0, 5), (x) => x.d.toFixed(2))}</ol>
+      <h2 style="margin-top:12px">الأكبر تجارةً</h2><ol>${li([...others].sort((a, b) => b.t - a.t).slice(0, 5), (x) => money(x.t))}</ol>
+      <h2 style="margin-top:12px">الأعمق إرثاً مشتركاً</h2><ol>${li([...others].filter((x) => x.sh).sort((a, b) => b.sh - a.sh).slice(0, 5), (x) => `${x.sh} خرائط`)}</ol></div>`;
   }
 
   // ---------- جدار الذاكرة ----------
@@ -388,9 +387,9 @@
     const M = D._meta;
     const body = Object.entries(M.regions).map(([r, ar]) => {
       const rows = Object.entries(D.countries).filter(([, c]) => c.region === r && (c.pop?.[0] ?? 0) >= 5e5).sort((a, b) => b[1].layers - a[1].layers || a[1].ar.localeCompare(b[1].ar, "ar"));
-      return rows.length ? `<h4><i style="background:${rc(r)}"></i>${esc(ar)} <span class="note">(${rows.length})</span></h4>${rows.map(([n, c]) => wallRow(n, c, wallMode === "pop")).join("")}` : "";
+      return rows.length ? `<h2 class="wh"><i style="background:${rc(r)}"></i>${esc(ar)} <span class="note">(${rows.length})</span></h2>${rows.map(([n, c]) => wallRow(n, c, wallMode === "pop")).join("")}` : "";
     }).join("");
-    $("#v-wall").innerHTML = `<h2 class="sec">جدار الذاكرة</h2><p class="lead">من حكم أرض كل دولة في كل خريطة من خرائط الأطلس الأربع عشرة، من 4000 ق.م (يميناً) إلى اليوم. كل لون كيان ثابت في كل الدول، فيرى القارئ امتداد الإمبراطوريات عبر الحدود الحديثة؛ والمخطط شعب أو ثقافة لا دولة، والفارغ لا كيان يبلغ ربع الأرض. الدول التي يبلغ سكانها نصف مليون فأكثر، مرتبة بعدد طبقاتها.</p>
+    $("#v-wall").innerHTML = `<h1 class="sec">جدار الذاكرة</h1><p class="lead">من حكم أرض كل دولة في كل خريطة من خرائط الأطلس الأربع عشرة، من 4000 ق.م (يميناً) إلى اليوم. كل لون كيان ثابت في كل الدول، فيرى القارئ امتداد الإمبراطوريات عبر الحدود الحديثة؛ والمخطط شعب أو ثقافة لا دولة، والفارغ لا كيان يبلغ ربع الأرض. الدول التي يبلغ سكانها نصف مليون فأكثر، مرتبة بعدد طبقاتها.</p>
       <div class="filters" id="wm"><button type="button" data-m="area" aria-pressed="${wallMode === "area"}">بالمساحة</button><button type="button" data-m="pop" aria-pressed="${wallMode === "pop"}">بثقل العمران</button></div>
       <div class="wall">${wallHead()}${body}</div>`;
     $("#wm").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) { wallMode = b.dataset.m; wall(); } });
@@ -448,17 +447,20 @@
     // رابط العلاقة (#/rel/EGY-TUR أو #rel-EGY-TUR من المختبر نفسه): المختبر فوق الموجز
     if ((m = h.match(/^#\/?rel[-/]([A-Z0-9]{3})-([A-Z0-9]{3})$/))) {
       const a = byId()[m[1]]?.[0], b = byId()[m[2]]?.[0];
+      if (a && b) setTitle(`${D.countries[a].ar} و${D.countries[b].ar}: مختبر العلاقة`);
       if (!document.querySelector("#rel:not([hidden])") || document.querySelector("#rel-a")?.value !== a || document.querySelector("#rel-b")?.value !== b) { if (a && b) openRelations(a, b); }
       if (!rendered.size) show("brief");
       return;
     }
-    if (h === "#/rel") { openRelations("Egypt", "Turkey"); if (!rendered.size) show("brief"); return; }
-    if ((m = h.match(/^#\/c\/([A-Z0-9]{3})$/))) { show("dossier"); return dossier(m[1]); }
-    if ((m = h.match(/^#\/orbit(?:\/([A-Z0-9]{3}))?$/))) { show("orbit"); return orbit(m[1] || "EGY"); }
-    if (h === "#/countries") { show("countries"); if (!rendered.has("countries")) { countries(); rendered.add("countries"); } return; }
-    if (h === "#/wall") { show("wall"); if (!rendered.has("wall")) { wall(); rendered.add("wall"); } return; }
-    show("brief");
+    if (h === "#/rel") { setTitle("مختبر العلاقات"); openRelations("Egypt", "Turkey"); if (!rendered.size) show("brief"); return; }
+    if ((m = h.match(/^#\/c\/([A-Z0-9]{3})$/))) { show("dossier"); const n = byId()[m[1]]?.[0]; setTitle(n ? `${D.countries[n].ar}: ملف الدولة` : "ملف الدولة"); return dossier(m[1]); }
+    if ((m = h.match(/^#\/orbit(?:\/([A-Z0-9]{3}))?$/))) { show("orbit"); const n = byId()[m[1] || "EGY"]?.[0]; setTitle(n ? `${D.countries[n].ar}: مدار العلاقات` : "مدار العلاقات"); return orbit(m[1] || "EGY"); }
+    if (h === "#/countries") { show("countries"); setTitle("الدول"); if (!rendered.has("countries")) { countries(); rendered.add("countries"); } return; }
+    if (h === "#/wall") { show("wall"); setTitle("جدار الذاكرة"); if (!rendered.has("wall")) { wall(); rendered.add("wall"); } return; }
+    show("brief"); setTitle("");
   }
+  // عنوان لكل عرض: يظهر في التبويب وفي السجل وعند المشاركة
+  function setTitle(t) { document.title = t ? `${t} · الأطلس الشامل` : "الأطلس الشامل: اقرأ العالم"; }
   function show(v) {
     if (v === "brief" && !rendered.has("brief")) { brief(); rendered.add("brief"); }
     for (const s of document.querySelectorAll(".view")) s.hidden = s.id !== `v-${v}`;

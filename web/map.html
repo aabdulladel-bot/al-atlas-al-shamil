@@ -1163,8 +1163,8 @@
     .rl-brand { display: flex; flex-direction: column; }
     .rl-k { font-size: 12px; color: var(--accent); font-weight: 700; }
     .rl-brand h2 { margin: 0; font: 800 20px var(--font-d); }
-    .rl-pick { display: flex; align-items: center; gap: 8px; flex: 1 1 360px; justify-content: center; }
-    .rl-pick select { font: 700 16px var(--font-b); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-width: 0; flex: 1 1 0; max-width: 260px; }
+    .rl-pick { display: flex; align-items: center; gap: 8px; flex: 1 1 360px; justify-content: center; min-width: 0; max-width: 100%; }
+    .rl-pick select { width: 0; font: 700 16px var(--font-b); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-width: 0; flex: 1 1 0; max-width: 260px; }
     .rl-pick label:first-child select { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
     .rl-pick label:last-child select { border-color: color-mix(in srgb, var(--warm) 60%, var(--line)); }
     .rl-pick label { display: contents; }
@@ -1197,6 +1197,21 @@
     .rl-mx { margin-top: 6px; }
     .rl-about { margin-top: 14px; font-size: 12.5px; }
     body.rel-open { overflow: hidden; }
+    /* مختبر العلاقات: النسخ والطباعة */
+    .rl-acts { display: flex; gap: 8px; }
+    .rl-btn { font: 600 13px var(--font-b); color: var(--ink); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; }
+    .rl-btn:hover, .rl-btn:focus-visible { border-color: var(--accent); }
+    @media print {
+      body.rel-open > *:not(#rel) { display: none !important; }
+      body.rel-open { overflow: visible; background: #fff; }
+      body.rel-open #rel { position: static; overflow: visible; background: #fff; color: #111; backdrop-filter: none; }
+      #rel .rl-head { position: static; background: #fff; border-color: #ccc; }
+      #rel .rl-acts, #rel .rl-close, #rel .rl-swap { display: none !important; }
+      #rel .rl-sec, #rel .rd-bluf, #rel .rl-a { background: #fff; color: #111; border-color: #ccc; break-inside: avoid; }
+      #rel .sub, #rel small { color: #444; }
+      #rel .rl-kv, #rel select, #rel .chip { background: #fff; color: #111; border: 1px solid #ccc; }
+      #rel .rl-kv b, #rel .rl-kv span { color: #111; }
+    }
     @media (max-width: 760px) {
       .rl-head { padding: 10px 14px; gap: 8px; }
       .rl-brand { flex: 1; }
