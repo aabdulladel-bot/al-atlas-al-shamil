@@ -28,6 +28,70 @@ def jl(p):
 
 
 DEP, FOR, RI = jl("depth.json"), jl("foresight.json"), jl("relations/index.json")
+MIND = jl("mind.json")
+SUNAN = {s["id"]: s for s in json.loads((ROOT / "sunan/sunan.json").read_text(encoding="utf-8"))["sunan"]}
+MAN = json.loads((ROOT / "sources/manifest.json").read_text(encoding="utf-8"))
+MAN = {e["id"]: e for e in (MAN if isinstance(MAN, list) else MAN["sources"])}
+
+
+def raw_csv(source_id, path):
+    """ملف خام بعد التحقق من تجزئته في المانيفست، صفوفاً."""
+    import csv
+    import hashlib
+    import io
+    f = next(x for x in MAN[source_id]["files"] if x["file"] == path)
+    b = (ROOT / path).read_bytes()
+    if hashlib.sha256(b).hexdigest() != f["sha256"]:
+        sys.exit(f"تجزئة {path} لا تطابق المانيفست")
+    return list(csv.DictReader(io.StringIO(b.decode("utf-8"))))
+
+
+def profiles():
+    """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
+    prof, orgs, mem = {}, {}, {}
+    for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/state_profile.csv"):
+        name = r["valAr"] or r["valEn"]
+        if name and not name.startswith("http"):
+            lst = prof.setdefault(r["iso"], {}).setdefault(r["prop"], [])
+            if name not in lst:
+                lst.append(name)
+    for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/memberships.csv"):
+        q = r["org"].rsplit("/", 1)[-1]
+        o = orgs.setdefault(q, {"ar": r["orgAr"] or None, "en": r["orgEn"] or q, "n": 0})
+        if q not in mem.setdefault(r["iso"], []):
+            mem[r["iso"]].append(q)
+            o["n"] += 1
+    return prof, orgs, mem
+
+
+def claims_by_country():
+    """الشواهد الموثّقة بموضع داخل حدود كل دولة اليوم (بهامش خُمس درجة)، من claim_points.geojson."""
+    from shapely.geometry import Point
+    pts = json.loads((W / "claim_points.geojson").read_text(encoding="utf-8"))["features"]
+    polys = [(f["properties"]["NAME"], shape(f["geometry"]).buffer(0.2)) for f in NE]
+    out = {}
+    for f in pts:
+        p = Point(f["geometry"]["coordinates"])
+        for name, g in polys:
+            if g.contains(p):
+                for c in json.loads(f["properties"]["claims"]):
+                    out.setdefault(name, []).append([int(str(c["id"])[3:]), c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
+                break
+    return out
+
+
+def sunan_for(fo):
+    """السنن التي تبني عليها قراءة الدولة: معرّفات سنن حواف مساراتها المشروطة (وقاموسها في _meta.sunan)."""
+    edges = {(e["from"], e["to"]): e for e in MIND["edges"]}
+    ids = []
+    for pth in fo.get("paths", []):
+        for a, b in zip(pth["nodes"], pth["nodes"][1:]):
+            e = edges.get((a, b))
+            if e and e["sunna"] not in ids:
+                ids.append(e["sunna"])
+    return [i for i in ids if i in SUNAN]
+
+
 REG = {r["id"]: r["ar"] for r in jl("base/regions.json")["regions"]}
 NE = json.loads((ROOT / "data/raw/naturalearth/ne_50m_admin_0_countries.geojson").read_text(encoding="utf-8"))["features"]
 TOP = 6
@@ -60,8 +124,16 @@ def shape_path(geom):
     return "".join(out)
 
 
+def sunan_meta():
+    """لكل سُنّة: اسمها، وتقديرها العام (من حواف عقل الأطلس)، وفرضيتها، ورابطها في الخريطة."""
+    lik = {e["sunna"]: e["assessment"]["likelihood_ar"] for e in MIND["edges"]}
+    return {sid: [s["name"], lik.get(sid, ""), s["hypothesis"], sid.replace("sn_", "").replace("_", "")] for sid, s in SUNAN.items()}
+
+
 def main():
     countries, shapes = {}, {}
+    prof, orgs, mem = profiles()
+    cl = claims_by_country()
     rel_files = {}
     for f in NE:
         p = f["properties"]
@@ -91,6 +163,8 @@ def main():
             "knots": fo.get("context", {}).get("knots", []), "collapses": fo.get("context", {}).get("collapses", 0),
             "last_collapse": fo.get("context", {}).get("last_collapse"), "warn": [w for w in fo.get("warnings", []) if w.get("distinct")],
             "heritage_top": fo.get("context", {}).get("heritage_top", []), "circles": [c[0] for c in d.get("circles", [])[:5]],
+            "gov": prof.get(ri["iso3"]) or None, "orgs": mem.get(ri["iso3"], []),
+            "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
         }
         shapes[ri["id"]] = shape_path(f["geometry"])
     # أقرب الدول تصويتاً (في آخر دورة مشتركة)
@@ -143,7 +217,9 @@ def main():
             "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
-                      "trade_year": RI["_meta"]["trade_years"][1]},
+                      "trade_year": RI["_meta"]["trade_years"][1],
+                      "orgs": {q: [o["ar"] or o["en"], o["en"], o["n"]] for q, o in sorted(orgs.items())},
+                      "profile_date": "2026-12-06", "sunan": sunan_meta()},
             "countries": countries},
         "shapes.json": shapes,
     }

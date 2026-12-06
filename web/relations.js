@@ -5,13 +5,13 @@
 // يعتمد على ما في app.js: getJson، وescapeHtml، وyearText.
 (function () {
   const esc = (t) => escapeHtml(String(t ?? ""));
-  let IDX = null, TRE = null, DEP = null, FOR = null;
+  let IDX = null, TRE = null, DEP = null, FOR = null, RR = null;
   const files = new Map();
   const base = () => (IDX ??= getJson("data/relations/index.json"));
   const country = (id) => { if (!files.has(id)) files.set(id, getJson(`data/relations/c/${id}.json`)); return files.get(id); };
   const ensure = async () => {
-    const [i, t, d, f] = await Promise.all([base(), TRE ?? getJson("data/relations/treaties.json"), DEP ?? getJson("data/depth.json").catch(() => null), FOR ?? getJson("data/foresight.json").catch(() => null)]);
-    IDX = i; TRE = t; DEP = d; FOR = f;
+    const [i, t, d, f, r] = await Promise.all([base(), TRE ?? getJson("data/relations/treaties.json"), DEP ?? getJson("data/depth.json").catch(() => null), FOR ?? getJson("data/foresight.json").catch(() => null), RR ?? getJson("data/rr/countries.json").catch(() => null)]);
+    IDX = i; TRE = t; DEP = d; FOR = f; RR = r;
     return i;
   };
   // أرقام بالعربية الواضحة: مليار ومليون، والنسب بلا كسور زائدة
@@ -20,7 +20,7 @@
   const count = (n, [zero, one, two, few, many]) => (n === 0 ? zero : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
   const RES = ["لا قرار", "قرار واحد", "قراران", "قرارات", "قراراً"], TRT = ["لا معاهدة", "معاهدة واحدة", "معاهدتان", "معاهدات", "معاهدة"];
   // لام الجر مع «ال»: «للسعودية» لا «لـالسعودية»
-  const li = (n) => (n.startsWith("ال") ? `لل${n.slice(2)}` : `لـ${n}`);
+  const li = (n) => (n.startsWith("ال") ? `لل${n.slice(2)}` : `ل${n}`);
   const chg = (a, b) => (a > 0 ? `${b >= a ? "+" : ""}${Math.round(((b - a) / a) * 100)}٪` : "—");
   const nameOf = (id) => { for (const [n, c] of Object.entries(IDX.countries)) if (c.id === id) return c.ar; return id; };
   const chAr = (ch) => {
@@ -58,6 +58,22 @@
       <path d="${path(ua)}" class="rl-la"/><path d="${path(ub)}" class="rl-lb"/>${ticks}
 </svg>
       <div class="rl-legend"><span class="rl-ka"></span>${esc(la)}<span class="rl-kb"></span>${esc(lb)}<small> · الأعلى أقرب إلى مواقف الغرب، والأقدم يميناً</small></div>`;
+  }
+
+  // تاريخ التجارة 1995–2024: خطان، صادرات كل دولة إلى الأخرى، بملايين الدولارات (الأقدم يميناً)
+  function histSvg(A, B, ia, ib, la, lb) {
+    const ha = A.hist, hb = B.hist;
+    if (!ha || !hb) return "";
+    const sa = ha.x[ib] ?? [], sb = hb.x[ia] ?? [];
+    if (!sa.some(Boolean) && !sb.some(Boolean)) return `<p class="sub">لا تجارة بينهما فوق مئة ألف دولار في أي سنة منذ ${ha.from}.</p>`;
+    const n = Math.max(sa.length, sb.length), y0 = ha.from, vmax = Math.max(...sa, ...sb, 1);
+    const W = 520, H = 150, T = 10, B2 = 22;
+    const X = (i) => W - 8 - (i / Math.max(1, n - 1)) * (W - 16), Y = (v) => T + (1 - v / vmax) * (H - T - B2);
+    const path = (ser) => ser.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+    const ticks = [0, Math.floor((n - 1) / 2), n - 1].map((i) => `<text x="${X(i).toFixed(0)}" y="${H - 6}" text-anchor="middle">${y0 + i}</text>`).join("");
+    const fmt = (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)} مليار` : `${v} مليون`);
+    return `<svg class="rl-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="تاريخ التجارة بين الدولتين منذ ${y0}"><path d="${path(sa)}" class="rl-la"/><path d="${path(sb)}" class="rl-lb"/>${ticks}<text x="${W - 8}" y="${T + 8}" text-anchor="start" direction="rtl">${fmt(vmax)} دولار</text></svg>
+      <div class="rl-legend"><span class="rl-ka"></span>من ${esc(la)} إلى ${esc(lb)}<span class="rl-kb"></span>من ${esc(lb)} إلى ${esc(la)}<small> · بملايين الدولارات الجارية، BACI ${y0}–${y0 + n - 1}</small></div>`;
   }
 
   function quad(fa, fb, la, lb) {
@@ -107,11 +123,27 @@
     const knots = (f) => (f?.context?.knots ?? []).map(([, ar]) => ar);
     const pa = fa?.signals?.pop, pb = fb?.signals?.pop;
 
+    // التكتلات: المشتركة والفارقة، والانتقائية منها (60 عضواً فأقل) أدلّ على الاصطفاف (من ويكي بيانات عبر غرفة القراءة)
+    const RA = RR?.countries?.[a], RB = RR?.countries?.[b], ORG = RR?._meta?.orgs ?? {};
+    const oa = new Set(RA?.orgs ?? []), ob = new Set(RB?.orgs ?? []);
+    const bySize = (x, y) => (ORG[x]?.[2] ?? 999) - (ORG[y]?.[2] ?? 999);
+    const sharedOrgs = [...oa].filter((q) => ob.has(q) && ORG[q]).sort(bySize);
+    const selShared = sharedOrgs.filter((q) => ORG[q][2] <= 60);
+    const onlyA = [...oa].filter((q) => !ob.has(q) && ORG[q]?.[2] <= 60).sort(bySize), onlyB = [...ob].filter((q) => !oa.has(q) && ORG[q]?.[2] <= 60).sort(bySize);
+    const SN = RR?._meta?.sunan ?? {};
+    const pairSunan = [...new Set([...(RA?.sunan ?? []), ...(RB?.sunan ?? [])])].filter((x) => SN[x]);
+    const pairClaims = [...(RA?.claims ?? []).map((x) => [...x, la]), ...(RB?.claims ?? []).map((x) => [...x, lb])].slice(0, 6);
+    // اتجاه العلاقة عبر ثلاثين سنة: مجموع الاتجاهين في أول خمس سنوات وآخر خمس
+    const hs = (A.hist && B.hist) ? (A.hist.x[cb.id] ?? []).map((v, i) => v + ((B.hist.x[ca.id] ?? [])[i] ?? 0)) : [];
+    const avg5 = (arr) => (arr.length ? arr.reduce((x, v) => x + v, 0) / arr.length : 0);
+    const early = avg5(hs.slice(0, 5)), late = avg5(hs.slice(-5));
     // الخلاصة أولاً
     const bluf = [];
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
+    if (early > 0 && late > 0) bluf.push(`وعلى ثلاثين سنة: متوسط تجارتهما السنوي ${late >= early ? `تضاعف ${(late / early).toFixed(1)} مرة` : `تراجع إلى ${Math.round((late / early) * 100)}٪`} بين النصف الثاني من التسعينيات (${Math.round(early)} مليون دولار) والسنوات الخمس الأخيرة (${Math.round(late)} مليون).`);
     if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)}، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
-    bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
+    bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : both.length === 2 ? "، كلتاهما متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
+    if (RA && RB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : `${sharedOrgs.length} منظمة وتكتّلاً`}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
     bluf.push(sh.length ? `الإرث المشترك: حكم الكيانُ السياسي نفسه أرضَيهما في ${sh.length} من خرائط الأطلس (${shEnt.slice(0, 3).map(entAr).join("، ")}).` : `لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة.`);
 
     // زوايا المبادرة: قواعد ثابتة بعتبات معلنة
@@ -125,6 +157,8 @@
     else if (knots(fa).length || knots(fb).length) { const [h, k] = knots(fa).length ? [la, knots(fa)] : [lb, knots(fb)]; angles.push(["ممر في المعادلة", `${h} تحوز ${k.join(" و")}: ورقة جغرافية في أي شراكة لوجستية.`]); }
     if (dist != null && dist <= G.close_unga) angles.push(["تقارب في المحافل", `المسافة بينهما في التصويت ${dist.toFixed(2)}: أنماط متقاربة تتيح التنسيق في المحافل المتعددة الأطراف.`]);
     if (dist != null && dist >= G.far_unga) angles.push(["تباعد في المحافل", `المسافة بينهما في التصويت ${dist.toFixed(2)}: التنسيق المتعدد الأطراف أصعب، والمدخل الثنائي والاقتصادي أنجع.`]);
+    if (selShared.length >= 3) angles.push(["أطر جاهزة للتنسيق", `يجتمعان في ${selShared.length} تكتلات انتقائية (منها ${selShared.slice(0, 3).map((q) => ORG[q][0]).join("، ")}): مسارات قائمة لا تحتاج بناءً من الصفر.`]);
+    else if (RA && RB && !selShared.length) angles.push(["بلا إطار مشترك", "لا تكتّل انتقائياً يجمعهما: أي شراكة تحتاج إطاراً ثنائياً أو بوابة عبر طرف ثالث."]);
     if (sh.length >= G.shared_maps) angles.push(["ذاكرة مشتركة", `حكم الكيان نفسه أرضيهما في ${sh.length} خرائط: سردية الإرث المشترك متاحة، مع الحذر من ذاكرتها الخلافية.`]);
     else if (!sh.length) angles.push(["مصالح قبل التاريخ", "لا إرث سياسي مشترك في الخرائط: المدخل الأنجع المصالح والمجتمع، لا التاريخ السياسي."]);
     for (const [f, l] of [[fa, la], [fb, lb]]) if (f?.move && f.edge?.length) angles.push(["قرب الحد", `${l} قريبة من الحد على ${f.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، وأضعف ما يحرّك موقعها ${f.move.part_ar} (${f.move.part_score.toFixed(2)}): الشراكة فيه تمسّ موقعها مباشرة.`]);
@@ -139,6 +173,7 @@
       <div class="rl-grid">
         <section class="rl-sec"><h3>الاقتصاد: التجارة السلعية</h3>
           <div class="rl-kvs">${kv(`من ${la} إلى ${lb}`, money(ab[1]), `${Y[1]} · ${chg(ab[0], ab[1])} عن ${Y[0]}`)}${kv(`من ${lb} إلى ${la}`, money(ab[3]), `${Y[1]} · ${chg(ab[2], ab[3])} عن ${Y[0]}`)}${kv(`ترتيب ${lb} عند ${la}`, rA ? `رقم ${rA}` : "—", pct(shA))}${kv(`ترتيب ${la} عند ${lb}`, rB ? `رقم ${rB}` : "—", pct(shB))}</div>
+          <h4 class="dp-h">ثلاثون سنة من التجارة</h4>${histSvg(A, B, ca.id, cb.id, la, lb)}
           <h4 class="dp-h">ما تبيعه ${esc(la)} ${esc(li(lb))}</h4><div class="chips">${chips(ab[4])}</div>
           <h4 class="dp-h">ما تبيعه ${esc(lb)} ${esc(li(la))}</h4><div class="chips">${chips(ab[5])}</div>
         </section>
@@ -148,6 +183,11 @@
           ${bilat.length ? `<h4 class="dp-h">ثنائية (${bilat.length})</h4><ul class="fs-list">${tlist(bilat)}</ul>` : `<p class="sub">لا معاهدة ثنائية بينهما في السجل.</p>`}
           ${multi.length ? `<h4 class="dp-h">متعددة الأطراف (${multi.length})</h4><ul class="fs-list">${tlist(multi)}</ul>` : ""}
           <p class="sub">سجل ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها.</p></section>
+        ${RA && RB ? `<section class="rl-sec"><h3>التكتلات والمنظمات</h3>
+          ${selShared.length ? `<h4 class="dp-h">تكتلات انتقائية مشتركة (${selShared.length})</h4><div class="chips">${selShared.map((q) => `<span class="chip">${esc(ORG[q][0])} <small>${ORG[q][2]}</small></span>`).join("")}</div>` : `<p class="sub">لا تكتّل انتقائياً مشتركاً.</p>`}
+          ${onlyA.length ? `<h4 class="dp-h">${esc(la)} فيها و${esc(lb)} ليست</h4><div class="chips">${onlyA.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
+          ${onlyB.length ? `<h4 class="dp-h">${esc(lb)} فيها و${esc(la)} ليست</h4><div class="chips">${onlyB.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
+          <p class="sub">يجتمعان في ${sharedOrgs.length} منظمة إجمالاً. العدد: أعضاء المنظمة في سجل ويكي بيانات (${esc(RR._meta.profile_date)})، والانتقائية 60 عضواً فأقل.</p></section>` : ""}
         <section class="rl-sec"><h3>مجلس الأمن</h3>
           <div class="rl-kvs">${kv(la, count(A.unsc.length, RES), A.unsc[0] ? `آخرها ${A.unsc[0][1]}` : "")}${kv(lb, count(B.unsc.length, RES), B.unsc[0] ? `آخرها ${B.unsc[0][1]}` : "")}${kv("معاً", count(jointSC.length, RES), "")}</div>
           ${jointSC.length ? `<h4 class="dp-h">قرارات تخصهما معاً</h4><ul class="fs-list">${sclist(jointSC)}</ul>` : ""}
@@ -159,6 +199,8 @@
         <section class="rl-sec"><h3>المآلات: الموقع على مصفوفة السيناريوهات</h3>${quad(fa, fb, la, lb)}
           <div class="rl-kvs">${pa ? kv(`${la}: العمر الوسيط`, `${Math.round(pa.median_age)} ← ${Math.round(pa.median_age_2050)}`, "2024 ← 2050") : ""}${pb ? kv(`${lb}: العمر الوسيط`, `${Math.round(pb.median_age)} ← ${Math.round(pb.median_age_2050)}`, "2024 ← 2050") : ""}</div></section>
       </div>
+      ${pairSunan.length || pairClaims.length ? `<div class="rl-grid"><section class="rl-sec"><h3>الفرضيات التي تبني عليها القراءة</h3>${pairSunan.length ? `<ul class="fs-list">${pairSunan.map((x) => `<li><a href="map.html#s${SN[x][3]}">${esc(SN[x][0])}</a>${SN[x][1] ? ` <small>(${esc(SN[x][1])})</small>` : ""}</li>`).join("")}</ul>` : ""}<p class="sub">سنن ابن خلدون فرضيات تُختبر لا قوانين.</p></section>
+        <section class="rl-sec"><h3>شواهد موثّقة على أرضيهما</h3>${pairClaims.length ? `<ul class="fs-list">${pairClaims.map(([cid, st, era, by, place, who]) => `<li><a href="map.html#c${cid}">${esc(st)}</a> <small>(${esc(who)} · ${esc(place)})</small></li>`).join("")}</ul>` : `<p class="sub">لا شاهد موثّقاً بموضع على أرضيهما بعد.</p>`}</section></div>` : ""}
       <details class="dp-about rl-about"><summary>المنهج والمصادر</summary><ul>${M.assumptions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><ul>${src}</ul></details>`;
   }
 

@@ -83,6 +83,34 @@ def trade():
     return flows, chap, sorted(unmatched)
 
 
+def history():
+    """تاريخ التجارة 1995–2024 (BACI HS92): لكل دولة صادراتها إلى كل شريك في كل سنة، بملايين الدولارات (عدد صحيح)."""
+    codes = {r["country_code"]: r["country_iso3"] for r in csv.DictReader(io.StringIO(raw("cepii-baci-hs22", "data/raw/cepii-baci/country_codes_V202601.csv").decode("utf-8")))}
+    text = gzip.decompress(raw("cepii-baci-hs92-history", "data/raw/cepii-baci/baci_hs92_history.csv.gz")).decode("utf-8")
+    years = list(range(1995, 2025))
+    ex = defaultdict(lambda: defaultdict(lambda: [0] * len(years)))  # المصدِّر ← المستورِد ← سلسلة
+    for r in csv.DictReader(io.StringIO(text)):
+        a, b = BY_ISO.get(codes.get(r["exporter"])), BY_ISO.get(codes.get(r["importer"]))
+        y = int(r["year"])
+        if a and b and 1995 <= y <= 2024:
+            ex[a][b][y - 1995] += float(r["value_kusd"]) / 1000
+    out = {}
+    for a, parts in ex.items():
+        tot_x = [0.0] * len(years)
+        for b, ser in parts.items():
+            for i, v in enumerate(ser):
+                tot_x[i] += v
+        out[a] = {"x": {COUNTRIES[b]["id"]: [round(v) for v in ser] for b, ser in parts.items() if max(ser) >= 1}, "tx": [round(v) for v in tot_x]}
+    imp = defaultdict(lambda: [0.0] * len(years))
+    for a, parts in ex.items():
+        for b, ser in parts.items():
+            for i, v in enumerate(ser):
+                imp[b][i] += v
+    for b, ser in imp.items():
+        out.setdefault(b, {"x": {}, "tx": [0] * len(years)})["tm"] = [round(v) for v in ser]
+    return years, out
+
+
 def unga():
     rows = csv.DictReader(io.StringIO(raw("unga-ideal-points-voeten", "data/raw/unga-voeten/IdealpointestimatesFP_2026FP.csv").decode("utf-8")))
     out = defaultdict(list)
@@ -138,6 +166,7 @@ def unsc():
 
 def main():
     flows, chap, t_unmatched = trade()
+    hy, hist = history()
     ung = unga()
     T, tby = treaties()
     sc, sc_total, sc_miss = unsc()
@@ -151,7 +180,8 @@ def main():
             partners[COUNTRIES[p]["id"]] = [round(x) for x in v] + [sorted(ch["x"], key=lambda x: -x[1])[:5], sorted(ch["m"], key=lambda x: -x[1])[:5]]
         tot = [round(sum(v[i] for v in tr.values())) for i in range(4)]
         doc = {"name": n, "id": c["id"], "iso3": c["iso3"], "ar": c["ar"], "trade": {"years": CFG["trade_years"], "total": tot, "partners": partners},
-               "unga": ung.get(n, []), "treaties": sorted(tby.get(n, ())), "unsc": sc.get(n, [])}
+               "unga": ung.get(n, []), "treaties": sorted(tby.get(n, ())), "unsc": sc.get(n, []),
+               "hist": hist.get(n) and {"from": hy[0], "x": hist[n]["x"], "tx": hist[n]["tx"], "tm": hist[n].get("tm", [0] * len(hy))}}
         files[f"c/{c['id']}.json"] = doc
         index[n] = {"id": c["id"], "iso3": c["iso3"], "ar": c["ar"], "trade": tot[1] + tot[3], "unga": (ung.get(n) or [[None, None]])[-1], "treaties": len(tby.get(n, ())), "unsc": len(sc.get(n, []))}
     files["treaties.json"] = {q: [t["ar"] or t["en"], t["en"], t["y"], len(t["parties"]), sorted(COUNTRIES[p]["id"] for p in t["parties"]) if len(t["parties"]) <= 6 else None] for q, t in sorted(T.items())}
@@ -160,9 +190,9 @@ def main():
         "_meta": {
             "note": "مختبر العلاقات: قراءة العلاقة بين أي دولتين من دول اليوم: التجارة، والتصويت في الجمعية العامة، والمعاهدات، وقرارات مجلس الأمن، مع الإرث والعُقد والاستشراف من بقية الأطلس.",
             "built_by": "scripts/build_relations.py من BACI (CEPII، Etalab 2.0) وتقديرات Voeten للجمعية العامة (CC0) وقرارات مجلس الأمن (Harvard Dataverse، CC0) والمعاهدات (ويكي بيانات، CC0)",
-            "assumptions": CFG["assumptions"], "trade_years": CFG["trade_years"], "unga_from": CFG["unga_from"],
+            "assumptions": CFG["assumptions"], "trade_years": CFG["trade_years"], "history_years": [1995, 2024], "unga_from": CFG["unga_from"],
             "sections": sections, "chapter_ar": CFG["chapter_ar"], "angles": CFG["angles"],
-            "sources": {k: {"attribution": MAN[k]["attribution"], "license": MAN[k]["license"]} for k in ("cepii-baci-hs22", "unga-ideal-points-voeten", "unsc-resolutions-agenda", "wikidata-treaties")},
+            "sources": {k: {"attribution": MAN[k]["attribution"], "license": MAN[k]["license"]} for k in ("cepii-baci-hs22", "cepii-baci-hs92-history", "unga-ideal-points-voeten", "unsc-resolutions-agenda", "wikidata-treaties")},
             "counts": {"countries": len(index), "treaties": len(T), "unsc": sc_total, "unsc_matched": len({r[0] for v in sc.values() for r in v}), "with_unga": sum(1 for v in index.values() if v["unga"][0])},
         },
         "countries": index,

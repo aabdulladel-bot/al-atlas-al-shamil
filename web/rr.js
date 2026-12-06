@@ -260,6 +260,15 @@
     const maxShare = Math.max(...c.partners.map((x) => x[1]), 0.01);
     const partners = c.partners.map(([pid, sh]) => `<div class="bar"><a href="#/rel/${c.id}-${pid}">${esc(arOf(pid))}</a><div><i style="width:${((sh / maxShare) * 100).toFixed(0)}%"></i></div><b>${(sh * 100).toFixed(1)}٪</b></div>`).join("");
     const near = c.near.map(([pid, d]) => `<a class="chip" href="#/rel/${c.id}-${pid}">${esc(arOf(pid))} <small>${d.toFixed(2)}</small></a>`).join("");
+    const G = c.gov || {}, gl = (k) => (G[k] || []).join("، ");
+    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
+    const O = M.orgs, orgs = (c.orgs || []).map((q) => [q, O[q]]).filter(([, o]) => o).sort((a, b) => a[1][2] - b[1][2]);
+    const sel = orgs.filter(([, o]) => o[2] <= 60), wide = orgs.filter(([, o]) => o[2] > 60);
+    const orgChip = ([q, o]) => `<span class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل">${esc(o[0])} <small>${o[2]}</small></span>`;
+    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
+    const SN = M.sunan || {};
+    const sunan = (c.sunan || []).filter((sid) => SN[sid]).map((sid) => `<li><a href="map.html#s${SN[sid][3]}">${esc(SN[sid][0])}</a>${SN[sid][1] ? ` <span class="sc-chip">${esc(SN[sid][1])}</span>` : ""}<p class="note">${esc(SN[sid][2])}</p></li>`).join("");
+    const claims = (c.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
     $("#v-dossier").innerHTML = `
       <nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/countries">الدول</a><span>›</span><b>${esc(c.ar)}</b></nav>
@@ -269,9 +278,11 @@
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
-      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a></nav>
+      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
       ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
       <div class="nums" id="dz-nums">${nums}</div>
+      <div class="two"><div class="panel" id="dz-gov"><h3>النظام السياسي</h3>${gov}</div>
+        <div class="panel" id="dz-orgs"><h3>التكتلات والمنظمات (${orgs.length})</h3>${orgsHtml}</div></div>
       <div class="panel" id="dz-dna"><h3>بصمة الإرث: من حكم أرضها عبر ستة آلاف سنة ${help("dna")}</h3>
         <div class="dna-lab">بالمساحة (من اليمين: 4000 ق.م ← اليوم). اضغط خريطة لتفتحها.</div><div class="dna-big">${dnaCells(c.dna, "a", true)}</div>
         ${c.dna_pop ? `<div class="dna-lab">بثقل العمران (سكان مدنها اليوم) ${help("popweight")}</div><div class="dna-big">${dnaCells(c.dna_pop, "a", true)}</div>` : ""}
@@ -281,9 +292,13 @@
       <div class="two">
         <div class="panel" id="dz-pos"><h3>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h3>${mini}${why}</div>
         <div class="panel" id="dz-watch"><h3>ما يُراقَب</h3><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
-        <div class="panel" id="dz-part"><h3>أكبر شركائها تجارةً (${M.trade_year})</h3><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
+        <div class="panel" id="dz-part"><h3>تجارتها منذ 1995</h3><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h3 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h3><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
         <div class="panel" id="dz-vote"><h3>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h3><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
           <p class="note">قراراتُ مجلس الأمن التي تخصها: ${c.unsc} · معاهداتها في سجل ويكي بيانات (جزئي): ${c.treaties}</p></div>
+      </div>
+      <div class="two" id="dz-sunan">
+        <div class="panel"><h3>الفرضيات التي تبني عليها قراءتها</h3>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
+        <div class="panel"><h3>شواهد موثّقة على أرضها</h3>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
       </div>`;
     pick($("#dz-with"), { placeholder: "اقرأها مع دولة… اكتب اسمها", label: "اقرأها مع دولة أخرى", onPick: (n) => { if (n && n !== name) openRelations(name, n); } });
     $("#dz-copy").addEventListener("click", async () => {
@@ -293,6 +308,18 @@
     $("#dz-print").addEventListener("click", () => window.print());
     for (const a of document.querySelectorAll(".secnav a")) a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
     window.scrollTo({ top: 0 });
+    // تاريخ تجارتها 1995–2024 (صادرات وواردات) يُرسم حين يصل ملف علاقاتها
+    getJson(`data/relations/c/${c.id}.json`).then((R) => {
+      const h = R.hist, el = document.getElementById("dz-hist");
+      if (!h || !el) return;
+      const n = h.tx.length, vmax = Math.max(...h.tx, ...h.tm, 1), W = 520, H = 130, T = 10, B2 = 20;
+      const X = (i) => W - 8 - (i / (n - 1)) * (W - 16), Y = (v) => T + (1 - v / vmax) * (H - T - B2);
+      const path = (s2) => s2.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+      const ticks = [0, Math.floor((n - 1) / 2), n - 1].map((i) => `<text x="${X(i).toFixed(0)}" y="${H - 5}" text-anchor="middle">${h.from + i}</text>`).join("");
+      const g = (a, b) => (a > 0 ? `${(b / a).toFixed(1)}×` : "—");
+      el.innerHTML = `<svg class="rl-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="تجارة ${esc(c.ar)} السلعية منذ ${h.from}"><path d="${path(h.tx)}" class="rl-la"/><path d="${path(h.tm)}" class="rl-lb"/>${ticks}</svg>
+        <div class="rl-legend"><span class="rl-ka"></span>صادراتها<span class="rl-kb"></span>وارداتها<small> · منذ ${h.from}: الصادرات ${g(h.tx[0], h.tx[n - 1])}، والواردات ${g(h.tm[0], h.tm[n - 1])} (بالدولار الجاري، BACI)</small></div>`;
+    }).catch(() => {});
   }
 
   // ---------- المدار ----------
