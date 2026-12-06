@@ -20,6 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
+DETAIL = ("gov", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why")
 CHECK = "--check" in sys.argv
 
 
@@ -162,9 +163,10 @@ def main():
             "unga": ri["unga"][1] if ri["unga"] and ri["unga"][0] else None, "unsc": ri["unsc"], "treaties": ri["treaties"],
             "knots": fo.get("context", {}).get("knots", []), "collapses": fo.get("context", {}).get("collapses", 0),
             "last_collapse": fo.get("context", {}).get("last_collapse"), "warn": [w for w in fo.get("warnings", []) if w.get("distinct")],
-            "heritage_top": fo.get("context", {}).get("heritage_top", []), "circles": [c[0] for c in d.get("circles", [])[:5]],
+            "circles": [c[0] for c in d.get("circles", [])[:5]],
             "gov": prof.get(ri["iso3"]) or None, "orgs": mem.get(ri["iso3"], []),
             "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
+            "bluf": fo.get("bluf"), "why": fo.get("why"),
         }
         shapes[ri["id"]] = shape_path(f["geometry"])
     # أقرب الدول تصويتاً (في آخر دورة مشتركة)
@@ -212,21 +214,34 @@ def main():
         {"id": "knots", "title": "الممرات الأكثر تبدّلاً", "sub": "عدد تبدّلات حائز العقدة عبر خرائط الأطلس", "items": [[kid, ch, ar] for ch, kid, ar in knots_ch], "unit": "تبدّلاً"},
     ]
     counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
+    # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
+    # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
+    om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"]] for q, o in orgs.items()}, sunan_meta()
+    details = {}
+    for n, c in countries.items():
+        x = {k: c.pop(k) for k in DETAIL}
+        x["orgs"] = [[q, *om[q]] for q in x["orgs"] if q in om]
+        x["sunan"] = [[sid, *sm[sid]] for sid in x["sunan"] if sid in sm]
+        details[f"d/{c['id']}.json"] = x
     return {
         "countries.json": {
             "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
-                      "trade_year": RI["_meta"]["trade_years"][1],
-                      "orgs": {q: [o["ar"] or o["en"], o["en"], o["n"]] for q, o in sorted(orgs.items())},
-                      "profile_date": "2026-12-06", "sunan": sunan_meta()},
+                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": "2026-12-06",
+                      "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},
         "shapes.json": shapes,
+        **details,
     }
 
 
 files = main()
-bad = []
+bad = [f"d/{f.name} (زائد)" for f in sorted((OUT / "d").glob("*.json")) if f"d/{f.name}" not in files] if CHECK and (OUT / "d").exists() else []
+if not CHECK and (OUT / "d").exists():
+    for f in (OUT / "d").glob("*.json"):
+        if f"d/{f.name}" not in files:
+            f.unlink()
 for rel, doc in files.items():
     text = json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n"
     f = OUT / rel
@@ -238,7 +253,7 @@ for rel, doc in files.items():
         f.write_text(text, encoding="utf-8")
 if CHECK:
     if bad:
-        sys.exit(f"web/data/rr لا يطابق المصدر ({', '.join(bad)}): شغّل python3 -I scripts/build_reading_room.py")
+        sys.exit(f"web/data/rr لا يطابق المصدر ({', '.join(bad[:8])}{'…' if len(bad) > 8 else ''}): شغّل python3 -I scripts/build_reading_room.py")
     print(f"غرفة القراءة: مطابقة ({len(files['countries.json']['countries'])} دولة)")
 else:
     print(f"كُتب web/data/rr: {len(files['countries.json']['countries'])} دولة، {len(files['shapes.json'])} شكلاً")

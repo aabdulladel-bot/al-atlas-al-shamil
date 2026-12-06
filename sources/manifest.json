@@ -707,8 +707,8 @@
       "files": [
         {
           "file": "data/raw/wikidata/entity_defs_extract.json",
-          "sha256": "547baaf6d183c8770cf33f7ae8ff0a2c50df632b431d7874a5b2e1890a235a7d",
-          "bytes": 808870
+          "sha256": "550c6c53651fa839aed2ed7c0be8bcf439549979901e0668100ad95ba1f48277",
+          "bytes": 945338
         }
       ],
       "license_verified_at": "2026-11-23",
@@ -1823,8 +1823,8 @@
       "files": [
         {
           "file": "data/raw/wikimedia/definitions_snapshot.json",
-          "sha256": "2808b2cdf11b8924bf05d1418015b953c96658b1f5c7287a48f5d3b043f8c2d2",
-          "bytes": 4508904
+          "sha256": "8e7296ddb620d6d6af22b511b2e5e8e2da91ce628b70e9050f58022a3aaa25c5",
+          "bytes": 4952333
         }
       ],
       "license_verified_at": "2026-12-01",

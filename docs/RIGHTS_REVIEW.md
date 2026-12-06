@@ -4,8 +4,8 @@
 
 ## الطبقات
 
-- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 59.
-- **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 20.
+- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 60.
+- **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 26.
 - **C:** مرجع فقط بلا استخراج. عددها 1.
 - **بلا إسناد مسجّل في المانيفست:** 1 مصدراً: hyde-3.3. يُكمَل إسناد كل منها قبل النشر.
 
@@ -51,7 +51,7 @@
 | un-wpp-2024-medium | B | CC BY 3.0 IGO: «Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO» (مقروء من صفحة التنزيلات الرسمية population.un.org/wpp/downloads، بعد تشغيلها بالمتصفح). | لا | United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects 2024, Online Edition. |
 | ucdp-onesided-261 | B | CC BY 4.0: «All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset» (ucdp.uu.se/downloads/، الصفحة نفسها تذكر الإصدار 26.1). | لا | UCDP One-sided Violence Dataset 26.1، Uppsala Conflict Data Program وPRIO. Davies, Shawn, Therése Pettersson & Magnus Öberg (2026)، Organized violence 1989–2025، Journal of Peace Research، doi:10.1093/jopres/xjag046 (الاستشهاد العام الوارد في صفحة التنزيلات؛ الاستشهاد الخاص بكل مجموعة يُقرأ من صفحتها قبل النشر). |
 | ucdp-brd-conf-261 | B | CC BY 4.0: «All datasets are free of charge and licensed under CC BY 4.0 — you are free to use and redistribute them provided you cite the relevant publications listed with each dataset» (ucdp.uu.se/downloads/، الصفحة نفسها تذكر الإصدار 26.1). | لا | UCDP Battle-Related Deaths Dataset (conflict-level) 26.1، Uppsala Conflict Data Program وPRIO. Davies, Shawn, Therése Pettersson & Magnus Öberg (2026)، Organized violence 1989–2025، Journal of Peace Research، doi:10.1093/jopres/xjag046 (الاستشهاد العام الوارد في صفحة التنزيلات؛ الاستشهاد الخاص بكل مجموعة يُقرأ من صفحتها قبل النشر). |
-| gapminder-systema-globalis | B | CC BY 4.0: «Gapminder created this dataset and provides it under Creative Common Attribution 4.0 International» (README المستودع open-numbers/ddf--gapminder--systema_globalis). هذا الترخيص يغطي تجميع Gapminder. ترخيص البيانات الأصلية (البنك الدولي للضريبة والتجارة، وUNESCO للقراءة) لم يُتحقَّق منه من صفحاته، وقد وافق صاحب المشروع على الاعتماد على ترخيص Gapminder. | لا | Gapminder Foundation، مجموعة Systema Globalis (DDF). المصادر الأصلية: World Development Indicators (البنك الدولي) للضريبة والتجارة، وUNESCO للإلمام بالقراءة، بحسب تعريفات المستودع نفسه. |
+| gapminder-systema-globalis | B | CC BY 4.0: «Gapminder created this dataset and provides it under Creative Common Attribution 4.0 International» (README المستودع open-numbers/ddf--gapminder--systema_globalis). هذا الترخيص يغطي تجميع Gapminder. ترخيص البيانات الأصلية (البنك الدولي للضريبة والتجارة، وUNESCO للقراءة) لم يُتحقَّق منه من صفحاته، وقد وافق صاحب المشروع على الاعتماد على ترخيص Gapminder. | لا | Gapminder Foundation، مجموعة Systema Globalis (DDF). المصادر الأصلية: World Development Indicators (البنك الدولي) للضريبة والتجارة، وUNESCO للإلمام بالقراءة، بحسب تعريفات المستودع نفسه، وUNODC لمعدل القتل العمد، وITU لمستخدمي الإنترنت، والبنك الدولي للناتج الإجمالي. |
 | behistun | A | ملك عام: نُشر سنة 1846، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص. | لا | Rawlinson، The Persian cuneiform inscription at Behistun (1846) |
 | luckenbill | A | ملك عام: نُشر سنة 1927، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص. | لا | Luckenbill، Ancient Records of Assyria and Babylonia، المجلد II (1927) |
 | kjv1611-1872-vol2 | A | ملك عام: نُشر سنة 1872، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص. | لا | The Holy Bible، Authorized Version (1611)، لندن 1872، المجلد II |
@@ -93,6 +93,13 @@
 | wikidata-search-extras | A | CC0 1.0 (Wikidata) | لا | Wikidata (CC0): أقاليم تاريخية وكيانات غائبة عن خرائط الأطلس، للبحث |
 | dincecco-fiscal-revenues-1650-1913 | C | لا يوجد ترخيص صريح. حقوق النشر الافتراضية سارية. المقالة: "Copyright © The Economic History Association 2009" مع زر Rights & Permissions. لم يُنص على ترخيص لملفات البيانات في صفحة GPIH. | لا | Dincecco, M. (2009). Fiscal Centralization, Limited Government, and Public Revenues in Europe, 1650–1913. Journal of Economic History 69(1): 48–103. |
 | wikimedia-definitions | A | CC BY-SA 4.0 لمقدمات ويكيبيديا (عبر DBpedia)، وCC0 1.0 لبيانات ويكي بيانات | لا | Wikipedia (CC BY-SA 4.0) via DBpedia; Wikidata (CC0) |
+| wikidata-knots | A | CC0 1.0 (Wikidata) | لا | Wikidata (CC0) |
+| cepii-baci-hs22 | B | Etalab Open Licence 2.0: «Licence: Etalab 2.0» (صفحة BACI في موقع CEPII). تسمح بإعادة الاستعمال والتعديل والتوزيع، والتجاري منه، بشرط ذكر المصدر. | لا | CEPII، قاعدة BACI للتجارة الدولية على مستوى السلعة، الإصدار 202601 (HS22). Gaulier, G. and Zignago, S. (2010) BACI: International Trade Database at the Product-Level. CEPII Working Paper 2010-23. |
+| unga-ideal-points-voeten | B | CC0 1.0 (حقل الترخيص في Harvard Dataverse للمجموعة، الإصدار 39). | لا | Voeten, Erik; Strezhnev, Anton; Bailey, Michael. United Nations General Assembly Voting Data / Ideal Points, Harvard Dataverse, doi:10.7910/DVN/LEJUQZ. المنهج: Bailey, Strezhnev and Voeten (2017), Estimating Dynamic State Preferences from United Nations Voting Data, Journal of Conflict Resolution 61(2). |
+| unsc-resolutions-agenda | B | CC0 1.0 (حقل الترخيص في Harvard Dataverse للمجموعة). | لا | UNSC Resolutions and Agenda Items, Harvard Dataverse, doi:10.7910/DVN/5EPLTO. الموضوعات من مكتبة الأمم المتحدة الرقمية (UNBIS)، وبنود جدول الأعمال مُسندة يدوياً على Repertoire of the Practice of the Security Council. |
+| wikidata-treaties | B | CC0 1.0 (ويكي بيانات) | لا | Wikidata (CC0)، المعاهدات وأطرافها: الموقّعة (P1891) والمشاركة (P710) ودولة المعاهدة (P17). |
+| wikidata-state-profile | B | CC0 1.0 (ويكي بيانات) | لا | Wikidata (CC0): ملامح الدول (شكل الحكم P122، ورئيس الدولة P35، ورئيس الحكومة P6، واللغات الرسمية P37، والعاصمة P36، والعملة P38) وعضوياتها في المنظمات الدولية (P463). |
+| cepii-baci-hs92-history | B | Etalab Open Licence 2.0: «Licence: Etalab 2.0» (صفحة BACI في موقع CEPII). تسمح بإعادة الاستعمال والتعديل والتوزيع، والتجاري منه، بشرط ذكر المصدر. | لا | CEPII، قاعدة BACI للتجارة الدولية على مستوى السلعة، الإصدار 202601 (HS92، 1995–2024). Gaulier, G. and Zignago, S. (2010) BACI: International Trade Database at the Product-Level. CEPII Working Paper 2010-23. |
 
 ## التزامات قبل النشر (أسئلة لصاحب المشروع، لا قرارات)
 

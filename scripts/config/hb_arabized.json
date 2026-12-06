@@ -3980,6 +3980,234 @@
     "Slavonic tribes": {
       "ar": "القبائل السلافية",
       "kind": "d"
+    },
+    "Malagasy": {
+      "ar": "الملغاشيون",
+      "kind": "k"
+    },
+    "Mogollon": {
+      "ar": "ثقافة موغولون",
+      "kind": "t"
+    },
+    "Malay": {
+      "ar": "الملايويون",
+      "kind": "k"
+    },
+    "Ryazan": {
+      "ar": "ريازان",
+      "kind": "k"
+    },
+    "Sukhothai": {
+      "ar": "سوخوتاي",
+      "kind": "t"
+    },
+    "Castile": {
+      "ar": "قشتالة",
+      "kind": "k"
+    },
+    "Siberians": {
+      "ar": "شعوب سيبيريا",
+      "kind": "d"
+    },
+    "Ciboney": {
+      "ar": "السيبوني",
+      "kind": "t"
+    },
+    "Sami": {
+      "ar": "الساميون",
+      "kind": "k"
+    },
+    "Andean states and chiefdoms": {
+      "ar": "دويلات الأنديز ومشيخاتها",
+      "kind": "d"
+    },
+    "Azandes": {
+      "ar": "الزاندي",
+      "kind": "t"
+    },
+    "Bedouins": {
+      "ar": "البدو",
+      "kind": "k"
+    },
+    "Chuds": {
+      "ar": "التشود",
+      "kind": "t"
+    },
+    "Croatian kingdom": {
+      "ar": "مملكة كرواتيا",
+      "kind": "k"
+    },
+    "Cushites": {
+      "ar": "الكوشيون",
+      "kind": "k"
+    },
+    "Duchy of Swabia": {
+      "ar": "دوقية شفابن",
+      "kind": "k"
+    },
+    "English territory": {
+      "ar": "أراضٍ إنجليزية",
+      "kind": "d"
+    },
+    "Essex": {
+      "ar": "مملكة إسكس",
+      "kind": "k"
+    },
+    "Ests": {
+      "ar": "الإستونيون",
+      "kind": "k"
+    },
+    "Irlanda": {
+      "ar": "أيرلندا",
+      "kind": "k"
+    },
+    "Kimek-Kipchak khaganate": {
+      "ar": "خاقانية الكيماك والقبجاق",
+      "kind": "k"
+    },
+    "Kingdom of Georgia": {
+      "ar": "مملكة جورجيا",
+      "kind": "k"
+    },
+    "Lambakannas": {
+      "ar": "سلالة لامباكانا",
+      "kind": "t"
+    },
+    "Luva": {
+      "ar": "لوفا",
+      "kind": "t"
+    },
+    "Mandes": {
+      "ar": "الماندي",
+      "kind": "k"
+    },
+    "Maori": {
+      "ar": "الماوري",
+      "kind": "k"
+    },
+    "Mercia": {
+      "ar": "مملكة مرسيا",
+      "kind": "k"
+    },
+    "Merinides": {
+      "ar": "الدولة المرينية",
+      "kind": "k"
+    },
+    "Mon States": {
+      "ar": "دويلات المون",
+      "kind": "d"
+    },
+    "Northmen": {
+      "ar": "النورمان",
+      "kind": "k"
+    },
+    "Peshemegs": {
+      "ar": "البجناك",
+      "kind": "k"
+    },
+    "Samis": {
+      "ar": "الساميون",
+      "kind": "k"
+    },
+    "Shoa": {
+      "ar": "شوا",
+      "kind": "k"
+    },
+    "Shogun Japan (Kamakura)": {
+      "ar": "شوغونية كاماكورا",
+      "kind": "k"
+    },
+    "Silia": {
+      "ar": "شيلا",
+      "kind": "t"
+    },
+    "Sinhalese kingdom": {
+      "ar": "مملكة السنهاليين",
+      "kind": "d"
+    },
+    "Sinhalese kingdoms": {
+      "ar": "ممالك السنهاليين",
+      "kind": "d"
+    },
+    "Suomi": {
+      "ar": "الفنلنديون",
+      "kind": "k"
+    },
+    "Teutonic Knights": {
+      "ar": "فرسان التيوتون",
+      "kind": "k"
+    },
+    "Touareg": {
+      "ar": "الطوارق",
+      "kind": "k"
+    },
+    "Tuaregs": {
+      "ar": "الطوارق",
+      "kind": "k"
+    },
+    "Tupis": {
+      "ar": "التوبي",
+      "kind": "k"
+    },
+    "minor Hindu kingdoms": {
+      "ar": "ممالك هندوسية صغيرة",
+      "kind": "d"
+    },
+    "Abdelouadides": {
+      "ar": "بنو عبد الواد",
+      "kind": "k"
+    },
+    "Ainus": {
+      "ar": "الآينو",
+      "kind": "k"
+    },
+    "Anasazi": {
+      "ar": "الأناسازي",
+      "kind": "k"
+    },
+    "Aymara kingdoms": {
+      "ar": "ممالك الأيمارا",
+      "kind": "d"
+    },
+    "Banas": {
+      "ar": "البانا",
+      "kind": "t"
+    },
+    "Kashmir and Ladakh": {
+      "ar": "كشمير ولداخ",
+      "kind": "d"
+    },
+    "Kediri": {
+      "ar": "مملكة كديري",
+      "kind": "k"
+    },
+    "Khitans": {
+      "ar": "الخيتان",
+      "kind": "k"
+    },
+    "Mordvinians": {
+      "ar": "المردوفيون",
+      "kind": "k"
+    },
+    "Multan": {
+      "ar": "ملتان",
+      "kind": "k"
+    },
+    "Novgorod": {
+      "ar": "جمهورية نوفغورود",
+      "kind": "k"
+    },
+    "Permians": {
+      "ar": "البرميون",
+      "kind": "t"
+    },
+    "Senas": {
+      "ar": "سلالة سينا",
+      "kind": "k"
+    },
+    "Veps": {
+      "ar": "الفيبس",
+      "kind": "t"
     }
   }
 }
