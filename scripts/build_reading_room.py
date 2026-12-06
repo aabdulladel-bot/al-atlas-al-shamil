@@ -47,11 +47,19 @@ def raw_csv(source_id, path):
     return list(csv.DictReader(io.StringIO(b.decode("utf-8"))))
 
 
+LABEL_AR = {
+    "islamic theocracy": "ثيوقراطية إسلامية", "communist dictatorship": "ديكتاتورية شيوعية",
+    "Putonghua": "الصينية الفصحى (بوتونغهوا)", "Pamir": "لغات البامير", "Azerbaijani Sign Language": "لغة الإشارة الأذربيجانية",
+    "Bissa": "لغة البيسا", "Bajan Creole": "كريولية باربادوس",
+}
+
+
 def profiles():
     """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
     prof, orgs, mem = {}, {}, {}
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/state_profile.csv"):
-        name = r["valAr"] or r["valEn"]
+        # التسميات التي لا عربية لها في ويكي بيانات: أسماء الأشخاص تبقى بالإنجليزية، وأنواع الحكم واللغات تُترجم ترجمة معلنة
+        name = r["valAr"] or LABEL_AR.get(r["valEn"]) or r["valEn"]
         if name and not name.startswith("http"):
             lst = prof.setdefault(r["iso"], {}).setdefault(r["prop"], [])
             if name not in lst:

@@ -87,10 +87,11 @@
 
   // آخر خلاصة معروضة: للنسخ والطباعة
   let lastBluf = null;
-  async function render(a, b) {
+  // أرقام العلاقة بين دولتين: مصدر واحد لمختبر العلاقات ومقارنة المرشحين وورقة المبادرة
+  async function pairStats(a, b) {
     await ensure();
     const ca = IDX.countries[a], cb = IDX.countries[b];
-    if (!ca || !cb) return `<p class="sub">اختر دولتين.</p>`;
+    if (!ca || !cb || a === b) return null;
     const [A, B, XA, XB] = await Promise.all([country(ca.id), country(cb.id), ...[ca.id, cb.id].map((id) => getJson(`data/rr/d/${id}.json`).catch(() => null))]);
     const M = IDX._meta, G = M.angles, la = ca.ar, lb = cb.ar, Y = M.trade_years;
     // التجارة
@@ -101,7 +102,6 @@
     const rankIn = (X, id) => Object.keys(X.trade.partners).indexOf(id) + 1;
     const rA = rankIn(A, cb.id), rB = rankIn(B, ca.id);
     const shA = totA ? tot / totA : 0, shB = totB ? tot / totB : 0;
-    const chips = (lst) => lst.length ? lst.map(([ch, v]) => `<span class="chip">${esc(chAr(ch))} <small>${money(v)}</small></span>`).join("") : `<span class="sub">لا تجارة مسجّلة</span>`;
     // التصويت
     const last = (u) => u.length ? u[u.length - 1] : null;
     const ua = A.unga, ub = B.unga, lA = last(ua), lB = last(ub);
@@ -138,6 +138,13 @@
     const hs = (A.hist && B.hist) ? (A.hist.x[cb.id] ?? []).map((v, i) => v + ((B.hist.x[ca.id] ?? [])[i] ?? 0)) : [];
     const avg5 = (arr) => (arr.length ? arr.reduce((x, v) => x + v, 0) / arr.length : 0);
     const early = avg5(hs.slice(0, 5)), late = avg5(hs.slice(-5));
+    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer,
+      both, bilat, multi, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, onlyA, onlyB, SN, pairSunan, pairClaims, hs, early, late, knotsA: knots(fa), knotsB: knots(fb) };
+  }
+  // الخلاصة أولاً: جمل بقوالب ثابتة من أرقام العلاقة
+  function blufOf(S) {
+    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late } = S;
+    const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
     // الخلاصة أولاً
     const bluf = [];
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
@@ -145,10 +152,13 @@
     if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)}، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
     bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : both.length === 2 ? "، كلتاهما متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
     if (XA && XB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : `${sharedOrgs.length} منظمة وتكتّلاً`}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
-    lastBluf = { title: `${la} و${lb}: الخلاصة أولاً (الأطلس الشامل، مختبر العلاقات)`, lines: bluf };
     bluf.push(sh.length ? `الإرث المشترك: حكم الكيانُ السياسي نفسه أرضَيهما في ${sh.length} من خرائط الأطلس (${shEnt.slice(0, 3).map(entAr).join("، ")}).` : `لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة.`);
-
-    // زوايا المبادرة: قواعد ثابتة بعتبات معلنة
+    return bluf;
+  }
+  // زوايا المبادرة: قواعد ثابتة بعتبات معلنة (scripts/config/relations.json)
+  function anglesOf(S) {
+    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late } = S;
+    const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
     const angles = [];
     if (pa && pb && Math.abs(pa.y2050 - pb.y2050) >= G.age_gap) {
       const [y, o] = pa.y2050 < pb.y2050 ? [la, lb] : [lb, la];
@@ -164,6 +174,17 @@
     if (sh.length >= G.shared_maps) angles.push(["ذاكرة مشتركة", `حكم الكيان نفسه أرضيهما في ${sh.length} خرائط: سردية الإرث المشترك متاحة، مع الحذر من ذاكرتها الخلافية.`]);
     else if (!sh.length) angles.push(["مصالح قبل التاريخ", "لا إرث سياسي مشترك في الخرائط: المدخل الأنجع المصالح والمجتمع، لا التاريخ السياسي."]);
     for (const [f, l] of [[fa, la], [fb, lb]]) if (f?.move && f.edge?.length) angles.push(["قرب الحد", `${l} قريبة من الحد على ${f.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، وأضعف ما يحرّك موقعها ${f.move.part_ar} (${f.move.part_score.toFixed(2)}): الشراكة فيه تمسّ موقعها مباشرة.`]);
+    return angles;
+  }
+  async function render(a, b) {
+    const S = await pairStats(a, b);
+    if (!S) return `<p class="sub">اختر دولتين.</p>`;
+    const { ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, dist, d0, d1, closer,
+      both, bilat, multi, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, onlyA, onlyB, SN, pairSunan, pairClaims, early, late } = S;
+    const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
+    const chips = (lst) => lst.length ? lst.map(([ch, v]) => `<span class="chip">${esc(chAr(ch))} <small>${money(v)}</small></span>`).join("") : `<span class="sub">لا تجارة مسجّلة</span>`;
+    const bluf = blufOf(S), angles = anglesOf(S);
+    lastBluf = { title: `${la} و${lb}: الخلاصة أولاً (الأطلس الشامل، مختبر العلاقات)`, lines: bluf };
 
     const tlist = (lst) => lst.slice(0, 8).map((q) => `<li><bdi>${esc(TRE[q][0])}</bdi>${TRE[q][2] ? ` <small>(${TRE[q][2]})</small>` : ""}</li>`).join("");
     const sclist = (lst) => lst.slice(0, 6).map((r) => `<li><b dir="ltr">${esc(r[0])}</b> <small>${r[1] ?? ""} · <bdi>${esc(r[2])}</bdi></small></li>`).join("");
@@ -234,7 +255,7 @@
     const opts = Object.entries(IDX.countries).sort((x, y) => x[1].ar.localeCompare(y[1].ar, "ar")).map(([n, c]) => `<option value="${esc(n)}">${esc(c.ar)}</option>`).join("");
     el.innerHTML = `<div class="rl-head"><div class="rl-brand"><span class="rl-k">مختبر العلاقات</span><h2 id="rel-title">العلاقة بين دولتين</h2></div>
       <div class="rl-pick"><label><span class="sr">الدولة الأولى</span><select id="rel-a">${opts}</select></label><button type="button" class="rl-swap" data-rel-swap aria-label="بدّل الدولتين" title="بدّل">⇄</button><label><span class="sr">الدولة الثانية</span><select id="rel-b">${opts}</select></label></div>
-      <div class="rl-acts"><button type="button" class="rl-btn" data-rel-copy>انسخ الخلاصة</button><button type="button" class="rl-btn" data-rel-print>اطبع</button></div>
+      <div class="rl-acts"><a class="rl-btn" id="rel-paper" href="#">ورقة المبادرة</a><button type="button" class="rl-btn" data-rel-copy>انسخ الخلاصة</button><button type="button" class="rl-btn" data-rel-print>اطبع</button></div>
       <button type="button" class="rl-close" data-rel-close aria-label="أغلق مختبر العلاقات">✕</button></div><div class="rl-body" id="rel-body"></div>`;
     el.hidden = false;
     document.body.classList.add("rel-open");
@@ -249,6 +270,9 @@
     body.innerHTML = a === b ? `<p class="sub">اختر دولتين مختلفتين.</p>` : await render(a, b);
     const ia = IDX.countries[a]?.id, ib = IDX.countries[b]?.id;
     if (ia && ib) history.replaceState(null, "", `#rel-${ia}-${ib}`);
+    // ورقة المبادرة في غرفة القراءة (index.html)، من أي صفحة فُتح منها المختبر
+    const pl = el.querySelector("#rel-paper");
+    if (pl) { pl.hidden = !(ia && ib); pl.href = `${document.getElementById("v-paper") ? "" : "index.html"}#/paper/${ia}-${ib}`; }
   }
   function close() {
     if (!el) return;
@@ -283,6 +307,10 @@
     open(x, y || (x === "Turkey" ? "Egypt" : "Turkey"));
   });
   window.openRelations = open;
+  window.relationsPairStats = pairStats;
+  window.relationsBluf = blufOf;
+  window.relationsAngles = anglesOf;
+  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT };
   window.relationsIndex = ensure;
   // رابط مشارَك: #rel-EGY-TUR
   const m = location.hash.match(/^#rel-([A-Z0-9]{3})-([A-Z0-9]{3})$/);
