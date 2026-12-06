@@ -101,6 +101,17 @@ def main():
             continue
         cand = sorted((abs(o["unga"][1] - me[1]), on) for on, o in RI["countries"].items() if on != n and on in countries and o["unga"] and o["unga"][0] == me[0])
         c["near"] = [[countries[on]["id"], round(dd, 3)] for dd, on in cand[:TOP]]
+    # سياق كل رقم: نسبة الدول (من الدول التي لها الرقم نفسه) التي تقل عنها قيمته، فيُقرأ «أعلى من 80٪ من الدول»
+    metrics = {
+        "pop": lambda c: c["pop"] and c["pop"][0], "growth": lambda c: c["pop"] and c["pop"][1], "age": lambda c: c["pop"] and c["pop"][3],
+        "gdppc": lambda c: c["gdppc"] and c["gdppc"][1], "trade": lambda c: c["trade"] or None, "unga": lambda c: c["unga"],
+    }
+    for key, fn in metrics.items():
+        vals = sorted(v for v in (fn(c) for c in countries.values()) if v is not None)
+        for c in countries.values():
+            v = fn(c)
+            if v is not None:
+                c.setdefault("pct", {})[key] = round(sum(1 for x in vals if x < v) / len(vals), 3)
     ents = {k: {"ar": e.get("ar") or e.get("en"), "pol": e.get("political")} for k, e in DEP["entities"].items()
             if any(k in (c["dna"] + (c["dna_pop"] or [])) for c in countries.values())}
     # بطاقات الموجز: قوائم مرتّبة من البيانات، لا نص من خارجها

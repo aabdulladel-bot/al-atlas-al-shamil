@@ -23,7 +23,7 @@
   const dnaCells = (arr, tagName = "i", link) => D._meta.years.map((y, i) => {
     const k = arr?.[i], e = k && ent(k), cls = !k ? "none" : e?.pol ? "" : "ppl";
     const tip = `${yearText(y)}: ${k ? (e?.ar ?? k) : "لا كيان يبلغ الربع"}`;
-    return `<${tagName} class="${cls}" style="--h:${k ? hue(k) : 0}" title="${esc(tip)}"${link ? ` href="map.html#t${y}"` : ""}></${tagName}>`;
+    return `<${tagName} class="${cls}" style="--h:${k ? hue(k) : 0}" title="${esc(tip)}" data-tip="${esc(tip)}"${link ? ` href="map.html#t${String(y) === "modern" ? "now" : String(y).startsWith("-") ? `b${-y}` : y}"` : ""}></${tagName}>`;
   }).join("");
   const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
   const shared = (a, b) => a.dna.reduce((n, k, i) => n + (k && k === b.dna[i] && ent(k)?.pol ? 1 : 0), 0);
@@ -31,10 +31,95 @@
   const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = `${x}px`; tip.style.top = `${e.clientY + 14}px`; };
   const hideTip = () => { tip.hidden = true; };
   const sortedNames = () => Object.entries(D.countries).sort((a, b) => a[1].ar.localeCompare(b[1].ar, "ar"));
+  const norm = (s) => String(s).replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
+  const isTouch = () => matchMedia("(hover: none)").matches;
+
+  // منتقي الدولة: خانة تُكتب فيها العربية أو الإنجليزية، وقائمة مقترحات بالأسهم، بدل قوائم من 242 خياراً
+  // pick(el, {placeholder, empty, value, onPick}) يملأ el ويعيد {get, set, focus}
+  const POPULAR = ["Egypt", "Saudi Arabia", "Turkey", "Indonesia", "Iran", "United Arab Emirates", "United States of America", "China", "Russia", "India"];
+  let pickSeq = 0;
+  function pick(el, { placeholder = "اكتب اسم دولة…", empty = null, value = "", onPick = () => {}, label = "الدولة" } = {}) {
+    const id = `pk${++pickSeq}`;
+    el.classList.add("pk");
+    el.innerHTML = `<input type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-l" aria-label="${esc(label)}" placeholder="${esc(placeholder)}" autocomplete="off"><button type="button" class="pk-x" aria-label="امسح" hidden>✕</button><div class="pk-l" id="${id}-l" role="listbox" hidden></div>`;
+    const inp = el.querySelector("input"), list = el.querySelector(".pk-l"), clr = el.querySelector(".pk-x");
+    let cur = value, items = [], idx = 0;
+    const setVal = (n) => { cur = n || ""; inp.value = cur ? (D.countries[cur]?.ar ?? "") : ""; clr.hidden = !cur; el.classList.toggle("has", !!cur); };
+    const draw = () => {
+      list.innerHTML = items.map((it, i) => it === "__empty" ? `<button type="button" role="option" data-i="${i}" class="${i === idx ? "on" : ""}"><i></i>${esc(empty)}</button>` : `<button type="button" role="option" data-i="${i}" class="${i === idx ? "on" : ""}" aria-selected="${i === idx}"><i style="background:${rc(D.countries[it].region)}"></i>${esc(D.countries[it].ar)}<small>${esc(D._meta.regions[D.countries[it].region] ?? "")}</small></button>`).join("") || `<p class="pk-none">لا دولة بهذا الاسم</p>`;
+      list.hidden = false; inp.setAttribute("aria-expanded", "true");
+      list.querySelector(".on")?.scrollIntoView({ block: "nearest" });
+    };
+    const filter = () => {
+      const v = norm(inp.value);
+      const all = Object.entries(D.countries);
+      const hits = v ? all.filter(([n, c]) => norm(c.ar).includes(v) || n.toLowerCase().includes(v)).sort((a, b) => (norm(a[1].ar).startsWith(v) ? 0 : 1) - (norm(b[1].ar).startsWith(v) ? 0 : 1) || (b[1].pop?.[0] ?? 0) - (a[1].pop?.[0] ?? 0)).map(([n]) => n)
+        : POPULAR.filter((n) => D.countries[n]);
+      items = (empty && !v ? ["__empty"] : []).concat(hits.slice(0, 12)); idx = 0; draw();
+    };
+    const choose = (it) => { list.hidden = true; inp.setAttribute("aria-expanded", "false"); if (it === "__empty") setVal(""); else setVal(it); onPick(cur); };
+    inp.addEventListener("focus", () => { inp.select(); filter(); });
+    inp.addEventListener("input", filter);
+    inp.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { idx = Math.min(items.length - 1, idx + 1); draw(); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { idx = Math.max(0, idx - 1); draw(); e.preventDefault(); }
+      else if (e.key === "Enter") { if (!list.hidden && items[idx]) { choose(items[idx]); e.preventDefault(); } }
+      else if (e.key === "Escape") { list.hidden = true; setVal(cur); }
+    });
+    inp.addEventListener("blur", () => setTimeout(() => { if (!el.contains(document.activeElement)) { list.hidden = true; inp.setAttribute("aria-expanded", "false"); setVal(cur); } }, 150));
+    list.addEventListener("mousedown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) choose(items[Number(b.dataset.i)]); });
+    clr.addEventListener("click", () => { setVal(""); onPick(""); inp.focus(); });
+    setVal(value);
+    return { get: () => cur, set: setVal, focus: () => inp.focus() };
+  }
+
+  // شرح المصطلحات: زر «؟» صغير يفتح شرحاً بلغة سهلة
+  const HELP = {
+    scenario: ["السيناريوهات الأربعة", "صور ممكنة للمستقبل من ورشة الاستشراف في الأطلس، على سؤالين: هل تقدر الدولة على حفظ الأمن؟ وهل التبادل التجاري والمعرفي متصل؟ موقع الدولة رتبتها بين دول اليوم على السؤالين، لا حكم مطلق عليها ولا تنبؤ."],
+    security: ["محور الأمن", "يُقرأ من العنف المسجّل: النزاع المسلح (قاعدة UCDP) والقتل العمد (UNODC). الأسوأ منهما يغلب. الرقم رتبة بين الدول من 0 (الأسوأ) إلى 1 (الأفضل)."],
+    exchange: ["محور التبادل", "يُقرأ من قيمة التجارة السلعية (المطلقة وللفرد) ومن مستخدمي الإنترنت والإلمام بالقراءة. رتبة بين الدول من 0 إلى 1."],
+    unga: ["التصويت في الجمعية العامة", "من آلاف التصويتات في الأمم المتحدة تُقدَّر لكل دولة «نقطة» على خط واحد: الأعلى أقرب إلى مواقف الولايات المتحدة والغرب، والأدنى أقرب إلى إجماع العالم النامي. تقارب دولتين في النقطة تقارب في نمط التصويت، لا تحالف."],
+    dna: ["بصمة الإرث", "الكيان الذي حكم ربع أرض الدولة فأكثر في كل خريطة من خرائط الأطلس الأربع عشرة، من 4000 ق.م (يميناً) إلى اليوم. اللون الواحد كيان واحد في كل الدول؛ والمخطط شعب أو ثقافة لا دولة؛ والفارغ لا كيان يبلغ الربع."],
+    popweight: ["ثقل العمران", "البصمة نفسها، لكن بنصيب كل كيان من سكان مدن الدولة اليوم بدل المساحة، فلا تغلب الصحراء الواسعة على الوادي المأهول."],
+    orbit: ["مدار العلاقات", "الدولة المختارة في المركز. كل دولة أخرى في مدار: بُعدها عن المركز فرق التصويت بينهما في الجمعية العامة، وحجمها التجارة بينهما، ولونها الإرث المشترك، واتجاهها إقليمها."],
+    pct: ["أعلى من كذا من الدول", "ترتيب الرقم بين كل الدول التي لها الرقم نفسه: «أعلى من 80٪» يعني أن 80٪ من الدول رقمها أقل."],
+  };
+  const help = (k) => `<button type="button" class="hlp" data-help="${k}" aria-label="ما معنى ${esc(HELP[k][0])}؟">؟</button>`;
+  const pop = document.createElement("div");
+  pop.className = "hlp-pop"; pop.hidden = true; pop.setAttribute("role", "dialog");
+  document.body.append(pop);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-help]");
+    if (b) {
+      const [t, d] = HELP[b.dataset.help];
+      pop.innerHTML = `<b>${esc(t)}</b><p>${esc(d)}</p><button type="button" class="hlp-x" aria-label="أغلق">✕</button>`;
+      pop.hidden = false;
+      const r = b.getBoundingClientRect();
+      pop.style.top = `${Math.min(innerHeight - pop.offsetHeight - 10, r.bottom + 8)}px`;
+      pop.style.left = `${Math.max(10, Math.min(innerWidth - pop.offsetWidth - 10, r.left - pop.offsetWidth / 2))}px`;
+      e.stopPropagation(); return;
+    }
+    if (!e.target.closest(".hlp-pop") || e.target.closest(".hlp-x")) pop.hidden = true;
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { pop.hidden = true; peek.hidden = true; } });
+
+  // إشعار قصير (نُسخ، إلخ)
+  const toast = (t) => { let el = $(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.append(el); } el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2200); };
+
+  // بطاقة سريعة على اللمس: الضغط على نقطة في المصفوفة أو المدار يعرض الدولة وأزرارها بدل الانتقال المباشر
+  const peek = document.createElement("div");
+  peek.className = "peek"; peek.hidden = true;
+  document.body.append(peek);
+  function showPeek(id, extra = "", actions = null) {
+    const [n, c] = byId()[id];
+    peek.innerHTML = `<button type="button" class="hlp-x" aria-label="أغلق">✕</button><div class="pk-h">${shapeSvg(c.id, c.region)}<div><b>${esc(c.ar)}</b>${scChip(c)}</div></div>${extra ? `<p class="note">${extra}</p>` : ""}<div class="pk-a">${actions ?? `<a class="btn" href="#/c/${id}">الملف</a><a class="btn ghost" href="#/orbit/${id}">المدار</a>`}</div>`;
+    peek.hidden = false;
+  }
+  peek.addEventListener("click", (e) => { if (e.target.closest(".hlp-x, a, button.btn")) setTimeout(() => (peek.hidden = true), 0); });
 
   // ---------- الموجز ----------
   function brief() {
-    const opts = sortedNames().map(([n, c]) => `<option value="${esc(n)}">${esc(c.ar)}</option>`).join("");
     const M = D._meta, cnt = M.scenario_counts;
     const regions = Object.entries(M.regions);
     $("#v-brief").innerHTML = `
@@ -43,9 +128,10 @@
         <h1>اقرأ العالم</h1>
         <p>ذاكرة الدول ومصالحها ومآلاتها: ستة آلاف سنة من الخرائط، والتجارة والتصويت والمواثيق اليوم، وكل رقم بمصدره.</p>
         <form class="ask" id="ask"><b>أريد أن أفهم</b>
-          <label><span class="sr">الدولة</span><select id="ask-a"><option value="">دولةً…</option>${opts}</select></label>
-          <label><span class="sr">في علاقتها بدولة أخرى</span><select id="ask-b"><option value="">وحدها</option>${sortedNames().map(([n, c]) => `<option value="${esc(n)}">وعلاقتها بـ${esc(c.ar)}</option>`).join("")}</select></label>
+          <div id="ask-a"></div><span class="ask-w">في علاقتها بـ</span><div id="ask-b"></div>
           <button type="submit">اقرأ</button></form>
+        <div class="tries" aria-label="أمثلة جاهزة"><span>جرّب:</span>
+          <a href="#/rel/EGY-TUR">مصر وتركيا</a><a href="#/rel/SAU-IDN">السعودية وإندونيسيا</a><a href="#/c/IRN">ملف إيران</a><a href="#/orbit/SAU">مدار السعودية</a><a href="#/wall">من حكم الشام عبر التاريخ؟</a></div>
         <div class="doors">
           <a href="#/countries"><b><i style="background:var(--accent)"></i>الدول</b><span>ملف لكل دولة: موقعها وإرثها وما يُراقَب</span></a>
           <a href="#/rel"><b><i style="background:var(--warm)"></i>العلاقات</b><span>دولتان: التجارة والتصويت والمواثيق والذاكرة</span></a>
@@ -54,9 +140,9 @@
         </div>
       </div>
       <h2 class="sec">مصفوفة العالم</h2>
-      <p class="lead"><span class="tag-exp">تجريبية</span>كل نقطة دولة من دول اليوم، موضوعة على محوري ورشة السيناريوهات: هل تحفظ الدولة الأمن، وهل التبادل متصل. الحجم بالسكان، واللون بالإقليم. الموقع رتبة بين الدول لا مستوى مطلق. اضغط دولة لتفتح ملفها.</p>
+      <p class="lead"><span class="tag-exp">تجريبية</span>كل نقطة دولة من دول اليوم على سؤالين: هل تحفظ الدولة الأمن ${help("security")}، وهل التبادل متصل ${help("exchange")}. الحجم بالسكان، واللون بالإقليم. ${help("scenario")} اضغط دولة لتفتح ملفها.</p>
       <div class="mx-wrap"><div class="mx" id="mx"></div>
-        <div><div class="legend" id="mx-legend">${regions.map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="true"><i style="background:${rc(id)}"></i>${esc(ar)}</button>`).join("")}</div>
+        <div><label class="sr" for="mx-q">ابحث عن دولة في المصفوفة</label><input id="mx-q" class="mx-q" type="search" placeholder="أين تقع…؟ اكتب دولة" autocomplete="off"><div class="legend" id="mx-legend">${regions.map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="true"><i style="background:${rc(id)}"></i>${esc(ar)}</button>`).join("")}</div>
         <p class="note">${M.scenarios.map((s) => `${esc(s.name)}: ${cnt[s.id] ?? 0}`).join(" · ")}</p></div></div>
       <h2 class="sec">الموجز</h2>
       <p class="lead">قوائم مرتّبة من بيانات الأطلس نفسها، بين الدول التي يبلغ سكانها مليوناً فأكثر. كل اسم يفتح ملفه.</p>
@@ -65,11 +151,20 @@
       <p class="lead">من حكم أرض كل دولة في كل خريطة من خرائط الأطلس، من 4000 ق.م إلى اليوم: كل لون كيان، والمخطط شعب أو ثقافة لا دولة. <a href="#/wall">الجدار كاملاً</a></p>
       <div class="wall">${wallHead()}${["Egypt", "Turkey", "Iran", "Iraq", "Saudi Arabia", "Indonesia", "China", "India", "Russia", "Spain", "Greece", "Algeria"].filter((n) => D.countries[n]).map((n) => wallRow(n, D.countries[n], false)).join("")}</div>`;
     matrix();
+    const A = pick($("#ask-a"), { placeholder: "دولةً… اكتب اسمها", label: "الدولة" });
+    const B = pick($("#ask-b"), { placeholder: "دولة أخرى (اختياري)", empty: "وحدها", label: "في علاقتها بدولة أخرى (اختياري)" });
     $("#ask").addEventListener("submit", (e) => {
       e.preventDefault();
-      const a = $("#ask-a").value, b = $("#ask-b").value;
-      if (!a) return $("#ask-a").focus();
+      const a = A.get(), b = B.get();
+      if (!a) return A.focus();
       if (b && b !== a) openRelations(a, b); else location.hash = `#/c/${D.countries[a].id}`;
+    });
+    $("#mx-q").addEventListener("input", (e) => {
+      const v = norm(e.target.value);
+      const hit = v.length >= 2 ? Object.values(D.countries).find((c) => norm(c.ar).startsWith(v)) ?? Object.values(D.countries).find((c) => norm(c.ar).includes(v)) : null;
+      for (const el of document.querySelectorAll("#mx circle.d")) el.classList.toggle("hi", !!hit && el.dataset.id === hit.id), el.classList.toggle("dim", !!hit && el.dataset.id !== hit.id);
+      const t = $("#mx .find"); if (t) t.remove();
+      if (hit) { const c = document.querySelector(`#mx circle.d[data-id="${hit.id}"]`); if (c) c.insertAdjacentHTML("afterend", `<text class="lb find" x="${c.getAttribute("cx")}" y="${Number(c.getAttribute("cy")) - Number(c.getAttribute("r")) - 5}" text-anchor="middle">${esc(hit.ar)}</text>`); }
     });
     $("#mx-legend").addEventListener("click", (e) => {
       const b = e.target.closest("[data-r]");
@@ -106,7 +201,13 @@
     const svg = $("#mx svg");
     svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.d"); if (!t) return hideTip(); const [n, c] = byId()[t.dataset.id]; showTip(e, `<b>${esc(c.ar)}</b><small>${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}</small>`); });
     svg.addEventListener("mouseleave", hideTip);
-    svg.addEventListener("click", (e) => { const t = e.target.closest("circle.d"); if (t) { hideTip(); location.hash = `#/c/${t.dataset.id}`; } });
+    svg.addEventListener("click", (e) => {
+      const t = e.target.closest("circle.d"); if (!t) return;
+      hideTip();
+      const c = byId()[t.dataset.id][1];
+      if (isTouch()) showPeek(t.dataset.id, `${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}`);
+      else location.hash = `#/c/${t.dataset.id}`;
+    });
   }
 
   // ---------- الدول ----------
@@ -135,15 +236,16 @@
     await forReady().catch(() => null);
     const f = FOR?.countries?.[name] ?? {};
     const M = D._meta, sc = scOf(c.sc), p = c.pop, g = c.gdppc;
-    const opts = sortedNames().filter(([n]) => n !== name).map(([n, x]) => `<option value="${esc(n)}">${esc(x.ar)}</option>`).join("");
+    const P = c.pct || {};
+    const ctx = (k) => (P[k] == null ? "" : `<span class="pct" title="ترتيب الرقم بين الدول"><i style="width:${Math.round(P[k] * 100)}%"></i></span><em>أعلى من ${Math.round(P[k] * 100)}٪ من الدول</em>`);
     const nums = [
-      p && [`السكان`, big(p[0]), `${big(p[5])} في 2050 (الأمم المتحدة)`],
-      p && [`نمو السكان`, `${sgn(p[1])}٪`, `سنوياً في العقدين الماضيين، و${sgn(p[2])}٪ إلى 2050`],
-      p && [`العمر الوسيط`, `<bdi dir="rtl">${Math.round(p[3])} ← ${Math.round(p[4])}</bdi>`, `2024 ← 2050`],
-      g && [`دخل الفرد`, `${sgn(g[1])}٪`, `سنوياً ${g[2]}–${g[3]} (Maddison)`],
-      [`التجارة السلعية ${M.trade_year}`, money(c.trade), `صادرات وواردات (BACI)`],
-      c.unga != null && [`موقعه في الجمعية العامة`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`],
-    ].filter(Boolean).map(([k, v, s]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("");
+      p && [`السكان`, big(p[0]), `${big(p[5])} في 2050 (الأمم المتحدة)`, "pop"],
+      p && [`نمو السكان`, `${sgn(p[1])}٪`, `سنوياً في العقدين الماضيين، و${sgn(p[2])}٪ إلى 2050`, "growth"],
+      p && [`العمر الوسيط`, `<bdi dir="rtl">${Math.round(p[3])} ← ${Math.round(p[4])}</bdi>`, `2024 ← 2050`, "age"],
+      g && [`نمو دخل الفرد`, `${sgn(g[1])}٪`, `سنوياً ${g[2]}–${g[3]} (Maddison)`, "gdppc"],
+      [`التجارة السلعية ${M.trade_year}`, money(c.trade), `صادرات وواردات (BACI)`, "trade"],
+      c.unga != null && [`موقعه في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
+    ].filter(Boolean).map(([k, v, s2, key]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s2}</small>${ctx(key)}</div>`).join("");
     const entsUsed = [...new Set([...(c.dna || []), ...(c.dna_pop || [])].filter(Boolean))];
     const why = f.why ? `<div class="why">${["u_state", "u_exchange"].map((a) => `<div><b>${a === "u_state" ? "الدولة تحفظ الأمن" : "التبادل متصل"}: ${f.axes?.[a] == null ? "—" : f.axes[a].toFixed(2)}</b>${f.why[a].map((part) => `<small>${esc(part.ar)} ${part.score == null ? "—" : part.score.toFixed(2)}: ${part.facts.map(([k, v]) => `${esc(k)} ${v == null ? "غير منشور" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 })}`).join(" · ")}</small>`).join("")}</div>`).join("")}</div>` : "";
     const quadCls = (ps, pe) => (sc && sc.poles.u_state === ps && sc.poles.u_exchange === pe ? "cur" : "");
@@ -160,27 +262,36 @@
     const near = c.near.map(([pid, d]) => `<a class="chip" href="#/rel/${c.id}-${pid}">${esc(arOf(pid))} <small>${d.toFixed(2)}</small></a>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
     $("#v-dossier").innerHTML = `
+      <nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/countries">الدول</a><span>›</span><b>${esc(c.ar)}</b></nav>
       <div class="dz-hero">${shapeSvg(c.id, c.region)}<div>
         <h1>${esc(c.ar)}</h1>
         <div class="dz-meta"><span class="sc-chip"><i style="background:${rc(c.region)}"></i>${esc(M.regions[c.region] ?? "")}</span>${scChip(c)}<span class="sc-chip">${c.layers} طبقات حكم عبر الخرائط</span></div>
-        <div class="dz-acts"><label><span class="sr">اقرأها مع دولة أخرى</span><select id="dz-with"><option value="">اقرأها مع دولة…</option>${opts}</select></label>
-          <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a></div></div></div>
-      ${f.bluf ? `<div class="bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
-      <div class="nums">${nums}</div>
-      <div class="panel"><h3>بصمة الإرث: من حكم أرضها عبر ستة آلاف سنة</h3>
-        <div class="dna-lab">بالمساحة (من اليمين: 4000 ق.م ← اليوم)</div><div class="dna-big">${dnaCells(c.dna, "a", true)}</div>
-        ${c.dna_pop ? `<div class="dna-lab">بثقل العمران (سكان مدنها اليوم)</div><div class="dna-big">${dnaCells(c.dna_pop, "a", true)}</div>` : ""}
+        <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
+          <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
+          <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
+      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a></nav>
+      ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
+      <div class="nums" id="dz-nums">${nums}</div>
+      <div class="panel" id="dz-dna"><h3>بصمة الإرث: من حكم أرضها عبر ستة آلاف سنة ${help("dna")}</h3>
+        <div class="dna-lab">بالمساحة (من اليمين: 4000 ق.م ← اليوم). اضغط خريطة لتفتحها.</div><div class="dna-big">${dnaCells(c.dna, "a", true)}</div>
+        ${c.dna_pop ? `<div class="dna-lab">بثقل العمران (سكان مدنها اليوم) ${help("popweight")}</div><div class="dna-big">${dnaCells(c.dna_pop, "a", true)}</div>` : ""}
         <div class="dna-yrs">${M.years.map((y) => `<span>${y === "modern" ? "اليوم" : String(y).startsWith("-") ? `${-y}ق` : y}</span>`).join("")}</div>
         <div class="ent-list">${entsUsed.map((k) => `<span><i style="--h:${hue(k)}"></i>${esc(ent(k)?.ar ?? k)}</span>`).join("")}</div>
         ${circles ? `<div class="dna-lab">دوائر إرثها المشترك: دول حكم أرضها الكيان نفسه</div><div class="chips">${circles}</div>` : ""}</div>
       <div class="two">
-        <div class="panel"><h3>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span></h3>${mini}${why}</div>
-        <div class="panel"><h3>ما يُراقَب</h3><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
-        <div class="panel"><h3>أكبر شركائها تجارةً (${M.trade_year})</h3><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
-        <div class="panel"><h3>أقرب الدول إليها في تصويت الجمعية العامة</h3><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
+        <div class="panel" id="dz-pos"><h3>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h3>${mini}${why}</div>
+        <div class="panel" id="dz-watch"><h3>ما يُراقَب</h3><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
+        <div class="panel" id="dz-part"><h3>أكبر شركائها تجارةً (${M.trade_year})</h3><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
+        <div class="panel" id="dz-vote"><h3>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h3><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
           <p class="note">قراراتُ مجلس الأمن التي تخصها: ${c.unsc} · معاهداتها في سجل ويكي بيانات (جزئي): ${c.treaties}</p></div>
       </div>`;
-    $("#dz-with").addEventListener("change", (e) => { if (e.target.value) openRelations(name, e.target.value); });
+    pick($("#dz-with"), { placeholder: "اقرأها مع دولة… اكتب اسمها", label: "اقرأها مع دولة أخرى", onPick: (n) => { if (n && n !== name) openRelations(name, n); } });
+    $("#dz-copy").addEventListener("click", async () => {
+      const txt = [`${c.ar}: الخلاصة أولاً (الأطلس الشامل)`, ...(f.bluf ?? []), "", `المصدر: ${location.href}`].join("\n");
+      try { await navigator.clipboard.writeText(txt); toast("نُسخت الخلاصة مع رابطها"); } catch { toast("تعذّر النسخ: انسخ النص يدوياً"); }
+    });
+    $("#dz-print").addEventListener("click", () => window.print());
+    for (const a of document.querySelectorAll(".secnav a")) a.addEventListener("click", (e) => { e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); });
     window.scrollTo({ top: 0 });
   }
 
@@ -189,14 +300,13 @@
   async function orbit(id) {
     id = byId()[id] ? id : "EGY";
     const [name, c] = byId()[id];
-    const opts = sortedNames().map(([n, x]) => `<option value="${x.id}"${x.id === id ? " selected" : ""}>${esc(x.ar)}</option>`).join("");
-    $("#v-orbit").innerHTML = `<h2 class="sec">مدار العلاقات</h2><p class="lead">عالم دولة واحدة: الدولة في المركز، وكل دولة أخرى في مدار بُعدُه عنها بُعدُ تصويتها في الجمعية العامة (الأقرب أشبه بها تصويتاً)، وحجمها بتجارتها معها، ولونها بالإرث المشترك. الاتجاه بالإقليم.</p>
+    $("#v-orbit").innerHTML = `<h2 class="sec">مدار العلاقات ${help("orbit")}</h2><p class="lead">عالم دولة واحدة: الدولة في المركز، وكل دولة أخرى في مدار بُعدُه عنها بُعدُ تصويتها في الجمعية العامة (الأقرب أشبه بها تصويتاً)، وحجمها بتجارتها معها، ولونها بالإرث المشترك. الاتجاه بالإقليم.</p>
       <div class="orb-wrap"><div class="orb" id="orb"></div><aside class="side">
-        <label><span class="note">الدولة في المركز</span><select id="orb-c">${opts}</select></label>
+        <div><span class="note">الدولة في المركز</span><div id="orb-c"></div></div>
         <div class="panel"><h3>كيف يُقرأ</h3><p class="note">البعد عن المركز: فرق النقطتين المثاليتين في آخر دورة للجمعية العامة. الحجم: التجارة السلعية بين الدولتين ${D._meta.trade_year}. اللون: عدد خرائط الأطلس التي حكم فيها الكيان نفسه أرضَيهما.</p>
           <div class="scale"><span>لا إرث مشترك</span><i></i><span>إرث عميق</span></div></div>
         <div class="panel" id="orb-top"></div></aside></div>`;
-    $("#orb-c").addEventListener("change", (e) => { location.hash = `#/orbit/${e.target.value}`; });
+    pick($("#orb-c"), { value: name, label: "الدولة في المركز", onPick: (n) => { if (n) location.hash = `#/orbit/${D.countries[n].id}`; } });
     if (c.unga == null) { $("#orb").innerHTML = `<p class="lead" style="padding:20px">لا تقديرات تصويت لهذه الدولة في الجمعية العامة.</p>`; return; }
     const C = await getJson(`data/relations/c/${id}.json`);
     const S = 1000, cx = S / 2, R0 = 70, R = S / 2 - 40;
@@ -230,7 +340,13 @@
     const find = (n) => others.find((x) => x.n === n);
     svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.o"); if (!t) return hideTip(); const x = find(t.dataset.n); showTip(e, `<b>${esc(x.o.ar)}</b><small>فرق التصويت ${x.d.toFixed(2)} · التجارة ${money(x.t)} · إرث مشترك في ${x.sh} خرائط</small>`); });
     svg.addEventListener("mouseleave", hideTip);
-    svg.addEventListener("click", (e) => { const t = e.target.closest("circle.o"); if (t) { hideTip(); openRelations(name, t.dataset.n); } });
+    svg.addEventListener("click", (e) => {
+      const t = e.target.closest("circle.o"); if (!t) return;
+      hideTip();
+      const x = find(t.dataset.n);
+      if (isTouch()) showPeek(x.o.id, `فرق التصويت ${x.d.toFixed(2)} · التجارة ${money(x.t)} · إرث مشترك في ${x.sh} خرائط`, `<button type="button" class="btn" data-rel-pair="${esc(name)}|${esc(x.n)}">العلاقة مع ${esc(c.ar)}</button><a class="btn ghost" href="#/c/${x.o.id}">الملف</a>`);
+      else openRelations(name, t.dataset.n);
+    });
     const li = (arr, f) => arr.map((x) => `<li><a href="#/rel/${id}-${x.o.id}">${esc(x.o.ar)}<b>${f(x)}</b></a></li>`).join("");
     $("#orb-top").innerHTML = `<div class="card" style="padding:0;border:0;background:none"><h3>الأقرب تصويتاً</h3><ol>${li([...others].sort((a, b) => a.d - b.d).slice(0, 5), (x) => x.d.toFixed(2))}</ol>
       <h3 style="margin-top:12px">الأكبر تجارةً</h3><ol>${li([...others].sort((a, b) => b.t - a.t).slice(0, 5), (x) => money(x.t))}</ol>
@@ -240,7 +356,7 @@
   // ---------- جدار الذاكرة ----------
   let wallMode = "area";
   const wallHead = () => `<div class="wy"><span></span><div>${D._meta.years.map((y) => `<span>${y === "modern" ? "اليوم" : String(y).startsWith("-") ? `${-y}ق` : y}</span>`).join("")}</div></div>`;
-  const wallRow = (n, c, usePop) => `<a class="wr" href="#/c/${c.id}"><span>${esc(c.ar)}</span><div class="dna">${dnaCells(usePop && c.dna_pop ? c.dna_pop : c.dna)}</div></a>`;
+  const wallRow = (n, c, usePop) => `<div class="wr" data-name="${esc(c.ar)}"><a href="#/c/${c.id}">${esc(c.ar)}</a><div class="dna">${dnaCells(usePop && c.dna_pop ? c.dna_pop : c.dna)}</div></div>`;
   function wall() {
     const M = D._meta;
     const body = Object.entries(M.regions).map(([r, ar]) => {
@@ -252,6 +368,20 @@
       <div class="wall">${wallHead()}${body}</div>`;
     $("#wm").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) { wallMode = b.dataset.m; wall(); } });
   }
+
+  // شريط المعلومة في جدار الذاكرة: من حكم هذه الأرض في هذه الخريطة، بالمرور أو باللمس
+  const info = document.createElement("div");
+  info.className = "infobar"; info.hidden = true; info.setAttribute("role", "status");
+  document.body.append(info);
+  const wallInfo = (e) => {
+    const cell = e.target.closest(".wall .dna i[data-tip]");
+    if (!cell) return;
+    info.textContent = `${cell.closest(".wr")?.dataset.name ?? ""} · ${cell.dataset.tip}`;
+    info.hidden = false;
+    clearTimeout(wallInfo.t); wallInfo.t = setTimeout(() => (info.hidden = true), 3500);
+  };
+  document.addEventListener("pointerover", wallInfo);
+  document.addEventListener("click", wallInfo);
 
   // ---------- البحث ----------
   function search() {
@@ -306,8 +436,8 @@
     if (v === "brief" && !rendered.has("brief")) { brief(); rendered.add("brief"); }
     for (const s of document.querySelectorAll(".view")) s.hidden = s.id !== `v-${v}`;
     const navKey = v === "dossier" ? "countries" : v;
-    for (const a of document.querySelectorAll(".nav [data-v]")) a.toggleAttribute("aria-current", a.dataset.v === navKey) || a.removeAttribute("aria-current");
-    for (const a of document.querySelectorAll(".nav [data-v]")) if (a.dataset.v === navKey) a.setAttribute("aria-current", "page");
+    for (const a of document.querySelectorAll(".nav [data-v], .tabs [data-v]")) { if (a.dataset.v === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+    peek.hidden = true;
     const rel = document.getElementById("rel");
     if (rel && !rel.hidden && !location.hash.match(/rel/)) rel.hidden = true, document.body.classList.remove("rel-open");
     hideTip();
