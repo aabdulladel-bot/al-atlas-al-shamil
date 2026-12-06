@@ -32,7 +32,7 @@ button, input, select { font-family: inherit; }
 .qres small { color: var(--muted); }
 main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 80px; }
 .view[hidden] { display: none; }
-h2.sec { font: 800 clamp(20px, 2.4vw, 26px) var(--font-d); margin: 44px 0 4px; }
+.sec { font: 800 clamp(20px, 2.4vw, 26px) var(--font-d); margin: 44px 0 4px; }
 p.lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
 /* البطل */
 .hero { padding: clamp(36px, 7vh, 80px) 0 10px; text-align: center; }
@@ -117,7 +117,7 @@ p.lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
 .num small { font-size: 11.5px; color: var(--muted); }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 12px; margin-top: 12px; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; min-width: 0; }
-.panel h3 { margin: 0 0 8px; font: 800 16px var(--font-d); }
+.panel h2, .panel h3 { margin: 0 0 8px; font: 800 16px var(--font-d); }
 .dna-big { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; direction: rtl; margin: 6px 0 2px; }
 .dna-big a { height: 38px; border-radius: 6px; background: hsl(var(--h, 0) 60% 50%); display: block; }
 .dna-big a.ppl { background: repeating-linear-gradient(45deg, hsl(var(--h) 35% 45%) 0 4px, transparent 4px 8px); }
@@ -172,8 +172,8 @@ p.lead { color: var(--muted); margin: 0 0 16px; max-width: 760px; }
 .wall .wr:hover { background: var(--card); }
 .wall .wr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall .wr .dna { height: 14px; gap: 2px; }
-.wall h4 { margin: 18px 0 4px; font: 800 14px var(--font-d); display: flex; align-items: center; gap: 8px; }
-.wall h4 i { width: 10px; height: 10px; border-radius: 50%; }
+.wall .wh { margin: 18px 0 4px; font: 800 14px var(--font-d); display: flex; align-items: center; gap: 8px; }
+.wall .wh i { width: 10px; height: 10px; border-radius: 50%; }
 footer.foot { border-top: 1px solid var(--line); margin-top: 60px; padding: 20px clamp(14px, 3vw, 32px) 40px; color: var(--muted); font-size: 12.5px; text-align: center; }
 @media (max-width: 860px) {
   .top { flex-wrap: wrap; gap: 8px; }
@@ -350,8 +350,8 @@ ul.lst li .note { margin: 2px 0 0; }
 .rl-brand { display: flex; flex-direction: column; }
 .rl-k { font-size: 12px; color: var(--accent); font-weight: 700; }
 .rl-brand h2 { margin: 0; font: 800 20px var(--font-d); }
-.rl-pick { display: flex; align-items: center; gap: 8px; flex: 1 1 360px; justify-content: center; }
-.rl-pick select { font: 700 16px var(--font-b); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-width: 0; flex: 1 1 0; max-width: 260px; }
+.rl-pick { display: flex; align-items: center; gap: 8px; flex: 1 1 360px; justify-content: center; min-width: 0; max-width: 100%; }
+.rl-pick select { width: 0; font: 700 16px var(--font-b); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; min-width: 0; flex: 1 1 0; max-width: 260px; }
 .rl-pick label:first-child select { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
 .rl-pick label:last-child select { border-color: color-mix(in srgb, var(--warm) 60%, var(--line)); }
 .rl-pick label { display: contents; }
@@ -391,4 +391,36 @@ body.rel-open { overflow: hidden; }
   .rl-close { order: 2; }
   .rl-pick { order: 3; flex-basis: 100%; }
   .rl-pick select { font-size: 15px; padding: 8px 10px; }
+}
+
+/* أهداف اللمس على الشاشات اللمسية: 40px على الأقل للروابط والأزرار الصغيرة، دون تغيير مظهرها على سطح المكتب */
+@media (pointer: coarse) {
+  .brand { min-height: 40px; min-width: 40px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 4px; }
+  .chips { gap: 8px; }
+  .chip { min-height: 36px; padding: 4px 12px; }
+  .bar { min-height: 40px; }
+  .bar a { display: flex; align-items: center; min-height: 40px; }
+  .lst a, .fs-list a { display: inline-flex; align-items: center; min-height: 40px; }
+  .legend button { min-height: 40px; box-sizing: border-box; }
+  details summary { display: flex; align-items: center; min-height: 40px; }
+  .hlp { width: 32px; height: 32px; line-height: 30px; font-size: 14px; }
+  .wr > a { display: inline-flex; align-items: center; min-height: 40px; }
+  .secnav a { min-height: 40px; display: inline-flex; align-items: center; box-sizing: border-box; }
+}
+
+/* مختبر العلاقات: النسخ والطباعة */
+.rl-acts { display: flex; gap: 8px; }
+.rl-btn { font: 600 13px var(--font-b); color: var(--ink); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 0 14px; min-height: 38px; cursor: pointer; }
+.rl-btn:hover, .rl-btn:focus-visible { border-color: var(--accent); }
+@media print {
+  body.rel-open > *:not(#rel) { display: none !important; }
+  body.rel-open { overflow: visible; background: #fff; }
+  body.rel-open #rel { position: static; overflow: visible; background: #fff; color: #111; backdrop-filter: none; }
+  #rel .rl-head { position: static; background: #fff; border-color: #ccc; }
+  #rel .rl-acts, #rel .rl-close, #rel .rl-swap { display: none !important; }
+  #rel .rl-sec, #rel .rd-bluf, #rel .rl-a { background: #fff; color: #111; border-color: #ccc; break-inside: avoid; }
+  #rel .sub, #rel small { color: #444; }
+  #rel .rl-kv, #rel select, #rel .chip { background: #fff; color: #111; border: 1px solid #ccc; }
+  #rel .rl-kv b, #rel .rl-kv span { color: #111; }
 }

@@ -58,15 +58,15 @@
    "explained_gaps": 107
   },
   "counts": {
-   "names_without_info": 1115,
-   "names_defined": 550,
+   "names_without_info": 1129,
+   "names_defined": 562,
    "collective": 41,
-   "map_years_defined": 871,
-   "map_years_undefined": 112,
-   "undefined_explained": 94,
+   "map_years_defined": 883,
+   "map_years_undefined": 114,
+   "undefined_explained": 95,
    "names_with_several_items": 35,
    "ambiguous_years": 45,
-   "items": 534
+   "items": 543
   }
  },
  "items": {
@@ -6215,6 +6215,72 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q693980": {
+   "q": "Q693980",
+   "ar": "دوقية شوابيا",
+   "en": "Duchy of Swabia",
+   "d_en": "duchy of Holy Roman Empire (909-1268)",
+   "arwiki": "دوقية شوابيا",
+   "enwiki": "Duchy of Swabia",
+   "inc": 917,
+   "dis": 1313,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "دوقية",
+      "en": "duchy"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "ألامانيا",
+      "en": "Alamannia"
+     },
+     {
+      "ar": null,
+      "en": "Duchy of Alsace"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": null,
+      "en": "Further Austria"
+     },
+     {
+      "ar": "الاتحاد السويسري القديم",
+      "en": "Old Swiss Confederacy"
+     },
+     {
+      "ar": null,
+      "en": "House of Tübingen"
+     },
+     {
+      "ar": null,
+      "en": "County of Württemberg"
+     },
+     {
+      "ar": null,
+      "en": "County of Zollern"
+     },
+     {
+      "ar": null,
+      "en": "Landgraviate of Lower Alsace"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q313136": {
    "q": "Q313136",
    "en": "Kingdom of Dumnonia",
@@ -7017,6 +7083,75 @@
    "kind": "polity",
    "class": "بلد"
   },
+  "Q110888": {
+   "q": "Q110888",
+   "ar": "مملكة إسكس",
+   "en": "Kingdom of Essex",
+   "d_ar": "إحدى الممالك السبعة لإنجلترا الأنجلوسكسونية",
+   "d_en": "former kingdom on the island of Britain (527–825 CE)",
+   "arwiki": "مملكة إسكس",
+   "enwiki": "Kingdom of Essex",
+   "inc": 527,
+   "dis": 825,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "مملكة",
+      "en": "kingdom"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "لندن",
+      "en": "London"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية القديمة",
+      "en": "Old English"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "البريثونية",
+      "en": "Brythonic"
+     },
+     {
+      "ar": "الإنجليزية القديمة",
+      "en": "Old English"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "وثنية أنجلوسكسونية",
+      "en": "Anglo-Saxon paganism"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "مملكة"
+  },
   "Q191": {
    "q": "Q191",
    "ar": "إستونيا",
@@ -7143,6 +7278,34 @@
    },
    "kind": "polity",
    "class": "بلد"
+  },
+  "Q173302": {
+   "q": "Q173302",
+   "ar": "إستونيون",
+   "en": "Estonians",
+   "d_en": "Finnic people inhabiting primarily the country of Estonia",
+   "arwiki": "إستونيون",
+   "enwiki": "Estonians",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس موسوعة سطح المكتب",
+      "en": "Desktop Encyclopedic Dictionary"
+     },
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q1385649": {
    "q": "Q1385649",
@@ -12605,6 +12768,49 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q1965597": {
+   "q": "Q1965597",
+   "ar": "مملكة أنرادبورة",
+   "en": "Anuradhapura Kingdom",
+   "d_ar": "مملكة سنهالية قديمة",
+   "d_en": "ancient Sinhalese kingdom",
+   "arwiki": "مملكة أنورادابورا",
+   "enwiki": "Anuradhapura kingdom",
+   "inc": -377,
+   "dis": 1017,
+   "dims": {
+    "type": [
+     {
+      "ar": "مملكة",
+      "en": "realm"
+     },
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "أنرادبورة",
+      "en": "Anuradhapura"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": null,
+      "en": "Kingdom of Tambapanni"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": "مملكة بلناروة",
+      "en": "Kingdom of Polonnaruwa"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
+  },
   "Q1059707": {
    "q": "Q1059707",
    "en": "Lanna",
@@ -13743,6 +13949,22 @@
    },
    "kind": "people",
    "class": "شعب"
+  },
+  "Q3267264": {
+   "q": "Q3267264",
+   "en": "Lulua peoples",
+   "d_en": "Congolese people",
+   "enwiki": "Lulua people",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "people",
+   "class": "جماعة عرقية"
   },
   "Q2719360": {
    "q": "Q2719360",
@@ -15201,6 +15423,113 @@
    },
    "kind": "people",
    "class": "جماعة عرقية"
+  },
+  "Q105092": {
+   "q": "Q105092",
+   "ar": "مرسيا",
+   "en": "Kingdom of Mercia",
+   "d_ar": "إحدى الممالك السبعة لإنجلترا الأنجلوسكسونية تقع في وسط إنجلترا",
+   "d_en": "one of the kingdoms of the Anglo-Saxon Heptarchy",
+   "arwiki": "مرسيا",
+   "enwiki": "Mercia",
+   "inc": 527,
+   "dis": 918,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     },
+     {
+      "ar": "دولة عميلة",
+      "en": "client state"
+     }
+    ],
+    "gov": [
+     {
+      "ar": "ملكية مطلقة",
+      "en": "absolute monarchy"
+     },
+     {
+      "ar": "ملكية",
+      "en": "monarchy"
+     }
+    ],
+    "capital": [
+     {
+      "ar": null,
+      "en": "Tamworth"
+     }
+    ],
+    "lang": [
+     {
+      "ar": "الإنجليزية القديمة",
+      "en": "Old English"
+     },
+     {
+      "ar": "اللاتينية",
+      "en": "Latin"
+     }
+    ],
+    "lang_used": [
+     {
+      "ar": "البريثونية",
+      "en": "Brythonic"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "وثنية أنجلوسكسونية",
+      "en": "Anglo-Saxon paganism"
+     },
+     {
+      "ar": "المسيحية الأنجلوسكسونية",
+      "en": "Christianity in Anglo-Saxon England"
+     }
+    ],
+    "currency": [
+     {
+      "ar": "جنيه أنجلوسكسوني",
+      "en": "Anglo-Saxon pound"
+     }
+    ],
+    "follows": [
+     {
+      "ar": "ويكا",
+      "en": "Kingdom of the Hwicce"
+     }
+    ],
+    "followed_by": [
+     {
+      "ar": "مملكة وسكس",
+      "en": "Kingdom of Wessex"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي الصغير",
+      "en": "Small Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "الموسوعة السوفيتية الكبرى",
+      "en": "Great Soviet Encyclopedia (1926–1947)"
+     },
+     {
+      "ar": "الموسوعة البريطانية الطبعة 11",
+      "en": "Encyclopædia Britannica 11th edition"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q1071439": {
    "q": "Q1071439",
@@ -21129,6 +21458,21 @@
    "kind": "people",
    "class": "جماعة عرقية"
   },
+  "Q130351998": {
+   "q": "Q130351998",
+   "en": "Shoa",
+   "d_en": "people integrated into the Neo-Babylonian empire",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ]
+   },
+   "kind": "people",
+   "class": "جماعة عرقية"
+  },
   "Q736839": {
    "q": "Q736839",
    "en": "Kamakura shogunate",
@@ -21711,6 +22055,42 @@
    },
    "kind": "polity",
    "class": "سلالة حاكمة"
+  },
+  "Q3136869": {
+   "q": "Q3136869",
+   "en": "Kingdom of Dambadeniya",
+   "d_en": "kingdom in Sri Lanka (1220–1345)",
+   "enwiki": "Kingdom of Dambadeniya",
+   "inc": 1220,
+   "dis": 1345,
+   "dims": {
+    "type": [
+     {
+      "ar": "بلد سابق",
+      "en": "historical country"
+     }
+    ],
+    "capital": [
+     {
+      "ar": "دنبدانية",
+      "en": "Dambadeniya"
+     }
+    ],
+    "replaces": [
+     {
+      "ar": "مملكة بلناروة",
+      "en": "Kingdom of Polonnaruwa"
+     }
+    ],
+    "replaced_by": [
+     {
+      "ar": null,
+      "en": "Kingdom of Gampola"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "دولة تاريخية"
   },
   "Q40477": {
    "q": "Q40477",
@@ -22384,6 +22764,60 @@
    },
    "kind": "polity",
    "class": "دولة تاريخية"
+  },
+  "Q170284": {
+   "q": "Q170284",
+   "ar": "فنلنديون",
+   "en": "Finns",
+   "d_en": "Baltic Finnic ethnic group indigenous to Finland",
+   "arwiki": "فنلنديون",
+   "enwiki": "Finns",
+   "dims": {
+    "type": [
+     {
+      "ar": "مجموعة إثنية",
+      "en": "ethnic group"
+     }
+    ],
+    "religion": [
+     {
+      "ar": "الكنيسة الإنجيلية اللوثرية الفنلندية",
+      "en": "Evangelical Lutheran Church of Finland"
+     },
+     {
+      "ar": null,
+      "en": "Eastern Orthodoxy in Finland"
+     },
+     {
+      "ar": null,
+      "en": "Catholic Church in Finland"
+     }
+    ],
+    "sources": [
+     {
+      "ar": "الموسوعة السوفيتية الأرمينية",
+      "en": "Armenian Soviet Encyclopedia"
+     },
+     {
+      "ar": "موسوعة ناتال",
+      "en": "The Nuttall Encyclopædia"
+     },
+     {
+      "ar": "معجم التخاطب لماير",
+      "en": "Meyers Konversations-Lexikon, 4th edition (1885–1890)"
+     },
+     {
+      "ar": "المرجع الجديد للطلاب",
+      "en": "The New Student's Reference Work"
+     },
+     {
+      "ar": "قاموس بروكهاوس وإفرون الموسوعي",
+      "en": "Brockhaus and Efron Encyclopedic Dictionary"
+     }
+    ]
+   },
+   "kind": "polity",
+   "class": "جماعة عرقية"
   },
   "Q1279673": {
    "q": "Q1279673",
@@ -27539,6 +27973,15 @@
     "1200": "بينيفنتو صارت للبابوية سنة 1077، ورسم الدوقية في خريطة 1200 مفارقة زمنية في المصدر"
    }
   },
+  "Duchy of Swabia": {
+   "by_year": {
+    "1000": {
+     "q": "Q693980",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
   "Dumnonia": {
    "by_year": {
     "700": {
@@ -27667,12 +28110,32 @@
     "1914": "الأقاليم الإسبانية في خليج غينيا قبل 1926 لا عنصر لها بهذا الاسم في ويكي بيانات"
    }
   },
+  "Essex": {
+   "by_year": {
+    "800": {
+     "q": "Q110888",
+     "n": 1,
+     "match": "label"
+    },
+    "900": null
+   }
+  },
   "Estonia": {
    "by_year": {
     "2010": {
      "q": "Q191",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Ests": {
+   "by_year": {
+    "800": {
+     "q": "Q173302",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
@@ -28930,6 +29393,15 @@
     }
    }
   },
+  "Kingdom of Georgia": {
+   "by_year": {
+    "1000": {
+     "q": "Q154667",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
   "Kingdom of Ireland": {
    "by_year": {
     "1800": {
@@ -29237,6 +29709,16 @@
     }
    }
   },
+  "Lambakannas": {
+   "by_year": {
+    "900": {
+     "q": "Q1965597",
+     "n": 1,
+     "match": "pin",
+     "why": "اللامباكانا الأسرة الحاكمة لمملكة أنورادهابورا في هذه السنة"
+    }
+   }
+  },
   "Lan Na": {
    "by_year": {
     "1600": {
@@ -29443,6 +29925,15 @@
     },
     "1800": {
      "q": "Q55616272",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
+  "Luva": {
+   "by_year": {
+    "1279": {
+     "q": "Q3267264",
      "n": 1,
      "match": "label"
     }
@@ -29903,6 +30394,22 @@
     }
    }
   },
+  "Mercia": {
+   "by_year": {
+    "800": {
+     "q": "Q105092",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    },
+    "900": {
+     "q": "Q105092",
+     "n": 1,
+     "match": "pin",
+     "why": "تهجئة أو صيغة أخرى في المصدر لاسم الكيان نفسه"
+    }
+   }
+  },
   "Merina Kingdom": {
    "by_year": {
     "1000": null,
@@ -30065,6 +30572,14 @@
      "n": 1,
      "match": "label"
     }
+   }
+  },
+  "Mon States": {
+   "by_year": {
+    "900": null
+   },
+   "gaps": {
+    "900": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
   "Mon state": {
@@ -31535,6 +32050,15 @@
     "1600": "تسمية جامعة لعدة كيانات في المصدر، ولا كيان واحد يطابقها"
    }
   },
+  "Shoa": {
+   "by_year": {
+    "1279": {
+     "q": "Q130351998",
+     "n": 1,
+     "match": "label"
+    }
+   }
+  },
   "Shogun Japan (Kamakura)": {
    "by_year": {
     "1279": {
@@ -31632,6 +32156,26 @@
     },
     "1800": {
      "q": "Q19569014",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "Sinhalese kingdom": {
+   "by_year": {
+    "1279": {
+     "q": "Q3136869",
+     "n": 1,
+     "match": "pin",
+     "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
+    }
+   }
+  },
+  "Sinhalese kingdoms": {
+   "by_year": {
+    "800": {
+     "q": "Q1965597",
      "n": 1,
      "match": "pin",
      "why": "اسم وصفي في المصدر؛ العنصر هو الكيان المرسوم في هذه السنة"
@@ -31758,6 +32302,16 @@
      "q": "Q229411",
      "n": 1,
      "match": "label"
+    }
+   }
+  },
+  "Suomi": {
+   "by_year": {
+    "1000": {
+     "q": "Q170284",
+     "n": 1,
+     "match": "pin",
+     "why": "الشعب نفسه باسم مقالته"
     }
    }
   },
