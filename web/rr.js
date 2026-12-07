@@ -17,7 +17,7 @@
   const arOf = (id) => byId()[id]?.[1].ar ?? id;
   const scOf = (id) => D._meta.scenarios.find((s) => s.id === id);
   const ent = (k) => D._meta.entities[k];
-  const big = (n) => (n >= 1e9 ? `${(n / 1e9).toFixed(1)} مليار` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألف` : String(Math.round(n)));
+  const big = (n) => (n >= 1e12 ? `${(n / 1e12).toFixed(1)} تريليون` : n >= 1e9 ? `${(n / 1e9).toFixed(1)} مليار` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألف` : String(Math.round(n)));
   const money = (k) => `${big(k * 1000)} دولار`;
   const sgn = (v, d = 2) => `${v > 0 ? "+" : ""}${v.toFixed(d)}`;
   // عزل اتجاه رقم بإشارة داخل نص عربي (يعمل في الصفحة وفي النص المنسوخ)، فلا تنتقل الإشارة إلى آخره
@@ -266,7 +266,7 @@
     const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
     const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
     const sel = orgs.filter(([, o]) => o[2] <= 60), wide = orgs.filter(([, o]) => o[2] > 60);
-    const orgChip = ([q, o]) => `<span class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل">${esc(o[0])} <small>${o[2]}</small></span>`;
+    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل">${esc(o[0])} <small>${o[2]}</small></${o[2] >= 3 ? "a" : "span"}>`;
     const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
     const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
     const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
@@ -418,6 +418,8 @@
     let items = [], idx = -1;
     const draw = () => { res.innerHTML = items.map((it, i) => `<button type="button" role="option" data-i="${i}" class="${i === idx ? "on" : ""}">${esc(it.t)}<small>${esc(it.s)}</small></button>`).join(""); res.hidden = !items.length; q.setAttribute("aria-expanded", String(!res.hidden)); };
     const go = (it) => { res.hidden = true; q.value = ""; q.blur(); if (it.rel) openRelations(it.rel[0], it.rel[1]); else location.hash = it.h; };
+    let BLS = null;
+    q.addEventListener("focus", () => { blocsReady().then((b) => (BLS = b)).catch(() => {}); }, { once: true });
     q.addEventListener("input", () => {
       const v = norm(q.value);
       if (v.length < 2) { items = []; return draw(); }
@@ -428,7 +430,8 @@
       if (twin.length >= 3) items.push({ t: `${twin[0][1].ar}: قارن ${twin.slice(1, 5).map((x) => x[1].ar).join("، ")}`, s: "مقارنة المرشحين", h: `#/compare/${twin[0][1].id}/${twin.slice(1, 5).map((x) => x[1].id).join(",")}` });
       if (twin.length >= 2) items.push({ t: `${twin[0][1].ar} و${twin[1][1].ar}`, s: "مختبر العلاقات", rel: [twin[0][0], twin[1][0]] });
       for (const [, c] of hits) items.push({ t: c.ar, s: "ملف الدولة", h: `#/c/${c.id}` }, { t: `مدار ${c.ar}`, s: "مدار العلاقات", h: `#/orbit/${c.id}` });
-      items = items.slice(0, 9); idx = items.length ? 0 : -1; draw();
+      if (BLS) for (const [bq, b] of Object.entries(BLS.blocs)) if (items.length < 12 && (norm(b.ar).includes(v) || b.en.toLowerCase().includes(v))) items.push({ t: b.ar, s: `تكتل · ${nStates(b.members.length)}`, h: `#/bloc/${bq}` });
+      items = items.slice(0, 10); idx = items.length ? 0 : -1; draw();
     });
     q.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { idx = Math.min(items.length - 1, idx + 1); draw(); e.preventDefault(); }
@@ -660,6 +663,104 @@
     window.scrollTo({ top: 0 });
   }
 
+  // ---------- التكتلات ----------
+  // من web/data/rr/blocs.json (scripts/build_reading_room.py): العضوية من ويكي بيانات، والأرقام من ملفات الأطلس.
+  const blocsReady = () => getJson("data/rr/blocs.json");
+  const nStates = (n) => (n === 1 ? "دولة واحدة" : n === 2 ? "دولتان" : n <= 10 ? `${n} دول` : `${n} دولة`);
+  const BLOC_NOTE = "العضوية كما في سجل ويكي بيانات (من الجهتين: «عضو في» على الدولة و«يضم» على المنظمة، بلا العضوية المنتهية ولا المراقبين والمرشحين)، وقد تتأخر عن الواقع أو تخطئ.";
+  const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+  async function blocs() {
+    const BL = await blocsReady(), all = Object.entries(BL.blocs);
+    const card = ([q, b]) => `<a class="card bl-card" href="#/bloc/${q}"><h3>${esc(b.ar)}</h3><p>${nStates(b.members.length)} · تجارتها ${money(b.trade)}${b.intra != null ? ` · بينية ${(b.intra * 100).toFixed(0)}٪` : ""}</p><div class="bl-mem">${b.members.slice(0, 12).map((id) => shapeSvg(id, byId()[id]?.[1].region)).join("")}</div></a>`;
+    const rest = all.filter(([q]) => !BL._meta.featured.includes(q)).sort((a, b) => b[1].members.length - a[1].members.length);
+    $("#v-blocs").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>التكتلات</b></nav>
+      <h1 class="sec">التكتلات</h1>
+      <p class="lead">كل تكتل ومنظمة لها ثلاثة أعضاء فأكثر من دول اليوم: من فيها، ووزنها، وكم من تجارة أعضائها بينهم، وهل يصوّتون معاً في الأمم المتحدة، ومن أقرب غير الأعضاء إليها، وما الإرث الذي يجمع أرضها.</p>
+      <h2 class="sec">تكتلات بارزة</h2><div class="cards bl-cards">${BL._meta.featured.map((q) => card([q, BL.blocs[q]])).join("")}</div>
+      <h2 class="sec">كل التكتلات (${all.length})</h2>
+      <label class="sr" for="bl-q">ابحث في التكتلات</label><input id="bl-q" class="bl-q" type="search" placeholder="ابحث باسم التكتل بالعربية أو الإنجليزية…" autocomplete="off">
+      <div class="bl-list" id="bl-list">${rest.map(([q, b]) => `<a href="#/bloc/${q}" data-k="${esc(norm(`${b.ar} ${b.en}`))}"><span>${esc(b.ar)}</span><small>${nStates(b.members.length)}</small></a>`).join("")}</div>
+      <p class="note">${esc(BLOC_NOTE)} «البارزة» اختيار تحريري معلن من التكتلات السياسية والاقتصادية والأمنية.</p>`;
+    $("#bl-q").addEventListener("input", (e) => { const v = norm(e.target.value); for (const a of document.querySelectorAll("#bl-list a")) a.hidden = !!v && !a.dataset.k.includes(v); });
+  }
+  async function bloc(q) {
+    const BL = await blocsReady(), b = BL.blocs[q], v = $("#v-bloc");
+    if (!b) { v.innerHTML = `<p class="lead" style="margin-top:30px">لا تكتل بهذا المعرّف في السجل.</p>`; return; }
+    setTitle(`${b.ar}: تكتل`);
+    const all = Object.values(BL.blocs), C = (id) => byId()[id]?.[1];
+    const sds = all.filter((x) => x.unga && x.unga[2] >= 3).map((x) => x.unga[1]);
+    const cohesion = b.unga && b.unga[2] >= 3 ? sds.filter((x) => x > b.unga[1]).length / sds.length : null;
+    const medIntra = median(all.map((x) => x.intra).filter((x) => x != null));
+    const names = (lst) => lst.map(([id]) => C(id)?.ar ?? id).join("، ");
+    const S = D._meta.scenarios, scs = Object.entries(b.sc).sort((x, y) => y[1] - x[1]);
+    const bluf = [
+      `تضم ${nStates(b.members.length)} في السجل، سكانها ${big(b.pop)}، وتجارتها السلعية ${money(b.trade)} (${D._meta.trade_year}).`,
+      b.intra != null && `تجارتها البينية ${(b.intra * 100).toFixed(1)}٪ من مجموع تجارة أعضائها، ${b.intra >= medIntra ? "فوق" : "دون"} الوسيط بين التكتلات (${(medIntra * 100).toFixed(1)}٪).`,
+      cohesion != null && `في الجمعية العامة: انحراف مواقف أعضائها ${b.unga[1].toFixed(2)}، فهي أكثر تماسكاً في التصويت من ${Math.round(cohesion * 100)}٪ من التكتلات.${b.far.length ? ` وأبعد أعضائها عن مركزها: ${names(b.far.slice(0, 2))}.` : ""}`,
+      b.partners.length && `أكبر شركائها التجاريين من خارجها: ${b.partners.slice(0, 3).map(([id, t]) => `${C(id)?.ar ?? id} (${money(t)})`).join("، ")}.`,
+      b.near.length && `أقرب غير الأعضاء إلى مركزها في التصويت: ${names(b.near.slice(0, 4))}.`,
+      b.heritage.length && `الإرث: ${b.heritage.slice(0, 2).map(([k, n, y]) => `حكم ${ent(k)?.ar ?? k} أرض ${n} من أعضائها (${yearText(y)})`).join("، و")}.`,
+      scs.length && `على مصفوفة السيناريوهات (تجريبية): ${scs.map(([id, n]) => `${n} في «${S.find((s) => s.id === id)?.name ?? id}»`).join("، ")}.`,
+    ].filter(Boolean);
+    // شريط التصويت: الأعضاء نقاط ممتلئة، وأقرب غير الأعضاء نقاط مفرغة، والمركز خط
+    const pts = b.members.map((id) => [id, C(id)?.unga]).filter(([, u]) => u != null), outs = b.near.map(([id]) => [id, C(id)?.unga]).filter(([, u]) => u != null);
+    const us = [...pts, ...outs].map(([, u]) => u), lo = Math.min(...us, b.unga?.[0] ?? 0) - 0.2, hi = Math.max(...us, b.unga?.[0] ?? 0) + 0.2;
+    const X = (u) => 12 + ((hi - u) / (hi - lo)) * 496;
+    const strip = pts.length ? `<svg class="bl-strip" viewBox="0 0 520 56" role="img" aria-label="مواقع الأعضاء في تصويت الجمعية العامة">
+      <line x1="12" x2="508" y1="28" y2="28" class="rl-zero"/>${b.unga ? `<line x1="${X(b.unga[0]).toFixed(1)}" x2="${X(b.unga[0]).toFixed(1)}" y1="8" y2="48" class="bl-mean"/>` : ""}
+      ${outs.map(([id, u]) => `<circle cx="${X(u).toFixed(1)}" cy="28" r="5" class="bl-out"><title>${esc(C(id)?.ar ?? id)} (من خارجها) ${u.toFixed(2)}</title></circle>`).join("")}
+      ${pts.map(([id, u]) => `<circle cx="${X(u).toFixed(1)}" cy="28" r="5.5" class="bl-in" style="fill:${rc(C(id)?.region)}"><title>${esc(C(id)?.ar ?? id)} ${u.toFixed(2)}</title></circle>`).join("")}
+</svg>
+      <div class="rl-legend"><span class="bl-k in"></span>عضو<span class="bl-k out"></span>أقرب غير الأعضاء<span class="bl-k mean"></span>مركز التكتل<small> · يساراً الأقرب إلى مواقف الغرب</small></div>` : `<p class="note">لا تقديرات تصويت لأعضائها.</p>`;
+    const mx = Math.max(...b.partners.map(([, t]) => t), 1);
+    const rows = b.members.map((id) => C(id)).filter(Boolean);
+    v.innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/blocs">التكتلات</a><span>›</span><b>${esc(b.ar)}</b></nav>
+      <h1 class="sec">${esc(b.ar)}</h1><p class="lead" lang="en" dir="ltr" style="text-align:right">${esc(b.en)}</p>
+      <div class="bluf"><span class="k">الخلاصة أولاً</span>${bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
+      <div class="two">
+        <div class="panel"><h2>التماسك في التصويت ${help("unga")}</h2>${strip}</div>
+        <div class="panel"><h2>أكبر شركائها من خارجها</h2><div class="bars wide">${b.partners.map(([id, t]) => `<div class="bar"><a href="#/c/${id}">${esc(C(id)?.ar ?? id)}</a><div><i style="width:${((t / mx) * 100).toFixed(0)}%"></i></div><b>${money(t)}</b></div>`).join("") || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">مجموع تجارة الأعضاء مع الشريك، الاتجاهان معاً (BACI ${D._meta.trade_year}).</p></div>
+      </div>
+      <div class="panel"><h2>الأعضاء (${rows.length})</h2><div class="bl-tbl" role="table" aria-label="أعضاء التكتل">
+        <div class="bl-tr bl-th" role="row"><span role="columnheader">الدولة</span><span role="columnheader">السكان</span><span role="columnheader">التجارة</span><span role="columnheader">التصويت</span><span role="columnheader">المصفوفة</span></div>
+        ${rows.map((c) => `<div class="bl-tr" role="row"><span role="cell"><a href="#/c/${c.id}">${esc(c.ar)}</a></span><span role="cell">${c.pop ? big(c.pop[0]) : "—"}</span><span role="cell">${money(c.trade)}</span><span role="cell">${c.unga == null ? "—" : ltr(c.unga.toFixed(2))}</span><span role="cell">${scChip(c)}</span></div>`).join("")}</div></div>
+      ${b.heritage.length ? `<div class="panel"><h2>الإرث الذي يجمع أرضها</h2><div class="chips">${b.heritage.map(([k, n, y]) => `<span class="chip">${esc(ent(k)?.ar ?? k)} <small>${n} من الأعضاء · ${esc(yearText(y))}</small></span>`).join("")}</div><p class="note">الكيان السياسي الذي غطّى ربع أرض العضو فأكثر في خريطة من خرائط الأطلس. واقعة تحليلية لا دعوى حق.</p></div>` : ""}
+      <p class="note">${esc(BLOC_NOTE)} «التماسك»: الانحراف المعياري لنقاط الأعضاء المثالية في آخر دورة، مقارناً بكل التكتلات التي لها ثلاثة أعضاء بتقديرات. «البينية»: تجارة الأعضاء بعضهم مع بعض من مجموع تجارتهم.</p>`;
+    window.scrollTo({ top: 0 });
+  }
+
+  // ---------- المنهج والمصادر ----------
+  async function method() {
+    const SRC = await getJson("data/rr/sources.json");
+    const tiers = { A: "ترخيص مفتوح", B: "مرخّصة أو بإذن مكتوب", C: "مرجع فقط بلا استخراج" };
+    const tools = [
+      ["ملف الدولة", "أرقامها (السكان من الأمم المتحدة، ونمو دخل الفرد من ماديسون، والتجارة من BACI، والتصويت من تقديرات Voeten)، ونظامها وتكتلاتها من ويكي بيانات، وبصمة إرثها من خرائط الأطلس التاريخية، وموقعها على مصفوفة السيناريوهات التجريبية، والسنن والشواهد الموثّقة على أرضها."],
+      ["مختبر العلاقات", "العلاقة بين دولتين: التجارة في الاتجاهين وتاريخها منذ 1995، والتصويت في الجمعية العامة عبر السنين، والمعاهدات المشتركة في سجل ويكي بيانات، وقرارات مجلس الأمن، والتكتلات، والإرث المشترك. الخلاصة وزوايا المبادرة قوالب ثابتة بعتبات معلنة."],
+      ["مقارنة المرشحين", "دولة وحتى أربعة مرشحين على الأبعاد نفسها، كل بُعد مرتب وحده بلا مؤشر مركّب ولا أوزان."],
+      ["ورقة المبادرة", "وثيقة مطبوعة عن علاقة: القوة والقيود والثغرات والامتيازات قواعد بعتبات تُطبع في قسم المنهج من الورقة نفسها."],
+      ["التكتلات", "العضوية من ويكي بيانات، والوزن والتجارة البينية والتماسك في التصويت والإرث محسوبة من ملفات الأطلس."],
+      ["المدار وجدار الذاكرة", "المدار يرسم علاقات دولة واحدة بالتصويت والتجارة والإرث؛ والجدار يرسم من حكم أرض كل دولة في أربع عشرة خريطة من 4000 ق.م إلى اليوم."],
+      ["مصفوفة السيناريوهات (تجريبية)", "موقع كل دولة رتبةٌ بين دول اليوم على محورين: هل تحفظ الدولة الأمن؟ وهل التبادل متصل؟ ليست حكماً مطلقاً ولا تنبؤاً."],
+      ["السنن والشواهد (في الخريطة)", "سنن ابن خلدون فرضيات تُختبر لا قوانين، ولكل منها نصها العربي المطابق للمقدمة وشواهد مؤيدة ومقيِّدة؛ وكل شاهد مطابق لنص مصدره باقتباسه."],
+    ];
+    const rules = ["لا ادعاء بلا اقتباس مطابق لنص مصدره، ولا رقم مكتوب يدوياً: كل رقم من ملف مسجّل بتجزئته وسكربت معلن.",
+      "السنن فرضيات لا قوانين، والشاهد المقيِّد لا يُحذف لأنه يُضعفها.", "كل ادعاء منسوب إلى قائله ومحاط بالتحفظ، وعدم اليقين يُكتب صراحة.",
+      "الأطلس تحليل لا نبوءة ولا توصية، والإرث المشترك واقعة تحليلية لا دعوى حق.", "لا تُنشر مادة قبل تسجيل ترخيصها."];
+    const limits = ["التجارة سلعية وحدها (لا خدمات ولا استثمار)، وأحدث سنة 2024.", "سجل المعاهدات من ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها؛ ومجموعة معاهدات الأمم المتحدة لا تُستعمل لأن شروطها تمنع إعادة التوزيع.",
+      "العضويات من ويكي بيانات قد تتأخر أو تخطئ.", "التصويت بُعد واحد مقدَّر: التقارب فيه تقارب نمط لا تحالف.", "المصفوفة تجريبية، ومواقع الدول فيها رتب نسبية.", "الخرائط التاريخية تبسيط لحدود متحركة، وأسماء بعض كياناتها تعريب تقديري معلن."];
+    const byT = {}; for (const s of SRC.sources) (byT[s.tier] ??= []).push(s);
+    $("#v-method").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>المنهج والمصادر</b></nav>
+      <h1 class="sec">المنهج والمصادر</h1><p class="lead">كيف يُبنى كل ما في الأطلس، وما حدوده، ومن أين يأتي كل رقم.</p>
+      <h2 class="sec">قواعد لا تُكسر</h2><ul class="mt-list">${rules.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <h2 class="sec">كيف تعمل الأدوات</h2><div class="cards mt-tools">${tools.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
+      <h2 class="sec">حدود معروفة</h2><ul class="mt-list">${limits.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <h2 class="sec">المصادر (${SRC.sources.length})</h2>
+      <label class="sr" for="mt-q">ابحث في المصادر</label><input id="mt-q" class="bl-q" type="search" placeholder="ابحث في المصادر…" autocomplete="off">
+      ${Object.keys(tiers).filter((t) => byT[t]).map((t) => `<h3 class="mt-tier">الطبقة ${t}: ${tiers[t]} (${byT[t].length})</h3><div class="mt-src">${byT[t].map((s) => `<div class="mt-s" data-k="${esc(norm(`${s.attribution} ${s.license} ${s.id}`))}"><b>${s.landing ? `<a href="${esc(s.landing)}" rel="noopener" target="_blank">${esc(s.attribution)}</a>` : esc(s.attribution)}</b><small>${esc(s.license ?? "")}${s.verified ? ` · تحقق ${esc(s.verified)}` : ""}</small></div>`).join("")}</div>`).join("")}
+      <p class="note">السجل الكامل بتجزئات الملفات في <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil/blob/main/sources/manifest.json" rel="noopener" target="_blank">sources/manifest.json</a>، وتراخيص المواد المنشورة في <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil/blob/main/LICENSES.md" rel="noopener" target="_blank">LICENSES.md</a>.</p>`;
+    $("#mt-q").addEventListener("input", (e) => { const q = norm(e.target.value); for (const el of document.querySelectorAll(".mt-s")) el.hidden = !!q && !el.dataset.k.includes(q); });
+  }
+
   // ---------- التنقل ----------
   const rendered = new Set();
   async function route() {
@@ -688,6 +789,9 @@
       const hn = byId()[hid]?.[1].ar; setTitle(hn ? `${hn}: مقارنة المرشحين` : "مقارنة المرشحين");
       return compare(hid, cs);
     }
+    if (h === "#/blocs") { show("blocs"); setTitle("التكتلات"); if (!rendered.has("blocs")) { await blocs(); rendered.add("blocs"); } return; }
+    if ((m = h.match(/^#\/bloc\/(Q\d+)$/))) { show("bloc"); return bloc(m[1]); }
+    if (h === "#/method") { show("method"); setTitle("المنهج والمصادر"); if (!rendered.has("method")) { await method(); rendered.add("method"); } return; }
     if (h === "#/countries") { show("countries"); setTitle("الدول"); if (!rendered.has("countries")) { countries(); rendered.add("countries"); } return; }
     if (h === "#/wall") { show("wall"); setTitle("جدار الذاكرة"); if (!rendered.has("wall")) { wall(); rendered.add("wall"); } return; }
     show("brief"); setTitle("");
@@ -697,7 +801,7 @@
   function show(v) {
     if (v === "brief" && !rendered.has("brief")) { brief(); rendered.add("brief"); }
     for (const s of document.querySelectorAll(".view")) s.hidden = s.id !== `v-${v}`;
-    const navKey = v === "dossier" ? "countries" : v === "paper" ? "compare" : v;
+    const navKey = v === "dossier" ? "countries" : v === "paper" ? "compare" : v === "bloc" ? "blocs" : v;
     for (const a of document.querySelectorAll(".nav [data-v], .tabs [data-v]")) { if (a.dataset.v === navKey) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
     peek.hidden = true;
     const rel = document.getElementById("rel");

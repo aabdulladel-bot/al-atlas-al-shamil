@@ -207,7 +207,7 @@
           ${multi.length ? `<h4 class="dp-h">متعددة الأطراف (${multi.length})</h4><ul class="fs-list">${tlist(multi)}</ul>` : ""}
           <p class="sub">سجل ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها.</p></section>
         ${XA && XB ? `<section class="rl-sec"><h3>التكتلات والمنظمات</h3>
-          ${selShared.length ? `<h4 class="dp-h">تكتلات انتقائية مشتركة (${selShared.length})</h4><div class="chips">${selShared.map((q) => `<span class="chip">${esc(ORG[q][0])} <small>${ORG[q][2]}</small></span>`).join("")}</div>` : `<p class="sub">لا تكتّل انتقائياً مشتركاً.</p>`}
+          ${selShared.length ? `<h4 class="dp-h">تكتلات انتقائية مشتركة (${selShared.length})</h4><div class="chips">${selShared.map((q) => `<a class="chip" href="${document.getElementById("v-bloc") ? "" : "index.html"}#/bloc/${q}">${esc(ORG[q][0])} <small>${ORG[q][2]}</small></a>`).join("")}</div>` : `<p class="sub">لا تكتّل انتقائياً مشتركاً.</p>`}
           ${onlyA.length ? `<h4 class="dp-h">${esc(la)} فيها و${esc(lb)} ليست</h4><div class="chips">${onlyA.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
           ${onlyB.length ? `<h4 class="dp-h">${esc(lb)} فيها و${esc(la)} ليست</h4><div class="chips">${onlyB.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
           <p class="sub">يجتمعان في ${sharedOrgs.length} منظمة إجمالاً. العدد: أعضاء المنظمة في سجل ويكي بيانات (${esc(RR._meta.profile_date)})، والانتقائية 60 عضواً فأقل.</p></section>` : ""}

@@ -139,6 +139,85 @@ def sunan_meta():
     return {sid: [s["name"], lik.get(sid, ""), s["hypothesis"], sid.replace("sn_", "").replace("_", "")] for sid, s in SUNAN.items()}
 
 
+# التكتلات المعروضة أولاً في فهرس التكتلات: اختيار تحريري معلن (تكتلات سياسية واقتصادية وأمنية إقليمية ودولية)،
+# وكل ما سواها من سجل العضويات معروض تحتها بالبحث.
+FEATURED_BLOCS = ["Q217172", "Q7172", "Q47543", "Q7159", "Q7768", "Q458", "Q7184", "Q243630", "Q19771", "Q7795", "Q485207",
+                  "Q7779", "Q193272", "Q816706", "Q4264", "Q123759", "Q205995", "Q170481", "Q41550", "Q7785", "Q134102", "Q50828855"]
+
+
+def build_blocs(countries, rel_files, orgs):
+    """لكل تكتل له ثلاثة أعضاء فأكثر من دول الأطلس: أعضاؤه، ووزنه، وتجارته البينية، وتماسكه في التصويت،
+    وأكبر شركائه من خارجه، وأقرب غير الأعضاء إليه تصويتاً، والكيانات التاريخية التي حكمت أرض أكثر من عضو."""
+    import statistics
+    by_id = {c["id"]: n for n, c in countries.items()}
+    members = {}
+    for n, c in countries.items():
+        for q in c["orgs"]:
+            members.setdefault(q, []).append(n)
+    out = {}
+    for q, ms in members.items():
+        if len(ms) < 3 or q not in orgs or (not orgs[q]["ar"] and orgs[q]["en"] == q):  # بلا اسم في ويكي بيانات
+            continue
+        ids = {countries[n]["id"] for n in ms}
+        tot = sum(countries[n]["trade"] for n in ms)
+        intra, ext = 0.0, {}
+        for n in ms:
+            for pid, v in rel_files[n]["trade"]["partners"].items():
+                t = v[1] + v[3]
+                if pid in ids:
+                    intra += t
+                elif pid in by_id:
+                    ext[pid] = ext.get(pid, 0) + t
+        votes = [countries[n]["unga"] for n in ms if countries[n]["unga"] is not None]
+        mean = statistics.fmean(votes) if votes else None
+        near = sorted((abs(c["unga"] - mean), c["id"]) for n, c in countries.items() if mean is not None and c["id"] not in ids and c["unga"] is not None)[:6]
+        far = sorted(((abs(countries[n]["unga"] - mean), countries[n]["id"]) for n in ms if mean is not None and countries[n]["unga"] is not None), reverse=True)[:3]
+        her = {}
+        for i, y in enumerate(DEP["_meta"]["years"]):
+            cnt = {}
+            for n in ms:
+                k = countries[n]["dna"][i]
+                if k and DEP["entities"].get(k, {}).get("political"):
+                    cnt[k] = cnt.get(k, 0) + 1
+            for k, v in cnt.items():
+                if v >= 2 and v > her.get(k, (0, None))[0]:
+                    her[k] = (v, y)
+        sc = {}
+        for n in ms:
+            if countries[n]["sc"]:
+                sc[countries[n]["sc"]] = sc.get(countries[n]["sc"], 0) + 1
+        pops = [countries[n]["pop"][0] for n in ms if countries[n]["pop"]]
+        o = orgs[q]
+        out[q] = {
+            "ar": o["ar"] or o["en"], "en": o["en"], "n_wd": o["n"],
+            "members": sorted((countries[n]["id"] for n in ms), key=lambda i: -countries[by_id[i]]["trade"]),
+            "pop": sum(pops), "trade": round(tot), "intra": round(intra / tot, 4) if tot else None,
+            "unga": [round(mean, 3), round(statistics.pstdev(votes), 3), len(votes)] if votes else None,
+            "near": [[i, round(d, 3)] for d, i in near], "far": [[i, round(d, 3)] for d, i in far],
+            "partners": [[i, round(t / 2)] for i, t in sorted(ext.items(), key=lambda x: -x[1])[:8]],
+            "heritage": [[k, v, y] for k, (v, y) in sorted(her.items(), key=lambda x: -x[1][0])[:6]],
+            "sc": sc,
+        }
+    return {"_meta": {"note": "التكتلات من سجل العضويات في ويكي بيانات (CC0) كما في 2026-12-06، وقد ينقص أو يتأخر. الأرقام من ملفات غرفة القراءة ومختبر العلاقات.",
+                      "featured": [q for q in FEATURED_BLOCS if q in out]}, "blocs": out}
+
+
+def sources_doc():
+    """سجل المصادر لصفحة المنهج: من sources/manifest.json نفسه (المصدر، والترخيص، والطبقة، والرابط، وتاريخ التحقق)."""
+    keep = []
+    for s in MAN.values():
+        if not (s.get("status") in ("ok", "runtime")):
+            continue
+        keep.append({"id": s["id"], "attribution": s.get("attribution") or s["id"], "license": s.get("license"), "tier": s.get("tier"),
+                     "landing": s.get("landing") or s.get("url"), "verified": s.get("license_verified_at") or (s.get("retrieved_at") or "")[:10] or None})
+    return {"_meta": {"note": "من sources/manifest.json. الطبقة A: ترخيص مفتوح؛ B: مرخّصة أو بإذن مكتوب؛ C: مرجع فقط بلا استخراج."},
+            "sources": sorted(keep, key=lambda s: (s["tier"] or "Z", s["attribution"]))}
+
+
+def owns_iso(name, ri):
+    """هل هذا الكيان صاحب رمز ISO3 نفسه؟ لا، إن كان رمزه في Natural Earth غير رمزه في ISO وكان لكيان آخر رمزه في ISO نفسه."""
+    return ri["id"] == ri["iso3"] or not any(c["id"] == ri["iso3"] for c in RI["countries"].values())
+
 def main():
     countries, shapes = {}, {}
     prof, orgs, mem = profiles()
@@ -172,7 +251,8 @@ def main():
             "knots": fo.get("context", {}).get("knots", []), "collapses": fo.get("context", {}).get("collapses", 0),
             "last_collapse": fo.get("context", {}).get("last_collapse"), "warn": [w for w in fo.get("warnings", []) if w.get("distinct")],
             "circles": [c[0] for c in d.get("circles", [])[:5]],
-            "gov": prof.get(ri["iso3"]) or None, "orgs": mem.get(ri["iso3"], []),
+            # الأقاليم التابعة التي تحمل رمز دولتها (جزر المحيط الهندي وآشمور: AUS) لا ترث ملامحها ولا عضوياتها
+            "gov": (prof.get(ri["iso3"]) or None) if owns_iso(n, ri) else None, "orgs": mem.get(ri["iso3"], []) if owns_iso(n, ri) else [],
             "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
             "bluf": fo.get("bluf"), "why": fo.get("why"),
         }
@@ -222,6 +302,7 @@ def main():
         {"id": "knots", "title": "الممرات الأكثر تبدّلاً", "sub": "عدد تبدّلات حائز العقدة عبر خرائط الأطلس", "items": [[kid, ch, ar] for ch, kid, ar in knots_ch], "unit": "تبدّلاً"},
     ]
     counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
+    blocs = build_blocs(countries, rel_files, orgs)
     # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
     # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
     om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"]] for q, o in orgs.items()}, sunan_meta()
@@ -240,6 +321,8 @@ def main():
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},
         "shapes.json": shapes,
+        "blocs.json": blocs,
+        "sources.json": sources_doc(),
         **details,
     }
 
