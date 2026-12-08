@@ -1,10 +1,11 @@
-// المدخل «اقرأ العالم»: جملة واحدة تُكمَل («أريد أن أفهم [دولة] [وحدها أو في علاقتها بدولة]») وثلاثة أبواب:
-// دولة (بطاقتها على خريطة اليوم بعدستها)، وعلاقة (مختبر العلاقات)، وزمن (الخريطة نفسها).
+// روابط غرفة القراءة إلى الخريطة: #c-EGY يفتح بطاقة الدولة على خريطة اليوم بعدستها، وزر «علاقات» في الشريط يفتح المختبر.
+// (قراءة الدولة والعلاقة صارت في غرفة القراءة index.html؛ ومدخل الخريطة «الخريطة والزمن» لا يكرر نموذجها.
+//  وإن وُجد نموذج «أريد أن أفهم» [#ask-line] عمل كما كان.)
 // يعتمد على ما في app.js وshell.js وrelations.js: loadBorders، وbordersShown، وopenEntityCard، وshowCardTab، وexitCalm، وmap، وopenRelations، وrelationsIndex.
 (function () {
   const A = document.getElementById("al-a"), B = document.getElementById("al-b");
   let names = null;
-  relationsIndex().then((I) => {
+  if (A && B) relationsIndex().then((I) => {
     names = Object.entries(I.countries).sort((x, y) => x[1].ar.localeCompare(y[1].ar, "ar"));
     const opts = names.map(([n, c]) => `<option value="${escapeHtml(n)}">${escapeHtml(c.ar)}</option>`).join("");
     A.insertAdjacentHTML("beforeend", opts);
@@ -26,7 +27,7 @@
     openEntityCard(f, "state");
   }
 
-  document.getElementById("ask-line").addEventListener("submit", (e) => {
+  document.getElementById("ask-line")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const a = A.value, b = B.value;
     if (!a) { A.focus(); return; }
@@ -37,13 +38,13 @@
     const d = e.target.closest("[data-door]")?.dataset.door;
     if (!d) return;
     if (d === "time") exitCalm();
-    else if (d === "country") { if (A.value) openCountry(A.value); else { A.focus(); A.showPicker?.(); } }
-    else if (d === "relation") openRelations(A.value || "Egypt", B.value && B.value !== (A.value || "Egypt") ? B.value : (A.value === "Turkey" ? "Indonesia" : "Turkey"));
+    else if (d === "country") { if (A?.value) openCountry(A.value); else location.href = "./#/countries"; }
+    else if (d === "relation") openRelations(A?.value || "Egypt", B?.value && B.value !== (A?.value || "Egypt") ? B.value : (A?.value === "Turkey" ? "Indonesia" : "Turkey"));
   });
   // رابط من غرفة القراءة (index.html): #c-EGY يفتح بطاقة الدولة على خريطة اليوم
   const cm = location.hash.match(/^#c-([A-Z0-9]{3})$/);
   if (cm) relationsIndex().then((I) => { const n = Object.entries(I.countries).find(([, c]) => c.id === cm[1])?.[0]; if (n) openCountry(n); });
   document.getElementById("dock").addEventListener("click", (e) => {
-    if (e.target.closest("[data-rel-open]")) openRelations(A.value || "Egypt", B.value || "Turkey");
+    if (e.target.closest("[data-rel-open]")) openRelations(A?.value || "Egypt", B?.value || "Turkey");
   });
 })();
