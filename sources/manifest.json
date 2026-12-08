@@ -1973,8 +1973,8 @@
         },
         {
           "file": "data/raw/wikidata/memberships.csv",
-          "sha256": "9c0c29b9eb144dbe4e9673c006a26a8811d22e8b5f3f6e24228f81fae5ae02e6",
-          "bytes": 661388
+          "sha256": "97e5b4bce02f86eee633c49063d283b4d8cc539a2cbbed3f129f5d02c87e101d",
+          "bytes": 682947
         }
       ],
       "license_verified_at": "2026-12-06",
