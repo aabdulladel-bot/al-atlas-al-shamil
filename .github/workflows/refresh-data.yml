@@ -1,0 +1,54 @@
+# تحديث البيانات الدوري (scripts/refresh_data.py): يعيد جلب ملامح الدول وعضوياتها من ويكي بيانات ومؤشرات البنك الدولي،
+# ويعيد البناء، ويكتب «ما الذي تغيّر؟» (web/data/rr/changes.json)، ويفحص بـ check:all، ثم يفتح طلب دمج مسودة بالملخص.
+# لا يدمج شيئاً ولا ينشر: الدمج بقرار صاحب المشروع، والنشر من فرع launch بعد check:launch (pages.yml).
+# إن منعت إعدادات المستودع الإجراءات من فتح طلبات الدمج، يبقى الفرع مدفوعاً ويُفتح الطلب منه يدوياً.
+name: تحديث البيانات
+
+on:
+  schedule:
+    - cron: "17 4 3 * *"   # اليوم الثالث من كل شهر، 04:17 بتوقيت غرينتش
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: npm ci --ignore-scripts
+      - name: الجلب والبناء والمقارنة
+        run: python3 -I scripts/refresh_data.py
+      - name: الفحوص (check:all)
+        run: npm run check:all
+      - name: طلب دمج بالتغيّرات
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "لا تغيّر في البيانات"; exit 0; fi
+          BR="data-refresh-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BR"
+          git add -A
+          git commit -m "تحديث البيانات الدوري $(date -u +%F): ويكي بيانات والبنك الدولي"
+          git push -u origin "$BR"
+          gh pr create --draft --base main --head "$BR" --title "تحديث البيانات الدوري $(date -u +%F)" --body-file out/refresh_summary.md || echo "تعذّر فتح طلب الدمج آلياً؛ الفرع $BR مدفوع"
