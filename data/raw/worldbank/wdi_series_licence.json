@@ -1,0 +1,92 @@
+{
+ "NY.GDP.MKTP.CD": {
+  "name": "GDP (current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)"
+ },
+ "NE.TRD.GNFS.ZS": {
+  "name": "Trade (% of GDP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)"
+ },
+ "BX.KLT.DINV.CD.WD": {
+  "name": "Foreign direct investment, net inflows (BoP, current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Balance of Payments database, International Monetary Fund (IMF), note: International Monetary Fund, Balance of Payments database, supplemented by data from the United Nations Conference on Trade and Development and official national sources.;\nUN Conference on Trade and Development (UNCTAD);\nOfficial national sources"
+ },
+ "BM.KLT.DINV.CD.WD": {
+  "name": "Foreign direct investment, net outflows (BoP, current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Balance of Payments database, International Monetary Fund (IMF), note: International Monetary Fund, Balance of Payments database, supplemented by data from the United Nations Conference on Trade and Development and official national sources.;\nUN Conference on Trade and Development (UNCTAD);\nOfficial national sources"
+ },
+ "BX.TRF.PWKR.CD.DT": {
+  "name": "Personal remittances, received (current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "IMF balance of payments data, International Monetary Fund (IMF);\nStaff estimates, World Bank (WB)"
+ },
+ "BM.TRF.PWKR.CD.DT": {
+  "name": "Personal remittances, paid (current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "IMF balance of payments data, International Monetary Fund (IMF);\nStaff estimates, World Bank (WB)"
+ },
+ "BX.TRF.PWKR.DT.GD.ZS": {
+  "name": "Personal remittances, received (% of GDP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Staff estimates, World Bank (WB);\nIMF balance of payments data, International Monetary Fund (IMF);\nWorld Bank GDP estimates, World Bank (WB);\nOECD GDP estimates, Organisation for Economic Co-operation and Development (OECD)"
+ },
+ "BX.GSR.NFSV.CD": {
+  "name": "Service exports (current US$, BoP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)"
+ },
+ "BM.GSR.NFSV.CD": {
+  "name": "Service imports (current US$, BoP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Balance of Payments Statistics Yearbook and data files, International Monetary Fund (IMF)"
+ },
+ "ST.INT.RCPT.CD": {
+  "name": "International tourism, receipts (current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Yearbook of Tourism Statistics, Compendium of Tourism Statistics and data files, UN Tourism"
+ },
+ "EG.IMP.CONS.ZS": {
+  "name": "Energy imports, net (% of energy use)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25"
+ },
+ "TX.VAL.FUEL.ZS.UN": {
+  "name": "Fuel exports (% of merchandise exports)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Staff estimates, World Bank (WB);\nComtrade database, United Nations (UN), publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS), World Bank (WB)"
+ },
+ "TM.VAL.FUEL.ZS.UN": {
+  "name": "Fuel imports (% of merchandise imports)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Comtrade database, United Nations (UN), publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS);\nStaff estimates, World Bank (WB)"
+ },
+ "DT.ODA.ODAT.CD": {
+  "name": "Net official development assistance received (current US$)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "Development Assistance Committee, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nGeographical Distribution of Financial Flows to Developing Countries, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nDevelopment Co-operation Report, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nInternational Development Statistics database, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/"
+ },
+ "SM.POP.TOTL": {
+  "name": "International migrant stock, total",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "International Migrant Stock, United Nations (UN), publisher: UN Population Division"
+ }
+}

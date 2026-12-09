@@ -232,7 +232,7 @@
 
   // ---------- الاقتصاد الخارجي والجاليات (البنك الدولي WDI، ورصيد المهاجرين الدولي للأمم المتحدة) ----------
   const usd = (v) => (v == null ? "—" : `${v < 0 ? "−" : ""}${big(Math.abs(v))} دولار`);
-  const ppl = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألفاً` : `${n}`);
+  const ppl = (n) => { if (n >= 1e6) return `${(n / 1e6).toFixed(1)} مليون`; if (n < 1e3) return `${n}`; const k = Math.round(n / 1e3); return k === 1 ? "ألف" : k === 2 ? "ألفان" : k <= 10 ? `${k} آلاف` : `${k} ألفاً`; };
   const energyTxt = (v) => (v == null ? "—" : v < 0 ? `مصدّرة صافية: إنتاجها يفوق استهلاكها بـ${Math.round(-v)}٪` : `تستورد ${Math.round(v)}٪ من طاقتها`);
   function econPanel(c, f) {
     const E = f.econ || {}, P = c.pct || {};
@@ -244,7 +244,7 @@
       E.remit_in && ["التحويلات المستلمة", usd(E.remit_in[0]), `${yr("remit_in")}${E.remit_gdp ? ` · ${E.remit_gdp[0]}٪ من الناتج` : ""}`, ""],
       E.remit_out && ["التحويلات المدفوعة", usd(E.remit_out[0]), yr("remit_out"), ""],
       E.svc_x && ["صادرات الخدمات", usd(E.svc_x[0]), `${yr("svc_x")}${E.svc_m ? ` · الواردات ${usd(E.svc_m[0])}` : ""}`, ctx("svc_x")],
-      E.tourism && ["إيرادات السياحة", usd(E.tourism[0]), yr("tourism"), ctx("tourism")],
+      E.tourism && ["إيرادات السياحة", usd(E.tourism[0]), `${yr("tourism")} (آخر سنة قبل الجائحة)`, ctx("tourism")],
       E.energy_imp && ["الطاقة", energyTxt(E.energy_imp[0]), `صافي الواردات من الاستهلاك، ${yr("energy_imp")}`, ""],
       E.fuel_x && ["الوقود من صادراتها السلعية", `${Math.round(E.fuel_x[0])}٪`, yr("fuel_x"), ""],
       E.oda && E.oda[0] > 0 && ["المساعدات الإنمائية المستلمة", usd(E.oda[0]), yr("oda"), ""],
