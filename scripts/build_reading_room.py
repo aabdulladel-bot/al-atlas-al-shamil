@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why")
+DETAIL = ("gov", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in")
 CHECK = "--check" in sys.argv
 
 
@@ -214,12 +214,80 @@ def sources_doc():
             "sources": sorted(keep, key=lambda s: (s["tier"] or "Z", s["attribution"]))}
 
 
+WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز المؤشر في البنك الدولي (data/raw/worldbank/wdi_series_licence.json)
+    "gdp": "NY.GDP.MKTP.CD", "trade_gdp": "NE.TRD.GNFS.ZS", "fdi_in": "BX.KLT.DINV.CD.WD", "fdi_out": "BM.KLT.DINV.CD.WD",
+    "remit_in": "BX.TRF.PWKR.CD.DT", "remit_out": "BM.TRF.PWKR.CD.DT", "remit_gdp": "BX.TRF.PWKR.DT.GD.ZS",
+    "svc_x": "BX.GSR.NFSV.CD", "svc_m": "BM.GSR.NFSV.CD", "tourism": "ST.INT.RCPT.CD", "energy_imp": "EG.IMP.CONS.ZS",
+    "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "oda": "DT.ODA.ODAT.CD", "migrants": "SM.POP.TOTL",
+}
+AVG5 = {"fdi_in", "fdi_out"}  # الاستثمار المباشر متقلّب: متوسط آخر خمس سنوات منشورة بدل سنة واحدة
+MAX_YEAR = {"tourism": 2019}  # سلسلة السياحة تنتهي في 2020، سنة الجائحة: تُؤخذ آخر سنة كاملة قبلها
+MIG_MIN = 500  # أقل جالية تُكتب في ملف الدولة
+
+
+def raw_gz(source_id, path):
+    """صفوف CSV مضغوط من data/raw بعد التحقق من تجزئته في المانيفست."""
+    import csv
+    import gzip
+    import hashlib
+    import io
+    f = next(x for x in MAN[source_id]["files"] if x["file"] == path)
+    b = (ROOT / path).read_bytes()
+    if hashlib.sha256(b).hexdigest() != f["sha256"]:
+        sys.exit(f"تجزئة {path} لا تطابق المانيفست")
+    return list(csv.DictReader(io.StringIO(gzip.decompress(b).decode("utf-8"))))
+
+
+def econ():
+    """آخر قيمة منشورة لكل مؤشر لكل دولة (ISO3): [القيمة، السنة]، والاستثمار المباشر [متوسط خمس سنوات، من، إلى]."""
+    ser = {}
+    for r in raw_gz("worldbank-wdi", "data/raw/worldbank/wdi_extract.csv.gz"):
+        ser.setdefault(r["iso3"], {}).setdefault(r["series"], []).append((int(r["year"]), float(r["value"])))
+    out = {}
+    for iso, d in ser.items():
+        e = {}
+        for k, code in WDI_KEYS.items():
+            pts = sorted(p for p in d.get(code, []) if p[0] <= MAX_YEAR.get(k, 9999))
+            if not pts:
+                continue
+            if k in AVG5:
+                last = pts[-5:]
+                e[k] = [round(sum(v for _, v in last) / len(last)), last[0][0], last[-1][0]]
+            else:
+                y, v = pts[-1]
+                e[k] = [round(v, 2) if abs(v) < 1000 else round(v), y]
+        out[iso] = e
+    return out
+
+
+def migration(m49_to_id):
+    """المهاجرون بين الدول: لكل دولة من وُلد فيها ويقيم في غيرها (out) ومن وُلد في غيرها ويقيم فيها (in): {id: [2010، 2024]}."""
+    mo, mi = {}, {}
+    for r in raw_gz("undesa-ims-2024", "data/raw/undesa/ims2024_destination_origin.csv.gz"):
+        d, o = m49_to_id.get(int(r["dest_m49"])), m49_to_id.get(int(r["origin_m49"]))
+        n24, n10 = int(r["y2024"]), int(r["y2010"])
+        if not d or not o or d == o or n24 < MIG_MIN:
+            continue
+        mo.setdefault(o, {})[d] = [n10, n24]
+        mi.setdefault(d, {})[o] = [n10, n24]
+    srt = lambda x: dict(sorted(x.items(), key=lambda kv: -kv[1][1]))
+    return {k: srt(v) for k, v in mo.items()}, {k: srt(v) for k, v in mi.items()}
+
+
 def owns_iso(name, ri):
     """هل هذا الكيان صاحب رمز ISO3 نفسه؟ لا، إن كان رمزه في Natural Earth غير رمزه في ISO وكان لكيان آخر رمزه في ISO نفسه."""
     return ri["id"] == ri["iso3"] or not any(c["id"] == ri["iso3"] for c in RI["countries"].values())
 
 def main():
     countries, shapes = {}, {}
+    EC = econ()
+    m49 = {}
+    for f in NE:
+        p = f["properties"]
+        code = str(p.get("ISO_N3_EH") or "")
+        if code.lstrip("-").isdigit() and int(code) > 0 and p["NAME"] in RI["countries"]:
+            m49[int(code)] = RI["countries"][p["NAME"]]["id"]
+    MO, MI = migration(m49)
     prof, orgs, mem = profiles()
     cl = claims_by_country()
     rel_files = {}
@@ -255,6 +323,8 @@ def main():
             "gov": (prof.get(ri["iso3"]) or None) if owns_iso(n, ri) else None, "orgs": mem.get(ri["iso3"], []) if owns_iso(n, ri) else [],
             "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
             "bluf": fo.get("bluf"), "why": fo.get("why"),
+            "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
+            "mig_out": MO.get(ri["id"], {}), "mig_in": MI.get(ri["id"], {}),
         }
         shapes[ri["id"]] = shape_path(f["geometry"])
     # أقرب الدول تصويتاً (في آخر دورة مشتركة)
@@ -269,6 +339,8 @@ def main():
     metrics = {
         "pop": lambda c: c["pop"] and c["pop"][0], "growth": lambda c: c["pop"] and c["pop"][1], "age": lambda c: c["pop"] and c["pop"][3],
         "gdppc": lambda c: c["gdppc"] and c["gdppc"][1], "trade": lambda c: c["trade"] or None, "unga": lambda c: c["unga"],
+        "fdi_in": lambda c: (c["econ"].get("fdi_in") or [None])[0], "svc_x": lambda c: (c["econ"].get("svc_x") or [None])[0],
+        "tourism": lambda c: (c["econ"].get("tourism") or [None])[0], "remit_gdp": lambda c: (c["econ"].get("remit_gdp") or [None])[0],
     }
     for key, fn in metrics.items():
         vals = sorted(v for v in (fn(c) for c in countries.values()) if v is not None)

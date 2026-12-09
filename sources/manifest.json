@@ -2005,6 +2005,59 @@
         "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
         "quote": "Licence: Etalab 2.0"
       }
+    },
+    {
+      "id": "undesa-ims-2024",
+      "file": "data/raw/undesa/ims2024_destination_origin.csv.gz",
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx",
+      "license": "CC BY 3.0 IGO: «Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO» (نص الملف نفسه، صفحة المحتويات والجداول).",
+      "tier": "A",
+      "landing": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+      "attribution": "United Nations Department of Economic and Social Affairs, Population Division (2024). International Migrant Stock 2024. CC BY 3.0 IGO.",
+      "note": "الأصل (undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx، 6005287 بايت، تجزئته 0e10179d05186041a65cf5c6200943b2231701f9c1fd33cbbe21d23b8ea47316) لا يُلتزم. المستخلص من scripts/fetch_ims.py: المقيمون في كل بلد مقصد من مواليد كل بلد منشأ، للجنسين معاً، في 2010 و2020 و2024، بين دولة ودولة (بلا الأقاليم والمجموعات).",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/undesa/ims2024_destination_origin.csv.gz",
+          "sha256": "6129878a70c13b83d5f757525a860bbad479f0b0f7fa157ee42abe43a808ee88",
+          "bytes": 76174
+        }
+      ],
+      "retrieved_at": "2026-12-09T14:11:00Z",
+      "license_verified_at": "2026-12-09",
+      "license_evidence": {
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx",
+        "quote": "Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO"
+      }
+    },
+    {
+      "id": "worldbank-wdi",
+      "file": "data/raw/worldbank/wdi_extract.csv.gz",
+      "url": "https://api.worldbank.org/v2/country/all/indicator/<SERIES>?format=json (scripts/fetch_wdi.py)",
+      "license": "CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات الخمسة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions».",
+      "tier": "A",
+      "landing": "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators",
+      "attribution": "World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والأمم المتحدة للسياحة، والوكالة الدولية للطاقة، ولجنة المساعدات الإنمائية، وشعبة السكان).",
+      "note": "المستخلص من scripts/fetch_wdi.py: لكل دولة (ISO3) ومؤشر وسنة منذ 2000 قيمة المؤشر: الناتج المحلي، والتجارة من الناتج، والاستثمار الأجنبي المباشر الوارد والصادر، والتحويلات المستلمة والمدفوعة ونسبتها من الناتج، وصادرات الخدمات ووارداتها، وإيرادات السياحة، وصافي واردات الطاقة، والوقود من الصادرات والواردات السلعية، والمساعدات الإنمائية المستلمة، ورصيد المهاجرين. ومعه لقطة ترخيص كل مؤشر ومصدره الأول.",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/worldbank/wdi_extract.csv.gz",
+          "sha256": "3a466b79ac3773eb6efbb77f41d3ec2ae1e4190e474d0ec24341e34c23f17538",
+          "bytes": 862107
+        },
+        {
+          "file": "data/raw/worldbank/wdi_series_licence.json",
+          "sha256": "3f768a3ada08882c5a77b6363e70bcb874e06ed6a5b142a60170594f20a020fa",
+          "bytes": 5911
+        }
+      ],
+      "retrieved_at": "2026-12-09T14:40:00Z",
+      "license_verified_at": "2026-12-09",
+      "license_evidence": {
+        "url": "https://api.worldbank.org/v2/sources/2/series/BX.KLT.DINV.CD.WD/metadata?format=json",
+        "quote": "License_Type: CC BY-4.0"
+      }
     }
   ]
 }
