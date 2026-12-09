@@ -2005,6 +2005,30 @@
         "url": "https://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37",
         "quote": "Licence: Etalab 2.0"
       }
+    },
+    {
+      "id": "undesa-ims-2024",
+      "file": "data/raw/undesa/ims2024_destination_origin.csv.gz",
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx",
+      "license": "CC BY 3.0 IGO: «Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO» (نص الملف نفسه، صفحة المحتويات والجداول).",
+      "tier": "A",
+      "landing": "https://www.un.org/development/desa/pd/content/international-migrant-stock",
+      "attribution": "United Nations Department of Economic and Social Affairs, Population Division (2024). International Migrant Stock 2024. CC BY 3.0 IGO.",
+      "note": "الأصل (undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx، 6005287 بايت، تجزئته 0e10179d05186041a65cf5c6200943b2231701f9c1fd33cbbe21d23b8ea47316) لا يُلتزم. المستخلص من scripts/fetch_ims.py: المقيمون في كل بلد مقصد من مواليد كل بلد منشأ، للجنسين معاً، في 2010 و2020 و2024، بين دولة ودولة (بلا الأقاليم والمجموعات).",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/undesa/ims2024_destination_origin.csv.gz",
+          "sha256": "6129878a70c13b83d5f757525a860bbad479f0b0f7fa157ee42abe43a808ee88",
+          "bytes": 76174
+        }
+      ],
+      "retrieved_at": "2026-12-09T14:11:00Z",
+      "license_verified_at": "2026-12-09",
+      "license_evidence": {
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2024_ims_stock_by_sex_destination_and_origin.xlsx",
+        "quote": "Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO"
+      }
     }
   ]
 }

@@ -19,6 +19,9 @@
   const money = (k) => { const v = k * 1000; return v >= 1e9 ? `${(v / 1e9).toFixed(v >= 1e10 ? 0 : 1)} مليار دولار` : v >= 1e6 ? `${Math.round(v / 1e6)} مليون دولار` : `${Math.round(v / 1e3)} ألف دولار`; };
   const pct = (x) => (x >= 0.1 ? `${Math.round(x * 100)}٪` : x >= 0.01 ? `${(x * 100).toFixed(1)}٪` : x > 0 ? "أقل من 1٪" : "0٪");
   const count = (n, [zero, one, two, few, many]) => (n === 0 ? zero : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
+  // عدد الناس بالعربية الواضحة، وعتبة «الجالية الكبيرة» (مئة ألف) في زوايا المبادرة
+  const people = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألفاً` : `${n}`);
+  const DIASPORA_BIG = 100000;
   const RES = ["لا قرار", "قرار واحد", "قراران", "قرارات", "قراراً"], TRT = ["لا معاهدة", "معاهدة واحدة", "معاهدتان", "معاهدات", "معاهدة"];
   // لام الجر مع «ال»: «للسعودية» لا «لـالسعودية»
   const li = (n) => (n.startsWith("ال") ? `لل${n.slice(2)}` : `ل${n}`);
@@ -138,17 +141,20 @@
     const hs = (A.hist && B.hist) ? (A.hist.x[cb.id] ?? []).map((v, i) => v + ((B.hist.x[ca.id] ?? [])[i] ?? 0)) : [];
     const avg5 = (arr) => (arr.length ? arr.reduce((x, v) => x + v, 0) / arr.length : 0);
     const early = avg5(hs.slice(0, 5)), late = avg5(hs.slice(-5));
-    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer,
+    // الناس بين الدولتين (رصيد المهاجرين الدولي 2024، الأمم المتحدة): [2010، 2024]
+    const migAB = XA?.mig_out?.[cb.id] ?? null, migBA = XA?.mig_in?.[cb.id] ?? null;
+    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer, migAB, migBA,
       both, bilat, multi, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, onlyA, onlyB, SN, pairSunan, pairClaims, hs, early, late, knotsA: knots(fa), knotsB: knots(fb) };
   }
   // الخلاصة أولاً: جمل بقوالب ثابتة من أرقام العلاقة
   function blufOf(S) {
-    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late } = S;
+    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late, migAB, migBA } = S;
     const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
     // الخلاصة أولاً
     const bluf = [];
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
     if (early > 0 && late > 0) bluf.push(`وعلى ثلاثين سنة: متوسط تجارتهما السنوي ${late >= early ? `تضاعف ${(late / early).toFixed(1)} مرة` : `تراجع إلى ${Math.round((late / early) * 100)}٪`} بين النصف الثاني من التسعينيات (${Math.round(early)} مليون دولار) والسنوات الخمس الأخيرة (${Math.round(late)} مليون).`);
+    if (XA && XB) bluf.push(migAB || migBA ? `الناس: ${migAB ? `يقيم في ${lb} من مواليد ${la} ${people(migAB[1])}${migAB[0] ? ` (${migAB[1] >= migAB[0] ? "بعد" : "بعد أن كانوا"} ${people(migAB[0])} في 2010)` : ""}` : `لا جالية مسجّلة من مواليد ${la} في ${lb}`}، و${migBA ? `في ${la} من مواليد ${lb} ${people(migBA[1])}` : `لا جالية مسجّلة من مواليد ${lb} في ${la}`} (الأمم المتحدة، 2024).` : `الناس: لا جالية مسجّلة بينهما فوق خمسمئة شخص في رصيد المهاجرين الدولي (الأمم المتحدة، 2024).`);
     if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)}، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
     bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : both.length === 2 ? "، كلتاهما متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
     if (XA && XB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : `${sharedOrgs.length} منظمة وتكتّلاً`}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
@@ -157,7 +163,7 @@
   }
   // زوايا المبادرة: قواعد ثابتة بعتبات معلنة (scripts/config/relations.json)
   function anglesOf(S) {
-    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late } = S;
+    const { A, B, XA, XB, fa, fb, G, la, lb, Y, ab, tot, tot0, totA, totB, rA, rB, shA, shB, lA, dist, d0, d1, closer, both, bilat, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, early, late, migAB, migBA } = S;
     const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
     const angles = [];
     if (pa && pb && Math.abs(pa.y2050 - pb.y2050) >= G.age_gap) {
@@ -171,6 +177,8 @@
     if (dist != null && dist >= G.far_unga) angles.push(["تباعد في المحافل", `المسافة بينهما في التصويت ${dist.toFixed(2)}: التنسيق المتعدد الأطراف أصعب، والمدخل الثنائي والاقتصادي أنجع.`]);
     if (selShared.length >= 3) angles.push(["أطر جاهزة للتنسيق", `يجتمعان في ${selShared.length} تكتلات انتقائية (منها ${selShared.slice(0, 3).map((q) => ORG[q][0]).join("، ")}): مسارات قائمة لا تحتاج بناءً من الصفر.`]);
     else if (XA && XB && !selShared.length) angles.push(["بلا إطار مشترك", "لا تكتّل انتقائياً يجمعهما: أي شراكة تحتاج إطاراً ثنائياً أو بوابة عبر طرف ثالث."]);
+    const big = [[migAB, la, lb], [migBA, lb, la]].filter(([m]) => m && m[1] >= DIASPORA_BIG).sort((x, y) => y[0][1] - x[0][1])[0];
+    if (big) angles.push(["جسر بشري", `يقيم في ${big[2]} ${people(big[0][1])} من مواليد ${big[1]}: قناة للتحويلات والعمالة والتعليم والقوة الناعمة، وورقة حساسة في أي توتر.`]);
     if (sh.length >= G.shared_maps) angles.push(["ذاكرة مشتركة", `حكم الكيان نفسه أرضيهما في ${sh.length} خرائط: سردية الإرث المشترك متاحة، مع الحذر من ذاكرتها الخلافية.`]);
     else if (!sh.length) angles.push(["مصالح قبل التاريخ", "لا إرث سياسي مشترك في الخرائط: المدخل الأنجع المصالح والمجتمع، لا التاريخ السياسي."]);
     for (const [f, l] of [[fa, la], [fb, lb]]) if (f?.move && f.edge?.length) angles.push(["قرب الحد", `${l} قريبة من الحد على ${f.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، وأضعف ما يحرّك موقعها ${f.move.part_ar} (${f.move.part_score.toFixed(2)}): الشراكة فيه تمسّ موقعها مباشرة.`]);
@@ -196,6 +204,7 @@
       <div class="rl-grid">
         <section class="rl-sec"><h3>الاقتصاد: التجارة السلعية</h3>
           <div class="rl-kvs">${kv(`من ${la} إلى ${lb}`, money(ab[1]), `${Y[1]} · ${chg(ab[0], ab[1])} عن ${Y[0]}`)}${kv(`من ${lb} إلى ${la}`, money(ab[3]), `${Y[1]} · ${chg(ab[2], ab[3])} عن ${Y[0]}`)}${kv(`ترتيب ${lb} عند ${la}`, rA ? `رقم ${rA}` : "—", pct(shA))}${kv(`ترتيب ${la} عند ${lb}`, rB ? `رقم ${rB}` : "—", pct(shB))}</div>
+          ${XA && XB ? `<div class="rl-kvs">${kv(`مواليد ${la} في ${lb}`, S.migAB ? people(S.migAB[1]) : "—", S.migAB ? `2024 · ${chg(S.migAB[0], S.migAB[1])} عن 2010` : "أقل من 500")}${kv(`مواليد ${lb} في ${la}`, S.migBA ? people(S.migBA[1]) : "—", S.migBA ? `2024 · ${chg(S.migBA[0], S.migBA[1])} عن 2010` : "أقل من 500")}</div>` : ""}
           <h4 class="dp-h">ثلاثون سنة من التجارة</h4>${histSvg(A, B, ca.id, cb.id, la, lb)}
           <h4 class="dp-h">ما تبيعه ${esc(la)} ${esc(li(lb))}</h4><div class="chips">${chips(ab[4])}</div>
           <h4 class="dp-h">ما تبيعه ${esc(lb)} ${esc(li(la))}</h4><div class="chips">${chips(ab[5])}</div>
@@ -310,7 +319,7 @@
   window.relationsPairStats = pairStats;
   window.relationsBluf = blufOf;
   window.relationsAngles = anglesOf;
-  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT };
+  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT, people, DIASPORA_BIG };
   window.relationsIndex = ensure;
   // رابط مشارَك: #rel-EGY-TUR
   const m = location.hash.match(/^#rel-([A-Z0-9]{3})-([A-Z0-9]{3})$/);

@@ -230,6 +230,36 @@
     $("#cf-q").addEventListener("input", (e) => { textFilter = e.target.value; draw(); });
   }
 
+  // ---------- الاقتصاد الخارجي والجاليات (البنك الدولي WDI، ورصيد المهاجرين الدولي للأمم المتحدة) ----------
+  const usd = (v) => (v == null ? "—" : `${v < 0 ? "−" : ""}${big(Math.abs(v))} دولار`);
+  const ppl = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألفاً` : `${n}`);
+  const energyTxt = (v) => (v == null ? "—" : v < 0 ? `مصدّرة صافية: إنتاجها يفوق استهلاكها بـ${Math.round(-v)}٪` : `تستورد ${Math.round(v)}٪ من طاقتها`);
+  function econPanel(c, f) {
+    const E = f.econ || {}, P = c.pct || {};
+    const yr = (k) => (E[k] ? (E[k].length === 3 ? `متوسط ${E[k][1]}–${E[k][2]}` : `${E[k][1]}`) : "");
+    const ctx = (k) => (P[k] == null ? "" : `<em>أعلى من ${Math.round(P[k] * 100)}٪ من الدول</em>`);
+    const cells = [
+      E.fdi_in && ["الاستثمار الأجنبي الوارد", usd(E.fdi_in[0]), `صافي سنوي، ${yr("fdi_in")}`, ctx("fdi_in")],
+      E.fdi_out && ["استثمارها في الخارج", usd(E.fdi_out[0]), `صافي سنوي، ${yr("fdi_out")}`, ""],
+      E.remit_in && ["التحويلات المستلمة", usd(E.remit_in[0]), `${yr("remit_in")}${E.remit_gdp ? ` · ${E.remit_gdp[0]}٪ من الناتج` : ""}`, ""],
+      E.remit_out && ["التحويلات المدفوعة", usd(E.remit_out[0]), yr("remit_out"), ""],
+      E.svc_x && ["صادرات الخدمات", usd(E.svc_x[0]), `${yr("svc_x")}${E.svc_m ? ` · الواردات ${usd(E.svc_m[0])}` : ""}`, ctx("svc_x")],
+      E.tourism && ["إيرادات السياحة", usd(E.tourism[0]), yr("tourism"), ctx("tourism")],
+      E.energy_imp && ["الطاقة", energyTxt(E.energy_imp[0]), `صافي الواردات من الاستهلاك، ${yr("energy_imp")}`, ""],
+      E.fuel_x && ["الوقود من صادراتها السلعية", `${Math.round(E.fuel_x[0])}٪`, yr("fuel_x"), ""],
+      E.oda && E.oda[0] > 0 && ["المساعدات الإنمائية المستلمة", usd(E.oda[0]), yr("oda"), ""],
+      E.migrants && ["المهاجرون المقيمون فيها", ppl(E.migrants[0]), `${yr("migrants")}${c.pop ? ` · ${((E.migrants[0] / c.pop[0]) * 100).toFixed(1)}٪ من السكان` : ""}`, ""],
+    ].filter(Boolean);
+    const chipsOf = (m) => Object.entries(m || {}).slice(0, 8).map(([id, [, n]]) => byId()[id] ? `<a class="chip" href="#/rel/${c.id}-${id}">${esc(arOf(id))} <small>${ppl(n)}</small></a>` : "").join("");
+    const inn = chipsOf(f.mig_in), out = chipsOf(f.mig_out);
+    if (!cells.length && !inn && !out) return "";
+    return `<div class="panel" id="dz-econ"><h2>الاقتصاد الخارجي والجاليات</h2>
+      ${cells.length ? `<div class="ec-grid">${cells.map(([k, v, s2, cx]) => `<div class="ec"><span>${k}</span><b>${v}</b><small>${s2}</small>${cx}</div>`).join("")}</div>` : ""}
+      <div class="two ec-mig"><div>${inn ? `<div class="dna-lab">أكبر الجاليات فيها (مواليد دول أخرى، 2024)</div><div class="chips">${inn}</div>` : `<p class="note">لا جاليات مسجّلة فوق 500 شخص.</p>`}</div>
+        <div>${out ? `<div class="dna-lab">أين يقيم مواليدها في الخارج (2024)</div><div class="chips">${out}</div>` : `<p class="note">لا مواليد لها مسجّلين في الخارج فوق 500 شخص.</p>`}</div></div>
+      <p class="note">البنك الدولي، مؤشرات التنمية العالمية (CC BY 4.0)، آخر سنة منشورة لكل مؤشر، والاستثمار المباشر متوسط خمس سنوات لتقلّبه. والجاليات من رصيد المهاجرين الدولي 2024 (الأمم المتحدة، CC BY 3.0 IGO): المقيمون المولودون في بلد آخر، لا الجنسية. اضغط دولة لتفتح العلاقة.</p></div>`;
+  }
+
   // ---------- ملف الدولة ----------
   async function dossier(id) {
     const hit = byId()[id];
@@ -279,7 +309,7 @@
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="#/compare/${c.id}/${c.partners.slice(0, 3).map(([pid]) => pid).join(",")}">قارن شركاءها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
-      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
+      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-econ">الاقتصاد والجاليات</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
       ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
       <div class="nums" id="dz-nums">${nums}</div>
       <div class="two"><div class="panel" id="dz-gov"><h2>النظام السياسي</h2>${gov}</div>
@@ -297,6 +327,7 @@
         <div class="panel" id="dz-vote"><h2>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
           <p class="note">قراراتُ مجلس الأمن التي تخصها: ${c.unsc} · معاهداتها في سجل ويكي بيانات (جزئي): ${c.treaties}</p></div>
       </div>
+      ${econPanel(c, f)}
       <div class="two" id="dz-sunan">
         <div class="panel"><h2>الفرضيات التي تبني عليها قراءتها</h2>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
         <div class="panel"><h2>شواهد موثّقة على أرضها</h2>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
@@ -479,7 +510,8 @@
         dist: s.dist, conv: s.d0 != null && s.d1 != null ? s.d0 - s.d1 : null,
         orgs: s.selShared.length, orgsAll: s.sharedOrgs.length, treaties: s.both.length, bilat: s.bilat.length,
         heritage: s.sh.length, age50: c.pop?.[4] ?? null, pop: c.pop?.[0] ?? null, growth: c.gdppc?.[1] ?? null,
-        knots: s.knotsB, sc: c.sc };
+        knots: s.knotsB, sc: c.sc,
+        migIn: s.migBA?.[1] ?? null, migOut: s.migAB?.[1] ?? null, fdi: s.XB?.econ?.fdi_in?.[0] ?? null };
     });
     const dims = [
       ["حجم التجارة", `التجارة السلعية مع ${hn} في ${D._meta.trade_year} (BACI)، الاتجاهان معاً`, "trade", (r) => H.money(r.trade), 1],
@@ -489,6 +521,9 @@
       ["القرب في التصويت", `المسافة بين نقطتها ونقطة ${hn} في آخر دورة للجمعية العامة: الأقصر أقرب`, "dist", (r) => (r.dist == null ? "—" : `${r.dist.toFixed(2)}${r.conv == null ? "" : r.conv > 0 ? " · تقارب" : " · تباعد"}`), -1],
       ["أطر انتقائية مشتركة", "تكتلات ومنظمات عضويتها 60 دولة فأقل تجمعهما (ويكي بيانات)", "orgs", (r) => `${r.orgs} من ${r.orgsAll}`, 1],
       ["معاهدات مشتركة", "في سجل المعاهدات (ويكي بيانات، جزئي)", "treaties", (r) => `${r.treaties}${r.bilat ? ` · ${r.bilat} ثنائية` : ""}`, 1],
+      [`مواليدها في ${hn}`, `المقيمون في ${hn} من مواليدها (الأمم المتحدة، 2024)`, "migIn", (r) => (r.migIn == null ? "أقل من 500" : ppl(r.migIn)), 1],
+      [`مواليد ${hn} فيها`, `المقيمون فيها من مواليد ${hn} (الأمم المتحدة، 2024)`, "migOut", (r) => (r.migOut == null ? "أقل من 500" : ppl(r.migOut)), 1],
+      ["الاستثمار الأجنبي الوارد إليها", "صافي سنوي، متوسط خمس سنوات (البنك الدولي): مؤشر على جاذبيتها لرأس المال، لا على الاستثمار بين الدولتين", "fdi", (r) => usd(r.fdi), 1],
       ["الإرث المشترك", "خرائط الأطلس التي حكم فيها الكيان السياسي نفسه أرضيهما", "heritage", (r) => `${r.heritage} من ${D._meta.years.length}`, 1],
       ["السكان", "عدد السكان اليوم (الأمم المتحدة)", "pop", (r) => (r.pop == null ? "—" : big(r.pop)), 1],
       ["شباب السكان في 2050", "العمر الوسيط المتوقع في 2050: الأصغر سوق وعمالة أطول عمراً", "age50", (r) => (r.age50 == null ? "—" : `${Math.round(r.age50)} سنة`), -1],
@@ -503,6 +538,7 @@
       `الأثقل تجارةً مع ${hn}: ${L("trade", 1)} (${H.money(best("trade", 1))})، ${R.length > 1 ? `وأخفّها ${L("trade", -1)} (${H.money(best("trade", -1))})` : ""}.`,
       best("dist", -1) != null ? `الأقرب إلى ${hn} في تصويت الجمعية العامة: ${L("dist", -1)} (المسافة ${best("dist", -1).toFixed(2)})، والأبعد ${L("dist", 1)} (${best("dist", 1).toFixed(2)}).` : "",
       `الأكثر أطراً انتقائية مشتركة: ${best("orgs", 1) ? `${L("orgs", 1)} (${H.count(best("orgs", 1), ["", "تكتل واحد", "تكتلان", "تكتلات", "تكتلاً"])})` : "لا أحد منهم يجمعه بها تكتل انتقائي"}؛ والأعمق إرثاً مشتركاً: ${best("heritage", 1) ? `${L("heritage", 1)} (${H.count(best("heritage", 1), ["", "خريطة واحدة", "خريطتان", "خرائط", "خريطة"])})` : "لا إرث سياسي مشترك مع أيٍّ منهم"}.`,
+      best("migIn", 1) ? `أكبر جالية في ${hn} من المرشحين: مواليد ${L("migIn", 1)} (${ppl(best("migIn", 1))})${best("migOut", 1) ? `؛ وأكبر جالية لمواليد ${hn} في ${L("migOut", 1)} (${ppl(best("migOut", 1))})` : ""}.` : "",
       best("trend", 1) != null ? `الأسرع نمواً في التبادل على ثلاثين سنة: ${L("trend", 1)} (${best("trend", 1).toFixed(1)}×).` : "",
       ...R.filter((r) => r.shB > r.shA * 2 && r.shB >= 0.02).map((r) => `${hn} أهمّ ${H.li(r.name)} من أهمية ${r.name} ${H.li(hn)}: ${hn} ${H.pct(r.shB)} من تجارة ${r.name}، و${r.name} ${H.pct(r.shA)} من تجارة ${hn}. ورقة تفاوض في يد ${hn}.`),
       ...R.filter((r) => r.shA > r.shB * 2 && r.shA >= 0.02).map((r) => `${r.name} أهمّ ${H.li(hn)} من أهمية ${hn} ${H.li(r.name)}: ${r.name} ${H.pct(r.shA)} من تجارة ${hn}، و${hn} ${H.pct(r.shB)} من تجارة ${r.name}. الحاجة أكبر في جانب ${hn}.`),
@@ -547,6 +583,11 @@
     basket: [0.6, "«السلة ضيقة» إذا بلغ أكبر قسم سلعي 60٪ من التجارة في اتجاه واحد"],
     high: [0.8, "«مرتفع بين الدول» إذا زاد الرقم على 80٪ من الدول"],
     asym: [2, "«عدم تكافؤ» إذا بلغ وزن أحد الطرفين في تجارة الآخر ضعفي العكس، وكان 2٪ فأكثر"],
+    energyImp: [50, "«اعتماد على الطاقة المستوردة» إذا بلغ صافي واردات الطاقة 50٪ من استهلاكها"],
+    energyExp: [-50, "«مصدّرة صافية للطاقة» إذا فاق إنتاجها استهلاكها بنصفه فأكثر (صافي الواردات −50٪ فأدنى)"],
+    remit: [10, "«اعتماد على التحويلات» إذا بلغت التحويلات المستلمة 10٪ من الناتج المحلي"],
+    fuelDep: [60, "«صادرات رهينة الوقود» إذا بلغ الوقود 60٪ من صادراتها السلعية"],
+    diaspora: [100000, "«جسر بشري» إذا بلغت جالية أحد الطرفين في الآخر مئة ألف فأكثر"],
   };
   async function paper(ida, idb) {
     const B = byId(), a = B[ida]?.[0], b = B[idb]?.[0];
@@ -556,7 +597,7 @@
     const S = await relationsPairStats(a, b);
     const H = window.relationsHelpers, PR = PAPER_RULES, G = S.G;
     const { la, lb, RA, RB, XA, XB, ab } = S;
-    const side = (R, X, name) => ({ R, X, name, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60).length });
+    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60).length });
     const P = [side(RA, XA, la), side(RB, XB, lb)];
     const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join("، ")} و${xs[xs.length - 1]}`);
     const axisAr = (ax) => (ax === "u_state" ? "محور الدولة" : "محور التبادل");
@@ -568,6 +609,10 @@
       x.pop && o.pop && o.pop[4] - x.pop[4] >= G.age_gap && `سكان أشبّ: العمر الوسيط في 2050 ${Math.round(x.pop[4])} مقابل ${Math.round(o.pop[4])} في ${o.name}.`,
       x.g && o.g && x.g[1] - o.g[1] >= PR.growth[0] && `دخل الفرد ينمو أسرع: ${ltr(`${sgn(x.g[1], 1)}٪`)} سنوياً مقابل ${ltr(`${sgn(o.g[1], 1)}٪`)}.`,
       x.R.sc === "sc_center_holds" && `في «${scOf(x.R.sc).name}» على مصفوفة السيناريوهات: تحفظ الأمن وتبادلها متصل (تجريبية).`,
+      x.E.energy_imp && x.E.energy_imp[0] <= PR.energyExp[0] && `مصدّرة صافية للطاقة: إنتاجها يفوق استهلاكها بـ${Math.round(-x.E.energy_imp[0])}٪ (${x.E.energy_imp[1]}).`,
+      x.R.pct?.fdi_in >= PR.high[0] && `جاذبة لرأس المال: الاستثمار الأجنبي الوارد ${usd(x.E.fdi_in[0])} سنوياً، أعلى من ${Math.round(x.R.pct.fdi_in * 100)}٪ من الدول.`,
+      x.R.pct?.svc_x >= PR.high[0] && `اقتصاد خدمات قوي: صادرات خدماتها ${usd(x.E.svc_x[0])}، أعلى من ${Math.round(x.R.pct.svc_x * 100)}٪ من الدول.`,
+      x.R.pct?.tourism >= PR.high[0] && `وجهة سياحية: إيراداتها ${usd(x.E.tourism[0])}، أعلى من ${Math.round(x.R.pct.tourism * 100)}٪ من الدول.`,
       x.sel - o.sel >= 3 && `شبكة تكتلات انتقائية أوسع: ${x.sel} مقابل ${o.sel}.`,
     ].filter(Boolean);
     const limits = (x, o) => [
@@ -579,6 +624,9 @@
       x.pop && x.pop[4] - x.pop[3] >= PR.aging[0] && `شيخوخة سريعة: العمر الوسيط من ${Math.round(x.pop[3])} إلى ${Math.round(x.pop[4])} في 2050.`,
       x.R.partners?.[0] && x.R.partners[0][1] >= PR.conc[0] && `تركّز تجارتها: ${arOf(x.R.partners[0][0])} وحدها ${H.pct(x.R.partners[0][1])} منها.`,
       x.g && x.g[1] < PR.stagnant[0] && `دخل الفرد شبه راكد: ${ltr(`${sgn(x.g[1], 1)}٪`)} سنوياً.`,
+      x.E.energy_imp && x.E.energy_imp[0] >= PR.energyImp[0] && `اعتماد على الطاقة المستوردة: ${Math.round(x.E.energy_imp[0])}٪ من استهلاكها (${x.E.energy_imp[1]}).`,
+      x.E.remit_gdp && x.E.remit_gdp[0] >= PR.remit[0] && `اعتماد على التحويلات: ${x.E.remit_gdp[0]}٪ من الناتج (${x.E.remit_gdp[1]}).`,
+      x.E.fuel_x && x.E.fuel_x[0] >= PR.fuelDep[0] && `صادرات رهينة الوقود: ${Math.round(x.E.fuel_x[0])}٪ من صادراتها السلعية (${x.E.fuel_x[1]}).`,
     ].filter(Boolean);
     // الثغرات والامتيازات في العلاقة نفسها
     const x1 = ab[1], x2 = ab[3], top = (lst, tot) => (lst?.[0] && tot ? lst[0][1] / tot : 0);
@@ -602,6 +650,8 @@
       S.onlyA.length && `بوابات عبر ${la}: هي عضو في ${S.onlyA.slice(0, 3).map((q) => S.ORG[q][0]).join("، ")}، و${lb} ليست.`,
       S.dist != null && S.dist <= G.close_unga && `تقارب في التصويت (${S.dist.toFixed(2)}): أرضية للتنسيق في المحافل.`,
       S.sh.length && `ذاكرة مشتركة: حكم الكيان نفسه أرضيهما في ${H.count(S.sh.length, ["", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])} (${S.shEnt.slice(0, 3).map((k) => ent(k)?.ar ?? k).join("، ")}).`,
+      ...[[S.migAB, la, lb], [S.migBA, lb, la]].filter(([m]) => m && m[1] >= PR.diaspora[0]).map(([m, from, to]) => `جسر بشري: يقيم في ${to} ${ppl(m[1])} من مواليد ${from}، قناة للتحويلات والعمالة والقوة الناعمة.`),
+      ...(() => { const [ea, eb] = [P[0].E.energy_imp?.[0], P[1].E.energy_imp?.[0]]; return ea != null && eb != null && ((ea <= PR.energyExp[0] && eb >= 30) || (eb <= PR.energyExp[0] && ea >= 30)) ? [`تكامل في الطاقة: ${ea < eb ? la : lb} مصدّرة صافية، و${ea < eb ? lb : la} تستورد ${Math.round(Math.max(ea, eb))}٪ من طاقتها.`] : []; })(),
       ab[4]?.[0] && ab[5]?.[0] && ab[4][0][0] !== ab[5][0][0] && `تكامل في السلع: ${la} تبيع أساساً ${H.chAr(ab[4][0][0])}، و${lb} تبيع أساساً ${H.chAr(ab[5][0][0])}.`,
     ].filter(Boolean);
     const mem = (x) => { const e = [...new Set((x.R.dna ?? []).filter(Boolean))].filter((k) => ent(k)?.pol).map((k) => ent(k).ar); const lc = x.X?.last_collapse; return `${x.name}: ${x.R.layers} طبقات حكم متمايزة عبر الخرائط${e.length ? `، منها ${e.slice(0, 5).join("، ")}` : ""}.${lc ? ` وآخر انهيار على أرضها ${lc.ar || lc.name} (${yearText(lc.from)} ← ${yearText(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : ""}`; };
@@ -628,6 +678,12 @@
       ["التكتلات الانتقائية", String(x.sel)],
       ["المصفوفة (تجريبية)", scOf(x.R.sc)?.name ?? "—"],
       ["الممرات", x.knots.join("، ") || "—"],
+      ["الاستثمار الأجنبي الوارد", x.E.fdi_in ? `${usd(x.E.fdi_in[0])} سنوياً (${x.E.fdi_in[1]}–${x.E.fdi_in[2]})` : "—"],
+      ["التحويلات المستلمة", x.E.remit_in ? `${usd(x.E.remit_in[0])}${x.E.remit_gdp ? ` (${x.E.remit_gdp[0]}٪ من الناتج)` : ""}` : "—"],
+      ["صادرات الخدمات", x.E.svc_x ? usd(x.E.svc_x[0]) : "—"],
+      ["إيرادات السياحة", x.E.tourism ? usd(x.E.tourism[0]) : "—"],
+      ["الطاقة", x.E.energy_imp ? `${energyTxt(x.E.energy_imp[0])} (${x.E.energy_imp[1]})` : "—"],
+      ["المهاجرون المقيمون فيها", x.E.migrants ? ppl(x.E.migrants[0]) : "—"],
     ];
     const rows = prof(P[0]).map(([k, va], i) => [k, va, prof(P[1])[i][1]]);
     const secs = [
@@ -642,7 +698,7 @@
       ["زوايا المبادرة", relationsAngles(S).map(([t, d]) => `${t}: ${d}`)],
       ["ما يُراقَب", watch.length ? watch : ["لا إشارة لافتة في بيانات الأطلس."]],
     ];
-    const srcs = [...Object.values(S.M.sources).map((x) => `${x.attribution} (${x.license})`), "السكان: الأمم المتحدة، التوقعات السكانية العالمية 2024، المتغير المتوسط", "دخل الفرد: قاعدة بيانات مشروع ماديسون", `ملامح الدول وعضوياتها: ويكي بيانات (CC0)، كما في ${D._meta.profile_date}`, "الإرث والعُقد والمصفوفة: محركات الأطلس الشامل (العمق، والعُقد، وعدسة الاستشراف التجريبية)"];
+    const srcs = [...Object.values(S.M.sources).map((x) => `${x.attribution} (${x.license})`), "السكان: الأمم المتحدة، التوقعات السكانية العالمية 2024، المتغير المتوسط", "دخل الفرد: قاعدة بيانات مشروع ماديسون", "الاقتصاد الخارجي: البنك الدولي، مؤشرات التنمية العالمية (CC BY 4.0)، آخر سنة منشورة لكل مؤشر", "الجاليات: الأمم المتحدة، شعبة السكان، رصيد المهاجرين الدولي 2024 (CC BY 3.0 IGO)", `ملامح الدول وعضوياتها: ويكي بيانات (CC0)، كما في ${D._meta.profile_date}`, "الإرث والعُقد والمصفوفة: محركات الأطلس الشامل (العمق، والعُقد، وعدسة الاستشراف التجريبية)"];
     const method = [...S.M.assumptions, ...Object.values(PR).map(([, t]) => t), `عتبات المختبر: فرق العمر الوسيط ${G.age_gap} سنوات، و«دون الوزن» نصيب أقل من ${H.pct(G.low_share)} مع تجارة تفوق ${H.money(G.big_trader_kusd)}، و«التقارب» مسافة ${G.close_unga} فأقل، و«التباعد» ${G.far_unga} فأكثر.`];
     const today = new Date().toISOString().slice(0, 10);
     v.innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/rel/${ida}-${idb}">${esc(la)} و${esc(lb)}</a><span>›</span><b>ورقة المبادرة</b></nav>
@@ -734,7 +790,7 @@
     const SRC = await getJson("data/rr/sources.json");
     const tiers = { A: "ترخيص مفتوح", B: "مرخّصة أو بإذن مكتوب", C: "مرجع فقط بلا استخراج" };
     const tools = [
-      ["ملف الدولة", "أرقامها (السكان من الأمم المتحدة، ونمو دخل الفرد من ماديسون، والتجارة من BACI، والتصويت من تقديرات Voeten)، ونظامها وتكتلاتها من ويكي بيانات، وبصمة إرثها من خرائط الأطلس التاريخية، وموقعها على مصفوفة السيناريوهات التجريبية، والسنن والشواهد الموثّقة على أرضها."],
+      ["ملف الدولة", "أرقامها (السكان من الأمم المتحدة، ونمو دخل الفرد من ماديسون، والتجارة من BACI، والتصويت من تقديرات Voeten، والاستثمار والتحويلات والخدمات والسياحة والطاقة من مؤشرات التنمية العالمية للبنك الدولي، والجاليات من رصيد المهاجرين الدولي للأمم المتحدة)، ونظامها وتكتلاتها من ويكي بيانات، وبصمة إرثها من خرائط الأطلس التاريخية، وموقعها على مصفوفة السيناريوهات التجريبية، والسنن والشواهد الموثّقة على أرضها."],
       ["مختبر العلاقات", "العلاقة بين دولتين: التجارة في الاتجاهين وتاريخها منذ 1995، والتصويت في الجمعية العامة عبر السنين، والمعاهدات المشتركة في سجل ويكي بيانات، وقرارات مجلس الأمن، والتكتلات، والإرث المشترك. الخلاصة وزوايا المبادرة قوالب ثابتة بعتبات معلنة."],
       ["مقارنة المرشحين", "دولة وحتى أربعة مرشحين على الأبعاد نفسها، كل بُعد مرتب وحده بلا مؤشر مركّب ولا أوزان."],
       ["ورقة المبادرة", "وثيقة مطبوعة عن علاقة: القوة والقيود والثغرات والامتيازات قواعد بعتبات تُطبع في قسم المنهج من الورقة نفسها."],
@@ -746,7 +802,8 @@
     const rules = ["لا ادعاء بلا اقتباس مطابق لنص مصدره، ولا رقم مكتوب يدوياً: كل رقم من ملف مسجّل بتجزئته وسكربت معلن.",
       "السنن فرضيات لا قوانين، والشاهد المقيِّد لا يُحذف لأنه يُضعفها.", "كل ادعاء منسوب إلى قائله ومحاط بالتحفظ، وعدم اليقين يُكتب صراحة.",
       "الأطلس تحليل لا نبوءة ولا توصية، والإرث المشترك واقعة تحليلية لا دعوى حق.", "لا تُنشر مادة قبل تسجيل ترخيصها."];
-    const limits = ["التجارة سلعية وحدها (لا خدمات ولا استثمار)، وأحدث سنة 2024.", "سجل المعاهدات من ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها؛ ومجموعة معاهدات الأمم المتحدة لا تُستعمل لأن شروطها تمنع إعادة التوزيع.",
+    const limits = ["التجارة بين دولتين سلعية وحدها، وأحدث سنة 2024. والخدمات والاستثمار والتحويلات أرقام للدولة كلها مع العالم (البنك الدولي)، لا بين دولتين؛ وسنة كل مؤشر آخر سنة منشورة له، فتختلف بين الدول.",
+      "الجاليات عدد المقيمين المولودين في بلد آخر (الأمم المتحدة)، لا الجنسية ولا العمالة المؤقتة وحدها، وتقديرات بعض الدول منمذجة.", "سجل المعاهدات من ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها؛ ومجموعة معاهدات الأمم المتحدة لا تُستعمل لأن شروطها تمنع إعادة التوزيع.",
       "العضويات من ويكي بيانات قد تتأخر أو تخطئ.", "التصويت بُعد واحد مقدَّر: التقارب فيه تقارب نمط لا تحالف.", "المصفوفة تجريبية، ومواقع الدول فيها رتب نسبية.", "الخرائط التاريخية تبسيط لحدود متحركة، وأسماء بعض كياناتها تعريب تقديري معلن."];
     const byT = {}; for (const s of SRC.sources) (byT[s.tier] ??= []).push(s);
     $("#v-method").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>المنهج والمصادر</b></nav>
