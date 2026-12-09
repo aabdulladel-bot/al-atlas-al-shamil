@@ -332,6 +332,13 @@
         <div class="panel"><h2>الفرضيات التي تبني عليها قراءتها</h2>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
         <div class="panel"><h2>شواهد موثّقة على أرضها</h2>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
       </div>`;
+    changesReady().then((C) => {
+      const mine = (C.runs || []).slice(0, 3).flatMap((r) => r.items.filter((it) => it.id === c.id).map((it) => [r.date, it]));
+      const box = $("#dz-watch .flags");
+      if (!mine.length || !box) return;
+      box.insertAdjacentHTML("afterbegin", mine.map(([d, it]) => `<div class="flag t">${esc(it.text)} <a href="#/changes">(تحديث ${esc(d)})</a></div>`).join(""));
+      box.querySelector(".note")?.remove();
+    }).catch(() => {});
     pick($("#dz-with"), { placeholder: "اقرأها مع دولة… اكتب اسمها", label: "اقرأها مع دولة أخرى", onPick: (n) => { if (n && n !== name) openRelations(name, n); } });
     $("#dz-copy").addEventListener("click", async () => {
       const txt = [`${c.ar}: الخلاصة أولاً (الأطلس الشامل)`, ...(f.bluf ?? []), "", `المصدر: ${location.href}`].join("\n");
@@ -818,6 +825,24 @@
     $("#mt-q").addEventListener("input", (e) => { const q = norm(e.target.value); for (const el of document.querySelectorAll(".mt-s")) el.hidden = !!q && !el.dataset.k.includes(q); });
   }
 
+  // ---------- ما الذي تغيّر؟ ----------
+  // من web/data/rr/changes.json (scripts/refresh_data.py): تغيّرات ملامح الدول وعضوياتها وسنوات المؤشرات بين تحديث وآخر
+  const changesReady = () => getJson("data/rr/changes.json");
+  const KIND = { gov: ["الحكم", "var(--warm)"], join: ["انضمام", "var(--accent)"], leave: ["خروج", "var(--rose)"] };
+  const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "السياحة", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون" };
+  async function changes() {
+    const C = await changesReady().catch(() => ({ runs: [] }));
+    const runs = C.runs || [];
+    $("#v-changes").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>ما الذي تغيّر؟</b></nav>
+      <h1 class="sec">ما الذي تغيّر؟</h1>
+      <p class="lead">يُحدَّث الأطلس شهرياً من المصادر سريعة التغيّر: ملامح الدول وعضوياتها من ويكي بيانات، ومؤشرات البنك الدولي. هنا ما تغيّر بين تحديث وآخر: من تبدّل في الحكم، ومن انضم إلى تكتل أو خرج منه، وأي المؤشرات صدرت لها أرقام سنة جديدة.</p>
+      ${runs.length ? runs.map((r) => `<section class="panel ch-run"><h2>تحديث ${esc(r.date)}</h2>
+        <p class="note">المصادر التي تغيّرت ملفاتها: ${r.sources.length ? r.sources.map(esc).join("، ") : "لا شيء"}${Object.keys(r.econ_new_year || {}).length ? ` · أرقام سنة جديدة: ${Object.entries(r.econ_new_year).map(([k, n]) => `${esc(ECON_AR[k] ?? k)} (${n} دولة)`).join("، ")}` : ""}</p>
+        ${r.items.length ? `<ul class="ch-list">${r.items.map((it) => `<li><span class="ch-k" style="--c:${KIND[it.kind]?.[1] ?? "var(--muted)"}">${esc(KIND[it.kind]?.[0] ?? it.kind)}</span><a href="#/c/${esc(it.id)}">${esc(it.text)}</a></li>`).join("")}</ul>` : `<p class="note">لا تغيّر في ملامح الدول ولا في عضوياتها.</p>`}</section>`).join("")
+        : `<div class="panel"><p class="note">لا تحديث دورياً بعد. أول تحديث آلي في اليوم الثالث من الشهر القادم، ويُراجَع في طلب دمج قبل نشره.</p></div>`}
+      <p class="note">التغيّر تغيّر في السجل: قد يتأخر عن الواقع أو يسبقه، والعضويات من ويكي بيانات. ولا يُنشر تحديث قبل مراجعته ونجاح فحوصه.</p>`;
+  }
+
   // ---------- التنقل ----------
   const rendered = new Set();
   async function route() {
@@ -848,6 +873,7 @@
     }
     if (h === "#/blocs") { show("blocs"); setTitle("التكتلات"); if (!rendered.has("blocs")) { await blocs(); rendered.add("blocs"); } return; }
     if ((m = h.match(/^#\/bloc\/(Q\d+)$/))) { show("bloc"); return bloc(m[1]); }
+    if (h === "#/changes") { show("changes"); setTitle("ما الذي تغيّر؟"); if (!rendered.has("changes")) { await changes(); rendered.add("changes"); } return; }
     if (h === "#/method") { show("method"); setTitle("المنهج والمصادر"); if (!rendered.has("method")) { await method(); rendered.add("method"); } return; }
     if (h === "#/countries") { show("countries"); setTitle("الدول"); if (!rendered.has("countries")) { countries(); rendered.add("countries"); } return; }
     if (h === "#/wall") { show("wall"); setTitle("جدار الذاكرة"); if (!rendered.has("wall")) { wall(); rendered.add("wall"); } return; }

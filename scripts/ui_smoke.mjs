@@ -492,9 +492,12 @@ try {
       await mp.evaluate(() => window.__settle?.()).catch(() => {});
       await mp.waitForFunction(() => map.loaded() && !map.isMoving(), null, { timeout: 90000 });
       // الخريطة تبلغ السكون وتبقى ساكنة: لا حركة مستمرة تُبقيها ترسم بلا قارئ (كان نبض الهالة اللانهائي يمنع ذلك)
-      await mp.waitForTimeout(3500);
-      const stable = await mp.evaluate(() => map.loaded() && !map.isMoving());
-      if (!stable) problems.push(`[${name}] الخريطة لا تبقى ساكنة بعد انتهاء التحميل: ثمة حركة أو تحديث مستمر`);
+      // يُعدّ الرسم في نافذة ثلاث ثوانٍ بدل قراءة لحظة واحدة: الحركة المستمرة (كنبض لا نهائي) ترسم مرات كثيرة متصلة،
+      // أما وصول جلب مسبق في الخلفية فيرسم مرات قليلة ويجعل map.loaded() كاذبة لحظةً، فلا يُعدّ حركة
+      await mp.waitForTimeout(500);
+      const still = await mp.evaluate(() => new Promise((res) => { let n = 0; const f = () => n++; map.on("render", f); setTimeout(() => { map.off("render", f); res({ renders: n, moving: map.isMoving() }); }, 3000); }));
+      const stable = !still.moving && still.renders < 10; // ساكنة: صفر رسم؛ وحلقة مستمرة على المعالج البرمجي البطيء 17 رسماً فأكثر
+      if (!stable) problems.push(`[${name}] الخريطة لا تبقى ساكنة بعد انتهاء التحميل: ثمة حركة أو تحديث مستمر (${still.renders} رسماً في ثلاث ثوانٍ)`);
       counts.idleStable = stable ? 1 : 0;
       const caps = await mp.evaluate(() => ({ fast: CAM_FAST, region: CAM_REGION, cinema: CAM_CINEMA, reduce: reduceMotion }));
       if (caps.reduce) problems.push(`[${name}] الحركة: reduceMotion مفعّل رغم no-preference`);
