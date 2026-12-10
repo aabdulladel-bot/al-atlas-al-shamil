@@ -492,12 +492,25 @@ try {
       await mp.evaluate(() => window.__settle?.()).catch(() => {});
       await mp.waitForFunction(() => map.loaded() && !map.isMoving(), null, { timeout: 90000 });
       // الخريطة تبلغ السكون وتبقى ساكنة: لا حركة مستمرة تُبقيها ترسم بلا قارئ (كان نبض الهالة اللانهائي يمنع ذلك)
-      // يُعدّ الرسم في نافذة ثلاث ثوانٍ بدل قراءة لحظة واحدة: الحركة المستمرة (كنبض لا نهائي) ترسم مرات كثيرة متصلة،
-      // أما وصول جلب مسبق في الخلفية فيرسم مرات قليلة ويجعل map.loaded() كاذبة لحظةً، فلا يُعدّ حركة
-      await mp.waitForTimeout(500);
-      const still = await mp.evaluate(() => new Promise((res) => { let n = 0; const f = () => n++; map.on("render", f); setTimeout(() => { map.off("render", f); res({ renders: n, moving: map.isMoving() }); }, 3000); }));
-      const stable = !still.moving && still.renders < 10; // ساكنة: صفر رسم؛ وحلقة مستمرة على المعالج البرمجي البطيء 17 رسماً فأكثر
-      if (!stable) problems.push(`[${name}] الخريطة لا تبقى ساكنة بعد انتهاء التحميل: ثمة حركة أو تحديث مستمر (${still.renders} رسماً في ثلاث ثوانٍ)`);
+      // يُعدّ الرسم في نافذة ثلاث ثوانٍ بدل قراءة لحظة واحدة: الحركة المستمرة (كنبض لا نهائي) ترسم مرات كثيرة متصلة
+      // لحظة «محمّلة وساكنة» قد تقع بين خطوتين من خطوات البدء (تحميل حدود الحقبة وتلاشيها، وانتقال الكاميرا إلى المدخل)، وعلى جهاز
+      // مشغول تتباعد الخطوتان فتقع نافذة القياس في الثانية. فيُنتظر هدوء متصل (ثانية ونصف بلا رسم، حتى ثلاثين ثانية) قبل القياس؛
+      // والحلقة المستمرة لا تهدأ أبداً، فتبقى مكشوفة
+      const quiet = await mp.evaluate(() => new Promise((res) => {
+        const t0 = performance.now(); let last = performance.now();
+        const f = () => { last = performance.now(); }; map.on("render", f);
+        const iv = setInterval(() => { const now = performance.now(); if (now - last >= 1500 || now - t0 > 30000) { clearInterval(iv); map.off("render", f); res({ quiet: now - last >= 1500, waited: Math.round(now - t0) }); } }, 100);
+      }));
+      // ومعه ما استدعى الرسم في النافذة: دوال الخريطة التي تغيّر الرسم، ومصادر البيانات التي تغيّرت، فيُعرف السبب إن فشل
+      const still = await mp.evaluate(() => new Promise((res) => {
+        let n = 0; const calls = {}, src = {};
+        const f = () => n++, d = (e) => { if (e.sourceId) src[e.sourceId] = (src[e.sourceId] || 0) + 1; };
+        const wrap = ["triggerRepaint", "setPaintProperty", "setLayoutProperty", "setFeatureState", "setFilter", "jumpTo", "easeTo", "flyTo", "setTerrain", "setSky", "setFog"].filter((k) => typeof map[k] === "function").map((k) => { const o = map[k]; map[k] = function (...a) { calls[k] = (calls[k] || 0) + 1; return o.apply(this, a); }; return [k, o]; });
+        map.on("render", f); map.on("sourcedata", d);
+        setTimeout(() => { map.off("render", f); map.off("sourcedata", d); for (const [k, o] of wrap) map[k] = o; res({ renders: n, moving: map.isMoving(), calls, src, visible: document.visibilityState }); }, 3000);
+      }));
+      const stable = quiet.quiet && !still.moving && still.renders < 10; // ساكنة: صفر رسم؛ وحلقة مستمرة على المعالج البرمجي البطيء 17 رسماً فأكثر
+      if (!stable) problems.push(`[${name}] الخريطة لا تبقى ساكنة بعد انتهاء التحميل: ثمة حركة أو تحديث مستمر (${still.renders} رسماً في ثلاث ثوانٍ؛ ${JSON.stringify({ quiet, calls: still.calls, src: still.src, moving: still.moving, visible: still.visible })})`);
       counts.idleStable = stable ? 1 : 0;
       const caps = await mp.evaluate(() => ({ fast: CAM_FAST, region: CAM_REGION, cinema: CAM_CINEMA, reduce: reduceMotion }));
       if (caps.reduce) problems.push(`[${name}] الحركة: reduceMotion مفعّل رغم no-preference`);
