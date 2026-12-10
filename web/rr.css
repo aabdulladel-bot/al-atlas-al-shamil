@@ -551,3 +551,8 @@ body.rel-open { overflow: hidden; }
 .ch-list a { color: var(--ink); text-decoration: none; }
 .ch-list a:hover { color: var(--accent); }
 .ch-k { flex: none; font-size: 11.5px; font-weight: 700; padding: 1px 9px; border-radius: 999px; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 50%, transparent); }
+
+/* ورقة المبادرة بالإنجليزية */
+.pp-en { text-align: left; font-family: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+.pp-en .pp-h h1, .pp-en .pp-s h2, .pp-en .pp-s h3, .pp-en .pp-k { font-family: "IBM Plex Sans", "Noto Kufi Arabic", system-ui, sans-serif; }
+.pp-en .pp-t th, .pp-en .pp-t td { text-align: left; }
