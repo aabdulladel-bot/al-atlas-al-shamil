@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in")
+DETAIL = ("gov", "gov_en", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in")
 CHECK = "--check" in sys.argv
 
 
@@ -57,7 +57,13 @@ LABEL_AR = {
 def profiles():
     """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
     prof, orgs, mem = {}, {}, {}
+    prof_en = {}
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/state_profile.csv"):
+        en = r["valEn"] or r["valAr"]
+        if en and not en.startswith("http"):
+            le = prof_en.setdefault(r["iso"], {}).setdefault(r["prop"], [])
+            if en not in le:
+                le.append(en)
         # التسميات التي لا عربية لها في ويكي بيانات: أسماء الأشخاص تبقى بالإنجليزية، وأنواع الحكم واللغات تُترجم ترجمة معلنة
         name = r["valAr"] or LABEL_AR.get(r["valEn"]) or r["valEn"]
         if name and not name.startswith("http"):
@@ -70,7 +76,7 @@ def profiles():
         if q not in mem.setdefault(r["iso"], []):
             mem[r["iso"]].append(q)
             o["n"] += 1
-    return prof, orgs, mem
+    return prof, orgs, mem, prof_en
 
 
 def claims_by_country():
@@ -288,7 +294,7 @@ def main():
         if code.lstrip("-").isdigit() and int(code) > 0 and p["NAME"] in RI["countries"]:
             m49[int(code)] = RI["countries"][p["NAME"]]["id"]
     MO, MI = migration(m49)
-    prof, orgs, mem = profiles()
+    prof, orgs, mem, prof_en = profiles()
     cl = claims_by_country()
     rel_files = {}
     for f in NE:
@@ -306,7 +312,7 @@ def main():
         partners = [[pid, round((v[1] + v[3]) / tot, 4) if tot else 0] for pid, v in list(rc["trade"]["partners"].items())[:TOP]]
         countries[n] = {
             # الإقليم من نقطة الدولة التمثيلية، وإن لم تقع في إقليم (جزر المحيط الهندي، القارة القطبية) فمن قارتها في Natural Earth
-            "id": ri["id"], "ar": d["ar"], "region": region_of(rp.x, rp.y) or CONT.get(p.get("CONTINENT"), "africa" if p.get("CONTINENT") == "Seven seas (open ocean)" else "oceania"),
+            "id": ri["id"], "ar": d["ar"], "en": p.get("NAME_LONG") or n, "region": region_of(rp.x, rp.y) or CONT.get(p.get("CONTINENT"), "africa" if p.get("CONTINENT") == "Seven seas (open ocean)" else "oceania"),
             "sc": fo.get("scenario"), "ax": [fo.get("axes", {}).get("u_state"), fo.get("axes", {}).get("u_exchange")], "edge": fo.get("edge", []),
             "move": fo.get("move"),
             "dna": [d["dominant"].get(y) for y in DEP["_meta"]["years"]],
@@ -324,6 +330,7 @@ def main():
             "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
             "bluf": fo.get("bluf"), "why": fo.get("why"),
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
+            "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,
             "mig_out": MO.get(ri["id"], {}), "mig_in": MI.get(ri["id"], {}),
         }
         shapes[ri["id"]] = shape_path(f["geometry"])
@@ -348,7 +355,7 @@ def main():
             v = fn(c)
             if v is not None:
                 c.setdefault("pct", {})[key] = round(sum(1 for x in vals if x < v) / len(vals), 3)
-    ents = {k: {"ar": e.get("ar") or e.get("en"), "pol": e.get("political")} for k, e in DEP["entities"].items()
+    ents = {k: {"ar": e.get("ar") or e.get("en"), "en": e.get("en") or e.get("ar"), "pol": e.get("political")} for k, e in DEP["entities"].items()
             if any(k in (c["dna"] + (c["dna_pop"] or [])) for c in countries.values())}
     # بطاقات الموجز: قوائم مرتّبة من البيانات، لا نص من خارجها
     # القوائم بين الدول التي يبلغ سكانها مليوناً فأكثر، فلا تتصدرها جزر وأقاليم صغيرة
@@ -390,6 +397,7 @@ def main():
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
                       "trade_year": RI["_meta"]["trade_years"][1], "profile_date": "2026-12-06",
+                      "knots_en": {k["id"]: k["en"] for k in json.loads((ROOT / "scripts/config/knots.json").read_text(encoding="utf-8"))["knots"]},
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},
         "shapes.json": shapes,

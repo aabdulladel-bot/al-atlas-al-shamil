@@ -191,7 +191,7 @@ def main():
             "note": "مختبر العلاقات: قراءة العلاقة بين أي دولتين من دول اليوم: التجارة، والتصويت في الجمعية العامة، والمعاهدات، وقرارات مجلس الأمن، مع الإرث والعُقد والاستشراف من بقية الأطلس.",
             "built_by": "scripts/build_relations.py من BACI (CEPII، Etalab 2.0) وتقديرات Voeten للجمعية العامة (CC0) وقرارات مجلس الأمن (Harvard Dataverse، CC0) والمعاهدات (ويكي بيانات، CC0)",
             "assumptions": CFG["assumptions"], "trade_years": CFG["trade_years"], "history_years": [1995, 2024], "unga_from": CFG["unga_from"],
-            "sections": sections, "chapter_ar": CFG["chapter_ar"], "angles": CFG["angles"],
+            "sections": sections, "chapter_ar": CFG["chapter_ar"], "chapter_en": CFG["chapter_en"], "sections_en": CFG["hs_sections_en"], "angles": CFG["angles"],
             "sources": {k: {"attribution": MAN[k]["attribution"], "license": MAN[k]["license"]} for k in ("cepii-baci-hs22", "cepii-baci-hs92-history", "unga-ideal-points-voeten", "unsc-resolutions-agenda", "wikidata-treaties")},
             "counts": {"countries": len(index), "treaties": len(T), "unsc": sc_total, "unsc_matched": len({r[0] for v in sc.values() for r in v}), "with_unga": sum(1 for v in index.values() if v["unga"][0])},
         },
