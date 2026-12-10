@@ -4,7 +4,7 @@
 
 ## الطبقات
 
-- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 60.
+- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 62.
 - **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 26.
 - **C:** مرجع فقط بلا استخراج. عددها 1.
 - **بلا إسناد مسجّل في المانيفست:** 1 مصدراً: hyde-3.3. يُكمَل إسناد كل منها قبل النشر.
@@ -100,6 +100,8 @@
 | wikidata-treaties | B | CC0 1.0 (ويكي بيانات) | لا | Wikidata (CC0)، المعاهدات وأطرافها: الموقّعة (P1891) والمشاركة (P710) ودولة المعاهدة (P17). |
 | wikidata-state-profile | B | CC0 1.0 (ويكي بيانات) | لا | Wikidata (CC0): ملامح الدول (شكل الحكم P122، ورئيس الدولة P35، ورئيس الحكومة P6، واللغات الرسمية P37، والعاصمة P36، والعملة P38) وعضوياتها في المنظمات الدولية (P463). |
 | cepii-baci-hs92-history | B | Etalab Open Licence 2.0: «Licence: Etalab 2.0» (صفحة BACI في موقع CEPII). تسمح بإعادة الاستعمال والتعديل والتوزيع، والتجاري منه، بشرط ذكر المصدر. | لا | CEPII، قاعدة BACI للتجارة الدولية على مستوى السلعة، الإصدار 202601 (HS92، 1995–2024). Gaulier, G. and Zignago, S. (2010) BACI: International Trade Database at the Product-Level. CEPII Working Paper 2010-23. |
+| undesa-ims-2024 | A | CC BY 3.0 IGO: «Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO» (نص الملف نفسه، صفحة المحتويات والجداول). | لا | United Nations Department of Economic and Social Affairs, Population Division (2024). International Migrant Stock 2024. CC BY 3.0 IGO. |
+| worldbank-wdi | A | CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات الخمسة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions». | لا | World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والأمم المتحدة للسياحة، والوكالة الدولية للطاقة، ولجنة المساعدات الإنمائية، وشعبة السكان). |
 
 ## التزامات قبل النشر (أسئلة لصاحب المشروع، لا قرارات)
 
