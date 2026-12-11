@@ -12,6 +12,7 @@
 | المسار | المصدر | الترخيص | شروط الاستخدام | تاريخ التحقق | الحالة |
 |---|---|---|---|---|---|
 | `web/*.js`، `web/*.html`، `web/*.css` | كود المستودع | GNU GPL v3 (ملف `LICENSE`) | نسخ المصدر مع الترخيص عند التوزيع | 2026-11-08 | موثّق |
+| `web/og.png` | صورة المشاركة من تصميم المشروع: شعار الموقع ونصه بخطوطه المحلية، مولّدة بـ `scripts/build_og.mjs` | GNU GPL v3 (ملف `LICENSE`)، والخطوط تحت SIL OFL 1.1 (صفّ `web/vendor/fonts/`) | نسخ المصدر مع الترخيص عند التوزيع | 2026-12-11 | موثّق |
 | `web/vendor/maplibre-gl.js`، `web/vendor/maplibre-gl.css` | maplibre-gl-js v5.24.0 | BSD-3-Clause (ترويسة الملف) | الإبقاء على نص الترخيص والإسناد | 2026-11-08 | موثّق |
 | `web/vendor/fonts.css`، `web/vendor/fonts/` | IBM Plex Sans Arabic (IBM) وNoto Kufi Arabic (The Noto Project Authors)، الملفات من Google Fonts | SIL Open Font License 1.1 (النصان في `web/vendor/fonts/OFL-*.txt`) | الإبقاء على نص الترخيص مع الخطوط، ولا تُباع الخطوط وحدها | 2026-11-27 | موثّق |
 | `web/vendor/deck.gl.min.js`، `web/vendor/deck.gl.LICENSE` | deck.gl (vis.gl) | MIT (نص الترخيص في `deck.gl.LICENSE`) | الإبقاء على نص الترخيص | 2026-11-08 | موثّق |

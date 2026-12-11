@@ -136,9 +136,12 @@
     const oa = new Set((XA?.orgs ?? []).map((o) => o[0])), ob = new Set((XB?.orgs ?? []).map((o) => o[0]));
     const bySize = (x, y) => (ORG[x]?.[2] ?? 999) - (ORG[y]?.[2] ?? 999);
     const sharedOrgs = [...oa].filter((q) => ob.has(q) && ORG[q]).sort(bySize);
-    const isSel = (q) => ORG[q] && ORG[q][2] <= 60 && !ORG[q][3]; // [3]: عضويتها أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)
-    const selShared = sharedOrgs.filter(isSel);
-    const onlyA = [...oa].filter((q) => !ob.has(q) && isSel(q)).sort(bySize), onlyB = [...ob].filter((q) => !oa.has(q) && isSel(q)).sort(bySize);
+    // [3]: عضويتها أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)؛ [5]: عضوية الدولة فيها غير محسومة رسمياً (بريكس للسعودية)
+    const open = new Set([...(XA?.orgs ?? []), ...(XB?.orgs ?? [])].filter((o) => o[6]).map((o) => o[0]));
+    const isSel = (q) => ORG[q] && ORG[q][2] <= 60 && !ORG[q][3] && !open.has(q);
+    const byWeight = (x, y) => (ORG[y]?.[4] ?? 0) - (ORG[x]?.[4] ?? 0); // البوابة الأثقل تجارةً أولاً، لا الأصغر عضويةً
+    const selShared = sharedOrgs.filter(isSel).sort(byWeight);
+    const onlyA = [...oa].filter((q) => !ob.has(q) && isSel(q)).sort(byWeight), onlyB = [...ob].filter((q) => !oa.has(q) && isSel(q)).sort(byWeight);
     const SN = Object.fromEntries([...(XA?.sunan ?? []), ...(XB?.sunan ?? [])].map(([sid, ...x]) => [sid, x]));
     const pairSunan = Object.keys(SN);
     const pairClaims = [...(XA?.claims ?? []).map((x) => [...x, la]), ...(XB?.claims ?? []).map((x) => [...x, lb])].slice(0, 6);
