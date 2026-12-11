@@ -348,6 +348,17 @@ DMA,currency,http://www.wikidata.org/entity/Q26365,دولار شرق الكار�
 DMA,head_of_government,http://www.wikidata.org/entity/Q57823,روزفلت سكريت,Roosevelt Skerrit
 DMA,head_of_state,http://www.wikidata.org/entity/Q122208779,,Sylvanie Burton
 DMA,official_language,http://www.wikidata.org/entity/Q1860,الإنجليزية,English
+DNK,capital,http://www.wikidata.org/entity/Q1748,كوبنهاغن,Copenhagen
+DNK,currency,http://www.wikidata.org/entity/Q191068,كرونة فاروية,Faroese króna
+DNK,currency,http://www.wikidata.org/entity/Q25417,كرونة دنماركية,Danish krone
+DNK,government,http://www.wikidata.org/entity/Q179164,دولة مركزية,unitary state
+DNK,government,http://www.wikidata.org/entity/Q3330103,نظام ملكي برلماني,parliamentary monarchy
+DNK,government,http://www.wikidata.org/entity/Q41614,ملكية دستورية,constitutional monarchy
+DNK,head_of_government,http://www.wikidata.org/entity/Q5015,مته فريدريكسن,Mette Frederiksen
+DNK,head_of_state,http://www.wikidata.org/entity/Q1004037,فريدريك العاشر,Frederik X of Denmark
+DNK,official_language,http://www.wikidata.org/entity/Q25258,الفاروية,Faroese
+DNK,official_language,http://www.wikidata.org/entity/Q25355,الغرينلاندية,Greenlandic
+DNK,official_language,http://www.wikidata.org/entity/Q9035,الدنماركية,Danish
 DOM,capital,http://www.wikidata.org/entity/Q34820,سانتو دومينغو,Santo Domingo
 DOM,currency,http://www.wikidata.org/entity/Q242922,بيزو دومنيكاني,Dominican peso
 DOM,head_of_government,http://www.wikidata.org/entity/Q16594097,لويس أبي نادر,Luis Abinader
@@ -583,7 +594,7 @@ ISR,capital,http://www.wikidata.org/entity/Q1218,القدس,Jerusalem
 ISR,currency,http://www.wikidata.org/entity/Q131309,شيكل إسرائيلي جديد,new shekel
 ISR,government,http://www.wikidata.org/entity/Q179164,دولة مركزية,unitary state
 ISR,government,http://www.wikidata.org/entity/Q4198907,جمهورية برلمانية,parliamentary republic
-ISR,head_of_government,http://www.wikidata.org/entity/Q43723,بنيامين نتنياهو,Benjamin Netanyahu
+ISR,head_of_government,http://www.wikidata.org/entity/Q796885,غادي أيزنكوت,Gadi Eisenkot
 ISR,head_of_state,http://www.wikidata.org/entity/Q983258,إسحاق هرتسوغ,Isaac Herzog
 ISR,official_language,http://www.wikidata.org/entity/Q9288,العبرية,Hebrew
 ITA,capital,http://www.wikidata.org/entity/Q220,روما,Rome
@@ -773,7 +784,7 @@ MDA,official_language,http://www.wikidata.org/entity/Q7913,الرومانية,Ro
 MDG,capital,http://www.wikidata.org/entity/Q3915,أنتانانريفو,Antananarivo
 MDG,currency,http://www.wikidata.org/entity/Q4584,أرياري مدغشقري,ariary
 MDG,government,http://www.wikidata.org/entity/Q7270,جمهورية,republic
-MDG,head_of_government,http://www.wikidata.org/entity/Q138678989,,Mamitiana Rajaonarison
+MDG,head_of_government,http://www.wikidata.org/entity/Q138678989,ماميتيانا راجاوناريسون,Mamitiana Rajaonarison
 MDG,head_of_state,http://www.wikidata.org/entity/Q136500275,مايكل راندريانيرينا,Michael Randrianirina
 MDG,official_language,http://www.wikidata.org/entity/Q150,الفرنسية,French
 MDG,official_language,http://www.wikidata.org/entity/Q7930,الملغاشية,Malagasy

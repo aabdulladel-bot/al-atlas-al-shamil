@@ -16,7 +16,10 @@
     return i;
   };
   // أرقام بالعربية الواضحة: مليار ومليون، والنسب بلا كسور زائدة
-  const money = (k) => { const v = k * 1000; return v >= 1e9 ? `${(v / 1e9).toFixed(v >= 1e10 ? 0 : 1)} مليار دولار` : v >= 1e6 ? `${Math.round(v / 1e6)} مليون دولار` : `${Math.round(v / 1e3)} ألف دولار`; };
+  // العدد والمعدود: مليون، مليونا، 3 ملايين، 11 مليوناً… والكسر يبقى مفرداً (1.5 مليار)
+  const unit = (x, [one, two, few, many]) => (!Number.isInteger(+x) ? `${x} ${one}` : +x === 1 ? one : +x === 2 ? two : +x <= 10 ? `${x} ${few}` : +x % 100 >= 11 || +x % 100 === 0 ? `${x} ${many}` : `${x} ${one}`);
+  const U = { b: ["مليار", "مليارا", "مليارات", "مليار"], m: ["مليون", "مليونا", "ملايين", "مليون"], k: ["ألف", "ألفا", "آلاف", "ألف"] };
+  const money = (k) => { const v = k * 1000; return `${v >= 1e9 ? unit((v / 1e9).toFixed(v >= 1e10 ? 0 : 1).replace(/\.0$/, ""), U.b) : v >= 1e6 ? unit(String(Math.round(v / 1e6)), U.m) : unit(String(Math.max(1, Math.round(v / 1e3))), U.k)} دولار`; };
   const pct = (x) => (x >= 0.1 ? `${Math.round(x * 100)}٪` : x >= 0.01 ? `${(x * 100).toFixed(1)}٪` : x > 0 ? "أقل من 1٪" : "0٪");
   const count = (n, [zero, one, two, few, many]) => (n === 0 ? zero : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
   // عدد الناس بالعربية الواضحة، وعتبة «الجالية الكبيرة» (مئة ألف) في زوايا المبادرة
@@ -25,7 +28,8 @@
   const RES = ["لا قرار", "قرار واحد", "قراران", "قرارات", "قراراً"], TRT = ["لا معاهدة", "معاهدة واحدة", "معاهدتان", "معاهدات", "معاهدة"];
   // لام الجر مع «ال»: «للسعودية» لا «لـالسعودية»
   const li = (n) => (n.startsWith("ال") ? `لل${n.slice(2)}` : `ل${n}`);
-  const chg = (a, b) => (a > 0 ? `${b >= a ? "+" : ""}${Math.round(((b - a) / a) * 100)}٪` : "—");
+  // التغير: نسبة مئوية حتى ثلاثة أضعاف، وبعدها «× كذا» (+6580٪ لا تُقرأ، و«×67» تُقرأ)
+  const chg = (a, b) => (a > 0 ? (b / a >= 4 ? `×${Math.round(b / a)}` : `${b >= a ? "+" : ""}${Math.round(((b - a) / a) * 100)}٪`) : "—");
   const nameOf = (id) => { for (const [n, c] of Object.entries(IDX.countries)) if (c.id === id) return c.ar; return id; };
   const chAr = (ch) => {
     const m = IDX._meta;
@@ -132,8 +136,9 @@
     const oa = new Set((XA?.orgs ?? []).map((o) => o[0])), ob = new Set((XB?.orgs ?? []).map((o) => o[0]));
     const bySize = (x, y) => (ORG[x]?.[2] ?? 999) - (ORG[y]?.[2] ?? 999);
     const sharedOrgs = [...oa].filter((q) => ob.has(q) && ORG[q]).sort(bySize);
-    const selShared = sharedOrgs.filter((q) => ORG[q][2] <= 60);
-    const onlyA = [...oa].filter((q) => !ob.has(q) && ORG[q]?.[2] <= 60).sort(bySize), onlyB = [...ob].filter((q) => !oa.has(q) && ORG[q]?.[2] <= 60).sort(bySize);
+    const isSel = (q) => ORG[q] && ORG[q][2] <= 60 && !ORG[q][3]; // [3]: عضويتها أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)
+    const selShared = sharedOrgs.filter(isSel);
+    const onlyA = [...oa].filter((q) => !ob.has(q) && isSel(q)).sort(bySize), onlyB = [...ob].filter((q) => !oa.has(q) && isSel(q)).sort(bySize);
     const SN = Object.fromEntries([...(XA?.sunan ?? []), ...(XB?.sunan ?? [])].map(([sid, ...x]) => [sid, x]));
     const pairSunan = Object.keys(SN);
     const pairClaims = [...(XA?.claims ?? []).map((x) => [...x, la]), ...(XB?.claims ?? []).map((x) => [...x, lb])].slice(0, 6);
@@ -157,7 +162,7 @@
     if (XA && XB) bluf.push(migAB || migBA ? `الناس: ${migAB ? `يقيم في ${lb} من مواليد ${la} ${people(migAB[1])}${migAB[0] ? ` (${migAB[1] >= migAB[0] ? "بعد" : "بعد أن كانوا"} ${people(migAB[0])} في 2010)` : ""}` : `لا جالية مسجّلة من مواليد ${la} في ${lb}`}، و${migBA ? `في ${la} من مواليد ${lb} ${people(migBA[1])}` : `لا جالية مسجّلة من مواليد ${lb} في ${la}`} (الأمم المتحدة، 2024).` : `الناس: لا جالية مسجّلة بينهما فوق خمسمئة شخص في رصيد المهاجرين الدولي (الأمم المتحدة، 2024).`);
     if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)}، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
     bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : both.length === 2 ? "، كلتاهما متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
-    if (XA && XB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : `${sharedOrgs.length} منظمة وتكتّلاً`}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
+    if (XA && XB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : count(sharedOrgs.length, ["", "", "", "منظمات وتكتلات", "منظمةً وتكتلاً"])}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
     bluf.push(sh.length ? `الإرث المشترك: حكم الكيانُ السياسي نفسه أرضَيهما في ${sh.length} من خرائط الأطلس (${shEnt.slice(0, 3).map(entAr).join("، ")}).` : `لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة.`);
     return bluf;
   }
@@ -179,7 +184,7 @@
     else if (XA && XB && !selShared.length) angles.push(["بلا إطار مشترك", "لا تكتّل انتقائياً يجمعهما: أي شراكة تحتاج إطاراً ثنائياً أو بوابة عبر طرف ثالث."]);
     const big = [[migAB, la, lb], [migBA, lb, la]].filter(([m]) => m && m[1] >= DIASPORA_BIG).sort((x, y) => y[0][1] - x[0][1])[0];
     if (big) angles.push(["جسر بشري", `يقيم في ${big[2]} ${people(big[0][1])} من مواليد ${big[1]}: قناة للتحويلات والعمالة والتعليم والقوة الناعمة، وورقة حساسة في أي توتر.`]);
-    if (sh.length >= G.shared_maps) angles.push(["ذاكرة مشتركة", `حكم الكيان نفسه أرضيهما في ${sh.length} خرائط: سردية الإرث المشترك متاحة، مع الحذر من ذاكرتها الخلافية.`]);
+    if (sh.length >= G.shared_maps) angles.push(["ذاكرة مشتركة", `حكم الكيان نفسه أرضيهما في ${count(sh.length, ["", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])}: سردية الإرث المشترك متاحة، مع الحذر من ذاكرتها الخلافية.`]);
     else if (!sh.length) angles.push(["مصالح قبل التاريخ", "لا إرث سياسي مشترك في الخرائط: المدخل الأنجع المصالح والمجتمع، لا التاريخ السياسي."]);
     for (const [f, l] of [[fa, la], [fb, lb]]) if (f?.move && f.edge?.length) angles.push(["قرب الحد", `${l} قريبة من الحد على ${f.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، وأضعف ما يحرّك موقعها ${f.move.part_ar} (${f.move.part_score.toFixed(2)}): الشراكة فيه تمسّ موقعها مباشرة.`]);
     return angles;
@@ -219,7 +224,7 @@
           ${selShared.length ? `<h4 class="dp-h">تكتلات انتقائية مشتركة (${selShared.length})</h4><div class="chips">${selShared.map((q) => `<a class="chip" href="${document.getElementById("v-bloc") ? "" : "index.html"}#/bloc/${q}">${esc(ORG[q][0])} <small>${ORG[q][2]}</small></a>`).join("")}</div>` : `<p class="sub">لا تكتّل انتقائياً مشتركاً.</p>`}
           ${onlyA.length ? `<h4 class="dp-h">${esc(la)} فيها و${esc(lb)} ليست</h4><div class="chips">${onlyA.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
           ${onlyB.length ? `<h4 class="dp-h">${esc(lb)} فيها و${esc(la)} ليست</h4><div class="chips">${onlyB.slice(0, 8).map((q) => `<span class="chip">${esc(ORG[q][0])}</span>`).join("")}</div>` : ""}
-          <p class="sub">يجتمعان في ${sharedOrgs.length} منظمة إجمالاً. العدد: أعضاء المنظمة في سجل ويكي بيانات (${esc(RR._meta.profile_date)})، والانتقائية 60 عضواً فأقل.</p></section>` : ""}
+          <p class="sub">يجتمعان في ${count(sharedOrgs.length, ["لا منظمة", "منظمة واحدة", "منظمتين", "منظمات", "منظمةً"])} إجمالاً. العدد: أعضاء المنظمة في سجل ويكي بيانات (${esc(RR._meta.profile_date)})، والانتقائية 60 عضواً فأقل.</p></section>` : ""}
         <section class="rl-sec"><h3>مجلس الأمن</h3>
           <div class="rl-kvs">${kv(la, count(A.unsc.length, RES), A.unsc[0] ? `آخرها ${A.unsc[0][1]}` : "")}${kv(lb, count(B.unsc.length, RES), B.unsc[0] ? `آخرها ${B.unsc[0][1]}` : "")}${kv("معاً", count(jointSC.length, RES), "")}</div>
           ${jointSC.length ? `<h4 class="dp-h">قرارات تخصهما معاً</h4><ul class="fs-list">${sclist(jointSC)}</ul>` : ""}
@@ -238,7 +243,9 @@
 
   // الواجهة: صفحة كاملة فوق الخريطة، باختيار دولتين، ورابط قابل للمشاركة (#rel-EGY-TUR)
   let el = null;
+  let opener = null; // العنصر الذي فُتح منه المختبر: يعود إليه التركيز عند الإغلاق
   async function open(a, b) {
+    if (!el || el.hidden) opener = document.activeElement;
     await ensure();
     if (!el) {
       el = document.createElement("section");
@@ -276,7 +283,8 @@
     el.querySelector("#rel-b").value = b;
     const body = el.querySelector("#rel-body");
     body.innerHTML = `<p class="sub">جارٍ القراءة…</p>`;
-    body.innerHTML = a === b ? `<p class="sub">اختر دولتين مختلفتين.</p>` : await render(a, b);
+    try { body.innerHTML = a === b ? `<p class="sub">اختر دولتين مختلفتين.</p>` : await render(a, b); }
+    catch { body.innerHTML = `<p class="sub">تعذّر تحميل بيانات هذه العلاقة. أعد المحاولة بعد قليل.</p>`; return; }
     const ia = IDX.countries[a]?.id, ib = IDX.countries[b]?.id;
     if (ia && ib) history.replaceState(null, "", `#rel-${ia}-${ib}`);
     // ورقة المبادرة في غرفة القراءة (index.html)، من أي صفحة فُتح منها المختبر
@@ -288,6 +296,8 @@
     el.hidden = true;
     document.body.classList.remove("rel-open");
     if (location.hash.startsWith("#rel-")) history.replaceState(null, "", location.pathname + location.search);
+    if (opener && opener !== document.body && document.contains(opener)) opener.focus();
+    opener = null;
   }
   // قسم «علاقاتها الدولية» في بطاقة دولة اليوم: أكبر شركائها تجارةً، وأقرب الدول إليها تصويتاً، ومجلس الأمن، والمعاهدات؛
   // وكل دولة تفتح مختبر العلاقات معها
