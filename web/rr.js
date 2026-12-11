@@ -15,6 +15,7 @@
   const rc = (r) => `var(--r-${r || "mena"})`;
   const byId = () => (byId.m ??= Object.fromEntries(Object.entries(D.countries).map(([n, c]) => [c.id, [n, c]])));
   const arOf = (id) => byId()[id]?.[1].ar ?? id;
+  const extSpan = "2016–2025"; // مدى الانخراط الخارجي، المدى نفسه في مؤشر النزاع على الأرض
   const scOf = (id) => D._meta.scenarios.find((s) => s.id === id);
   const ent = (k) => D._meta.entities[k];
   const agree = (x, [one, two, few, many]) => (!Number.isInteger(+x) ? `${x} ${one}` : +x === 1 ? one : +x === 2 ? two : +x <= 10 ? `${x} ${few}` : +x % 100 >= 11 || +x % 100 === 0 ? `${x} ${many}` : `${x} ${one}`);
@@ -180,7 +181,7 @@
     });
   }
   function card(ins) {
-    const val = (v) => (v == null ? "" : ins.unit === "kusd" ? money(v) : `${typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(v < 10 ? 2 : 1)) : v} ${ins.unit}`);
+    const val = (v) => (v == null ? "" : ins.unit === "kusd" ? money(v) : Array.isArray(ins.unit) ? window.relationsHelpers.count(v, ["", ...ins.unit]) : `${typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(v < 10 ? 2 : 1)) : v}${String(ins.unit).startsWith("٪") ? "" : " "}${ins.unit}`);
     const li = ins.items.map((it) => {
       if (ins.id === "trade") { const [a, b] = it[0].split("|"); return `<li><a href="#/rel/${a}-${b}">${esc(arOf(a))} و${esc(arOf(b))}<b>${val(it[1])}</b></a></li>`; }
       if (ins.id === "knots") return `<li><a href="map.html">${esc(it[2])}<b>${val(it[1])}</b></a></li>`;
@@ -226,7 +227,7 @@
     const draw = () => {
       const t = textFilter.trim();
       const list = sortedNames().filter(([n, c]) => (regionFilter === "all" || c.region === regionFilter) && (!t || c.ar.includes(t) || n.toLowerCase().includes(t.toLowerCase())));
-      $("#cg").innerHTML = list.map(([n, c]) => `<a class="tile" href="#/c/${c.id}">${shapeSvg(c.id, c.region)}<b>${esc(c.ar)}</b>${scChip(c)}<div class="dna">${dnaCells(c.dna)}</div><small>${c.pop ? `${big(c.pop[0])} نسمة` : ""}${c.layers ? ` · ${c.layers} طبقات` : ""}</small></a>`).join("") || `<p class="lead">لا دولة بهذا الاسم.</p>`;
+      $("#cg").innerHTML = list.map(([n, c]) => `<a class="tile" href="#/c/${c.id}">${shapeSvg(c.id, c.region)}<b>${esc(c.ar)}</b>${scChip(c)}<div class="dna">${dnaCells(c.dna)}</div><small>${c.pop ? `${big(c.pop[0])} نسمة` : ""}${c.layers ? ` · ${window.relationsHelpers.count(c.layers, ["بلا طبقات", "طبقة واحدة", "طبقتان", "طبقات", "طبقة"])}` : ""}</small></a>`).join("") || `<p class="lead">لا دولة بهذا الاسم.</p>`;
     };
     draw();
     $("#cf").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; regionFilter = b.dataset.r; for (const x of $("#cf").querySelectorAll("[data-r]")) x.setAttribute("aria-pressed", String(x === b)); draw(); });
@@ -287,21 +288,26 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const quadCls = (ps, pe) => (sc && sc.poles.u_state === ps && sc.poles.u_exchange === pe ? "cur" : "");
     const S = M.scenarios, qn = (ps, pe) => esc(S.find((s) => s.poles.u_state === ps && s.poles.u_exchange === pe)?.name ?? "");
     const mini = c.ax[0] != null ? `<div class="mini-mx"><div class="${quadCls("held", "fragmented")}">${qn("held", "fragmented")}</div><div class="${quadCls("held", "connected")}">${qn("held", "connected")}</div><div class="${quadCls("eroded", "fragmented")}">${qn("eroded", "fragmented")}</div><div class="${quadCls("eroded", "connected")}">${qn("eroded", "connected")}</div><i style="inset-inline-start:${(c.ax[1] * 100).toFixed(1)}%;bottom:${(c.ax[0] * 100).toFixed(1)}%"></i></div>` : `<p class="note">أحد المحورين بلا قياس لهذه الدولة.</p>`;
+    const ext = (f.ext ?? []).filter((x) => x[1] !== "m"), mis = (f.ext ?? []).filter((x) => x[1] === "m");
     const flags = [
-      c.move && `<div class="flag t">أقرب ما يغيّر موقعه: ${c.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، على بعد ${c.move.dist.toFixed(2)} من الحد، وأضعف مكوّناته ${esc(c.move.part_ar)} (${c.move.part_score.toFixed(2)}).</div>`,
+      c.move && `<div class="flag t">أقرب ما يغيّر موقعها: ${c.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، على بعد ${c.move.dist.toFixed(2)} من الحد، وأضعف مكوّناته ${esc(c.move.part_ar)} (${c.move.part_score.toFixed(2)}).</div>`,
       ...(f.warn || []).map((w) => `<div class="flag r">إشارة إنذار مميّزة إحصائياً: ${w.dir > 0 ? "ارتفاع" : "تراجع"} ${esc(w.node)} سبق ${Math.round(w.rate * 100)}٪ من الانهيارات الكبرى، مقابل ${Math.round(w.base * 100)}٪ من كل النوافذ.</div>`),
-      c.knots.length && `<div class="flag">يحوز اليوم من العُقد: ${c.knots.map(([, ar]) => esc(ar)).join("، ")}.</div>`,
-      f.last_collapse && `<div class="flag">آخر انهيار على أرضه: ${esc(f.last_collapse.ar || f.last_collapse.name)} (${esc(yearText(f.last_collapse.from))} ← ${esc(yearText(f.last_collapse.to))})${f.last_collapse.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.</div>`,
+      ext.length && `<div class="flag r">منخرطة عسكرياً خارج أرضها (UCDP/PRIO، ${extSpan}): ${ext.slice(0, 4).map(([id, r, y0, y1]) => `${r === "p" ? "طرف رئيسي" : "طرف مساند"} في نزاع ${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}${ext.length > 4 ? `، و${ext.length - 4} غيرها` : ""}. و«المساند» بتعريف UCDP دولةٌ بقواتها مع أحد الطرفين، وقد يدخل فيه بعض قوات حفظ السلام. ومحور «الأمن» في المصفوفة يقيس النزاع على الأرض وحدها.</div>`,
+      mis.length && `<div class="flag">ضمن قوة متعددة الجنسيات كبيرة (أغلبها بعثات حفظ سلام أممية، UCDP/PRIO): ${mis.map(([id, , y0, y1]) => `${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.</div>`,
+      c.knots.length && `<div class="flag">تحوز اليوم من العُقد: ${c.knots.map(([, ar]) => esc(ar)).join("، ")}.</div>`,
+      f.last_collapse && `<div class="flag">آخر انهيار على أرضها: ${esc(f.last_collapse.ar || f.last_collapse.name)} (${esc(yearText(f.last_collapse.from))} ← ${esc(yearText(f.last_collapse.to))})${f.last_collapse.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.</div>`,
     ].filter(Boolean).join("");
+    // سطر المفاتيح تحت الاسم: ثلاثة أرقام ملموسة قبل أي أداة، فيعرف القارئ في ثانية لماذا يقرأ
+    const keyLine = `<p class="dz-key">${[c.pop && `<span><b>${big(c.pop[0])}</b> نسمة</span>`, c.trade && `<span>تجارتها <b>${money(c.trade)}</b></span>`, c.partners[0] && `<span>أكبر شركائها <b>${esc(arOf(c.partners[0][0]))}</b> (${(c.partners[0][1] * 100).toFixed(0)}٪)</span>`].filter(Boolean).join("")}</p>`;
     const maxShare = Math.max(...c.partners.map((x) => x[1]), 0.01);
     const partners = c.partners.map(([pid, sh]) => `<div class="bar"><a href="#/rel/${c.id}-${pid}">${esc(arOf(pid))}</a><div><i style="width:${((sh / maxShare) * 100).toFixed(0)}%"></i></div><b>${(sh * 100).toFixed(1)}٪</b></div>`).join("");
     const near = c.near.map(([pid, d]) => `<a class="chip" href="#/rel/${c.id}-${pid}">${esc(arOf(pid))} <small>${d.toFixed(2)}</small></a>`).join("");
     const G = f.gov || {}, gl = (k) => (G[k] || []).join("، ");
-    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
+    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => { const fx = f.gov_fix?.[k]; return `<dt>${t}</dt><dd>${esc(gl(k))}${fx ? ` <small class="fix" title="${esc(fx.why)}">تصحيح الأطلس منذ ${esc(fx.since)} · <a href="${esc(fx.ref)}" target="_blank" rel="noopener">المرجع</a>${fx.quote ? "" : " · بانتظار مطابقة الاقتباس"}</small>` : ""}</dd>`; }).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب. وما وُسم «تصحيح الأطلس» قيمة معلنة بمرجعها حلّت محل سجلٍّ متأخر.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
     const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
-    const sel = orgs.filter(([, o]) => o[2] <= 60 && !o[3]), wide = orgs.filter(([, o]) => o[2] > 60 || o[3]);
-    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small></${o[2] >= 3 ? "a" : "span"}>`;
-    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
+    const sel = orgs.filter(([, o]) => o[2] <= 60 && !o[3] && !o[5]), wide = orgs.filter(([, o]) => (o[2] > 60 || o[3]) && !o[5]), open = orgs.filter(([, o]) => o[5]);
+    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small>${o[5] ? ` <small class="open-m">غير محسومة</small>` : ""}</${o[2] >= 3 ? "a" : "span"}>`;
+    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}${open.length ? `<div class="dna-lab">عضوية غير محسومة رسمياً</div><div class="chips">${open.map(orgChip).join("")}</div><p class="note">${open.map(([, o]) => esc(o[5])).join(" ")}</p>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
     const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
     const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
@@ -310,6 +316,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       <div class="dz-hero">${shapeSvg(c.id, c.region)}<div>
         <h1>${esc(c.ar)}</h1>
         <div class="dz-meta"><span class="sc-chip"><i style="background:${rc(c.region)}"></i>${esc(M.regions[c.region] ?? "")}</span>${scChip(c)}<span class="sc-chip">${cnt(c.layers, ["لا طبقات حكم", "طبقة حكم واحدة", "طبقتا حكم", "طبقات حكم", "طبقة حكم"])} عبر الخرائط</span></div>
+        ${keyLine}
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="#/compare/${c.id}/${c.partners.slice(0, 3).map(([pid]) => pid).join(",")}">قارن شركاءها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
@@ -328,7 +335,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${mini}${why}</div>
         <div class="panel" id="dz-watch"><h2>ما يُراقَب</h2><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
         <div class="panel" id="dz-part"><h2>تجارتها منذ 1995</h2><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h2 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h2><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
-        <div class="panel" id="dz-vote"><h2>أقرب الدول إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
+        <div class="panel" id="dz-vote"><h2>أقرب الدول ذات الوزن إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
           <p class="note">قراراتُ مجلس الأمن التي تخصها: ${c.unsc} · معاهداتها في سجل ويكي بيانات (جزئي): ${c.treaties}</p></div>
       </div>
       ${econPanel(c, f)}
@@ -360,7 +367,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       const X = (i) => W - 8 - (i / (n - 1)) * (W - 16), Y = (v) => T + (1 - v / vmax) * (H - T - B2);
       const path = (s2) => s2.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
       const ticks = [0, Math.floor((n - 1) / 2), n - 1].map((i) => `<text x="${X(i).toFixed(0)}" y="${H - 5}" text-anchor="middle">${h.from + i}</text>`).join("");
-      const g = (a, b) => (a > 0 ? `${(b / a).toFixed(1)}×` : "—");
+      const g = (a, b) => (a > 0 ? `${(b / a).toFixed(1)} مرة` : "—"); // «مرة» لا «×»: الرمز ينقلب اتجاهه في السطر العربي
       el.innerHTML = `<svg class="rl-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="تجارة ${esc(c.ar)} السلعية منذ ${h.from}"><path d="${path(h.tx)}" class="rl-la"/><path d="${path(h.tm)}" class="rl-lb"/>${ticks}</svg>
         <div class="rl-legend"><span class="rl-ka"></span>صادراتها<span class="rl-kb"></span>وارداتها<small> · منذ ${h.from}: الصادرات ${g(h.tx[0], h.tx[n - 1])}، والواردات ${g(h.tm[0], h.tm[n - 1])} (بالدولار الجاري، BACI)</small></div>`;
     }).catch(() => { const el = document.getElementById("dz-hist"); if (el) el.innerHTML = `<p class="note">تعذّر تحميل سلسلة تجارتها. أعد تحميل الصفحة.</p>`; });
@@ -535,7 +542,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["حجم التجارة", `التجارة السلعية مع ${hn} في ${D._meta.trade_year} (BACI)، الاتجاهان معاً`, "trade", (r) => H.money(r.trade), 1],
       [`وزنها في تجارة ${hn}`, `نصيبها من مجموع تجارة ${hn} السلعية، وترتيبها بين شركائها`, "shA", (r) => `${H.pct(r.shA)}${r.rA ? ` · رقم ${r.rA}` : ""}`, 1],
       [`وزن ${hn} في تجارتها`, `نصيب ${hn} من مجموع تجارتها: كلما علا كانت ${hn} أهمّ لها`, "shB", (r) => H.pct(r.shB), 1],
-      ["اتجاه ثلاثين سنة", "متوسط التبادل في آخر خمس سنوات مقسوماً على متوسط 1995–1999", "trend", (r) => (r.trend == null ? "—" : `${r.trend.toFixed(1)}×`), 1],
+      ["اتجاه ثلاثين سنة", "متوسط التبادل في آخر خمس سنوات مقسوماً على متوسط 1995–1999", "trend", (r) => (r.trend == null ? "—" : `${r.trend.toFixed(1)} مرة`), 1],
       ["القرب في التصويت", `المسافة بين نقطتها ونقطة ${hn} في آخر دورة للجمعية العامة: الأقصر أقرب`, "dist", (r) => (r.dist == null ? "—" : `${r.dist.toFixed(2)}${r.conv == null ? "" : r.conv > 0 ? " · تقارب" : " · تباعد"}`), -1],
       ["أطر انتقائية مشتركة", "تكتلات ومنظمات عضويتها 60 دولة فأقل تجمعهما (ويكي بيانات)", "orgs", (r) => `${r.orgs} من ${r.orgsAll}`, 1],
       ["معاهدات مشتركة", "في سجل المعاهدات (ويكي بيانات، جزئي)", "treaties", (r) => `${r.treaties}${r.bilat ? ` · ${r.bilat} ثنائية` : ""}`, 1],
@@ -557,8 +564,8 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       best("dist", -1) != null ? `الأقرب إلى ${hn} في تصويت الجمعية العامة: ${L("dist", -1)} (المسافة ${best("dist", -1).toFixed(2)})، والأبعد ${L("dist", 1)} (${best("dist", 1).toFixed(2)}).` : "",
       `الأكثر أطراً انتقائية مشتركة: ${best("orgs", 1) ? `${L("orgs", 1)} (${H.count(best("orgs", 1), ["", "تكتل واحد", "تكتلان", "تكتلات", "تكتلاً"])})` : "لا أحد منهم يجمعه بها تكتل انتقائي"}؛ والأعمق إرثاً مشتركاً: ${best("heritage", 1) ? `${L("heritage", 1)} (${H.count(best("heritage", 1), ["", "خريطة واحدة", "خريطتان", "خرائط", "خريطة"])})` : "لا إرث سياسي مشترك مع أيٍّ منهم"}.`,
       best("migIn", 1) ? `أكبر جالية في ${hn} من المرشحين: مواليد ${L("migIn", 1)} (${ppl(best("migIn", 1))})${best("migOut", 1) ? `؛ وأكبر جالية لمواليد ${hn} في ${L("migOut", 1)} (${ppl(best("migOut", 1))})` : ""}.` : "",
-      best("trend", 1) != null ? `الأسرع نمواً في التبادل على ثلاثين سنة: ${L("trend", 1)} (${best("trend", 1).toFixed(1)}×).` : "",
-      ...R.filter((r) => r.shB > r.shA * 2 && r.shB >= 0.02).map((r) => `${hn} أهمّ ${H.li(r.name)} من أهمية ${r.name} ${H.li(hn)}: ${hn} ${H.pct(r.shB)} من تجارة ${r.name}، و${r.name} ${H.pct(r.shA)} من تجارة ${hn}. ورقة تفاوض في يد ${hn}.`),
+      best("trend", 1) != null ? `الأسرع نمواً في التبادل على ثلاثين سنة: ${L("trend", 1)} (${best("trend", 1).toFixed(1)} مرة).` : "",
+      ...R.filter((r) => r.shB > r.shA * 2 && r.shB >= 0.02).map((r) => `${hn} أهمّ ${H.li(r.name)} من أهمية ${r.name} ${H.li(hn)}: ${hn} ${H.pct(r.shB)} من تجارة ${r.name}، و${r.name} ${H.pct(r.shA)} من تجارة ${hn}: الاعتماد التجاري غير متكافئ، ويميل لصالح ${hn}.`),
       ...R.filter((r) => r.shA > r.shB * 2 && r.shA >= 0.02).map((r) => `${r.name} أهمّ ${H.li(hn)} من أهمية ${hn} ${H.li(r.name)}: ${r.name} ${H.pct(r.shA)} من تجارة ${hn}، و${hn} ${H.pct(r.shB)} من تجارة ${r.name}. الحاجة أكبر في جانب ${hn}.`),
       ...(() => { const G = S[0].G, small = R.filter((r) => r.s.totA > G.big_trader_kusd && r.s.totB > G.big_trader_kusd && r.shA < G.low_share && r.shB < G.low_share); return small.length ? [`تجارة دون الوزن مع ${and(small.map((r) => r.name))}: اقتصادان كبيران وتبادل صغير بينهما، وهذا متسع للنمو أو علامة على عائق.`] : []; })(),
     ].filter(Boolean);
@@ -615,7 +622,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const S = await relationsPairStats(a, b);
     const H = window.relationsHelpers, PR = PAPER_RULES, G = S.G;
     const { la, lb, RA, RB, XA, XB, ab } = S;
-    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4]).length });
+    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4] && !o[6]).length });
     const P = [side(RA, XA, la), side(RB, XB, lb)];
     const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join("، ")} و${xs[xs.length - 1]}`);
     const axisAr = (ax) => (ax === "u_state" ? "محور الدولة" : "محور التبادل");
@@ -634,6 +641,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       x.sel - o.sel >= 3 && `شبكة تكتلات انتقائية أوسع: ${x.sel} مقابل ${o.sel}.`,
     ].filter(Boolean);
     const limits = (x, o) => [
+      x.X?.ext?.some((e) => e[1] !== "m") && `منخرطة عسكرياً خارج أرضها (UCDP/PRIO، ${extSpan}): ${x.X.ext.filter((e) => e[1] !== "m").slice(0, 3).map(([id, r, y0, y1]) => `${r === "p" ? "طرف رئيسي" : "طرف مساند"} في ${arOf(id)} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.`,
       x.R.edge?.length && x.R.move && `قريبة من الحد على ${axisAr(x.R.move.axis)}، وأضعف مكوّناتها ${x.R.move.part_ar} (${x.R.move.part_score.toFixed(2)}).`,
       x.R.sc === "sc_dispersal" && `في «${scOf(x.R.sc).name}» على مصفوفة السيناريوهات: الأمن والتبادل كلاهما دون الوسط بين الدول (تجريبية).`,
       x.R.sc === "sc_fortress" && `في «${scOf(x.R.sc).name}»: الأمن محفوظ والتبادل منغلق نسبياً (تجريبية).`,
@@ -670,10 +678,10 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       S.sh.length && `ذاكرة مشتركة: حكم الكيان نفسه أرضيهما في ${H.count(S.sh.length, ["", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])} (${S.shEnt.slice(0, 3).map((k) => ent(k)?.ar ?? k).join("، ")}).`,
       ...[[S.migAB, la, lb], [S.migBA, lb, la]].filter(([m]) => m && m[1] >= PR.diaspora[0]).map(([m, from, to]) => `جسر بشري: يقيم في ${to} ${ppl(m[1])} من مواليد ${from}، قناة للتحويلات والعمالة والقوة الناعمة.`),
       ...(() => { const [ea, eb] = [P[0].E.energy_imp?.[0], P[1].E.energy_imp?.[0]]; return ea != null && eb != null && ((ea <= PR.energyExp[0] && eb >= 30) || (eb <= PR.energyExp[0] && ea >= 30)) ? [`تكامل في الطاقة: ${ea < eb ? la : lb} مصدّرة صافية، و${ea < eb ? lb : la} تستورد ${Math.round(Math.max(ea, eb))}٪ من طاقتها.`] : []; })(),
-      ab[4]?.[0] && ab[5]?.[0] && ab[4][0][0] !== ab[5][0][0] && `تكامل في السلع: ${la} تبيع أساساً ${H.chAr(ab[4][0][0])}، و${lb} تبيع أساساً ${H.chAr(ab[5][0][0])}.`,
+      ab[4]?.[0] && ab[5]?.[0] && ab[4][0][0] !== ab[5][0][0] && `تكامل في السلع: أول ما تبيعه ${la}: ${H.chAr(ab[4][0][0])}؛ وأول ما تبيعه ${lb}: ${H.chAr(ab[5][0][0])}.`,
     ].filter(Boolean);
     const mem = (x) => { const e = [...new Set((x.R.dna ?? []).filter(Boolean))].filter((k) => ent(k)?.pol).map((k) => ent(k).ar); const lc = x.X?.last_collapse; return `${x.name}: ${cnt(x.R.layers, ["لا طبقات حكم", "طبقة حكم واحدة", "طبقتا حكم متمايزتان", "طبقات حكم متمايزة", "طبقة حكم متمايزة"])} عبر الخرائط${e.length ? `، منها ${e.slice(0, 5).join("، ")}` : ""}.${lc ? ` وآخر انهيار على أرضها ${lc.ar || lc.name} (${yearText(lc.from)} ← ${yearText(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : ""}`; };
-    const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: المدخل الأنجع المصالح لا التاريخ السياسي."];
+    const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة."];
     const now = [
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
       S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (آخر خمس سنوات).` : "",
@@ -712,8 +720,8 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["الذاكرة والإرث", memory],
       ["الراهن والقديم", now],
       ["الثغرات", gaps.length ? gaps : ["لا ثغرة تتجاوز العتبات المعلنة."]],
-      ["الامتيازات وأوراق القوة", lev.length ? lev : ["لا امتياز يتجاوز العتبات المعلنة."]],
-      ["زوايا المبادرة", relationsAngles(S).map(([t, d]) => `${t}: ${d}`)],
+      ["الامتيازات وأوراق القوة (قراءة)", lev.length ? lev : ["لا امتياز يتجاوز العتبات المعلنة."]],
+      ["زوايا المبادرة (قراءة)", relationsAngles(S).map(([t, d]) => `${t}: ${d}`)],
       ["ما يُراقَب", watch.length ? watch : ["لا إشارة لافتة في بيانات الأطلس."]],
     ];
     const srcs = [...Object.values(S.M.sources).map((x) => `${x.attribution} (${x.license})`), "السكان: الأمم المتحدة، التوقعات السكانية العالمية 2024، المتغير المتوسط", "دخل الفرد: قاعدة بيانات مشروع ماديسون", "الاقتصاد الخارجي: البنك الدولي، مؤشرات التنمية العالمية (CC BY 4.0)، آخر سنة منشورة لكل مؤشر", "الجاليات: الأمم المتحدة، شعبة السكان، رصيد المهاجرين الدولي 2024 (CC BY 3.0 IGO)", `ملامح الدول وعضوياتها: ويكي بيانات (CC0)، كما في ${D._meta.profile_date}`, "الإرث والعُقد والمصفوفة: محركات الأطلس الشامل (العمق، والعُقد، وعدسة الاستشراف التجريبية)"];
@@ -726,7 +734,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
           <div class="pp-acts"><button type="button" class="btn" id="pp-print">اطبع أو احفظ PDF</button><button type="button" class="btn ghost" id="pp-copy">انسخ نصّها</button><button type="button" class="btn ghost" id="pp-dl">نزّلها نصاً</button><a class="btn ghost" href="#/rel/${ida}-${idb}">المختبر التفاعلي</a><a class="btn ghost" href="#/paper-en/${ida}-${idb}" lang="en" dir="ltr">English version</a></div></header>
         ${secs.map(([h, lines, html], i) => `<section class="pp-s"><h2><span>${i + 1}</span>${esc(h)}</h2>${html ?? `<ul>${lines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`}</section>`).join("")}
         <section class="pp-s pp-src"><h2><span>${secs.length + 1}</span>المصادر والمنهج</h2><ul>${srcs.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><h3>المنهج والعتبات</h3><ul>${method.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <p class="note">كل جملة في الورقة قالب ثابت على أرقام الملفات، لا نص مولَّد ولا توصية. «القوة» و«القيد» بالقياس إلى الطرف الآخر وإلى دول العالم بعتبات معلنة، لا تقييم شامل للدولة. الرابط: <bdi>${esc(location.href)}</bdi></p></section>
+          <p class="note">كل جملة في الورقة قالب ثابت على أرقام الملفات، لا نص مولَّد. الأقسام من الأول إلى السابع وصفٌ للأرقام؛ و«الامتيازات» و«زوايا المبادرة» قراءةٌ تأويلية بقواعد معلنة، لا توصية. «القوة» و«القيد» بالقياس إلى الطرف الآخر وإلى دول العالم بعتبات معلنة، لا تقييم شامل للدولة. الرابط: <bdi>${esc(location.href)}</bdi></p></section>
       </article>`;
     const text = () => [`ورقة مبادرة: ${la} و${lb} (الأطلس الشامل)`, `التجارة ${S.Y[1]} · التصويت ${S.lA?.[0] ?? "—"} · أُعدّت ${today}`, "",
       ...secs.flatMap(([h, lines, , tl], i) => [`${i + 1}. ${h}`, ...(lines ?? tl).map((t) => `- ${t}`), ""]),
@@ -769,7 +777,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const usdE = (v2) => (v2 == null ? "—" : `${v2 < 0 ? "−" : ""}$${bigE(Math.abs(v2))}`);
     const moneyE = (k) => usdE(k * 1000);
     const pctE = (x) => (x >= 0.1 ? `${Math.round(x * 100)}%` : x >= 0.01 ? `${(x * 100).toFixed(1)}%` : x > 0 ? "under 1%" : "0%");
-    const chgE = (x0, x1) => (x0 > 0 ? `${x1 >= x0 ? "+" : ""}${Math.round(((x1 - x0) / x0) * 100)}%` : "—");
+    const chgE = (x0, x1) => (x0 > 0 ? (x1 / x0 >= 4 ? `×${Math.round(x1 / x0)}` : `${x1 >= x0 ? "+" : ""}${Math.round(((x1 - x0) / x0) * 100)}%`) : "—");
     const pplE = (n) => (n >= 1e6 ? `${nf(n / 1e6)} million` : nf(Math.round(n / 1e3) * 1e3, 0));
     const sgnE = (x) => `${x > 0 ? "+" : ""}${x.toFixed(1)}%`;
     const chE = (ch) => { if (M.chapter_en?.[ch]) return M.chapter_en[ch]; const n = Number(ch), i = M.sections.findIndex(([x, y]) => n >= x && n <= y); return i >= 0 ? M.sections_en[i] : `HS chapter ${ch}`; };
@@ -779,7 +787,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
     const axisE = (ax) => (ax === "u_state" ? "the state axis" : "the exchange axis");
     const partE = (p) => ({ crime: "homicide", armed: "armed conflict", trade: "trade", knowledge: "knowledge" }[p] ?? p);
-    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: knE(R), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4]).length });
+    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: knE(R), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4] && !o[6]).length });
     const P = [side(RA, XA, la), side(RB, XB, lb)];
     const energyE = (x) => (x == null ? "—" : x < 0 ? `net exporter: production exceeds use by ${Math.round(-x)}%` : `imports ${Math.round(x)}% of its energy`);
     // 1. Bottom line up front
@@ -828,6 +836,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       x.R.pct?.tourism >= PR.high[0] && `Tourist destination: receipts of ${usdE(x.E.tourism[0])}, above ${Math.round(x.R.pct.tourism * 100)}% of countries.`,
     ].filter(Boolean);
     const limits = (x) => [
+      x.X?.ext?.some((e) => e[1] !== "m") && `Militarily involved outside its territory (UCDP/PRIO, 2016–2025): ${x.X.ext.filter((e) => e[1] !== "m").slice(0, 3).map(([id, r, y0, y1]) => `${r === "p" ? "primary party" : "supporting party"} in ${byId()[id]?.[1].en ?? id} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join(", ")}.`,
       x.R.edge?.length && x.R.move && `Near the edge on ${axisE(x.R.move.axis)}; its weakest component is ${partE(x.R.move.part)} (${x.R.move.part_score.toFixed(2)}).`,
       x.R.sc === "sc_dispersal" && `In “${SC_EN[x.R.sc]}” on the scenario matrix: security and exchange both below the middle of states (experimental).`,
       x.R.sc === "sc_fortress" && `In “${SC_EN[x.R.sc]}”: security held, exchange relatively closed (experimental).`,
@@ -902,8 +911,8 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["Memory and heritage", memory],
       ["Present and past", now],
       ["Gaps", gaps.length ? gaps : ["No gap passes the stated thresholds."]],
-      ["Leverage and advantages", lev.length ? lev : ["No advantage passes the stated thresholds."]],
-      ["Initiative angles", angles.length ? angles : ["No angle passes the stated thresholds."]],
+      ["Leverage and advantages (interpretation)", lev.length ? lev : ["No advantage passes the stated thresholds."]],
+      ["Initiative angles (interpretation)", angles.length ? angles : ["No angle passes the stated thresholds."]],
       ["What to watch", watch.length ? watch : ["No notable signal in the atlas data."]],
     ];
     const srcs = ["CEPII, BACI international trade database at product level, release 202601 (HS22, and HS92 for 1995–2024). Gaulier, G. and Zignago, S. (2010), CEPII Working Paper 2010-23. Etalab Open Licence 2.0.",
@@ -930,7 +939,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
           <div class="pp-acts"><button type="button" class="btn" id="pp-print">Print or save as PDF</button><button type="button" class="btn ghost" id="pp-copy">Copy text</button><button type="button" class="btn ghost" id="pp-dl">Download as text</button><a class="btn ghost" href="#/paper/${ida}-${idb}" lang="ar" dir="rtl">النسخة العربية</a></div></header>
         ${secs.map(([h, lines, html], i) => `<section class="pp-s"><h2><span>${i + 1}</span>${esc(h)}</h2>${html ?? `<ul>${lines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`}</section>`).join("")}
         <section class="pp-s pp-src"><h2><span>${secs.length + 1}</span>Sources and method</h2><ul>${srcs.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><h3>Method and thresholds</h3><ul>${method.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <p class="note">Every sentence is a fixed template applied to the figures in the atlas's files: no generated text and no recommendation. “Strengths” and “constraints” are relative to the other side and to the world, by stated thresholds, not an overall assessment of the country. Link: ${esc(location.href)}</p></section>
+          <p class="note">Every sentence is a fixed template applied to the figures in the atlas's files: no generated text. Sections one to seven describe the figures; “Leverage” and “Initiative angles” are an interpretation by stated rules, not a recommendation. “Strengths” and “constraints” are relative to the other side and to the world, by stated thresholds, not an overall assessment of the country. Link: ${esc(location.href)}</p></section>
       </article>`;
     const text = () => [`Initiative paper: ${la} and ${lb} (al-Atlas al-Shamil)`, `Trade ${S.Y[1]} · UN voting ${S.lA?.[0] ?? "—"} · prepared ${today}`, "",
       ...secs.flatMap(([h, lines, , tl], i) => [`${i + 1}. ${h}`, ...(lines ?? tl).map((t) => `- ${t}`), ""]),

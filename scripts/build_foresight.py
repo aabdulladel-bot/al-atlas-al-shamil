@@ -94,7 +94,7 @@ def why_of(c):
     tv = ov("trade_volume_latest", c)
     state = [
         {"id": "armed", "ar": "النزاع المسلح", "score": groups.get("armed"),
-         "facts": [["سنوات نزاع على أرضه 2016–2025", ov("conflict_years_2016_2025", c)], ["قتلى المعارك", ov("battle_deaths_2016_2025", c)], ["قتلى العنف الأحادي", ov("onesided_deaths_2016_2025", c)]]},
+         "facts": [["سنوات نزاع على أرضها 2016–2025", ov("conflict_years_2016_2025", c)], ["قتلى المعارك", ov("battle_deaths_2016_2025", c)], ["قتلى العنف الأحادي", ov("onesided_deaths_2016_2025", c)]]},
         {"id": "crime", "ar": "القتل العمد", "score": groups.get("crime"),
          "facts": [["لكل 100 ألف نسمة", ov("homicide_latest", c)]]},
     ]
@@ -273,18 +273,18 @@ def bluf(c, r, sc):
         lines.append(f"لا يكفي ما في المؤشرات لوضع {name} على مصفوفة السيناريوهات: أحد المحورين بلا قياس.")
     p = r["signals"].get("pop")
     if p:
-        lines.append(f"سكانه نحو {p['pop'] / 1e6:.1f} مليون، بنمو {p['annual_recent']:+.2f}٪ سنوياً في العقدين الماضيين، وإسقاط الأمم المتحدة إلى 2050: {p['annual_projected']:+.2f}٪ سنوياً (نحو {p['pop_2050'] / 1e6:.1f} مليون)، والعمر الوسيط من {p['median_age']:.0f} إلى {p['median_age_2050']:.0f} سنة.")
+        lines.append(f"سكانها نحو {p['pop'] / 1e6:.1f} مليون، بنمو {p['annual_recent']:+.2f}٪ سنوياً في العقدين الماضيين، وإسقاط الأمم المتحدة إلى 2050: {p['annual_projected']:+.2f}٪ سنوياً (نحو {p['pop_2050'] / 1e6:.1f} مليون)، والعمر الوسيط من {p['median_age']:.0f} إلى {p['median_age_2050']:.0f} سنة.")
     g = r["signals"].get("gdppc")
     if g:
         lines.append(f"ودخل الفرد {g['annual']:+.2f}٪ سنوياً بين {g['from']} و{g['to']} (Maddison).")
     hot = [w for w in r["warnings"] if w["distinct"]]
     if hot:
         w = max(hot, key=lambda x: x["rate"] / x["base"])
-        lines.append(f"من إشاراته اليوم ما سبق انهيارات تاريخية أكثر من غيره: {DIRN[w['dir']]} {NODE[w['node']]['ar']} سبق {round(w['rate'] * 100)}٪ من الانهيارات الكبرى بين خرائط الأطلس، مقابل {round(w['base'] * 100)}٪ من كل النوافذ ({w['events']} من {w['of']}). قياس من أقاليم الماضي، لا تنبؤ.")
+        lines.append(f"من إشاراتها اليوم ما سبق انهيارات تاريخية أكثر من غيره: {DIRN[w['dir']]} {NODE[w['node']]['ar']} سبق {round(w['rate'] * 100)}٪ من الانهيارات الكبرى بين خرائط الأطلس، مقابل {round(w['base'] * 100)}٪ من كل النوافذ ({w['events']} من {w['of']}). قياس من أقاليم الماضي، لا تنبؤ.")
     m = r.get("move")
     if m:
-        side = "وأضعف مكوّناته فيه" if m["above"] else "وأكثر ما يبقيه تحت الحد"
-        lines.append(f"أقرب ما يغيّر موقعه {AXIS[m['axis']]} (على بعد {m['dist']:.2f} من الحد)، {side}: {m['part_ar']} (درجته {m['part_score']:.2f}).")
+        side = "وأضعف مكوّناتها فيه" if m["above"] else "وأكثر ما يبقيها تحت الحد"
+        lines.append(f"أقرب ما يغيّر موقعها {AXIS[m['axis']]} (على بعد {m['dist']:.2f} من الحد)، {side}: {m['part_ar']} (درجته {m['part_score']:.2f}).")
     return lines
 
 

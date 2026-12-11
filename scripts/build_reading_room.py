@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "gov_en", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in")
+DETAIL = ("gov", "gov_en", "gov_fix", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
 CHECK = "--check" in sys.argv
 
 
@@ -54,11 +54,21 @@ LABEL_AR = {
 }
 
 
+# «شكل الحكم» يُعرض شكلاً دستورياً (ملكية، جمهورية، برلمانية…). التصنيفات التقويمية أو الخلافية التي يضيفها محررو ويكي بيانات
+# تُسقط من كل الدول بقاعدة واحدة، لا لدولة دون أخرى: هي حكم على النظام لا وصف لشكله
+GOV_DROP = {"islamic theocracy", "communist dictatorship", "family dictatorship", "apartheid"}
+CORR = json.loads((ROOT / "scripts/config/profile_corrections.json").read_text(encoding="utf-8"))
+
+
 def profiles():
     """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
     prof, orgs, mem = {}, {}, {}
     prof_en = {}
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/state_profile.csv"):
+        if r["prop"] == "government" and r["valEn"] in GOV_DROP:
+            continue
+        if r["prop"] in CORR.get(r["iso"], {}):  # تصحيح معلن يحل محل قيمة السجل
+            continue
         en = r["valEn"] or r["valAr"]
         if en and not en.startswith("http"):
             le = prof_en.setdefault(r["iso"], {}).setdefault(r["prop"], [])
@@ -70,12 +80,18 @@ def profiles():
             lst = prof.setdefault(r["iso"], {}).setdefault(r["prop"], [])
             if name not in lst:
                 lst.append(name)
+    for iso, props in CORR.items():
+        if iso == "_meta":
+            continue
+        for prop, c in props.items():
+            prof.setdefault(iso, {})[prop] = list(c["ar"])
+            prof_en.setdefault(iso, {})[prop] = list(c["en"])
     notes = json.loads((ROOT / "scripts/config/org_notes.json").read_text(encoding="utf-8"))
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/memberships.csv"):
         q = r["org"].rsplit("/", 1)[-1]
         if q in notes["exclude"]:
             continue
-        o = orgs.setdefault(q, {"ar": r["orgAr"] or notes["ar"].get(q), "en": r["orgEn"] or q, "n": 0, "wide": notes["wide"].get(q), "decl": None})
+        o = orgs.setdefault(q, {"ar": r["orgAr"] or notes["ar"].get(q), "en": notes["en"].get(q) or r["orgEn"] or q, "n": 0, "wide": notes["wide"].get(q), "decl": None})
         if q not in mem.setdefault(r["iso"], []):
             mem[r["iso"]].append(q)
             o["n"] += 1
@@ -306,6 +322,54 @@ def migration(m49_to_id):
     return {k: srt(v) for k, v in mo.items()}, {k: srt(v) for k, v in mi.items()}
 
 
+NEAR_MIN_POP = 10_000_000
+MISSION_MIN = 20  # قائمة أطراف مساندة بهذا الطول فأكثر قوةٌ متعددة الجنسيات كبيرة (بعثات حفظ السلام الأممية في مالي وأفريقيا الوسطى: 38–62 حكومة)؛ تحالفات القتال 3–12
+EXT_YEARS = (2016, 2025)  # المدى نفسه في مؤشر النزاع على الأرض (scripts/config/observatory.json)
+UCDP_GOV = {"Czech Republic": "Czechia", "Bosnia-Herzegovina": "Bosnia and Herz.", "Serbia (Yugoslavia)": "Serbia"}
+
+
+def external_conflicts(names):
+    """الانخراط في نزاع خارج الأرض (UCDP/PRIO، CC BY 4.0): حكومة الدولة طرف رئيسي (side_a/side_b) أو مساند (side_*_2nd)،
+    أو ضمن قوة متعددة الجنسيات كبيرة (m: قائمة المساندين MISSION_MIN حكومة فأكثر، وأغلبها بعثات حفظ سلام أممية)
+    في نزاع موقعه دولة أخرى. مؤشر النزاع في المصفوفة يقيس الأرض وحدها، فحرب اليمن لا تظهر في قراءة السعودية بغير هذا.
+    {اسم الدولة: [[اسم الموقع، الدور p|s، أول سنة، آخر سنة، عدد السنوات]]}."""
+    import zipfile
+    import io as _io
+    import csv as _csv
+    f = next(x for x in MAN["ucdp-prio-acd-261"]["files"])
+    al = json.loads((ROOT / "scripts/config/observatory.json").read_text(encoding="utf-8"))["aliases"]
+    z = zipfile.ZipFile(_io.BytesIO((ROOT / f["file"]).read_bytes()))
+    rows = _csv.DictReader(_io.StringIO(z.read(z.infolist()[0]).decode("utf-8")))
+    acc = {}
+    for r in rows:
+        y = int(r["year"])
+        if not EXT_YEARS[0] <= y <= EXT_YEARS[1]:
+            continue
+        locs = {al.get(x.strip(), x.strip()) for x in r["location"].split(", ")}
+        govs = lambda *flds: {UCDP_GOV.get(g) or al.get(g, g) for f in flds for g in
+                              (x.strip()[len("Government of "):] for x in r[f].split(", ") if x.strip().startswith("Government of "))}
+        side = {"a": govs("side_a", "side_a_2nd"), "b": govs("side_b", "side_b_2nd")}
+        for fld, role0 in (("side_a", "p"), ("side_b", "p"), ("side_a_2nd", "s"), ("side_b_2nd", "s")):
+            role = "m" if role0 == "s" and len(govs(fld)) >= MISSION_MIN else role0
+            for n in govs(fld):
+                if n not in names:
+                    continue
+                # في النزاع بين الدول (type_of_conflict 2) تجعل UCDP حكومات الطرفين «موقعاً»: الحليف في الصف نفسه ليس موقعاً
+                # لانخراطها. وفي النزاع الداخلي (3 و4) الموقع أرض القتال، فدعم حكومتها انخراط فيها
+                for loc in locs - ({n} | (side[fld[5]] if r["type_of_conflict"] == "2" else set())):
+                    if loc in names:
+                        acc.setdefault(n, {}).setdefault((loc, role), set()).add(y)
+    out = {}
+    for n, d in acc.items():
+        best = {}  # الموقع الواحد: سنوات الأدوار معاً، والدور الأقوى منها: رئيسي ثم مساند ثم ضمن قوة متعددة الجنسيات
+        rank = {"p": 0, "s": 1, "m": 2}
+        for (loc, role), ys in d.items():
+            r0, y0 = best.get(loc, ("m", set()))
+            best[loc] = (min(r0, role, key=rank.get), y0 | ys)
+        out[n] = sorted(([names[loc]["id"], role, min(ys), max(ys), len(ys)] for loc, (role, ys) in best.items()), key=lambda x: (-x[4], x[0]))
+    return out
+
+
 def owns_iso(name, ri):
     """هل هذا الكيان صاحب رمز ISO3 نفسه؟ لا، إن كان رمزه في Natural Earth غير رمزه في ISO وكان لكيان آخر رمزه في ISO نفسه."""
     return ri["id"] == ri["iso3"] or not any(c["id"] == ri["iso3"] for c in RI["countries"].values())
@@ -322,6 +386,7 @@ def main():
         if code.lstrip("-").isdigit() and int(code) > 0 and p["NAME"] in RI["countries"] and owns_iso(p["NAME"], RI["countries"][p["NAME"]]):
             m49[int(code)] = RI["countries"][p["NAME"]]["id"]
     MO, MI = migration(m49)
+    EXT = external_conflicts(RI["countries"])
     prof, orgs, mem, prof_en = profiles()
     cl = claims_by_country()
     rel_files = {}
@@ -359,6 +424,8 @@ def main():
             "bluf": fo.get("bluf"), "why": fo.get("why"),
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
             "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,
+            "gov_fix": ({k: {x: v[x] for x in ("since", "why", "ref", "quote")} for k, v in CORR.get(ri["iso3"], {}).items()} or None) if owns_iso(n, ri) else None,
+            "ext": EXT.get(n, []),
             "mig_out": MO.get(ri["id"], {}), "mig_in": MI.get(ri["id"], {}),
         }
         shapes[ri["id"]] = shape_path(f["geometry"])
@@ -368,7 +435,9 @@ def main():
         if not me or me[0] is None:
             c["near"] = []
             continue
-        cand = sorted((abs(o["unga"][1] - me[1]), on) for on, o in RI["countries"].items() if on != n and on in countries and o["unga"] and o["unga"][0] == me[0])
+        # بين الدول ذات الوزن (عشرة ملايين نسمة فأكثر): أقرب الدول حسابياً دويلات جزرية تصوّت كتلةً، فلا تُفيد القارئ
+        cand = sorted((abs(o["unga"][1] - me[1]), on) for on, o in RI["countries"].items() if on != n and on in countries and o["unga"] and o["unga"][0] == me[0]
+                      and (countries[on]["pop"] or [0])[0] >= NEAR_MIN_POP)
         c["near"] = [[countries[on]["id"], round(dd, 3)] for dd, on in cand[:TOP]]
     # سياق كل رقم: نسبة الدول (من الدول التي لها الرقم نفسه) التي تقل عنها قيمته، فيُقرأ «أعلى من 80٪ من الدول»
     metrics = {
@@ -400,23 +469,30 @@ def main():
     big = sorted(pairs.items(), key=lambda x: -x[1])[:5]
     knots_ch = sorted(((k["changes"], k["id"], k["ar"]) for k in jl("knots.json")["knots"]), reverse=True)[:4]
     insights = [
-        {"id": "deep", "title": "الأعمق ذاكرةً", "sub": "أكثر الدول طبقاتِ حكمٍ متمايزة على أرضها عبر خرائط الأطلس", "items": top(lambda c: c["layers"]), "unit": "طبقة"},
+        {"id": "deep", "title": "الأعمق ذاكرةً", "sub": "أكثر الدول طبقاتِ حكمٍ متمايزة على أرضها عبر خرائط الأطلس", "items": top(lambda c: c["layers"]), "unit": ["طبقة واحدة", "طبقتان", "طبقات", "طبقة"]},
         {"id": "edge", "title": "على الحد بين سيناريوهين", "sub": "دول قريبة من الحد على محوري الدولة والتبادل معاً: أكثرها حساسية لأي تحوّل", "items": [[c["id"], None] for c in sorted(C.values(), key=lambda c: -c["pop"][0]) if len(c["edge"]) == 2][:8], "unit": ""},
         {"id": "trade", "title": "أكبر العلاقات التجارية", "sub": "أكبر أزواج التجارة السلعية في العالم، 2024 (BACI)", "items": [[f"{a}|{b}", round(v)] for (a, b), v in big], "unit": "kusd"},
         {"id": "growth", "title": "أسرع نمو في دخل الفرد", "sub": "متوسط النمو السنوي لدخل الفرد في عشرين عاماً (Maddison)", "items": top(lambda c: c["gdppc"][1] if c["gdppc"] else None), "unit": "٪ سنوياً"},
         {"id": "aging", "title": "أسرع شيخوخة إلى 2050", "sub": "زيادة العمر الوسيط بين 2024 و2050 (الأمم المتحدة، المتغير المتوسط)", "items": top(lambda c: round(c["pop"][4] - c["pop"][3], 1) if c["pop"] else None), "unit": "سنة"},
-        {"id": "unsc", "title": "الأكثر حضوراً في مجلس الأمن", "sub": "عدد القرارات التي تخص الدولة منذ 1946", "items": top(lambda c: c["unsc"]), "unit": "قراراً"},
-        {"id": "knots", "title": "الممرات الأكثر تبدّلاً", "sub": "عدد تبدّلات حائز العقدة عبر خرائط الأطلس", "items": [[kid, ch, ar] for ch, kid, ar in knots_ch], "unit": "تبدّلاً"},
+        {"id": "unsc", "title": "الأكثر حضوراً في مجلس الأمن", "sub": "عدد القرارات التي تخص الدولة منذ 1946", "items": top(lambda c: c["unsc"]), "unit": ["قرار واحد", "قراران", "قرارات", "قراراً"]},
+        {"id": "knots", "title": "الممرات الأكثر تبدّلاً", "sub": "عدد تبدّلات حائز العقدة عبر خرائط الأطلس", "items": [[kid, ch, ar] for ch, kid, ar in knots_ch], "unit": ["تبدّل واحد", "تبدّلان", "تبدّلات", "تبدّلاً"]},
     ]
     counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
     blocs = build_blocs(countries, rel_files, orgs)
     # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
     # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
-    om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"], 1 if o["wide"] else 0] for q, o in orgs.items()}, sunan_meta()
+    # وزن المنظمة: مجموع تجارة أعضائها السلعية بمليارات الدولارات، لترتيب «البوابات» بالأهمية لا بصغر العضوية
+    tw = {}
+    for c in countries.values():
+        for q in c["orgs"]:
+            tw[q] = tw.get(q, 0) + c["trade"]
+    om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"], 1 if o["wide"] else 0, round(tw.get(q, 0) / 1e6)] for q, o in orgs.items()}, sunan_meta()
+    contested = json.loads((ROOT / "scripts/config/org_notes.json").read_text(encoding="utf-8"))["contested"]
     details = {}
     for n, c in countries.items():
         x = {k: c.pop(k) for k in DETAIL}
-        x["orgs"] = [[q, *om[q]] for q in x["orgs"] if q in om]
+        cx = contested.get(RI["countries"][n]["iso3"], {})
+        x["orgs"] = [[q, *om[q], cx[q]["why"] if q in cx else 0] for q in x["orgs"] if q in om]
         x["sunan"] = [[sid, *sm[sid]] for sid in x["sunan"] if sid in sm]
         details[f"d/{c['id']}.json"] = x
     return {

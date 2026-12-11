@@ -264,7 +264,9 @@ footer.foot { border-top: 1px solid var(--line); margin-top: 60px; padding: 20px
   .secnav { top: 50px; }
   .pk { max-width: none; flex-basis: 100%; }
   .ask-w { flex-basis: 100%; text-align: center; font-size: 13px; }
-  .dz-acts .btn { flex: 1 1 40%; text-align: center; }
+  /* الأدوات أزرار صغيرة متجاورة، لا خمس كتل كبيرة تدفع الخلاصة تحت الطيّ */
+  .dz-acts .dz-with { flex: 0 0 100%; max-width: none; }
+  .dz-acts .btn { flex: 0 0 auto; padding: 6px 12px; font-size: 13px; }
   .toast { bottom: 96px; }
   .infobar { bottom: 84px; }
 }
@@ -575,3 +577,13 @@ body.rel-open { overflow: hidden; }
 /* زر التخطي إلى المحتوى: أول ما تبلغه لوحة المفاتيح، ولا يظهر إلا عند التركيز (زر لا رابط: الرابط #main يقرؤه الموجّه مساراً) */
 .skip { position: absolute; z-index: 100; inset-inline-start: 10px; top: -60px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 700 14px var(--font-b); cursor: pointer; }
 .skip:focus { top: 10px; }
+
+/* تصحيح الأطلس على ملامح الدولة، والعضوية غير المحسومة */
+.gov small.fix { display: inline-block; margin-inline-start: 6px; font-size: 11.5px; font-weight: 500; color: var(--warm); }
+.gov small.fix a { color: inherit; }
+.chip small.open-m { color: var(--warm); font-weight: 600; }
+
+/* سطر المفاتيح في رأس ملف الدولة */
+.dz-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
+.dz-key b { color: var(--ink); font-weight: 800; }
+@media (max-width: 720px) { .dz-key { justify-content: center; font-size: 14px; } }
