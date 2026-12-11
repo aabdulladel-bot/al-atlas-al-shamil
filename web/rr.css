@@ -571,3 +571,7 @@ body.rel-open { overflow: hidden; }
 
 /* حلقة التركيز للأزرار المعادة ضبطها بـ all: unset (البحث، ومفتاح الخريطة، والمرشّحات): لوحة المفاتيح ترى أين هي */
 .qres button:focus-visible, .legend button:focus-visible, .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* زر التخطي إلى المحتوى: أول ما تبلغه لوحة المفاتيح، ولا يظهر إلا عند التركيز (زر لا رابط: الرابط #main يقرؤه الموجّه مساراً) */
+.skip { position: absolute; z-index: 100; inset-inline-start: 10px; top: -60px; padding: 8px 14px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: 700 14px var(--font-b); cursor: pointer; }
+.skip:focus { top: 10px; }

@@ -1121,5 +1121,6 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
   const failMsg = `<p class="lead" style="margin-top:30px">تعذّر تحميل بيانات هذه الصفحة. تحقّق من الاتصال وأعد تحميلها.</p>`;
   const safeRoute = () => route().catch(() => { const v = document.querySelector(".view:not([hidden])"); if (v) v.innerHTML = failMsg; });
   window.addEventListener("hashchange", safeRoute);
+  document.getElementById("skip")?.addEventListener("click", () => { const m = document.getElementById("main"); if (m) { m.tabIndex = -1; m.focus(); } });
   ready.then(() => { search(); safeRoute(); }, () => { const m = document.getElementById("main"); if (m) m.innerHTML = failMsg; });
 })();
