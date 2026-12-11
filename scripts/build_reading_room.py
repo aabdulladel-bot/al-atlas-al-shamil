@@ -70,12 +70,30 @@ def profiles():
             lst = prof.setdefault(r["iso"], {}).setdefault(r["prop"], [])
             if name not in lst:
                 lst.append(name)
+    notes = json.loads((ROOT / "scripts/config/org_notes.json").read_text(encoding="utf-8"))
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/memberships.csv"):
         q = r["org"].rsplit("/", 1)[-1]
-        o = orgs.setdefault(q, {"ar": r["orgAr"] or None, "en": r["orgEn"] or q, "n": 0})
+        if q in notes["exclude"]:
+            continue
+        o = orgs.setdefault(q, {"ar": r["orgAr"] or notes["ar"].get(q), "en": r["orgEn"] or q, "n": 0, "wide": notes["wide"].get(q), "decl": None})
         if q not in mem.setdefault(r["iso"], []):
             mem[r["iso"]].append(q)
             o["n"] += 1
+    # سجل الأعضاء ناقص لكثير من المنظمات العالمية: منظومة الأمم المتحدة، وما عدده المعلن المؤرَّخ فوق حدّ الانتقائية، لا تُعدّ انتقائية
+    sel_max, min_rec = notes["_meta"]["selective_max"], notes["_meta"]["min_record"]
+    for o in orgs.values():
+        if o["n"] < min_rec:
+            o["wide"] = o["wide"] or "سجل أعضائها في ويكي بيانات أقل من ثلاث دول، فلا يُبنى عليه حكم انتقائية"
+    for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/org_meta.csv"):
+        o = orgs.get(r["org"].rsplit("/", 1)[-1])
+        if not o:
+            continue
+        if r["declared"] and int(r["declared"]) > o["n"]:
+            o["decl"] = [int(r["declared"]), r["declared_date"]]
+        if r["un"]:
+            o["wide"] = o["wide"] or "من منظومة الأمم المتحدة: عضويتها شبه عالمية، والمسجّل منها في ويكي بيانات قد يكون ناقصاً"
+        elif o["decl"] and o["decl"][0] > sel_max:
+            o["wide"] = o["wide"] or f"عدد أعضائها المعلن في ويكي بيانات {o['decl'][0]} ({o['decl'][1][:4]})، والمسجّل منهم أقل"
     return prof, orgs, mem, prof_en
 
 
@@ -195,7 +213,9 @@ def build_blocs(countries, rel_files, orgs):
         pops = [countries[n]["pop"][0] for n in ms if countries[n]["pop"]]
         o = orgs[q]
         out[q] = {
-            "ar": o["ar"] or o["en"], "en": o["en"], "n_wd": o["n"],
+            "ar": o["ar"] or o["en"], "en": o["en"], "n_wd": o["n"], "decl": o["decl"],
+            # منظمة عضويتها أوسع من سجلها، وسجلها دون أربعة أخماس عددها المعلن (أو دون 150 دولة بلا عدد معلن): أرقام التكتل لأعضائه المسجّلين وحدهم، فلا تُقارن بغيره
+            "partial": o["wide"] if o["wide"] and (len(ms) < 0.8 * o["decl"][0] if o["decl"] else len(ms) < 150) else None,
             "members": sorted((countries[n]["id"] for n in ms), key=lambda i: -countries[by_id[i]]["trade"]),
             "pop": sum(pops), "trade": round(tot), "intra": round(intra / tot, 4) if tot else None,
             "unga": [round(mean, 3), round(statistics.pstdev(votes), 3), len(votes)] if votes else None,
@@ -204,7 +224,7 @@ def build_blocs(countries, rel_files, orgs):
             "heritage": [[k, v, y] for k, (v, y) in sorted(her.items(), key=lambda x: -x[1][0])[:6]],
             "sc": sc,
         }
-    return {"_meta": {"note": "التكتلات من سجل العضويات في ويكي بيانات (CC0) كما في 2026-12-06، وقد ينقص أو يتأخر. الأرقام من ملفات غرفة القراءة ومختبر العلاقات.",
+    return {"_meta": {"note": f"التكتلات من سجل العضويات في ويكي بيانات (CC0) كما في {PROFILE_DATE}، وقد ينقص أو يتأخر. الأرقام من ملفات غرفة القراءة ومختبر العلاقات.",
                       "featured": [q for q in FEATURED_BLOCS if q in out]}, "blocs": out}
 
 
@@ -220,6 +240,8 @@ def sources_doc():
             "sources": sorted(keep, key=lambda s: (s["tier"] or "Z", s["attribution"]))}
 
 
+PROFILE_DATE = (MAN["wikidata-state-profile"].get("retrieved_at") or "")[:10]  # يحدّثه refresh_data.py مع كل جلب
+
 WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز المؤشر في البنك الدولي (data/raw/worldbank/wdi_series_licence.json)
     "gdp": "NY.GDP.MKTP.CD", "trade_gdp": "NE.TRD.GNFS.ZS", "fdi_in": "BX.KLT.DINV.CD.WD", "fdi_out": "BM.KLT.DINV.CD.WD",
     "remit_in": "BX.TRF.PWKR.CD.DT", "remit_out": "BM.TRF.PWKR.CD.DT", "remit_gdp": "BX.TRF.PWKR.DT.GD.ZS",
@@ -228,6 +250,7 @@ WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز الم�
 }
 AVG5 = {"fdi_in", "fdi_out"}  # الاستثمار المباشر متقلّب: متوسط آخر خمس سنوات منشورة بدل سنة واحدة
 MAX_YEAR = {"tourism": 2019}  # سلسلة السياحة تنتهي في 2020، سنة الجائحة: تُؤخذ آخر سنة كاملة قبلها
+STALE = 10  # قيمة أقدم من آخر سنة منشورة للمؤشر (في كل الدول) بعشر سنوات أو أكثر لا تُعرض «آخرَ قيمة»: إيران 2000 ليست حاضرها
 MIG_MIN = 500  # أقل جالية تُكتب في ملف الدولة
 
 
@@ -245,16 +268,19 @@ def raw_gz(source_id, path):
 
 
 def econ():
-    """آخر قيمة منشورة لكل مؤشر لكل دولة (ISO3): [القيمة، السنة]، والاستثمار المباشر [متوسط خمس سنوات، من، إلى]."""
+    """آخر قيمة منشورة لكل مؤشر لكل دولة (ISO3): [القيمة، السنة]، والاستثمار المباشر [متوسط خمس سنوات، من، إلى].
+    وتُسقط السلسلة التي آخر قيمها أقدم من حدّ STALE، فيظهر المؤشر «غير متاح» بدل رقم من زمن آخر."""
     ser = {}
     for r in raw_gz("worldbank-wdi", "data/raw/worldbank/wdi_extract.csv.gz"):
         ser.setdefault(r["iso3"], {}).setdefault(r["series"], []).append((int(r["year"]), float(r["value"])))
+    top = {k: max((y for d in ser.values() for y, _ in d.get(code, []) if y <= MAX_YEAR.get(k, 9999)), default=0)
+           for k, code in WDI_KEYS.items()}
     out = {}
     for iso, d in ser.items():
         e = {}
         for k, code in WDI_KEYS.items():
             pts = sorted(p for p in d.get(code, []) if p[0] <= MAX_YEAR.get(k, 9999))
-            if not pts:
+            if not pts or pts[-1][0] <= top[k] - STALE:
                 continue
             if k in AVG5:
                 last = pts[-5:]
@@ -384,7 +410,7 @@ def main():
     blocs = build_blocs(countries, rel_files, orgs)
     # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
     # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
-    om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"]] for q, o in orgs.items()}, sunan_meta()
+    om, sm = {q: [o["ar"] or o["en"], o["en"], o["n"], 1 if o["wide"] else 0] for q, o in orgs.items()}, sunan_meta()
     details = {}
     for n, c in countries.items():
         x = {k: c.pop(k) for k in DETAIL}
@@ -396,7 +422,7 @@ def main():
             "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
-                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": "2026-12-06",
+                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE,
                       "knots_en": {k["id"]: k["en"] for k in json.loads((ROOT / "scripts/config/knots.json").read_text(encoding="utf-8"))["knots"]},
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},

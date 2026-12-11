@@ -17,7 +17,9 @@
   const arOf = (id) => byId()[id]?.[1].ar ?? id;
   const scOf = (id) => D._meta.scenarios.find((s) => s.id === id);
   const ent = (k) => D._meta.entities[k];
-  const big = (n) => (n >= 1e12 ? `${(n / 1e12).toFixed(1)} تريليون` : n >= 1e9 ? `${(n / 1e9).toFixed(1)} مليار` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} مليون` : n >= 1e3 ? `${Math.round(n / 1e3)} ألف` : String(Math.round(n)));
+  const agree = (x, [one, two, few, many]) => (!Number.isInteger(+x) ? `${x} ${one}` : +x === 1 ? one : +x === 2 ? two : +x <= 10 ? `${x} ${few}` : +x % 100 >= 11 || +x % 100 === 0 ? `${x} ${many}` : `${x} ${one}`);
+  const fx = (v, d) => v.toFixed(d).replace(/\.0$/, "");
+  const big = (n) => (n >= 1e12 ? agree(fx(n / 1e12, 1), ["تريليون", "تريليونا", "تريليونات", "تريليون"]) : n >= 1e9 ? agree(fx(n / 1e9, 1), ["مليار", "مليارا", "مليارات", "مليار"]) : n >= 1e6 ? agree(fx(n / 1e6, n >= 1e7 ? 0 : 1), ["مليون", "مليونا", "ملايين", "مليون"]) : n >= 1e3 ? agree(String(Math.round(n / 1e3)), ["ألف", "ألفا", "آلاف", "ألف"]) : String(Math.round(n)));
   const money = (k) => `${big(k * 1000)} دولار`;
   const sgn = (v, d = 2) => `${v > 0 ? "+" : ""}${v.toFixed(d)}`;
   // عزل اتجاه رقم بإشارة داخل نص عربي (يعمل في الصفحة وفي النص المنسوخ)، فلا تنتقل الإشارة إلى آخره
@@ -34,7 +36,8 @@
   const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = `${x}px`; tip.style.top = `${e.clientY + 14}px`; };
   const hideTip = () => { tip.hidden = true; };
   const sortedNames = () => Object.entries(D.countries).sort((a, b) => a[1].ar.localeCompare(b[1].ar, "ar"));
-  const norm = (s) => String(s).replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
+  // تطبيع البحث: أشكال العرض (ﻣﺼﺮ) إلى حروفها، وحذف التطويل (مصـر) والتشكيل، وتوحيد الهمزات والتاء المربوطة والألف المقصورة
+  const norm = (s) => String(s).normalize("NFKC").replace(/\u0640/g, "").replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[ًٌٍَُِّْ]/g, "").toLowerCase().trim();
   const isTouch = () => matchMedia("(hover: none)").matches;
 
   // منتقي الدولة: خانة تُكتب فيها العربية أو الإنجليزية، وقائمة مقترحات بالأسهم، بدل قوائم من 242 خياراً
@@ -232,7 +235,8 @@
 
   // ---------- الاقتصاد الخارجي والجاليات (البنك الدولي WDI، ورصيد المهاجرين الدولي للأمم المتحدة) ----------
   const usd = (v) => (v == null ? "—" : `${v < 0 ? "−" : ""}${big(Math.abs(v))} دولار`);
-  const ppl = (n) => { if (n >= 1e6) return `${(n / 1e6).toFixed(1)} مليون`; if (n < 1e3) return `${n}`; const k = Math.round(n / 1e3); return k === 1 ? "ألف" : k === 2 ? "ألفان" : k <= 10 ? `${k} آلاف` : `${k} ألفاً`; };
+const cnt = (n, f) => window.relationsHelpers.count(n, f);
+    const ppl = (n) => { if (n >= 1e6) return `${(n / 1e6).toFixed(1)} مليون`; if (n < 1e3) return `${n}`; const k = Math.round(n / 1e3); return k === 1 ? "ألف" : k === 2 ? "ألفان" : k <= 10 ? `${k} آلاف` : `${k} ألفاً`; };
   const energyTxt = (v) => (v == null ? "—" : v < 0 ? `مصدّرة صافية: إنتاجها يفوق استهلاكها بـ${Math.round(-v)}٪` : `تستورد ${Math.round(v)}٪ من طاقتها`);
   function econPanel(c, f) {
     const E = f.econ || {}, P = c.pct || {};
@@ -295,9 +299,9 @@
     const G = f.gov || {}, gl = (k) => (G[k] || []).join("، ");
     const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
     const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
-    const sel = orgs.filter(([, o]) => o[2] <= 60), wide = orgs.filter(([, o]) => o[2] > 60);
-    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل">${esc(o[0])} <small>${o[2]}</small></${o[2] >= 3 ? "a" : "span"}>`;
-    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
+    const sel = orgs.filter(([, o]) => o[2] <= 60 && !o[3]), wide = orgs.filter(([, o]) => o[2] > 60 || o[3]);
+    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small></${o[2] >= 3 ? "a" : "span"}>`;
+    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
     const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
     const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
@@ -305,7 +309,7 @@
       <nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/countries">الدول</a><span>›</span><b>${esc(c.ar)}</b></nav>
       <div class="dz-hero">${shapeSvg(c.id, c.region)}<div>
         <h1>${esc(c.ar)}</h1>
-        <div class="dz-meta"><span class="sc-chip"><i style="background:${rc(c.region)}"></i>${esc(M.regions[c.region] ?? "")}</span>${scChip(c)}<span class="sc-chip">${c.layers} طبقات حكم عبر الخرائط</span></div>
+        <div class="dz-meta"><span class="sc-chip"><i style="background:${rc(c.region)}"></i>${esc(M.regions[c.region] ?? "")}</span>${scChip(c)}<span class="sc-chip">${cnt(c.layers, ["لا طبقات حكم", "طبقة حكم واحدة", "طبقتا حكم", "طبقات حكم", "طبقة حكم"])} عبر الخرائط</span></div>
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="#/compare/${c.id}/${c.partners.slice(0, 3).map(([pid]) => pid).join(",")}">قارن شركاءها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
@@ -350,7 +354,8 @@
     // تاريخ تجارتها 1995–2024 (صادرات وواردات) يُرسم حين يصل ملف علاقاتها
     getJson(`data/relations/c/${c.id}.json`).then((R) => {
       const h = R.hist, el = document.getElementById("dz-hist");
-      if (!h || !el) return;
+      if (!el) return;
+      if (!h || !h.tx?.length) { el.innerHTML = `<p class="note">لا سلسلة تجارة مسجّلة لها في BACI.</p>`; return; }
       const n = h.tx.length, vmax = Math.max(...h.tx, ...h.tm, 1), W = 520, H = 130, T = 10, B2 = 20;
       const X = (i) => W - 8 - (i / (n - 1)) * (W - 16), Y = (v) => T + (1 - v / vmax) * (H - T - B2);
       const path = (s2) => s2.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
@@ -358,7 +363,7 @@
       const g = (a, b) => (a > 0 ? `${(b / a).toFixed(1)}×` : "—");
       el.innerHTML = `<svg class="rl-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="تجارة ${esc(c.ar)} السلعية منذ ${h.from}"><path d="${path(h.tx)}" class="rl-la"/><path d="${path(h.tm)}" class="rl-lb"/>${ticks}</svg>
         <div class="rl-legend"><span class="rl-ka"></span>صادراتها<span class="rl-kb"></span>وارداتها<small> · منذ ${h.from}: الصادرات ${g(h.tx[0], h.tx[n - 1])}، والواردات ${g(h.tm[0], h.tm[n - 1])} (بالدولار الجاري، BACI)</small></div>`;
-    }).catch(() => {});
+    }).catch(() => { const el = document.getElementById("dz-hist"); if (el) el.innerHTML = `<p class="note">تعذّر تحميل سلسلة تجارتها. أعد تحميل الصفحة.</p>`; });
   }
 
   // ---------- المدار ----------
@@ -373,7 +378,11 @@
           <div class="scale"><span>لا إرث مشترك</span><i></i><span>إرث عميق</span></div></div>
         <div class="panel" id="orb-top"></div></div></div>`;
     pick($("#orb-c"), { value: name, label: "الدولة في المركز", onPick: (n) => { if (n) location.hash = `#/orbit/${D.countries[n].id}`; } });
-    if (c.unga == null) { $("#orb").innerHTML = `<p class="lead" style="padding:20px">لا تقديرات تصويت لهذه الدولة في الجمعية العامة.</p>`; return; }
+    if (c.unga == null) {
+      $("#orb").innerHTML = `<p class="lead" style="padding:20px">لا تقديرات تصويت لـ${esc(c.ar)} في الجمعية العامة، والمدار يرتّب الدول بفرق التصويت عنها.</p>`;
+      $("#orb-top").innerHTML = `<p class="note">ليست عضواً مصوّتاً في الجمعية العامة. شركاؤها التجاريون وإرثها في <a href="#/c/${id}">ملفها</a>.</p>`;
+      return;
+    }
     const C = await getJson(`data/relations/c/${id}.json`);
     const S = 1000, cx = S / 2, R0 = 70, R = S / 2 - 40;
     const others = Object.entries(D.countries).filter(([n, o]) => n !== name && o.unga != null).map(([n, o]) => {
@@ -410,13 +419,13 @@
       const t = e.target.closest("circle.o"); if (!t) return;
       hideTip();
       const x = find(t.dataset.n);
-      if (isTouch()) showPeek(x.o.id, `فرق التصويت ${x.d.toFixed(2)} · التجارة ${money(x.t)} · إرث مشترك في ${x.sh} خرائط`, `<button type="button" class="btn" data-rel-pair="${esc(name)}|${esc(x.n)}">العلاقة مع ${esc(c.ar)}</button><a class="btn ghost" href="#/c/${x.o.id}">الملف</a>`);
+      if (isTouch()) showPeek(x.o.id, `فرق التصويت ${x.d.toFixed(2)} · التجارة ${money(x.t)} · إرث مشترك في ${cnt(x.sh, ["لا خريطة", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])}`, `<button type="button" class="btn" data-rel-pair="${esc(name)}|${esc(x.n)}">العلاقة مع ${esc(c.ar)}</button><a class="btn ghost" href="#/c/${x.o.id}">الملف</a>`);
       else openRelations(name, t.dataset.n);
     });
     const li = (arr, f) => arr.map((x) => `<li><a href="#/rel/${id}-${x.o.id}">${esc(x.o.ar)}<b>${f(x)}</b></a></li>`).join("");
     $("#orb-top").innerHTML = `<div class="card" style="padding:0;border:0;background:none"><h2>الأقرب تصويتاً</h2><ol>${li([...others].sort((a, b) => a.d - b.d).slice(0, 5), (x) => x.d.toFixed(2))}</ol>
       <h2 style="margin-top:12px">الأكبر تجارةً</h2><ol>${li([...others].sort((a, b) => b.t - a.t).slice(0, 5), (x) => money(x.t))}</ol>
-      <h2 style="margin-top:12px">الأعمق إرثاً مشتركاً</h2><ol>${li([...others].filter((x) => x.sh).sort((a, b) => b.sh - a.sh).slice(0, 5), (x) => `${x.sh} خرائط`)}</ol></div>`;
+      <h2 style="margin-top:12px">الأعمق إرثاً مشتركاً</h2><ol>${li([...others].filter((x) => x.sh).sort((a, b) => b.sh - a.sh).slice(0, 5), (x) => cnt(x.sh, ["", "خريطة واحدة", "خريطتان", "خرائط", "خريطة"]))}</ol></div>`;
   }
 
   // ---------- جدار الذاكرة ----------
@@ -452,7 +461,6 @@
   // ---------- البحث ----------
   function search() {
     const q = $("#q"), res = $("#qres");
-    const norm = (s) => s.replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase().trim();
     let items = [], idx = -1;
     const draw = () => { res.innerHTML = items.map((it, i) => `<button type="button" role="option" data-i="${i}" class="${i === idx ? "on" : ""}">${esc(it.t)}<small>${esc(it.s)}</small></button>`).join(""); res.hidden = !items.length; q.setAttribute("aria-expanded", String(!res.hidden)); };
     const go = (it) => { res.hidden = true; q.value = ""; q.blur(); if (it.rel) openRelations(it.rel[0], it.rel[1]); else location.hash = it.h; };
@@ -463,7 +471,10 @@
       if (v.length < 2) { items = []; return draw(); }
       const all = Object.entries(D.countries);
       const hits = all.filter(([n, c]) => norm(c.ar).includes(v) || n.toLowerCase().includes(v)).slice(0, 8);
-      const twin = all.map(([n, c]) => [n, c, ` ${v} `.indexOf(` ${norm(c.ar)} `)]).filter((x) => x[2] >= 0).sort((a, b) => a[2] - b[2]);
+      // دولتان فأكثر في سطر واحد: «مصر وتركيا وإندونيسيا» أو «مصر، تركيا»: تُفصل واو العطف والفواصل (ويبقى الاسم الذي أوله واو كما هو)
+      const findIn = (txt) => all.map(([n, c]) => [n, c, txt.indexOf(` ${norm(c.ar)} `)]).filter((x) => x[2] >= 0).sort((a, b) => a[2] - b[2]);
+      const flat = ` ${v.replace(/[،,؛;]/g, " ").replace(/\s+/g, " ")} `, unwaw = flat.replace(/ و(?=\S)/g, " ");
+      const t1 = findIn(flat), t2 = findIn(unwaw), twin = t2.length > t1.length ? t2 : t1;
       items = [];
       if (twin.length >= 3) items.push({ t: `${twin[0][1].ar}: قارن ${twin.slice(1, 5).map((x) => x[1].ar).join("، ")}`, s: "مقارنة المرشحين", h: `#/compare/${twin[0][1].id}/${twin.slice(1, 5).map((x) => x[1].id).join(",")}` });
       if (twin.length >= 2) items.push({ t: `${twin[0][1].ar} و${twin[1][1].ar}`, s: "مختبر العلاقات", rel: [twin[0][0], twin[1][0]] });
@@ -604,7 +615,7 @@
     const S = await relationsPairStats(a, b);
     const H = window.relationsHelpers, PR = PAPER_RULES, G = S.G;
     const { la, lb, RA, RB, XA, XB, ab } = S;
-    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60).length });
+    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: (R?.knots ?? []).map(([, ar]) => ar), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4]).length });
     const P = [side(RA, XA, la), side(RB, XB, lb)];
     const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join("، ")} و${xs[xs.length - 1]}`);
     const axisAr = (ax) => (ax === "u_state" ? "محور الدولة" : "محور التبادل");
@@ -653,15 +664,15 @@
       S.shB > S.shA * PR.asym[0] && S.shB >= 0.02 && `${la} أهمّ ${H.li(lb)} من أهمية ${lb} ${H.li(la)}: ${la} ${H.pct(S.shB)} من تجارة ${lb}، و${lb} ${H.pct(S.shA)} من تجارة ${la}. ورقة في يد ${la}.`,
       S.shA > S.shB * PR.asym[0] && S.shA >= 0.02 && `${lb} أهمّ ${H.li(la)} من أهمية ${la} ${H.li(lb)}: ${lb} ${H.pct(S.shA)} من تجارة ${la}، و${la} ${H.pct(S.shB)} من تجارة ${lb}. ورقة في يد ${lb}.`,
       S.selShared.length && `أطر قائمة تجمعهما: ${S.selShared.slice(0, 5).map((q) => S.ORG[q][0]).join("، ")}.`,
-      S.onlyB.length && `بوابات عبر ${lb}: هي عضو في ${S.onlyB.slice(0, 3).map((q) => S.ORG[q][0]).join("، ")}، و${la} ليست.`,
-      S.onlyA.length && `بوابات عبر ${la}: هي عضو في ${S.onlyA.slice(0, 3).map((q) => S.ORG[q][0]).join("، ")}، و${lb} ليست.`,
+      S.onlyB.length && `بوابات عبر ${lb}: هي عضو في ${S.onlyB.slice(0, 3).map((q) => S.ORG[q][0]).join("، ")}، و${la} ليست بين أعضائها المسجّلين.`,
+      S.onlyA.length && `بوابات عبر ${la}: هي عضو في ${S.onlyA.slice(0, 3).map((q) => S.ORG[q][0]).join("، ")}، و${lb} ليست بين أعضائها المسجّلين.`,
       S.dist != null && S.dist <= G.close_unga && `تقارب في التصويت (${S.dist.toFixed(2)}): أرضية للتنسيق في المحافل.`,
       S.sh.length && `ذاكرة مشتركة: حكم الكيان نفسه أرضيهما في ${H.count(S.sh.length, ["", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])} (${S.shEnt.slice(0, 3).map((k) => ent(k)?.ar ?? k).join("، ")}).`,
       ...[[S.migAB, la, lb], [S.migBA, lb, la]].filter(([m]) => m && m[1] >= PR.diaspora[0]).map(([m, from, to]) => `جسر بشري: يقيم في ${to} ${ppl(m[1])} من مواليد ${from}، قناة للتحويلات والعمالة والقوة الناعمة.`),
       ...(() => { const [ea, eb] = [P[0].E.energy_imp?.[0], P[1].E.energy_imp?.[0]]; return ea != null && eb != null && ((ea <= PR.energyExp[0] && eb >= 30) || (eb <= PR.energyExp[0] && ea >= 30)) ? [`تكامل في الطاقة: ${ea < eb ? la : lb} مصدّرة صافية، و${ea < eb ? lb : la} تستورد ${Math.round(Math.max(ea, eb))}٪ من طاقتها.`] : []; })(),
       ab[4]?.[0] && ab[5]?.[0] && ab[4][0][0] !== ab[5][0][0] && `تكامل في السلع: ${la} تبيع أساساً ${H.chAr(ab[4][0][0])}، و${lb} تبيع أساساً ${H.chAr(ab[5][0][0])}.`,
     ].filter(Boolean);
-    const mem = (x) => { const e = [...new Set((x.R.dna ?? []).filter(Boolean))].filter((k) => ent(k)?.pol).map((k) => ent(k).ar); const lc = x.X?.last_collapse; return `${x.name}: ${x.R.layers} طبقات حكم متمايزة عبر الخرائط${e.length ? `، منها ${e.slice(0, 5).join("، ")}` : ""}.${lc ? ` وآخر انهيار على أرضها ${lc.ar || lc.name} (${yearText(lc.from)} ← ${yearText(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : ""}`; };
+    const mem = (x) => { const e = [...new Set((x.R.dna ?? []).filter(Boolean))].filter((k) => ent(k)?.pol).map((k) => ent(k).ar); const lc = x.X?.last_collapse; return `${x.name}: ${cnt(x.R.layers, ["لا طبقات حكم", "طبقة حكم واحدة", "طبقتا حكم متمايزتان", "طبقات حكم متمايزة", "طبقة حكم متمايزة"])} عبر الخرائط${e.length ? `، منها ${e.slice(0, 5).join("، ")}` : ""}.${lc ? ` وآخر انهيار على أرضها ${lc.ar || lc.name} (${yearText(lc.from)} ← ${yearText(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : ""}`; };
     const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: المدخل الأنجع المصالح لا التاريخ السياسي."];
     const now = [
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
@@ -768,7 +779,7 @@
     const and = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
     const axisE = (ax) => (ax === "u_state" ? "the state axis" : "the exchange axis");
     const partE = (p) => ({ crime: "homicide", armed: "armed conflict", trade: "trade", knowledge: "knowledge" }[p] ?? p);
-    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: knE(R), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60).length });
+    const side = (R, X, name) => ({ R, X, name, E: X?.econ ?? {}, pop: R?.pop, g: R?.gdppc, knots: knE(R), sel: (X?.orgs ?? []).filter((o) => o[3] <= 60 && !o[4]).length });
     const P = [side(RA, XA, la), side(RB, XB, lb)];
     const energyE = (x) => (x == null ? "—" : x < 0 ? `net exporter: production exceeds use by ${Math.round(-x)}%` : `imports ${Math.round(x)}% of its energy`);
     // 1. Bottom line up front
@@ -857,8 +868,8 @@
       S.shB > S.shA * PR.asym[0] && S.shB >= 0.02 && `${la} matters more to ${lb} than the reverse: ${la} is ${pctE(S.shB)} of ${lb}'s trade, ${lb} is ${pctE(S.shA)} of ${la}'s. Leverage for ${la}.`,
       S.shA > S.shB * PR.asym[0] && S.shA >= 0.02 && `${lb} matters more to ${la} than the reverse: ${lb} is ${pctE(S.shA)} of ${la}'s trade, ${la} is ${pctE(S.shB)} of ${lb}'s. Leverage for ${lb}.`,
       S.selShared.length && `Existing frameworks: ${S.selShared.slice(0, 5).map(orgE).join(", ")}.`,
-      S.onlyB.length && `Gateways through ${lb}: a member of ${and(S.onlyB.slice(0, 3).map(orgE))}, where ${la} is not.`,
-      S.onlyA.length && `Gateways through ${la}: a member of ${and(S.onlyA.slice(0, 3).map(orgE))}, where ${lb} is not.`,
+      S.onlyB.length && `Gateways through ${lb}: a member of ${and(S.onlyB.slice(0, 3).map(orgE))}, where ${la} is not a recorded member.`,
+      S.onlyA.length && `Gateways through ${la}: a member of ${and(S.onlyA.slice(0, 3).map(orgE))}, where ${lb} is not a recorded member.`,
       S.dist != null && S.dist <= G.close_unga && `Close voting (${S.dist.toFixed(2)}): ground for coordination in multilateral forums.`,
       S.sh.length && `Shared memory: the same polity ruled both territories in ${S.sh.length} map${S.sh.length === 1 ? "" : "s"} (${S.shEnt.slice(0, 3).map(entE).join(", ")}).`,
       ...[[S.migAB, la, lb], [S.migBA, lb, la]].filter(([m]) => m && m[1] >= PR.diaspora[0]).map(([m, from, to]) => `Human bridge: ${pplE(m[1])} people born in ${from} live in ${to}, a channel for remittances, labour and soft power.`),
@@ -947,7 +958,7 @@
       <h2 class="sec">تكتلات بارزة</h2><div class="cards bl-cards">${BL._meta.featured.map((q) => card([q, BL.blocs[q]])).join("")}</div>
       <h2 class="sec">كل التكتلات (${all.length})</h2>
       <label class="sr" for="bl-q">ابحث في التكتلات</label><input id="bl-q" class="bl-q" type="search" placeholder="ابحث باسم التكتل بالعربية أو الإنجليزية…" autocomplete="off">
-      <div class="bl-list" id="bl-list">${rest.map(([q, b]) => `<a href="#/bloc/${q}" data-k="${esc(norm(`${b.ar} ${b.en}`))}"><span>${esc(b.ar)}</span><small>${nStates(b.members.length)}</small></a>`).join("")}</div>
+      <div class="bl-list" id="bl-list">${rest.map(([q, b]) => `<a href="#/bloc/${q}" data-k="${esc(norm(`${b.ar} ${b.en}`))}"><span>${esc(b.ar)}</span><small>${nStates(b.members.length)}${b.partial ? " · سجل ناقص" : ""}</small></a>`).join("")}</div>
       <p class="note">${esc(BLOC_NOTE)} «البارزة» اختيار تحريري معلن من التكتلات السياسية والاقتصادية والأمنية.</p>`;
     $("#bl-q").addEventListener("input", (e) => { const v = norm(e.target.value); for (const a of document.querySelectorAll("#bl-list a")) a.hidden = !!v && !a.dataset.k.includes(v); });
   }
@@ -956,14 +967,16 @@
     if (!b) { v.innerHTML = `<p class="lead" style="margin-top:30px">لا تكتل بهذا المعرّف في السجل.</p>`; return; }
     setTitle(`${b.ar}: تكتل`);
     const all = Object.values(BL.blocs), C = (id) => byId()[id]?.[1];
-    const sds = all.filter((x) => x.unga && x.unga[2] >= 3).map((x) => x.unga[1]);
-    const cohesion = b.unga && b.unga[2] >= 3 ? sds.filter((x) => x > b.unga[1]).length / sds.length : null;
-    const medIntra = median(all.map((x) => x.intra).filter((x) => x != null));
+    const base = all.filter((x) => !x.partial); // التكتلات التي سجلها يمثّلها: وحدها أساس المقارنة
+    const sds = base.filter((x) => x.unga && x.unga[2] >= 3).map((x) => x.unga[1]);
+    const cohesion = !b.partial && b.unga && b.unga[2] >= 3 ? sds.filter((x) => x > b.unga[1]).length / sds.length : null;
+    const medIntra = median(base.map((x) => x.intra).filter((x) => x != null));
     const names = (lst) => lst.map(([id]) => C(id)?.ar ?? id).join("، ");
     const S = D._meta.scenarios, scs = Object.entries(b.sc).sort((x, y) => y[1] - x[1]);
     const bluf = [
+      b.partial && `تنبيه: سجل أعضائها في ويكي بيانات ناقص (${b.partial}). فكل ما يلي عن أعضائها المسجّلين وحدهم، ولا يصف المنظمة، ولا يُقارن بغيرها.`,
       `تضم ${nStates(b.members.length)} في السجل، سكانها ${big(b.pop)}، وتجارتها السلعية ${money(b.trade)} (${D._meta.trade_year}).`,
-      b.intra != null && `تجارتها البينية ${(b.intra * 100).toFixed(1)}٪ من مجموع تجارة أعضائها، ${b.intra >= medIntra ? "فوق" : "دون"} الوسيط بين التكتلات (${(medIntra * 100).toFixed(1)}٪).`,
+      !b.partial && b.intra != null && `تجارتها البينية ${(b.intra * 100).toFixed(1)}٪ من مجموع تجارة أعضائها، ${b.intra >= medIntra ? "فوق" : "دون"} الوسيط بين التكتلات (${(medIntra * 100).toFixed(1)}٪).`,
       cohesion != null && `في الجمعية العامة: انحراف مواقف أعضائها ${b.unga[1].toFixed(2)}، فهي أكثر تماسكاً في التصويت من ${Math.round(cohesion * 100)}٪ من التكتلات.${b.far.length ? ` وأبعد أعضائها عن مركزها: ${names(b.far.slice(0, 2))}.` : ""}`,
       b.partners.length && `أكبر شركائها التجاريين من خارجها: ${b.partners.slice(0, 3).map(([id, t]) => `${C(id)?.ar ?? id} (${money(t)})`).join("، ")}.`,
       b.near.length && `أقرب غير الأعضاء إلى مركزها في التصويت: ${names(b.near.slice(0, 4))}.`,
@@ -1052,7 +1065,10 @@
   const rendered = new Set();
   async function route() {
     await ready;
-    const h = location.hash;
+    // المعرّفات بالحروف الكبيرة: #/c/egy يصير #/c/EGY بدل أن يسقط إلى الموجز
+    const up = location.hash.replace(/^(#\/(?:c|orbit|paper|paper-en|rel|compare)\/)([a-z0-9,/-]+)$/i, (_, p, ids) => p + ids.toUpperCase());
+    if (up !== location.hash) { history.replaceState(null, "", up); }
+    const h = up;
     let m;
     // رابط العلاقة (#/rel/EGY-TUR أو #rel-EGY-TUR من المختبر نفسه): المختبر فوق الموجز
     if ((m = h.match(/^#\/?rel[-/]([A-Z0-9]{3})-([A-Z0-9]{3})$/))) {
@@ -1101,6 +1117,10 @@
     if (rel && !rel.hidden && !location.hash.match(/rel/)) rel.hidden = true, document.body.classList.remove("rel-open");
     hideTip();
   }
-  window.addEventListener("hashchange", route);
-  ready.then(() => { search(); route(); });
+  // فشل تحميل بيانات صفحة (شبكة، أو ملف ناقص): رسالة في الصفحة نفسها بدل صفحة فارغة أو «جارٍ…» لا ينتهي
+  const failMsg = `<p class="lead" style="margin-top:30px">تعذّر تحميل بيانات هذه الصفحة. تحقّق من الاتصال وأعد تحميلها.</p>`;
+  const safeRoute = () => route().catch(() => { const v = document.querySelector(".view:not([hidden])"); if (v) v.innerHTML = failMsg; });
+  window.addEventListener("hashchange", safeRoute);
+  document.getElementById("skip")?.addEventListener("click", () => { const m = document.getElementById("main"); if (m) { m.tabIndex = -1; m.focus(); } });
+  ready.then(() => { search(); safeRoute(); }, () => { const m = document.getElementById("main"); if (m) m.innerHTML = failMsg; });
 })();
