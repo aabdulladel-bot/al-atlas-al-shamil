@@ -39,6 +39,12 @@ EDGE = {e["id"]: e for e in MIND["edges"]}
 NE = json.loads((ROOT / "data/raw/naturalearth/ne_50m_admin_0_countries.geojson").read_text(encoding="utf-8"))
 ISO = {f["properties"]["NAME"]: f["properties"]["ADM0_A3"] for f in NE["features"] if f["properties"].get("NAME") and f["properties"].get("ADM0_A3")}
 AR = {f["properties"]["NAME"]: f["properties"].get("NAME_AR") for f in NE["features"]}
+# رمز السكان في الأمم المتحدة حين يخالف ADM0_A3 في Natural Earth: فلسطين PSX/PSE، وجنوب السودان SDS/SSD، والصحراء الغربية
+# SAH/ESH من ISO_A3_EH؛ وكوسوفو بلا رمز ISO فرمزها في التوقعات السكانية XKX. بلا هذا تبقى بلا سكان ولا عمر وسيط
+_ADM = {f["properties"].get("ADM0_A3") for f in NE["features"]}
+WPP_ISO = {f["properties"]["NAME"]: f["properties"]["ISO_A3_EH"] for f in NE["features"]  # لا رمز بلدٍ آخر: جزر أشمور ISO_A3_EH عندها AUS
+           if f["properties"].get("ISO_A3_EH", "-99") not in ("-99", f["properties"].get("ADM0_A3")) and f["properties"]["ISO_A3_EH"] not in _ADM}
+WPP_ISO["Kosovo"] = "XKX"
 
 YS = {y for pair in CFG["wpp"].values() for y in pair}
 WPP = {}
@@ -195,7 +201,7 @@ def build_country(c):
     sc = scenario_of(state, exch)
     edge = [k for k, v in (("u_state", state), ("u_exchange", exch)) if v is not None and abs(v - CFG["split"]) < CFG["edge_band"]]
     sig, dirs = {}, {}
-    w = WPP.get(iso)
+    w = WPP.get(iso) or WPP.get(WPP_ISO.get(c))
     if w:
         a, b = CFG["wpp"]["recent"]
         c0, c1 = CFG["wpp"]["projected"]

@@ -317,7 +317,9 @@ def main():
     for f in NE:
         p = f["properties"]
         code = str(p.get("ISO_N3_EH") or "")
-        if code.lstrip("-").isdigit() and int(code) > 0 and p["NAME"] in RI["countries"]:
+        # الرمز العددي يتشاركه البلد وأقاليمه في Natural Earth (أستراليا وجزر أشمور كلاهما 036): يأخذه صاحب رمز ISO وحده،
+        # وإلا ذهبت جاليات أستراليا كلها إلى جزر غير مأهولة
+        if code.lstrip("-").isdigit() and int(code) > 0 and p["NAME"] in RI["countries"] and owns_iso(p["NAME"], RI["countries"][p["NAME"]]):
             m49[int(code)] = RI["countries"][p["NAME"]]["id"]
     MO, MI = migration(m49)
     prof, orgs, mem, prof_en = profiles()
