@@ -1,0 +1,109 @@
+{
+  "_meta": {
+    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت.",
+    "checked": "2026-12-12",
+    "licence": "CC BY-SA 4.0 (ويكيبيديا): اقتباسات قصيرة مع الإسناد"
+  },
+  "Q7795": {
+    "set": [
+      "DZA",
+      "GNQ",
+      "GAB",
+      "IRN",
+      "IRQ",
+      "KWT",
+      "LBY",
+      "NGA",
+      "COG",
+      "SAU",
+      "VEN"
+    ],
+    "source": "https://en.wikipedia.org/wiki/OPEC",
+    "quote": "The current OPEC members are Algeria, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, the Republic of the Congo, Saudi Arabia, and Venezuela.",
+    "note": "انسحبت الإمارات من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وأنغولا من قبل؛ وسجل ويكي بيانات لم يُحدَّث",
+    "checked": "2026-12-12"
+  },
+  "Q4264": {
+    "set": [
+      "ARG",
+      "BOL",
+      "BRA",
+      "PRY",
+      "URY",
+      "VEN"
+    ],
+    "suspended": [
+      "VEN"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Mercosur",
+    "quote": "Its full members are Argentina , Bolivia , Brazil , Paraguay , and Uruguay .",
+    "note": "المكسيك مراقبة لا عضو، وفنزويلا عضو معلّقة عضويته منذ ديسمبر 2016، وبوليفيا عضو كامل منذ يوليو 2024",
+    "checked": "2026-12-12"
+  },
+  "Q7768": {
+    "set": [
+      "BRN",
+      "KHM",
+      "IDN",
+      "LAO",
+      "MYS",
+      "MMR",
+      "PHL",
+      "SGP",
+      "THA",
+      "TLS",
+      "VNM"
+    ],
+    "source": "https://en.wikipedia.org/wiki/ASEAN",
+    "quote": "Timor-Leste joined ASEAN on 26 October 2025 during the 47th ASEAN Summit as its 11th member, it is the latest country to join this association, completing a two-decade accession process.",
+    "note": "أستراليا شريك حوار لا عضو",
+    "checked": "2026-12-12"
+  },
+  "Q47543": {
+    "add": [
+      "GUY"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Organisation_of_Islamic_Cooperation",
+    "quote": "Some member countries- Ivory Coast , Guyana , Gabon , Mozambique , Nigeria , Suriname , Togo and Uganda are not Muslim-majority.",
+    "note": "57 دولة عضواً؛ غيانا ناقصة من سجل ويكي بيانات",
+    "checked": "2026-12-12"
+  },
+  "Q816706": {
+    "add": [
+      "COM"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Southern_African_Development_Community",
+    "quote": "As of 2022, the SADC has a total of 16 member states",
+    "note": "جزر القمر عضو، ناقصة من سجل ويكي بيانات",
+    "checked": "2026-12-12"
+  },
+  "Q7785": {
+    "add": [
+      "GBR"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Commonwealth_of_Nations",
+    "quote": "The Commonwealth comprises 56",
+    "note": "المملكة المتحدة عضو مؤسس، ناقصة من سجل ويكي بيانات",
+    "checked": "2026-12-12"
+  },
+  "Q134102": {
+    "remove": [
+      "NER",
+      "MLI",
+      "BFA"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Organisation_internationale_de_la_Francophonie",
+    "quote": "Following military coups and disputes over the suspension of their membership, Niger , Mali and Burkina Faso announced their withdrawal from the OIF in March 2025.",
+    "note": "انسحبت النيجر ومالي وبوركينا فاسو في مارس 2025",
+    "checked": "2026-12-12"
+  },
+  "Q123759": {
+    "remove": [
+      "NIC"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Organization_of_American_States",
+    "quote": "2023: Nicaragua completed its withdrawal from the OAS.",
+    "note": "أتمّت نيكاراغوا انسحابها في 2023",
+    "checked": "2026-12-12"
+  }
+}

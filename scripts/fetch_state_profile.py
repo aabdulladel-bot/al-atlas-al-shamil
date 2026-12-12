@@ -24,8 +24,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/raw/wikidata"
 UA = "AlAtlasAlShamil/0.1 (https://github.com/aabdulladel-bot/al-atlas-al-shamil; non-commercial research)"
 ISO_ALIAS = {"Q756617": "DNK"}
+# عضويات الدولة المسجّلة على عنصر «البلد المكوِّن» لا على عنصر المملكة: الاتحاد الأوروبي والناتو لهولندا على Q55 (66 منظمة)
+# لا على Q29999 (23)، ولبعض عضويات الدنمارك على Q35. تُضم إلى عضويات الدولة نفسها، ولا تدخل ملامح الحكم
+MEMBER_ALIAS = {"Q35": "DNK", "Q55": "NLD"}
 STATE = "{ ?c wdt:P31 wd:Q3624078 ; wdt:P298 ?iso . } UNION { VALUES (?c ?iso) { " + " ".join(
     f'(wd:{q} "{iso}")' for q, iso in ISO_ALIAS.items()) + " } }"
+MSTATE = "{ ?c wdt:P31 wd:Q3624078 ; wdt:P298 ?iso . } UNION { VALUES (?c ?iso) { " + " ".join(
+    f'(wd:{q} "{iso}")' for q, iso in {**ISO_ALIAS, **MEMBER_ALIAS}.items()) + " } }"
 PROFILE = """SELECT ?iso ?prop ?val ?valAr ?valEn WHERE {
   """ + STATE + """
   VALUES (?p ?prop) { (wdt:P122 "government") (wdt:P35 "head_of_state") (wdt:P6 "head_of_government") (wdt:P37 "official_language") (wdt:P36 "capital") (wdt:P38 "currency") }
@@ -38,7 +43,7 @@ STATEMENT = f"""?st wikibase:rank ?rk . FILTER(?rk != wikibase:DeprecatedRank)
   FILTER NOT EXISTS {{ ?st pq:P582 ?end }}
   FILTER NOT EXISTS {{ VALUES ?role {{ {NOT_MEMBER} }} {{ ?st pq:P2868 ?role }} UNION {{ ?st pq:P3831 ?role }} UNION {{ ?st pq:P1552 ?role }} }}"""
 MEMBERS = f"""SELECT DISTINCT ?iso ?org ?orgAr (COALESCE(?orgEn0, ?orgMul) AS ?orgEn) WHERE {{
-  {STATE} ?c p:P463 ?st . ?st ps:P463 ?org .
+  {MSTATE} ?c p:P463 ?st . ?st ps:P463 ?org .
   FILTER NOT EXISTS {{ ?org wdt:P576 ?dissolved }}
   {STATEMENT}
   OPTIONAL {{ ?org rdfs:label ?orgAr FILTER(LANG(?orgAr) = "ar") }}
@@ -46,7 +51,7 @@ MEMBERS = f"""SELECT DISTINCT ?iso ?org ?orgAr (COALESCE(?orgEn0, ?orgMul) AS ?o
   OPTIONAL {{ ?org rdfs:label ?orgMul FILTER(LANG(?orgMul) = "mul") }}  # التسمية متعددة اللغات حين لا إنجليزية (مجلس سيرن)
 }} ORDER BY ?iso ?org"""
 HAS_PART = f"""SELECT DISTINCT ?iso ?org WHERE {{
-  {STATE} ?org p:P527 ?st . ?st ps:P527 ?c .
+  {MSTATE} ?org p:P527 ?st . ?st ps:P527 ?c .
   {STATEMENT}
 }} ORDER BY ?iso ?org"""
 

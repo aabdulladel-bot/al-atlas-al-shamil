@@ -61,8 +61,12 @@
   "contested": {
     "SAU": {
       "Q243630": {
-        "why": "دُعيت السعودية إلى بريكس في 2023، ولم تُعلن انضمامها رسمياً، وتقول إنها ما زالت تدرس العضوية",
-        "ref": "https://www.bloomberg.com/news/articles/2025-01-20/saudi-arabia-is-still-assessing-brics-membership-minister-says"
+        "why": "تعدّها مصادر بريكس الرسمية والدول الأعضاء عضواً، والسعودية لم تؤكد انضمامها رسمياً وتصف مشاركتها بعبارات متفاوتة",
+        "ref": "https://www.cfr.org/councilofcouncils/global-memo/the-brics-summit-2025-the-challenge-to-find-common-ground",
+        "ref2": "https://en.wikipedia.org/wiki/BRICS",
+        "verified": "2026-12-12",
+        "quote_sha256": "6b2481045f3f406da661d3ec4162fc40f5def1cb22181ebc7dbe650492f7c74d",
+        "quote2": "Consequently, Saudi Arabia is listed as a BRICS member by official BRICS sources and is treated as one by other members of the organization, while Saudi Arabia continues to maintain ambiguity regarding its status."
       }
     }
   }

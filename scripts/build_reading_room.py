@@ -91,10 +91,35 @@ def profiles():
         q = r["org"].rsplit("/", 1)[-1]
         if q in notes["exclude"]:
             continue
-        o = orgs.setdefault(q, {"ar": r["orgAr"] or notes["ar"].get(q), "en": notes["en"].get(q) or r["orgEn"] or q, "n": 0, "wide": notes["wide"].get(q), "decl": None})
+        o = orgs.setdefault(q, {"ar": r["orgAr"] or notes["ar"].get(q), "en": notes["en"].get(q) or r["orgEn"] or q, "n": 0, "wide": notes["wide"].get(q), "decl": None, "verified": None})
         if q not in mem.setdefault(r["iso"], []):
             mem[r["iso"]].append(q)
             o["n"] += 1
+    # قوائم أعضاء موثّقة لتكتلات بارزة (scripts/config/org_verified.json): تحل محل السجل أو تصحح عضواً بعينه، ولكلٍّ مصدره واقتباسه
+    VER = json.loads((ROOT / "scripts/config/org_verified.json").read_text(encoding="utf-8"))
+    for q, v in VER.items():
+        if q == "_meta" or q not in orgs:
+            continue
+        snap = ROOT / f"private/references/wikipedia/{q}.html"
+        if snap.exists():  # نسخة المقالة محلية فقط: يُطابَق الاقتباس إن وُجدت
+            import html as _h
+            import re as _re
+            t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
+            if v["quote"] not in t:
+                sys.exit(f"اقتباس التحقق من {q} لا يطابق نسخة المقالة")
+        want = set(v["set"]) if "set" in v else None
+        for iso, lst in mem.items():
+            has = q in lst
+            keep = (iso in want) if want is not None else ((has or iso in v.get("add", [])) and iso not in v.get("remove", []))
+            if has and not keep:
+                lst.remove(q)
+            elif keep and not has:
+                lst.append(q)
+        for iso in (want or set(v.get("add", []))) - set(mem):
+            mem[iso] = [q]
+        orgs[q]["n"] = sum(1 for lst in mem.values() if q in lst)
+        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", [])}
+        orgs[q]["wide"] = None if "set" in v else orgs[q]["wide"]
     # سجل الأعضاء ناقص لكثير من المنظمات العالمية: منظومة الأمم المتحدة، وما عدده المعلن المؤرَّخ فوق حدّ الانتقائية، لا تُعدّ انتقائية
     sel_max, min_rec = notes["_meta"]["selective_max"], notes["_meta"]["min_record"]
     for o in orgs.values():
@@ -229,7 +254,7 @@ def build_blocs(countries, rel_files, orgs):
         pops = [countries[n]["pop"][0] for n in ms if countries[n]["pop"]]
         o = orgs[q]
         out[q] = {
-            "ar": o["ar"] or o["en"], "en": o["en"], "n_wd": o["n"], "decl": o["decl"],
+            "ar": o["ar"] or o["en"], "en": o["en"], "n_wd": o["n"], "decl": o["decl"], "verified": o["verified"],
             # منظمة عضويتها أوسع من سجلها، وسجلها دون أربعة أخماس عددها المعلن (أو دون 150 دولة بلا عدد معلن): أرقام التكتل لأعضائه المسجّلين وحدهم، فلا تُقارن بغيره
             "partial": o["wide"] if o["wide"] and (len(ms) < 0.8 * o["decl"][0] if o["decl"] else len(ms) < 150) else None,
             "members": sorted((countries[n]["id"] for n in ms), key=lambda i: -countries[by_id[i]]["trade"]),
@@ -424,7 +449,7 @@ def main():
             "bluf": fo.get("bluf"), "why": fo.get("why"),
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
             "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,
-            "gov_fix": ({k: {x: v[x] for x in ("since", "why", "ref", "quote")} for k, v in CORR.get(ri["iso3"], {}).items()} or None) if owns_iso(n, ri) else None,
+            "gov_fix": ({k: {x: v.get(x) for x in ("since", "why", "ref", "verified")} for k, v in CORR.get(ri["iso3"], {}).items()} or None) if owns_iso(n, ri) else None,
             "ext": EXT.get(n, []),
             "mig_out": MO.get(ri["id"], {}), "mig_in": MI.get(ri["id"], {}),
         }
@@ -493,6 +518,7 @@ def main():
         x = {k: c.pop(k) for k in DETAIL}
         cx = contested.get(RI["countries"][n]["iso3"], {})
         x["orgs"] = [[q, *om[q], cx[q]["why"] if q in cx else 0] for q in x["orgs"] if q in om]
+        x["orgs_open"] = {q: {k: cx[q].get(k) for k in ("ref", "verified")} for q in cx} or None
         x["sunan"] = [[sid, *sm[sid]] for sid in x["sunan"] if sid in sm]
         details[f"d/{c['id']}.json"] = x
     return {
