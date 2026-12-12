@@ -95,10 +95,24 @@ def main():
     if changed or items:
         log["runs"] = ([run] + log["runs"])[:KEEP]
     CHANGES.write_text(json.dumps(log, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # التحقق من التكتلات البارزة بمقالاتها (scripts/verify_blocs.py): إشارات للمراجعة لا تُطبَّق آلياً، ولا يُفشل غيابُ الشبكة التحديث
+    blocs_md = ""
+    try:
+        subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_blocs.py")], check=True, timeout=1800)
+        blocs_md = (ROOT / "out/bloc_check.md").read_text(encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        blocs_md = f"### التحقق من التكتلات البارزة\n\nتعذّر: {str(e)[:200]}\n"
+    # رؤساء الدول والحكومات بصناديق معلومات مقالاتهم (scripts/verify_leaders.py): ويكي بيانات تأخرت عن وقائع رسمية
+    try:
+        subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_leaders.py")], check=True, timeout=3000)
+        blocs_md += "\n" + (ROOT / "out/leader_check.md").read_text(encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        blocs_md += f"\n### التحقق من رؤساء الدول والحكومات\n\nتعذّر: {str(e)[:200]}\n"
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"## تحديث البيانات الدوري ({now[:10]})", "", f"المصادر التي تغيّرت ملفاتها: {'، '.join(changed) or 'لا شيء'}", "",
              f"### تغيّرات الدول ({len(items)})", *[f"- {i['text']}" for i in items[:80]], "" if len(items) <= 80 else f"- …و{len(items) - 80} غيرها",
              "", "### سنوات جديدة في مؤشرات البنك الدولي", *[f"- {k}: {n} دولة" for k, n in run["econ_new_year"].items()],
+             "", blocs_md,
              "", "فُحص بـ `npm run check:all`. لا يُدمج إلا بقرار صاحب المشروع، ولا يُنشر قبل `check:launch`.",
              "", "🤖 تحديث آلي بسكربت scripts/refresh_data.py"]
     SUMMARY.write_text("\n".join(lines) + "\n", encoding="utf-8")

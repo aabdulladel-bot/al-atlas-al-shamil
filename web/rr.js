@@ -1060,11 +1060,16 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
   const KIND = { gov: ["الحكم", "var(--warm)"], join: ["انضمام", "var(--accent)"], leave: ["خروج", "var(--rose)"] };
   const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "السياحة", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون" };
   async function changes() {
-    const C = await changesReady().catch(() => ({ runs: [] }));
-    const runs = C.runs || [];
+    const [C, V] = await Promise.all([changesReady().catch(() => ({ runs: [] })), getJson("data/rr/verified.json").catch(() => ({ items: [] }))]);
+    const runs = C.runs || [], fixes = V.items || [];
+    // التصحيحات الموثّقة أولاً: أهم ما تغيّر في العالم قد يتأخر عنه سجل ويكي بيانات أشهراً (خروج الإمارات من أوبك)
+    const fixHtml = fixes.length ? `<section class="panel ch-run"><h2>تصحيحات موثّقة (${fixes.length})</h2>
+        <p class="note">ما تأخر عنه سجل ويكي بيانات فصُحّح في الأطلس بمصدر واقتباس مطابق، الأحدث أولاً.</p>
+        <ul class="ch-list">${fixes.map((x) => `<li><span class="ch-k" style="--c:${x.kind === "gov" ? "var(--warm)" : "var(--accent)"}">${x.kind === "gov" ? "الحكم" : "التكتلات"}</span><a href="${x.kind === "gov" ? `#/c/${esc(x.id)}` : `#/bloc/${esc(x.q)}`}"><b>${esc(x.title)}</b></a>: ${esc(x.text)} <small>(${esc(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">المصدر</a>${x.official ? ` · <a href="${esc(x.official)}" target="_blank" rel="noopener">الموقع الرسمي</a>` : ""})</small></li>`).join("")}</ul></section>` : "";
     $("#v-changes").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>ما الذي تغيّر؟</b></nav>
       <h1 class="sec">ما الذي تغيّر؟</h1>
       <p class="lead">يُحدَّث الأطلس شهرياً من المصادر سريعة التغيّر: ملامح الدول وعضوياتها من ويكي بيانات، ومؤشرات البنك الدولي. هنا ما تغيّر بين تحديث وآخر: من تبدّل في الحكم، ومن انضم إلى تكتل أو خرج منه، وأي المؤشرات صدرت لها أرقام سنة جديدة.</p>
+      ${fixHtml}
       ${runs.length ? runs.map((r) => `<section class="panel ch-run"><h2>تحديث ${esc(r.date)}</h2>
         <p class="note">المصادر التي تغيّرت ملفاتها: ${r.sources.length ? r.sources.map(esc).join("، ") : "لا شيء"}${Object.keys(r.econ_new_year || {}).length ? ` · أرقام سنة جديدة: ${Object.entries(r.econ_new_year).map(([k, n]) => `${esc(ECON_AR[k] ?? k)} (${n} دولة)`).join("، ")}` : ""}</p>
         ${r.items.length ? `<ul class="ch-list">${r.items.map((it) => `<li><span class="ch-k" style="--c:${KIND[it.kind]?.[1] ?? "var(--muted)"}">${esc(KIND[it.kind]?.[0] ?? it.kind)}</span><a href="#/c/${esc(it.id)}">${esc(it.text)}</a></li>`).join("")}</ul>` : `<p class="note">لا تغيّر في ملامح الدول ولا في عضوياتها.</p>`}</section>`).join("")

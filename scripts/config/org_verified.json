@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت. official: تأكيد من الموقع الرسمي للتكتل (مرجع بلا استخراج، الطبقة C): الرابط والتاريخ وبصمة الاقتباس، والاقتباس ونسخة الصفحة في private/references/.",
+    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت. official: تأكيد من الموقع الرسمي للتكتل (مرجع بلا استخراج، الطبقة C): الرابط والتاريخ وبصمة الاقتباس، والاقتباس ونسخة الصفحة في private/references/. priority: ترتيب التصحيح في سجل «ما الذي تغيّر؟» بين ما يتشارك تاريخه (الأعلى أولاً).",
     "checked": "2026-12-12",
     "licence": "CC BY-SA 4.0 (ويكيبيديا): اقتباسات قصيرة مع الإسناد"
   },
@@ -21,7 +21,8 @@
     "source": "https://en.wikipedia.org/wiki/OPEC",
     "quote": "The current OPEC members are Algeria, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, the Republic of the Congo, Saudi Arabia, and Venezuela.",
     "note": "انسحبت الإمارات من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وأنغولا من قبل؛ وسجل ويكي بيانات لم يُحدَّث",
-    "checked": "2026-12-12"
+    "checked": "2026-12-12",
+    "priority": 2
   },
   "Q4264": {
     "set": [
@@ -109,11 +110,39 @@
   },
   "Q123759": {
     "remove": [
-      "NIC"
+      "NIC",
+      "CUB"
     ],
     "source": "https://en.wikipedia.org/wiki/Organization_of_American_States",
-    "quote": "2023: Nicaragua completed its withdrawal from the OAS.",
-    "note": "أتمّت نيكاراغوا انسحابها في 2023",
+    "quote": "As of November 2023, 32 states in the Americas are OAS members.",
+    "note": "32 دولة عضواً: أتمّت نيكاراغوا انسحابها في 2023، وانسحبت فنزويلا قبلها، وكوبا لم تعد إلى المشاركة بعد رفع تعليقها في 2009",
+    "checked": "2026-12-12"
+  },
+  "Q7779": {
+    "remove": [
+      "TKM"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Commonwealth_of_Independent_States",
+    "quote": "All the founding states, apart from Ukraine and Turkmenistan , ratified the Charter of the CIS and became member states of it.",
+    "note": "تركمانستان دولة منتسبة لا عضو؛ ومولدوفا عضو منسحبة، وانسحابها نافذ في 8 أبريل 2027",
+    "checked": "2026-12-12"
+  },
+  "Q205995": {
+    "add": [
+      "MSR"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Caribbean_Community",
+    "quote": "currently includes all the independent Anglophone island countries plus Belize , Guyana , Montserrat and Suriname",
+    "note": "مونتسرات عضو كامل (إقليم بريطاني)، ناقصة من سجل ويكي بيانات",
+    "checked": "2026-12-12"
+  },
+  "Q170481": {
+    "add": [
+      "HKG"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Asia-Pacific_Economic_Cooperation",
+    "quote": "as well as Hong Kong, which entered APEC as a British colony but it is now a Special Administrative Region of the People's Republic of China .",
+    "note": "21 اقتصاداً عضواً (لا «دولة»)، منها هونغ كونغ وتايوان باسم «تايبيه الصينية»؛ هونغ كونغ ناقصة من سجل ويكي بيانات",
     "checked": "2026-12-12"
   }
 }
