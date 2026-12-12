@@ -104,7 +104,7 @@ def main():
         blocs_md = f"### التحقق من التكتلات البارزة\n\nتعذّر: {str(e)[:200]}\n"
     # رؤساء الدول والحكومات بصناديق معلومات مقالاتهم (scripts/verify_leaders.py): ويكي بيانات تأخرت عن وقائع رسمية
     try:
-        subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_leaders.py")], check=True, timeout=3000)
+        subprocess.run([sys.executable, "-I", str(ROOT / "scripts/verify_leaders.py"), "--budget=2700"], check=True, timeout=3300)
         blocs_md += "\n" + (ROOT / "out/leader_check.md").read_text(encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         blocs_md += f"\n### التحقق من رؤساء الدول والحكومات\n\nتعذّر: {str(e)[:200]}\n"

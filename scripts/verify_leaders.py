@@ -58,7 +58,10 @@ def leaders_from_wikitext(wt):
 
 
 def main():
-    want = set(sys.argv[1:])
+    # ميزانية وقت داخلية (ثوانٍ): ويكيبيديا تخنق الطلبات أحياناً، فيُكتب ما قُرئ ويُذكر ما لم يُبلغ، بدل أن يضيع كله بمهلة خارجية
+    budget = float(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--budget=")), 2400))
+    t0 = time.time()
+    want = {a for a in sys.argv[1:] if not a.startswith("--")}
     q = ('SELECT ?iso ?t WHERE { { ?c wdt:P31 wd:Q3624078 ; wdt:P298 ?iso } UNION { VALUES (?c ?iso) { (wd:Q756617 "DNK") } } '
          '?a schema:about ?c ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t }')
     res = json.loads(get("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"})))
@@ -67,6 +70,9 @@ def main():
     for f in sorted((ROOT / "web/data/rr/d").glob("*.json")):
         iso = f.stem
         if (want and iso not in want) or iso not in titles:
+            continue
+        if time.time() - t0 > budget:
+            rows.append({"iso": iso, "error": "لم يُبلغ: انتهت ميزانية الوقت"})
             continue
         d = json.loads(f.read_text(encoding="utf-8"))
         g = d.get("gov_en") or {}
@@ -96,6 +102,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "leader_check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     bad = [r for r in rows if r.get("miss")]
+    err = [r["iso"] for r in rows if r.get("error")]
     lab = {"head_of_state": "رئيس الدولة", "head_of_government": "رئيس الحكومة"}
     md = ["### التحقق من رؤساء الدول والحكومات (ويكيبيديا الإنجليزية)", "",
           f"قُورنت {len(rows)} دولة. للمراجعة لا للتطبيق: التصحيح في `scripts/config/profile_corrections.json` بمرجع واقتباس.", ""]
@@ -103,9 +110,11 @@ def main():
         box = "؛ ".join(f"{t}: {n}" for t, n in r["box"][:4])
         md.append(f"- [{r['iso']}]({r['url']}): " + "، ".join(f"{lab[k]} في الأطلس {' / '.join(v)}" for k, v in r["miss"].items()) + f" — وفي المقالة: {box}")
     if not bad:
-        md.append("لا فرق.")
+        md.append("لا فرق فيما قُرئ.")
+    if err:
+        md += ["", f"لم تُقرأ {len(err)} دولة (اختناق الطلبات أو انتهاء الميزانية): {'، '.join(err[:40])}{'…' if len(err) > 40 else ''}"]
     (OUT / "leader_check.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"الدول: {len(rows)}، فروق: {len(bad)}")
+    print(f"الدول: {len(rows)}، فروق: {len(bad)}، لم تُقرأ: {len(err)}")
 
 
 if __name__ == "__main__":
