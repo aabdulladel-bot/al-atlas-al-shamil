@@ -118,7 +118,7 @@ def profiles():
         for iso in (want or set(v.get("add", []))) - set(mem):
             mem[iso] = [q]
         orgs[q]["n"] = sum(1 for lst in mem.values() if q in lst)
-        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", []),
+        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", []), "priority": v.get("priority", 0),
                                "official": {k: v["official"][k] for k in ("url", "checked")} if v.get("official") else None}
         orgs[q]["wide"] = None if "set" in v else orgs[q]["wide"]
     # سجل الأعضاء ناقص لكثير من المنظمات العالمية: منظومة الأمم المتحدة، وما عدده المعلن المؤرَّخ فوق حدّ الانتقائية، لا تُعدّ انتقائية
@@ -268,6 +268,29 @@ def build_blocs(countries, rel_files, orgs):
         }
     return {"_meta": {"note": f"التكتلات من سجل العضويات في ويكي بيانات (CC0) كما في {PROFILE_DATE}، وقد ينقص أو يتأخر. الأرقام من ملفات غرفة القراءة ومختبر العلاقات.",
                       "featured": [q for q in FEATURED_BLOCS if q in out]}, "blocs": out}
+
+
+def verified_log(countries, orgs):
+    """سجل التصحيحات الموثّقة لصفحة «ما الذي تغيّر؟»: ما صُحّح على سجل ويكي بيانات بمصدر واقتباس (قوائم أعضاء التكتلات من
+    org_verified.json، وملامح الدول من profile_corrections.json)، الأحدث أولاً. بلا هذا يبقى أكبر تغيّر في السنة (خروج الإمارات
+    من أوبك) غائباً عن الصفحة التي يُفترض أن تعلنه."""
+    by_iso = {RI["countries"][n]["iso3"]: c for n, c in countries.items() if RI["countries"][n].get("iso3")}
+    lab = {"head_of_government": "رئيس الحكومة", "head_of_state": "رئيس الدولة"}
+    items = []
+    for q, o in orgs.items():
+        v = o.get("verified")
+        if v and v.get("note"):
+            items.append({"date": v["checked"], "p": v.get("priority", 0), "kind": "bloc", "q": q, "title": o["ar"] or o["en"], "text": v["note"], "source": v["source"],
+                          "official": (v.get("official") or {}).get("url")})
+    for iso, props in CORR.items():
+        if iso == "_meta" or iso not in by_iso:
+            continue
+        c = by_iso[iso]
+        for prop, x in props.items():
+            items.append({"date": x.get("verified") or x["since"], "p": x.get("priority", 0), "kind": "gov", "id": c["id"], "title": f"{c['ar']}: {lab.get(prop, prop)}",
+                          "text": f"{'، '.join(x['ar'])} منذ {x['since']}. {x['why']}", "source": x["ref"]})
+    return {"_meta": {"note": "تصحيحات موثّقة على سجل ويكي بيانات، بمصدر واقتباس مطابق؛ ويُتحقق من التكتلات البارزة ورؤساء الدول والحكومات شهرياً."},
+            "items": sorted(items, key=lambda x: (x["date"], x["p"], x["title"]), reverse=True)}
 
 
 def sources_doc():
@@ -534,6 +557,7 @@ def main():
         "shapes.json": shapes,
         "blocs.json": blocs,
         "sources.json": sources_doc(),
+        "verified.json": verified_log(countries, orgs),
         **details,
     }
 
