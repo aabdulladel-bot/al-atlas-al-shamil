@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت.",
+    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت. official: تأكيد من الموقع الرسمي للتكتل (مرجع بلا استخراج، الطبقة C): الرابط والتاريخ وبصمة الاقتباس، والاقتباس ونسخة الصفحة في private/references/.",
     "checked": "2026-12-12",
     "licence": "CC BY-SA 4.0 (ويكيبيديا): اقتباسات قصيرة مع الإسناد"
   },
@@ -57,7 +57,12 @@
     "source": "https://en.wikipedia.org/wiki/ASEAN",
     "quote": "Timor-Leste joined ASEAN on 26 October 2025 during the 47th ASEAN Summit as its 11th member, it is the latest country to join this association, completing a two-decade accession process.",
     "note": "أستراليا شريك حوار لا عضو",
-    "checked": "2026-12-12"
+    "checked": "2026-12-12",
+    "official": {
+      "url": "https://asean.org/member-states/",
+      "checked": "2026-12-12",
+      "quote_sha256": "345a9191f5612d0d1d1b27fdd690f26063142f368d89de01bc4149f5be7576c7"
+    }
   },
   "Q47543": {
     "add": [
@@ -66,7 +71,12 @@
     "source": "https://en.wikipedia.org/wiki/Organisation_of_Islamic_Cooperation",
     "quote": "Some member countries- Ivory Coast , Guyana , Gabon , Mozambique , Nigeria , Suriname , Togo and Uganda are not Muslim-majority.",
     "note": "57 دولة عضواً؛ غيانا ناقصة من سجل ويكي بيانات",
-    "checked": "2026-12-12"
+    "checked": "2026-12-12",
+    "official": {
+      "url": "https://www.oic-oci.org/en/members",
+      "checked": "2026-12-12",
+      "quote_sha256": "0147205937d272eebfa0687c02535872ae445a381dcc5d4d96546a50c1fe8f55"
+    }
   },
   "Q816706": {
     "add": [

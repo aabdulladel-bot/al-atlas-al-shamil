@@ -118,7 +118,8 @@ def profiles():
         for iso in (want or set(v.get("add", []))) - set(mem):
             mem[iso] = [q]
         orgs[q]["n"] = sum(1 for lst in mem.values() if q in lst)
-        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", [])}
+        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", []),
+                               "official": {k: v["official"][k] for k in ("url", "checked")} if v.get("official") else None}
         orgs[q]["wide"] = None if "set" in v else orgs[q]["wide"]
     # سجل الأعضاء ناقص لكثير من المنظمات العالمية: منظومة الأمم المتحدة، وما عدده المعلن المؤرَّخ فوق حدّ الانتقائية، لا تُعدّ انتقائية
     sel_max, min_rec = notes["_meta"]["selective_max"], notes["_meta"]["min_record"]
