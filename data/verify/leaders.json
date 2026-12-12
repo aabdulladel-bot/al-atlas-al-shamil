@@ -1,0 +1,113 @@
+{
+ "_meta": {
+  "note": "نتائج scripts/verify_leaders.py: رؤساء الدول والحكومات في الأطلس مقارنين بصندوق معلومات مقالة الدولة في ويكيبيديا الإنجليزية. ok: الاسمان مطابقان؛ miss: ما خالف المقالة."
+ },
+ "countries": {
+  "ARG": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Argentina"
+  },
+  "BHR": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Bahrain"
+  },
+  "BRA": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Brazil"
+  },
+  "CHN": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/China"
+  },
+  "DEU": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Germany"
+  },
+  "EGY": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Egypt"
+  },
+  "FRA": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/France"
+  },
+  "IDN": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  "IRN": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Iran"
+  },
+  "IRQ": {
+   "checked": "2026-12-12",
+   "miss": [
+    "head_of_government"
+   ],
+   "ok": false,
+   "url": "https://en.wikipedia.org/wiki/Iraq"
+  },
+  "ISR": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Israel"
+  },
+  "ITA": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Italy"
+  },
+  "JOR": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Jordan"
+  },
+  "KOR": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/South_Korea"
+  },
+  "SAU": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Saudi_Arabia"
+  },
+  "SDN": {
+   "checked": "2026-12-12",
+   "miss": [
+    "head_of_government"
+   ],
+   "ok": false,
+   "url": "https://en.wikipedia.org/wiki/Sudan"
+  },
+  "UKR": {
+   "checked": "2026-12-12",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Ukraine"
+  }
+ }
+}

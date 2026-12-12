@@ -99,6 +99,18 @@ def main():
                 miss[k] = names
         rows.append({"iso": iso, "url": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_"), "ours": ours, "box": box, "miss": miss})
         time.sleep(1.5)
+    # ختم التحقق الدائم (data/verify/leaders.json): لكل دولة قُرئت آخرُ تاريخ تحقق ونتيجته، يُدمج مع ما سبق فلا يمحو تشغيلٌ
+    # مختنق نتائجَ تشغيل أتم. يقرؤه scripts/build_reading_room.py فيُظهر بجانب كل اسم: متحقَّق، أو مخالف للمصدر، أو بلا تحقق
+    store = ROOT / "data/verify/leaders.json"
+    seal = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {"_meta": {}, "countries": {}}
+    seal["_meta"] = {"note": "نتائج scripts/verify_leaders.py: رؤساء الدول والحكومات في الأطلس مقارنين بصندوق معلومات مقالة الدولة في ويكيبيديا الإنجليزية. ok: الاسمان مطابقان؛ miss: ما خالف المقالة."}
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    for r in rows:
+        if r.get("error") or not r.get("box"):
+            continue
+        seal["countries"][r["iso"]] = {"checked": today, "url": r["url"], "ok": not r["miss"], "miss": sorted(r["miss"])}
+    store.parent.mkdir(parents=True, exist_ok=True)
+    store.write_text(json.dumps(seal, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "leader_check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     bad = [r for r in rows if r.get("miss")]
