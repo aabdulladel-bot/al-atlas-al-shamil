@@ -16,7 +16,8 @@
       "ref": "https://www.aljazeera.com/news/2022/9/27/saudis-crown-prince-mohammed-bin-salman-appointed-prime-minister",
       "verified": "2026-12-12",
       "quote_sha256": "063833bf88b2370e5379a303e5a28668b2241b9dcdc1d96b4d9728ab58850317",
-      "published": "2022-09-27"
+      "published": "2022-09-27",
+      "priority": 1
     }
   }
 }

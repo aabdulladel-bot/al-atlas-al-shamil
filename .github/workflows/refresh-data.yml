@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: refresh-data
@@ -20,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,7 +44,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet; then echo "لا تغيّر في البيانات"; exit 0; fi
+          if git diff --quiet; then
+            echo "لا تغيّر في البيانات"
+            # لا تغيّر في البيانات، لكن التحقق من التكتلات نبّه: قضية للمراجعة بدل الصمت (انسحاب الإمارات من أوبك مرّ صامتاً سبعة أشهر)
+            if python3 -c "import json,sys,os; r=json.load(open('out/bloc_check.json'))['rows']; l=json.load(open('out/leader_check.json')) if os.path.exists('out/leader_check.json') else []; sys.exit(0 if any({'count','quote'} & set(x.get('flags', [])) for x in r) or any(x.get('miss') for x in l) else 1)"; then
+              gh issue create --title "تحقق التكتلات $(date -u +%F): فروق تحتاج مراجعة" --body-file out/refresh_summary.md || echo "تعذّر فتح القضية"
+            fi
+            exit 0
+          fi
           BR="data-refresh-$(date -u +%Y%m%d)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
