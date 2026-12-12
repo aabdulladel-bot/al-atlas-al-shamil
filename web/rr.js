@@ -126,7 +126,16 @@
   peek.addEventListener("click", (e) => { if (e.target.closest(".hlp-x, a, button.btn")) setTimeout(() => (peek.hidden = true), 0); });
 
   // ---------- الموجز ----------
+  // شريط «الجديد» في الموجز: أحدث تصحيح موثّق (data/rr/verified.json)، فلا يبقى أكبر تغيّر في السنة مدفوناً في صفحة لا يُعرف طريقها
+  function newsStrip() {
+    getJson("data/rr/verified.json").then((V) => {
+      const x = (V.items || [])[0], el = document.getElementById("news-strip");
+      if (!x || !el) return;
+      el.innerHTML = `<a class="news-strip" href="#/changes"><b class="k">جديد ${esc(x.date)}</b><span><b>${esc(x.title)}</b>: ${esc(x.text)}</span><span class="more">كل ما تغيّر (${(V.items || []).length}) ←</span></a>`;
+    }).catch(() => {});
+  }
   function brief() {
+    setTimeout(newsStrip, 0);
     const M = D._meta, cnt = M.scenario_counts;
     const regions = Object.entries(M.regions);
     $("#v-brief").innerHTML = `
@@ -139,6 +148,7 @@
           <button type="submit">اقرأ</button></form>
         <div class="tries" aria-label="أمثلة جاهزة"><span>جرّب:</span>
           <a href="#/rel/EGY-TUR">مصر وتركيا</a><a href="#/rel/SAU-IDN">السعودية وإندونيسيا</a><a href="#/compare/SAU/EGY,TUR,IDN">قارن: مصر وتركيا وإندونيسيا للسعودية</a><a href="#/c/IRN">ملف إيران</a><a href="#/orbit/SAU">مدار السعودية</a><a href="#/wall">من حكم الشام عبر التاريخ؟</a></div>
+        <div id="news-strip"></div>
         <div class="doors">
           <a href="#/countries"><b><i style="background:var(--accent)"></i>الدول</b><span>ملف لكل دولة: موقعها وإرثها وما يُراقَب</span></a>
           <a href="#/rel"><b><i style="background:var(--warm)"></i>العلاقات</b><span>دولتان: التجارة والتصويت والمواثيق والذاكرة</span></a>
@@ -303,11 +313,20 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const partners = c.partners.map(([pid, sh]) => `<div class="bar"><a href="#/rel/${c.id}-${pid}">${esc(arOf(pid))}</a><div><i style="width:${((sh / maxShare) * 100).toFixed(0)}%"></i></div><b>${(sh * 100).toFixed(1)}٪</b></div>`).join("");
     const near = c.near.map(([pid, d]) => `<a class="chip" href="#/rel/${c.id}-${pid}">${esc(arOf(pid))} <small>${d.toFixed(2)}</small></a>`).join("");
     const G = f.gov || {}, gl = (k) => (G[k] || []).join("، ");
-    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => { const fx = f.gov_fix?.[k]; return `<dt>${t}</dt><dd>${esc(gl(k))}${fx ? ` <small class="fix" title="${esc(fx.why)}">تصحيح الأطلس منذ ${esc(fx.since)} · <a href="${esc(fx.ref)}" target="_blank" rel="noopener">المرجع</a>${fx.verified ? ` · طوبق نصّه ${esc(fx.verified)}` : " · بانتظار مطابقة الاقتباس"}</small>` : ""}</dd>`; }).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}، وقد يتأخر عن تغيّر المناصب. وما وُسم «تصحيح الأطلس» قيمة معلنة بمرجعها حلّت محل سجلٍّ متأخر.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
+    // ختم الثقة على الأرقام السياسية الحساسة: القارئ يعرف أيّها تحقّقنا منه وأيّها من سجلٍّ قد يتأخر
+    const seal = (k) => {
+      if (k !== "head_of_state" && k !== "head_of_government") return "";
+      const fx = f.gov_fix?.[k], sl = f.gov_seal;
+      if (fx) return ` <small class="seal fix" title="${esc(fx.why)}">✓ صحّحناه بمرجع${fx.since ? ` (منذ ${esc(fx.since)})` : fx.verified ? ` (${esc(fx.verified)})` : ""} · <a href="${esc(fx.ref)}" target="_blank" rel="noopener">المرجع</a></small>`;
+      if (sl && sl.miss?.includes(k)) return ` <small class="seal bad">⚠ يخالف المصدر (${esc(sl.checked)}): سجل ويكي بيانات متأخر على الأرجح · <a href="${esc(sl.url)}" target="_blank" rel="noopener">المقالة</a></small>`;
+      if (sl) return ` <small class="seal ok">✓ تحقّقنا منه ${esc(sl.checked)} · <a href="${esc(sl.url)}" target="_blank" rel="noopener">المصدر</a></small>`;
+      return ` <small class="seal none">بلا تحقق</small>`;
+    };
+    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}${seal(k)}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}. وبجانب رأس الدولة ورأس الحكومة ختمُ ثقة: «تحقّقنا منه» إن طابق صندوق معلومات مقالة الدولة في ويكيبيديا، و«صحّحناه» إن تأخر السجل فصُحّح بمرجع، و«يخالف المصدر» إن خالفها ولم يُصحَّح بعد، و«بلا تحقق» إن لم يُقارَن.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
     const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
     const sel = orgs.filter(([, o]) => o[2] <= 60 && !o[3] && !o[5]), wide = orgs.filter(([, o]) => (o[2] > 60 || o[3]) && !o[5]), open = orgs.filter(([, o]) => o[5]);
-    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small>${o[5] ? ` <small class="open-m">غير محسومة</small>` : ""}</${o[2] >= 3 ? "a" : "span"}>`;
-    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}${open.length ? `<div class="dna-lab">عضوية غير محسومة رسمياً</div><div class="chips">${open.map(orgChip).join("")}</div><p class="note">${open.map(([q, o]) => `${esc(o[5])}${f.orgs_open?.[q]?.ref ? ` (<a href="${esc(f.orgs_open[q].ref)}" target="_blank" rel="noopener">المرجع</a>${f.orgs_open[q].verified ? `، طوبق ${esc(f.orgs_open[q].verified)}` : ""})` : ""}.`).join(" ")}</p>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
+    const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small>${o[5] ? ` <small class="open-m">غير محسومة</small>` : ""}${o[6] ? ` <small class="seal-tick" title="قائمة أعضائه مطابقة لمصدر موثّق (${esc(o[6])})">✓</small>` : ""}</${o[2] >= 3 ? "a" : "span"}>`;
+    const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}${open.length ? `<div class="dna-lab">عضوية غير محسومة رسمياً</div><div class="chips">${open.map(orgChip).join("")}</div><p class="note">${open.map(([q, o]) => `${esc(o[5])}${f.orgs_open?.[q]?.ref ? ` (<a href="${esc(f.orgs_open[q].ref)}" target="_blank" rel="noopener">المرجع</a>${f.orgs_open[q].verified ? `، تحقّقنا منه ${esc(f.orgs_open[q].verified)}` : ""})` : ""}.`).join(" ")}</p>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
     const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
     const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");

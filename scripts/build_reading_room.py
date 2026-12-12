@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "gov_en", "gov_fix", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
+DETAIL = ("gov", "gov_en", "gov_fix", "gov_seal", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
 CHECK = "--check" in sys.argv
 
 
@@ -58,6 +58,8 @@ LABEL_AR = {
 # تُسقط من كل الدول بقاعدة واحدة، لا لدولة دون أخرى: هي حكم على النظام لا وصف لشكله
 GOV_DROP = {"islamic theocracy", "communist dictatorship", "family dictatorship", "apartheid"}
 CORR = json.loads((ROOT / "scripts/config/profile_corrections.json").read_text(encoding="utf-8"))
+_SEAL = ROOT / "data/verify/leaders.json"  # ختم التحقق من الرؤساء (scripts/verify_leaders.py)
+SEAL = json.loads(_SEAL.read_text(encoding="utf-8"))["countries"] if _SEAL.exists() else {}
 
 
 def profiles():
@@ -84,6 +86,9 @@ def profiles():
         if iso == "_meta":
             continue
         for prop, c in props.items():
+            snap = ROOT / c["snapshot"] if c.get("snapshot") else None
+            if snap and snap.exists() and c["quote"] not in snap.read_text(encoding="utf-8"):
+                sys.exit(f"اقتباس تصحيح {iso}/{prop} لا يطابق نسخة مرجعه")
             prof.setdefault(iso, {})[prop] = list(c["ar"])
             prof_en.setdefault(iso, {})[prop] = list(c["en"])
     notes = json.loads((ROOT / "scripts/config/org_notes.json").read_text(encoding="utf-8"))
@@ -287,8 +292,8 @@ def verified_log(countries, orgs):
             continue
         c = by_iso[iso]
         for prop, x in props.items():
-            items.append({"date": x.get("verified") or x["since"], "p": x.get("priority", 0), "kind": "gov", "id": c["id"], "title": f"{c['ar']}: {lab.get(prop, prop)}",
-                          "text": f"{'، '.join(x['ar'])} منذ {x['since']}. {x['why']}", "source": x["ref"]})
+            items.append({"date": x.get("verified") or x.get("since") or "", "p": x.get("priority", 0), "kind": "gov", "id": c["id"], "title": f"{c['ar']}: {lab.get(prop, prop)}",
+                          "text": f"{'، '.join(x['ar'])}{' منذ ' + x['since'] if x.get('since') else ''}. {x['why']}", "source": x["ref"]})
     return {"_meta": {"note": "تصحيحات موثّقة على سجل ويكي بيانات، بمصدر واقتباس مطابق؛ ويُتحقق من التكتلات البارزة ورؤساء الدول والحكومات شهرياً."},
             "items": sorted(items, key=lambda x: (x["date"], x["p"], x["title"]), reverse=True)}
 
@@ -474,6 +479,7 @@ def main():
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
             "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,
             "gov_fix": ({k: {x: v.get(x) for x in ("since", "why", "ref", "verified")} for k, v in CORR.get(ri["iso3"], {}).items()} or None) if owns_iso(n, ri) else None,
+            "gov_seal": SEAL.get(ri["iso3"]) if owns_iso(n, ri) else None,
             "ext": EXT.get(n, []),
             "mig_out": MO.get(ri["id"], {}), "mig_in": MI.get(ri["id"], {}),
         }
@@ -541,7 +547,8 @@ def main():
     for n, c in countries.items():
         x = {k: c.pop(k) for k in DETAIL}
         cx = contested.get(RI["countries"][n]["iso3"], {})
-        x["orgs"] = [[q, *om[q], cx[q]["why"] if q in cx else 0] for q in x["orgs"] if q in om]
+        # [7] تاريخ التحقق من قائمة أعضاء التكتل بمصدر (org_verified.json)، أو 0: ختم الثقة على شارة التكتل
+        x["orgs"] = [[q, *om[q], cx[q]["why"] if q in cx else 0, (orgs[q].get("verified") or {}).get("checked") or 0] for q in x["orgs"] if q in om]
         x["orgs_open"] = {q: {k: cx[q].get(k) for k in ("ref", "verified")} for q in cx} or None
         x["sunan"] = [[sid, *sm[sid]] for sid in x["sunan"] if sid in sm]
         details[f"d/{c['id']}.json"] = x
