@@ -53,7 +53,9 @@ def leaders_from_wikitext(wt):
     out = []
     for k, v in fields.items():
         if k.startswith("leader_name"):
-            out.append((clean(fields.get(k.replace("name", "title"), "")), "" if "Current leader" in v else clean(v)))
+            # قالب يمتد على أسطر (plainlist، unbulleted list: مجلس جماعي أو أميران شريكان) أو اسم محسوب: لا يُقرأ، فلا يُحكم
+            unreadable = "Current leader" in v or ("{{" in v and v.count("{{") > v.count("}}"))
+            out.append((clean(fields.get(k.replace("name", "title"), "")), "" if unreadable else clean(v)))
     return out
 
 
@@ -107,7 +109,10 @@ def main():
     seal["_meta"] = {"note": "نتائج scripts/verify_leaders.py: رؤساء الدول والحكومات في الأطلس مقارنين بصندوق معلومات مقالة الدولة في ويكيبيديا الإنجليزية. ok: الاسمان مطابقان؛ miss: ما خالف المقالة."}
     today = time.strftime("%Y-%m-%d", time.gmtime())
     for r in rows:
-        if r.get("error") or not r.get("box"):
+        if r.get("error"):
+            continue
+        if not r.get("box"):  # قُرئت المقالة وصندوقها لا يُقرأ (مجلس جماعي، قالب محسوب): يسقط أي ختم سابق لها، فلا يبقى حكم قديم
+            seal["countries"].pop(r["iso"], None)
             continue
         seal["countries"][r["iso"]] = {"checked": today, "url": r["url"], "ok": not r["miss"], "miss": sorted(r["miss"])}
     store.parent.mkdir(parents=True, exist_ok=True)
