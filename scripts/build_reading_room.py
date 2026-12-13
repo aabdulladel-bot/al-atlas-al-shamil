@@ -275,6 +275,25 @@ def build_blocs(countries, rel_files, orgs):
                       "featured": [q for q in FEATURED_BLOCS if q in out]}, "blocs": out}
 
 
+def pair_events():
+    """أحداث مفصلية بين أزواج الدول (scripts/config/pair_events.json) بمصادرها واقتباساتها المطابقة، لمختبر العلاقة وورقة المبادرة."""
+    cfg = json.loads((ROOT / "scripts/config/pair_events.json").read_text(encoding="utf-8"))
+    out = {}
+    for key, evs in cfg.items():
+        if key == "_meta":
+            continue
+        for e in evs:
+            snap = ROOT / e["snapshot"] if e.get("snapshot") else None
+            if snap and snap.exists():
+                import html as _h
+                import re as _re
+                t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
+                if e["quote"] not in t:
+                    sys.exit(f"اقتباس حدث {key} ({e['date']}) لا يطابق نسخة مصدره")
+        out["-".join(sorted(key.split("-")))] = sorted(({k: e.get(k) for k in ("date", "ar", "en", "source")} for e in evs), key=lambda e: e["date"], reverse=True)
+    return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}
+
+
 def verified_log(countries, orgs):
     """سجل التصحيحات الموثّقة لصفحة «ما الذي تغيّر؟»: ما صُحّح على سجل ويكي بيانات بمصدر واقتباس (قوائم أعضاء التكتلات من
     org_verified.json، وملامح الدول من profile_corrections.json)، الأحدث أولاً. بلا هذا يبقى أكبر تغيّر في السنة (خروج الإمارات
@@ -565,6 +584,7 @@ def main():
         "blocs.json": blocs,
         "sources.json": sources_doc(),
         "verified.json": verified_log(countries, orgs),
+        "events.json": pair_events(),
         **details,
     }
 

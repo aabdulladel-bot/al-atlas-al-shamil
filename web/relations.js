@@ -6,7 +6,7 @@
 // يعتمد على ما في app.js: getJson، وescapeHtml، وyearText.
 (function () {
   const esc = (t) => escapeHtml(String(t ?? ""));
-  let IDX = null, TRE = null, RR = null;
+  let IDX = null, TRE = null, RR = null, EVS = null;
   const files = new Map();
   const base = () => (IDX ??= getJson("data/relations/index.json"));
   const country = (id) => { if (!files.has(id)) files.set(id, getJson(`data/relations/c/${id}.json`)); return files.get(id); };
@@ -101,6 +101,9 @@
     if (!ca || !cb || a === b) return null;
     const [A, B, XA, XB] = await Promise.all([country(ca.id), country(cb.id), ...[ca.id, cb.id].map((id) => getJson(`data/rr/d/${id}.json`).catch(() => null))]);
     const M = IDX._meta, G = M.angles, la = ca.ar, lb = cb.ar, Y = M.trade_years;
+    // أحداث مفصلية موثّقة بين الدولتين (data/rr/events.json): سياق لا تقوله الأرقام
+    const EVF = (EVS ??= getJson("data/rr/events.json").catch(() => ({ pairs: {} })));
+    const ev = ((await EVF).pairs ?? {})[[ca.id, cb.id].sort().join("-")] ?? [];
     // التجارة
     const ab = A.trade.partners[cb.id] ?? [0, 0, 0, 0, [], []];
     const ba = B.trade.partners[ca.id] ?? [0, 0, 0, 0, [], []];
@@ -157,7 +160,7 @@
     const early = avg5(hs.slice(0, 5)), late = avg5(hs.slice(-5));
     // الناس بين الدولتين (رصيد المهاجرين الدولي 2024، الأمم المتحدة): [2010، 2024]
     const migAB = XA?.mig_out?.[cb.id] ?? null, migBA = XA?.mig_in?.[cb.id] ?? null;
-    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer, migAB, migBA,
+    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer, migAB, migBA, ev,
       both, bilat, multi, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, onlyA, onlyB, SN, pairSunan, pairClaims, hs, early, late, knotsA: knots(fa), knotsB: knots(fb) };
   }
   // الخلاصة أولاً: جمل بقوالب ثابتة من أرقام العلاقة
@@ -166,6 +169,7 @@
     const knots = (f) => (f?.knots ?? []).map(([, ar]) => ar);
     // الخلاصة أولاً
     const bluf = [];
+    if (S.ev?.length) bluf.push(`آخر حدث مفصلي (${S.ev[0].date}): ${S.ev[0].ar}`);
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
     if (early > 0 && late > 0) bluf.push(`وعلى ثلاثين سنة: متوسط تجارتهما السنوي ${late >= early ? `تضاعف ${(late / early).toFixed(1)} مرة` : `تراجع إلى ${Math.round((late / early) * 100)}٪`} بين النصف الثاني من التسعينيات (${Math.round(early)} مليون دولار) والسنوات الخمس الأخيرة (${Math.round(late)} مليون).`);
     if (XA && XB) bluf.push(migAB || migBA ? `الناس: ${migAB ? `يقيم في ${lb} من مواليد ${la} ${people(migAB[1])}${migAB[0] ? ` (${migAB[1] >= migAB[0] ? "بعد" : "بعد أن كانوا"} ${people(migAB[0])} في 2010)` : ""}` : `لا جالية مسجّلة من مواليد ${la} في ${lb}`}، و${migBA ? `في ${la} من مواليد ${lb} ${people(migBA[1])}` : `لا جالية مسجّلة من مواليد ${lb} في ${la}`} (الأمم المتحدة، 2024).` : `الناس: لا جالية مسجّلة بينهما فوق خمسمئة شخص في رصيد المهاجرين الدولي (الأمم المتحدة، 2024).`);
@@ -216,6 +220,7 @@
       <div class="rd-bluf rl-bluf" role="note"><span class="rd-k">الخلاصة أولاً</span>${bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
       ${angles.length ? `<section class="rl-sec rl-angles"><h3>زوايا المبادرة</h3><div class="rl-ang">${angles.map(([t, d]) => `<div class="rl-a"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div><p class="sub">${esc(G._why)}</p></section>` : ""}
       <div class="rl-grid">
+        ${S.ev?.length ? `<section class="rl-sec"><h3>أحداث مفصلية</h3><ul class="rl-ev">${S.ev.map((e) => `<li><b>${esc(e.date)}</b> ${esc(e.ar)} <small><a href="${esc(e.source)}" target="_blank" rel="noopener">المصدر</a></small></li>`).join("")}</ul><p class="sub">وقائع موثّقة باقتباس مطابق من مصدرها، تضع الأرقام في سياقها؛ لا حكم عليها.</p></section>` : ""}
         <section class="rl-sec"><h3>الاقتصاد: التجارة السلعية</h3>
           <div class="rl-kvs">${kv(`من ${la} إلى ${lb}`, money(ab[1]), `${Y[1]} · ${chg(ab[0], ab[1])} عن ${Y[0]}`)}${kv(`من ${lb} إلى ${la}`, money(ab[3]), `${Y[1]} · ${chg(ab[2], ab[3])} عن ${Y[0]}`)}${kv(`ترتيب ${lb} عند ${la}`, rA ? `رقم ${rA}` : "—", pct(shA))}${kv(`ترتيب ${la} عند ${lb}`, rB ? `رقم ${rB}` : "—", pct(shB))}</div>
           ${XA && XB ? `<div class="rl-kvs">${kv(`مواليد ${la} في ${lb}`, S.migAB ? people(S.migAB[1]) : "—", S.migAB ? `2024 · ${chg(S.migAB[0], S.migAB[1])} عن 2010` : "أقل من 500")}${kv(`مواليد ${lb} في ${la}`, S.migBA ? people(S.migBA[1]) : "—", S.migBA ? `2024 · ${chg(S.migBA[0], S.migBA[1])} عن 2010` : "أقل من 500")}</div>` : ""}
