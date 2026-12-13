@@ -557,7 +557,7 @@ def main():
             "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
-                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE,
+                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE, "featured_blocs": FEATURED_BLOCS,
                       "knots_en": {k["id"]: k["en"] for k in json.loads((ROOT / "scripts/config/knots.json").read_text(encoding="utf-8"))["knots"]},
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},

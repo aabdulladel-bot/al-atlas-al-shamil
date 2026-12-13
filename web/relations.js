@@ -139,7 +139,13 @@
     // [3]: عضويتها أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)؛ [5]: عضوية الدولة فيها غير محسومة رسمياً (بريكس للسعودية)
     const open = new Set([...(XA?.orgs ?? []), ...(XB?.orgs ?? [])].filter((o) => o[6]).map((o) => o[0]));
     const isSel = (q) => ORG[q] && ORG[q][2] <= 60 && !ORG[q][3] && !open.has(q);
-    const byWeight = (x, y) => (ORG[y]?.[4] ?? 0) - (ORG[x]?.[4] ?? 0); // البوابة الأثقل تجارةً أولاً، لا الأصغر عضويةً
+    // ترتيب الأطر والبوابات: ثقل الإطار لكل عضو (مجموع تجارة أعضائه ÷ عددهم)، فيتقدم التكتل الإقليمي المتماسك (مجلس التعاون،
+    // الجامعة العربية) على المنظمة الواسعة التقنية (الحماية المدنية) ولو كان مجموعها أكبر؛ ويبقى الأصغر الهامشي في آخرها
+    // التكتلات البارزة (قائمة تحريرية معلنة في scripts/build_reading_room.py: مجلس التعاون، والجامعة العربية، والتعاون الإسلامي…)
+    // أولاً بترتيبها، ثم البقية بثقل تجارة أعضائها: فلا تتقدم منظمة تقنية واسعة على الإطار السياسي الإقليمي
+    const FEAT = RR?._meta?.featured_blocs ?? [];
+    const rankOf = (q) => { const i = FEAT.indexOf(q); return i < 0 ? 1e6 - (ORG[q]?.[4] ?? 0) / 1e3 : i; };
+    const byWeight = (x, y) => rankOf(x) - rankOf(y);
     const selShared = sharedOrgs.filter(isSel).sort(byWeight);
     const onlyA = [...oa].filter((q) => !ob.has(q) && isSel(q)).sort(byWeight), onlyB = [...ob].filter((q) => !oa.has(q) && isSel(q)).sort(byWeight);
     const SN = Object.fromEntries([...(XA?.sunan ?? []), ...(XB?.sunan ?? [])].map(([sid, ...x]) => [sid, x]));
@@ -163,7 +169,7 @@
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
     if (early > 0 && late > 0) bluf.push(`وعلى ثلاثين سنة: متوسط تجارتهما السنوي ${late >= early ? `تضاعف ${(late / early).toFixed(1)} مرة` : `تراجع إلى ${Math.round((late / early) * 100)}٪`} بين النصف الثاني من التسعينيات (${Math.round(early)} مليون دولار) والسنوات الخمس الأخيرة (${Math.round(late)} مليون).`);
     if (XA && XB) bluf.push(migAB || migBA ? `الناس: ${migAB ? `يقيم في ${lb} من مواليد ${la} ${people(migAB[1])}${migAB[0] ? ` (${migAB[1] >= migAB[0] ? "بعد" : "بعد أن كانوا"} ${people(migAB[0])} في 2010)` : ""}` : `لا جالية مسجّلة من مواليد ${la} في ${lb}`}، و${migBA ? `في ${la} من مواليد ${lb} ${people(migBA[1])}` : `لا جالية مسجّلة من مواليد ${lb} في ${la}`} (الأمم المتحدة، 2024).` : `الناس: لا جالية مسجّلة بينهما فوق خمسمئة شخص في رصيد المهاجرين الدولي (الأمم المتحدة، 2024).`);
-    if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)}، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
+    if (dist != null) bluf.push(`في الجمعية العامة (${lA[0]}): المسافة بين موقعيهما ${dist.toFixed(2)} (${distWord(dist)})، و${Math.round(closer * 100)}٪ من الدول أقرب إلى ${la} في التصويت من ${lb}${d0 != null && d1 != null ? `؛ و${d1 < d0 ? "تقاربا" : "تباعدا"} منذ التسعينيات (من ${d0.toFixed(2)} إلى ${d1.toFixed(2)})` : ""}.`);
     bluf.push(`يجمعهما في سجل المعاهدات (ويكي بيانات، جزئي): ${both.length ? `${count(both.length, TRT)}${bilat.length ? `، منها ${bilat.length === 1 ? "واحدة" : bilat.length} ثنائية` : both.length === 1 ? " متعددة الأطراف" : both.length === 2 ? "، كلتاهما متعددة الأطراف" : "، كلها متعددة الأطراف"}` : "لا معاهدة مسجّلة"}. وفي مجلس الأمن يخص ${la} ${count(A.unsc.length, RES)}، و${lb} ${count(B.unsc.length, RES)}${jointSC.length ? `، ويخصهما معاً ${count(jointSC.length, RES)}` : ""}.`);
     if (XA && XB) bluf.push(sharedOrgs.length ? `يجتمعان في ${sharedOrgs.length === 1 ? "منظمة واحدة" : sharedOrgs.length === 2 ? "منظمتين" : count(sharedOrgs.length, ["", "", "", "منظمات وتكتلات", "منظمةً وتكتلاً"])}${selShared.length ? `، منها ${selShared.length === 1 ? "واحدة انتقائية" : selShared.length === 2 ? "اثنتان انتقائيتان" : `${selShared.length} انتقائية`} (60 عضواً فأقل): ${selShared.slice(0, 4).map((q) => ORG[q][0]).join("، ")}` : "، كلها منظمات عامة واسعة العضوية"}.` : `لا يجمعهما في سجل العضويات تكتّل مشترك.`);
     bluf.push(sh.length ? `الإرث المشترك: حكم الكيانُ السياسي نفسه أرضَيهما في ${count(sh.length, ["", "خريطة واحدة", "خريطتين", "خرائط", "خريطة"])} من خرائط الأطلس (${shEnt.slice(0, 3).map(entAr).join("، ")}).` : `لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة.`);
@@ -332,7 +338,12 @@
   window.relationsPairStats = pairStats;
   window.relationsBluf = blufOf;
   window.relationsAngles = anglesOf;
-  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT, people, DIASPORA_BIG };
+  // المسافة في التصويت بكلمة يفهمها القارئ، بعتبات المختبر المعلنة (close_unga وfar_unga في scripts/config/relations.json)
+  const distWord = (d, en = false) => {
+    const G = IDX?._meta?.angles ?? { close_unga: 0.5, far_unga: 1.5 };
+    return d <= G.close_unga ? (en ? "close" : "قريبة") : d >= G.far_unga ? (en ? "far apart" : "بعيدة") : (en ? "moderate" : "متوسطة");
+  };
+  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT, people, DIASPORA_BIG, distWord };
   window.relationsIndex = ensure;
   // رابط مشارَك: #rel-EGY-TUR
   const m = location.hash.match(/^#rel-([A-Z0-9]{3})-([A-Z0-9]{3})$/);
