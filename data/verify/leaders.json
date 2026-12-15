@@ -4,605 +4,1036 @@
  },
  "countries": {
   "AFG": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Afghanistan"
   },
   "AGO": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Angola"
   },
   "ALB": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Albania"
   },
   "ARG": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Argentina"
   },
   "ARM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Armenia"
   },
   "AUT": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Austria"
   },
   "AZE": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Azerbaijan"
   },
+  "BDI": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Burundi"
+  },
   "BEL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Belgium"
   },
   "BEN": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Benin"
   },
   "BFA": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Burkina_Faso"
   },
   "BGD": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bangladesh"
   },
   "BGR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bulgaria"
   },
   "BHR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bahrain"
   },
   "BIH": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina"
   },
   "BLR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Belarus"
   },
   "BOL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bolivia"
   },
   "BRA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Brazil"
   },
   "BRB": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Barbados"
   },
+  "BRN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Brunei"
+  },
   "BTN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Bhutan"
   },
+  "BWA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Botswana"
+  },
   "CAF": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Central_African_Republic"
   },
   "CHL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Chile"
   },
   "CHN": {
-   "checked": "2026-12-12",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/China"
   },
+  "CIV": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Ivory_Coast"
+  },
+  "CMR": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Cameroon"
+  },
   "COD": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo"
   },
   "COG": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Republic_of_the_Congo"
   },
+  "COL": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Colombia"
+  },
+  "COM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Comoros"
+  },
   "CRI": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Costa_Rica"
   },
   "CUB": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Cuba"
   },
   "CYP": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Cyprus"
   },
   "CZE": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Czech_Republic"
   },
   "DEU": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Germany"
   },
+  "DJI": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Djibouti"
+  },
+  "DMA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Dominica"
+  },
+  "DNK": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Danish_Realm"
+  },
   "DOM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Dominican_Republic"
   },
   "DZA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Algeria"
   },
   "ECU": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Ecuador"
   },
   "EGY": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Egypt"
   },
   "ERI": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Eritrea"
   },
+  "ESP": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Spain"
+  },
   "EST": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Estonia"
   },
   "ETH": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Ethiopia"
   },
   "FIN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Finland"
   },
   "FJI": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Fiji"
   },
   "FRA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/France"
   },
   "FSM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Federated_States_of_Micronesia"
   },
   "GAB": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Gabon"
   },
   "GEO": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Georgia_(country)"
   },
   "GHA": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Ghana"
   },
   "GIN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Guinea"
   },
   "GMB": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/The_Gambia"
   },
   "GNB": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government",
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Guinea-Bissau"
   },
   "GNQ": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Equatorial_Guinea"
   },
+  "GRC": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Greece"
+  },
   "GRD": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Grenada"
   },
   "GTM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Guatemala"
   },
   "HND": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Honduras"
   },
+  "HRV": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Croatia"
+  },
   "HTI": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Haiti"
   },
+  "HUN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Hungary"
+  },
   "IDN": {
-   "checked": "2026-12-12",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Indonesia"
   },
   "IND": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/India"
   },
   "IRL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Republic_of_Ireland"
   },
   "IRN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Iran"
   },
   "IRQ": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Iraq"
   },
   "ISL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Iceland"
   },
   "ISR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Israel"
   },
   "ITA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Italy"
   },
   "JOR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Jordan"
   },
   "JPN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Japan"
   },
+  "KAZ": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Kazakhstan"
+  },
   "KEN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Kenya"
   },
+  "KGZ": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Kyrgyzstan"
+  },
   "KHM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Cambodia"
   },
+  "KIR": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Kiribati"
+  },
   "KNA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Saint_Kitts_and_Nevis"
   },
   "KOR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/South_Korea"
   },
   "KWT": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Kuwait"
   },
+  "LAO": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Laos"
+  },
   "LBN": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Lebanon"
   },
   "LBR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Liberia"
   },
   "LBY": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Libya"
   },
   "LIE": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Liechtenstein"
   },
   "LKA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Sri_Lanka"
   },
+  "LSO": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Lesotho"
+  },
   "LTU": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Lithuania"
   },
   "LUX": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Luxembourg"
   },
   "LVA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Latvia"
   },
   "MAR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Morocco"
   },
+  "MCO": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Monaco"
+  },
   "MDA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Moldova"
   },
   "MDV": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Maldives"
   },
+  "MEX": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Mexico"
+  },
   "MHL": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Marshall_Islands"
   },
   "MKD": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/North_Macedonia"
   },
   "MLI": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Mali"
   },
   "MLT": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Malta"
   },
   "MMR": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Myanmar"
   },
   "MNE": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Montenegro"
   },
   "MNG": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Mongolia"
   },
   "MOZ": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Mozambique"
   },
   "MRT": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Mauritania"
   },
   "MUS": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Mauritius"
   },
   "MWI": {
-   "checked": "2026-12-13",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Malawi"
   },
+  "MYS": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Malaysia"
+  },
   "NAM": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Namibia"
   },
+  "NER": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Niger"
+  },
   "NGA": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Nigeria"
   },
   "NLD": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Kingdom_of_the_Netherlands"
   },
   "NOR": {
-   "checked": "2026-12-13",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Norway"
   },
+  "NPL": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Nepal"
+  },
+  "NRU": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Nauru"
+  },
+  "NZL": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/New_Zealand"
+  },
+  "PAK": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Pakistan"
+  },
+  "PAN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Panama"
+  },
+  "PER": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Peru"
+  },
+  "PHL": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Philippines"
+  },
+  "PLW": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Palau"
+  },
+  "PNG": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Papua_New_Guinea"
+  },
+  "POL": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Poland"
+  },
+  "PRK": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/North_Korea"
+  },
+  "PRT": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Portugal"
+  },
+  "QAT": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Qatar"
+  },
+  "ROU": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Romania"
+  },
+  "RUS": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Russia"
+  },
+  "RWA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Rwanda"
+  },
   "SAU": {
-   "checked": "2026-12-12",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Saudi_Arabia"
   },
   "SDN": {
-   "checked": "2026-12-12",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
    "url": "https://en.wikipedia.org/wiki/Sudan"
   },
+  "SEN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Senegal"
+  },
+  "SGP": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Singapore"
+  },
+  "SLB": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Solomon_Islands"
+  },
+  "SLE": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Sierra_Leone"
+  },
+  "SLV": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/El_Salvador"
+  },
+  "SOM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Somalia"
+  },
+  "SRB": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Serbia"
+  },
+  "SUR": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Suriname"
+  },
+  "SVK": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Slovakia"
+  },
+  "SVN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Slovenia"
+  },
+  "SWZ": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Eswatini"
+  },
+  "SYC": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Seychelles"
+  },
+  "SYR": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Syria"
+  },
+  "TCD": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Chad"
+  },
+  "TGO": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Togo"
+  },
+  "THA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Thailand"
+  },
+  "TJK": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Tajikistan"
+  },
+  "TKM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Turkmenistan"
+  },
+  "TLS": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Timor-Leste"
+  },
+  "TON": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Tonga"
+  },
+  "TTO": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Trinidad_and_Tobago"
+  },
+  "TUN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Tunisia"
+  },
+  "TUR": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Turkey"
+  },
+  "TUV": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Tuvalu"
+  },
+  "TWN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Taiwan"
+  },
+  "TZA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Tanzania"
+  },
+  "UGA": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Uganda"
+  },
   "UKR": {
-   "checked": "2026-12-12",
+   "checked": "2026-12-15",
    "miss": [],
    "ok": true,
    "url": "https://en.wikipedia.org/wiki/Ukraine"
+  },
+  "URY": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Uruguay"
+  },
+  "UZB": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Uzbekistan"
+  },
+  "VCT": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Saint_Vincent_and_the_Grenadines"
+  },
+  "VEN": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Venezuela"
+  },
+  "VNM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Vietnam"
+  },
+  "VUT": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Vanuatu"
+  },
+  "WSM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Samoa"
+  },
+  "YEM": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Yemen"
+  },
+  "ZAF": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/South_Africa"
+  },
+  "ZMB": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Zambia"
+  },
+  "ZWE": {
+   "checked": "2026-12-15",
+   "miss": [],
+   "ok": true,
+   "url": "https://en.wikipedia.org/wiki/Zimbabwe"
   }
  }
 }
