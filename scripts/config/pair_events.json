@@ -109,6 +109,38 @@
    "source": "https://en.wikipedia.org/wiki/Twelve-Day_War",
    "snapshot": "private/references/events/Twelve-Day_War.html",
    "quote": "On 24 June, Israel and Iran agreed to a ceasefire under US pressure."
+  },
+  {
+   "date": "2024-04-01",
+   "ar": "قصفت إسرائيل ملحق القنصلية الإيرانية المجاور للسفارة الإيرانية في دمشق، فقُتل 16 شخصاً",
+   "en": "Israel bombed the Iranian consulate annex next to the Iranian embassy in Damascus, killing 16 people.",
+   "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
+   "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
+   "quote": "On 1 April 2024, Israel bombed the Iranian consulate annex building next to the Iranian embassy in Damascus, Syria , killing 16 people"
+  },
+  {
+   "date": "2024-04-13",
+   "ar": "شنّ الحرس الثوري الإيراني مع حلفاء في العراق ولبنان واليمن هجوماً بالمسيّرات والصواريخ على إسرائيل والجولان المحتل",
+   "en": "Iran's IRGC, with allies in Iraq, Lebanon and Yemen, launched drone and missile attacks on Israel and the occupied Golan Heights.",
+   "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
+   "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
+   "quote": "On 13 April 2024, the Islamic Revolutionary Guards Corps (IRGC), a branch of the Iranian Armed Forces , in collaboration with the Islamic Resistance in Iraq , Lebanese militant group Hezbollah , and the Ansar Allah (Houthis) , launched attacks against Israel and the Israeli-occupied Golan Heights with loitering munitions , cruise missiles , and ballistic missiles ."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت الولايات المتحدة وإسرائيل حرباً على إيران وحلفائها الإقليميين، وما زالت قائمة وفق المقالة في ديسمبر 2026",
+   "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "اغتالت ضربات الحرب الأولى المرشد الأعلى الإيراني علي خامنئي",
+   "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
   }
  ],
  "QAT-SAU": [
@@ -181,6 +213,58 @@
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
    "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "IRN-USA": [
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت الولايات المتحدة وإسرائيل حرباً على إيران وحلفائها الإقليميين، وما زالت قائمة وفق المقالة في ديسمبر 2026",
+   "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "اغتالت ضربات الحرب الأولى المرشد الأعلى الإيراني علي خامنئي",
+   "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
+  },
+  {
+   "date": "2026-04-08",
+   "ar": "اتُّفق على وقف مؤقت لإطلاق النار بين إيران والولايات المتحدة يشمل إعادة فتح مضيق هرمز",
+   "en": "A temporary Iran–US ceasefire was agreed, to include reopening the Strait of Hormuz.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 8 April [[2026 Iran war ceasefire|a temporary ceasefire]] between Iran and the US was agreed and was to involve the reopening of the strait."
+  },
+  {
+   "date": "2026-06-17",
+   "ar": "وقّع ترامب والرئيس الإيراني بزشكيان مذكرة تفاهم لإنهاء الحرب وحصار المضيق",
+   "en": "Trump and Iranian president Pezeshkian signed a memorandum of understanding to end the war and the blockades of the strait.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 17 June, Trump and Iranian president [[Masoud Pezeshkian]] signed [[Islamabad Memorandum|a memorandum of understanding]] to end the war and the blockades of the strait."
+  },
+  {
+   "date": "2026-07-08",
+   "ar": "انهار اتفاق الهدنة المؤقتة بين الولايات المتحدة وإيران بعد ضرب إيران سفناً تجارية في مضيق هرمز",
+   "en": "The interim US–Iran truce broke down after Iran struck commercial ships in the Strait of Hormuz.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 8 July, the interim truce agreement between the US and Iran broke down after [[List of ships attacked during the 2026 Iran war|Iran struck multiple commercial ships in the Strait of Hormuz]]."
+  }
+ ],
+ "RUS-UKR": [
+  {
+   "date": "2022-02-24",
+   "ar": "غزت روسيا أوكرانيا، فبدأت أكبر حرب في أوروبا وأشدها دموية منذ الحرب العالمية الثانية",
+   "en": "Russia invaded Ukraine, starting the largest and deadliest war in Europe since World War II.",
+   "source": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
+   "snapshot": "private/references/events/Russo-Ukrainian_war_(2022–present)_section0.wikitext",
+   "quote": "On 24 February 2022, {{not a typo|[[Russia]] invaded [[Ukraine]]}}, starting the largest and deadliest war in Europe since [[World War II]]"
   }
  ]
 }
