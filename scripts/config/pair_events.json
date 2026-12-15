@@ -110,5 +110,77 @@
    "snapshot": "private/references/events/Twelve-Day_War.html",
    "quote": "On 24 June, Israel and Iran agreed to a ceasefire under US pressure."
   }
+ ],
+ "QAT-SAU": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "ARE-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "BHR-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "EGY-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
  ]
 }
