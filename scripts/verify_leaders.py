@@ -53,13 +53,16 @@ def leaders_from_wikitext(wt):
     out = []
     for k, v in fields.items():
         if k.startswith("leader_name"):
-            out.append((clean(fields.get(k.replace("name", "title"), "")), "" if "Current leader" in v else clean(v)))
+            # قالب يمتد على أسطر (plainlist، unbulleted list: مجلس جماعي أو أميران شريكان) أو اسم محسوب: لا يُقرأ، فلا يُحكم
+            unreadable = "Current leader" in v or ("{{" in v and v.count("{{") > v.count("}}"))
+            out.append((clean(fields.get(k.replace("name", "title"), "")), "" if unreadable else clean(v)))
     return out
 
 
 def main():
     # ميزانية وقت داخلية (ثوانٍ): ويكيبيديا تخنق الطلبات أحياناً، فيُكتب ما قُرئ ويُذكر ما لم يُبلغ، بدل أن يضيع كله بمهلة خارجية
     budget = float(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--budget=")), 2400))
+    gap = float(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--sleep=")), 1.5))  # مهلة بين الطلبات، تُطال حين تخنق ويكيبيديا
     t0 = time.time()
     want = {a for a in sys.argv[1:] if not a.startswith("--")}
     q = ('SELECT ?iso ?t WHERE { { ?c wdt:P31 wd:Q3624078 ; wdt:P298 ?iso } UNION { VALUES (?c ?iso) { (wd:Q756617 "DNK") } } '
@@ -98,7 +101,7 @@ def main():
             if names and box and not fixed and not any(words(n) & boxwords for n in names):
                 miss[k] = names
         rows.append({"iso": iso, "url": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_"), "ours": ours, "box": box, "miss": miss})
-        time.sleep(1.5)
+        time.sleep(gap)
     # ختم التحقق الدائم (data/verify/leaders.json): لكل دولة قُرئت آخرُ تاريخ تحقق ونتيجته، يُدمج مع ما سبق فلا يمحو تشغيلٌ
     # مختنق نتائجَ تشغيل أتم. يقرؤه scripts/build_reading_room.py فيُظهر بجانب كل اسم: متحقَّق، أو مخالف للمصدر، أو بلا تحقق
     store = ROOT / "data/verify/leaders.json"
@@ -106,7 +109,10 @@ def main():
     seal["_meta"] = {"note": "نتائج scripts/verify_leaders.py: رؤساء الدول والحكومات في الأطلس مقارنين بصندوق معلومات مقالة الدولة في ويكيبيديا الإنجليزية. ok: الاسمان مطابقان؛ miss: ما خالف المقالة."}
     today = time.strftime("%Y-%m-%d", time.gmtime())
     for r in rows:
-        if r.get("error") or not r.get("box"):
+        if r.get("error"):
+            continue
+        if not r.get("box"):  # قُرئت المقالة وصندوقها لا يُقرأ (مجلس جماعي، قالب محسوب): يسقط أي ختم سابق لها، فلا يبقى حكم قديم
+            seal["countries"].pop(r["iso"], None)
             continue
         seal["countries"][r["iso"]] = {"checked": today, "url": r["url"], "ok": not r["miss"], "miss": sorted(r["miss"])}
     store.parent.mkdir(parents=True, exist_ok=True)

@@ -291,7 +291,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       p && [`العمر الوسيط`, `<bdi dir="rtl">${Math.round(p[3])} ← ${Math.round(p[4])}</bdi>`, `2024 ← 2050`, "age"],
       g && [`نمو دخل الفرد`, `${sgn(g[1])}٪`, `سنوياً ${g[2]}–${g[3]} (Maddison)`, "gdppc"],
       [`التجارة السلعية ${M.trade_year}`, money(c.trade), `صادرات وواردات (BACI)`, "trade"],
-      c.unga != null && [`موقعه في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
+      c.unga != null && [`موقعها في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
     ].filter(Boolean).map(([k, v, s2, key]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s2}</small>${ctx(key)}</div>`).join("");
     const entsUsed = [...new Set([...(c.dna || []), ...(c.dna_pop || [])].filter(Boolean))];
     const why = f.why ? `<div class="why">${["u_state", "u_exchange"].map((a) => `<div><b>${a === "u_state" ? "الدولة تحفظ الأمن" : "التبادل متصل"}: ${c.ax[a === "u_state" ? 0 : 1] == null ? "—" : c.ax[a === "u_state" ? 0 : 1].toFixed(2)}</b>${f.why[a].map((part) => `<small>${esc(part.ar)} ${part.score == null ? "—" : part.score.toFixed(2)}: ${part.facts.map(([k, v]) => `${esc(k)} ${v == null ? "غير منشور" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 })}`).join(" · ")}</small>`).join("")}</div>`).join("")}</div>` : "";
@@ -302,8 +302,8 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const flags = [
       c.move && `<div class="flag t">أقرب ما يغيّر موقعها: ${c.move.axis === "u_state" ? "محور الدولة" : "محور التبادل"}، على بعد ${c.move.dist.toFixed(2)} من الحد، وأضعف مكوّناته ${esc(c.move.part_ar)} (${c.move.part_score.toFixed(2)}).</div>`,
       ...(f.warn || []).map((w) => `<div class="flag r">إشارة إنذار مميّزة إحصائياً: ${w.dir > 0 ? "ارتفاع" : "تراجع"} ${esc(w.node)} سبق ${Math.round(w.rate * 100)}٪ من الانهيارات الكبرى، مقابل ${Math.round(w.base * 100)}٪ من كل النوافذ.</div>`),
-      ext.length && `<div class="flag r">منخرطة عسكرياً خارج أرضها (UCDP/PRIO، ${extSpan}): ${ext.slice(0, 4).map(([id, r, y0, y1]) => `${r === "p" ? "طرف رئيسي" : "طرف مساند"} في نزاع ${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}${ext.length > 4 ? `، و${ext.length - 4} غيرها` : ""}. و«المساند» بتعريف UCDP دولةٌ بقواتها مع أحد الطرفين، وقد يدخل فيه بعض قوات حفظ السلام. ومحور «الأمن» في المصفوفة يقيس النزاع على الأرض وحدها.</div>`,
-      mis.length && `<div class="flag">ضمن قوة متعددة الجنسيات كبيرة (أغلبها بعثات حفظ سلام أممية، UCDP/PRIO): ${mis.map(([id, , y0, y1]) => `${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.</div>`,
+      ext.length && `<div class="flag r">منخرطة عسكرياً خارج أرضها (${extSpan}): ${[["p", "طرفٌ مباشر في"], ["s", "تقاتل قواتها مع أحد الطرفين في"]].map(([r, lab]) => { const g = ext.filter((e) => e[1] === r).slice(0, 4); return g.length ? `${lab} ${g.map(([id, , y0, y1]) => `${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}` : ""; }).filter(Boolean).join("؛ و")}${ext.length > 8 ? `، وغيرها` : ""}. المصدر: برنامج أوبسالا لبيانات النزاعات (UCDP)، وقد يدخل فيه بعض قوات حفظ السلام. ومحور «الأمن» في المصفوفة يقيس النزاع على أرضها وحدها.</div>`,
+      mis.length && `<div class="flag">ضمن قوة متعددة الجنسيات كبيرة، أغلبها بعثات حفظ سلام أممية: ${mis.map(([id, , y0, y1]) => `${esc(arOf(id))} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.</div>`,
       c.knots.length && `<div class="flag">تحوز اليوم من العُقد: ${c.knots.map(([, ar]) => esc(ar)).join("، ")}.</div>`,
       f.last_collapse && `<div class="flag">آخر انهيار على أرضها: ${esc(f.last_collapse.ar || f.last_collapse.name)} (${esc(yearText(f.last_collapse.from))} ← ${esc(yearText(f.last_collapse.to))})${f.last_collapse.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.</div>`,
     ].filter(Boolean).join("");
@@ -580,7 +580,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const L = (k, dir) => and(leaders(k, dir).map((r) => r.name));
     const bluf = [
       `الأثقل تجارةً مع ${hn}: ${L("trade", 1)} (${H.money(best("trade", 1))})، ${R.length > 1 ? `وأخفّها ${L("trade", -1)} (${H.money(best("trade", -1))})` : ""}.`,
-      best("dist", -1) != null ? `الأقرب إلى ${hn} في تصويت الجمعية العامة: ${L("dist", -1)} (المسافة ${best("dist", -1).toFixed(2)})، والأبعد ${L("dist", 1)} (${best("dist", 1).toFixed(2)}).` : "",
+      best("dist", -1) != null ? `الأقرب إلى ${hn} في تصويت الجمعية العامة: ${L("dist", -1)} (المسافة ${best("dist", -1).toFixed(2)}، ${H.distWord(best("dist", -1))})، والأبعد ${L("dist", 1)} (${best("dist", 1).toFixed(2)}).` : "",
       `الأكثر أطراً انتقائية مشتركة: ${best("orgs", 1) ? `${L("orgs", 1)} (${H.count(best("orgs", 1), ["", "تكتل واحد", "تكتلان", "تكتلات", "تكتلاً"])})` : "لا أحد منهم يجمعه بها تكتل انتقائي"}؛ والأعمق إرثاً مشتركاً: ${best("heritage", 1) ? `${L("heritage", 1)} (${H.count(best("heritage", 1), ["", "خريطة واحدة", "خريطتان", "خرائط", "خريطة"])})` : "لا إرث سياسي مشترك مع أيٍّ منهم"}.`,
       best("migIn", 1) ? `أكبر جالية في ${hn} من المرشحين: مواليد ${L("migIn", 1)} (${ppl(best("migIn", 1))})${best("migOut", 1) ? `؛ وأكبر جالية لمواليد ${hn} في ${L("migOut", 1)} (${ppl(best("migOut", 1))})` : ""}.` : "",
       best("trend", 1) != null ? `الأسرع نمواً في التبادل على ثلاثين سنة: ${L("trend", 1)} (${best("trend", 1).toFixed(1)} مرة).` : "",
@@ -660,7 +660,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       x.sel - o.sel >= 3 && `شبكة تكتلات انتقائية أوسع: ${x.sel} مقابل ${o.sel}.`,
     ].filter(Boolean);
     const limits = (x, o) => [
-      x.X?.ext?.some((e) => e[1] !== "m") && `منخرطة عسكرياً خارج أرضها (UCDP/PRIO، ${extSpan}): ${x.X.ext.filter((e) => e[1] !== "m").slice(0, 3).map(([id, r, y0, y1]) => `${r === "p" ? "طرف رئيسي" : "طرف مساند"} في ${arOf(id)} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.`,
+      x.X?.ext?.some((e) => e[1] !== "m") && `منخرطة عسكرياً خارج أرضها (${extSpan}، بيانات أوبسالا للنزاعات): ${x.X.ext.filter((e) => e[1] !== "m").slice(0, 3).map(([id, r, y0, y1]) => `${r === "p" ? "طرف مباشر" : "تقاتل قواتها مع أحد الطرفين"} في ${arOf(id)} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join("، ")}.`,
       x.R.edge?.length && x.R.move && `قريبة من الحد على ${axisAr(x.R.move.axis)}، وأضعف مكوّناتها ${x.R.move.part_ar} (${x.R.move.part_score.toFixed(2)}).`,
       x.R.sc === "sc_dispersal" && `في «${scOf(x.R.sc).name}» على مصفوفة السيناريوهات: الأمن والتبادل كلاهما دون الوسط بين الدول (تجريبية).`,
       x.R.sc === "sc_fortress" && `في «${scOf(x.R.sc).name}»: الأمن محفوظ والتبادل منغلق نسبياً (تجريبية).`,
@@ -702,9 +702,10 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const mem = (x) => { const e = [...new Set((x.R.dna ?? []).filter(Boolean))].filter((k) => ent(k)?.pol).map((k) => ent(k).ar); const lc = x.X?.last_collapse; return `${x.name}: ${cnt(x.R.layers, ["لا طبقات حكم", "طبقة حكم واحدة", "طبقتا حكم متمايزتان", "طبقات حكم متمايزة", "طبقة حكم متمايزة"])} عبر الخرائط${e.length ? `، منها ${e.slice(0, 5).join("، ")}` : ""}.${lc ? ` وآخر انهيار على أرضها ${lc.ar || lc.name} (${yearText(lc.from)} ← ${yearText(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : ""}`; };
     const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة."];
     const now = [
+      ...(S.ev ?? []).slice(0, 3).map((e) => `${e.date}: ${e.ar}`),
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
       S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (آخر خمس سنوات).` : "",
-      S.dist != null ? `التصويت: المسافة ${S.dist.toFixed(2)} في ${S.lA[0]}${S.d0 != null && S.d1 != null ? `، بعد ${S.d0.toFixed(2)} في التسعينيات (${S.d1 < S.d0 ? "تقارب" : "تباعد"})` : ""}.` : "",
+      S.dist != null ? `التصويت: المسافة ${S.dist.toFixed(2)} (${H.distWord(S.dist)}) في ${S.lA[0]}${S.d0 != null && S.d1 != null ? `، بعد ${S.d0.toFixed(2)} في التسعينيات (${S.d1 < S.d0 ? "تقارب" : "تباعد"})` : ""}.` : "",
       `مجلس الأمن: ${la} ${H.count(S.A.unsc.length, H.RES)}، و${lb} ${H.count(S.B.unsc.length, H.RES)}${S.jointSC.length ? `، ومعاً ${H.count(S.jointSC.length, H.RES)}` : ""}. والمعاهدات المشتركة في السجل: ${H.count(S.both.length, H.TRT)}.`,
     ].filter(Boolean);
     const watch = [
@@ -873,9 +874,10 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `Shared: ${S.shEnt.map((k) => `${entE(k)} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearLabelEn(y)).join(", ")})`).join("; ")}. Shared heritage is an analytical fact, not a claim of right, and may carry contested memory.` : "No shared political heritage in the atlas maps: the stronger entry point is interests, not political history."];
     // 6. Present and past
     const now = [
+      ...(S.ev ?? []).filter((e) => e.en).slice(0, 3).map((e) => `${e.date}: ${e.en}`),
       S.tot ? `Goods trade ${S.Y[1]}: ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}). ${lb} is ${la}'s no. ${S.rA} partner; ${la} is ${lb}'s no. ${S.rB}.` : "",
       S.early > 0 && S.late > 0 ? `Over thirty years: from an average of $${nf(Math.round(S.early), 0)} million a year (1995–1999) to $${nf(Math.round(S.late), 0)} million (last five years).` : "",
-      S.dist != null ? `Voting: distance ${S.dist.toFixed(2)} in ${S.lA[0]}${S.d0 != null && S.d1 != null ? `, after ${S.d0.toFixed(2)} in the 1990s (${S.d1 < S.d0 ? "convergence" : "divergence"})` : ""}.` : "",
+      S.dist != null ? `Voting: distance ${S.dist.toFixed(2)} (${window.relationsHelpers.distWord(S.dist, true)}) in ${S.lA[0]}${S.d0 != null && S.d1 != null ? `, after ${S.d0.toFixed(2)} in the 1990s (${S.d1 < S.d0 ? "convergence" : "divergence"})` : ""}.` : "",
       `Security Council: ${S.A.unsc.length} resolutions concern ${la} and ${S.B.unsc.length} concern ${lb}${S.jointSC.length ? `; ${S.jointSC.length} concern both` : ""}. Shared treaties in the record: ${S.both.length}.`,
     ].filter(Boolean);
     // 7. Gaps, 8. leverage

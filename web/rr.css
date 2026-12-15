@@ -617,3 +617,7 @@ body.rel-open { overflow: hidden; }
 .news-strip:hover { border-color: var(--warm); }
 .news-strip span.more { color: var(--accent); white-space: nowrap; margin-inline-start: auto; font-size: 13px; }
 @media (max-width: 720px) { .news-strip { flex-wrap: wrap; margin: 12px 0 0; font-size: 13.5px; } }
+
+/* أحداث مفصلية في مختبر العلاقة */
+.rl-ev { margin: 0; padding-inline-start: 18px; line-height: 1.9; }
+.rl-ev b { color: var(--warm); margin-inline-end: 6px; }
