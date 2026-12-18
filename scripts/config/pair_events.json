@@ -1,52 +1,270 @@
 {
-  "_meta": {
-    "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها.",
-    "checked": "2026-12-13"
+ "_meta": {
+  "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها.",
+  "checked": "2026-12-15"
+ },
+ "SAU-YEM": [
+  {
+   "date": "2015-03",
+   "ar": "أعلنت دول مجلس التعاون (عدا عُمان) في بيان مشترك قرارها التدخل ضد الحوثيين في اليمن بطلب من حكومة هادي",
+   "en": "Gulf Cooperation Council states (except Oman) announced in a joint statement their decision to intervene against the Houthis in Yemen at the request of Hadi's government.",
+   "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
+   "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
+   "quote": "In March 2015, in a joint statement, the member states of the Gulf Cooperation Council (with the exception of Oman ) said they had decided to intervene against the Houthis at the request of Hadi's government."
   },
-  "SAU-YEM": [
-    {
-      "date": "2015-03",
-      "ar": "أعلنت دول مجلس التعاون (عدا عُمان) في بيان مشترك قرارها التدخل ضد الحوثيين في اليمن بطلب من حكومة هادي",
-      "en": "Gulf Cooperation Council states (except Oman) announced in a joint statement their decision to intervene against the Houthis in Yemen at the request of Hadi's government.",
-      "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
-      "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
-      "quote": "In March 2015, in a joint statement, the member states of the Gulf Cooperation Council (with the exception of Oman ) said they had decided to intervene against the Houthis at the request of Hadi's government."
-    },
-    {
-      "date": "2022-04-02",
-      "ar": "دخلت الهدنة الوطنية في اليمن برعاية الأمم المتحدة حيز التنفيذ",
-      "en": "A UN-brokered nationwide truce in Yemen took effect.",
-      "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
-      "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
-      "quote": "A more substantial easing followed the UN-brokered nationwide truce that took effect on 2 April 2022."
-    }
-  ],
-  "IND-PAK": [
-    {
-      "date": "2025-05-07",
-      "ar": "بدأ نزاع مسلح قصير بين الهند وباكستان بضربات صاروخية هندية (عملية سندور)",
-      "en": "A brief armed conflict between India and Pakistan began with Indian missile strikes (Operation Sindoor).",
-      "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
-      "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
-      "quote": "A brief armed conflict between India and Pakistan began on 7 May 2025, after India launched missile strikes on Pakistan, in a military campaign codenamed Operation Sindoor ."
-    },
-    {
-      "date": "2025-05-10",
-      "ar": "أعلنت الدولتان وقف إطلاق النار بعد نزاع دام أربعة أيام",
-      "en": "Both countries announced a ceasefire after a four-day conflict.",
-      "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
-      "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
-      "quote": "After the four-day military conflict, both India and Pakistan announced that a ceasefire had been agreed after a hotline communication between their DGMOs (Directors General of Military Operations) on 10 May 2025."
-    }
-  ],
-  "ARE-SAU": [
-    {
-      "date": "2026-05-01",
-      "ar": "أعلنت الإمارات انسحابها من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وكانت حينها ثالث أكبر منتج في المنظمة",
-      "en": "The UAE, then OPEC's third-largest producer, withdrew from OPEC and OPEC+.",
-      "source": "https://en.wikipedia.org/wiki/OPEC",
-      "snapshot": "private/references/wikipedia/Q7795.html",
-      "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026."
-    }
-  ]
+  {
+   "date": "2022-04-02",
+   "ar": "دخلت الهدنة الوطنية في اليمن برعاية الأمم المتحدة حيز التنفيذ",
+   "en": "A UN-brokered nationwide truce in Yemen took effect.",
+   "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
+   "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
+   "quote": "A more substantial easing followed the UN-brokered nationwide truce that took effect on 2 April 2022."
+  }
+ ],
+ "IND-PAK": [
+  {
+   "date": "2025-05-07",
+   "ar": "بدأ نزاع مسلح قصير بين الهند وباكستان بضربات صاروخية هندية (عملية سندور)",
+   "en": "A brief armed conflict between India and Pakistan began with Indian missile strikes (Operation Sindoor).",
+   "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
+   "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
+   "quote": "A brief armed conflict between India and Pakistan began on 7 May 2025, after India launched missile strikes on Pakistan, in a military campaign codenamed Operation Sindoor ."
+  },
+  {
+   "date": "2025-05-10",
+   "ar": "أعلنت الدولتان وقف إطلاق النار بعد نزاع دام أربعة أيام",
+   "en": "Both countries announced a ceasefire after a four-day conflict.",
+   "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
+   "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
+   "quote": "After the four-day military conflict, both India and Pakistan announced that a ceasefire had been agreed after a hotline communication between their DGMOs (Directors General of Military Operations) on 10 May 2025."
+  }
+ ],
+ "ARE-SAU": [
+  {
+   "date": "2026-05-01",
+   "ar": "أعلنت الإمارات انسحابها من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وكانت حينها ثالث أكبر منتج في المنظمة",
+   "en": "The UAE, then OPEC's third-largest producer, withdrew from OPEC and OPEC+.",
+   "source": "https://en.wikipedia.org/wiki/OPEC",
+   "snapshot": "private/references/wikipedia/Q7795.html",
+   "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026."
+  }
+ ],
+ "IRN-SAU": [
+  {
+   "date": "2016-01-03",
+   "ar": "أعلنت الخارجية السعودية قطع العلاقات الدبلوماسية مع إيران بسبب أعمال العنف التي شهدتها سفارتها",
+   "en": "Saudi Arabia's foreign ministry announced it would cut diplomatic ties with Iran over the violence at its embassy.",
+   "source": "https://en.wikipedia.org/wiki/Iran%E2%80%93Saudi_Arabia_relations",
+   "snapshot": "private/references/events/Iran---Saudi_Arabia_relations.html",
+   "quote": "On 3 January 2016, Saudi Arabia's foreign ministry announced that it would cut diplomatic ties with Iran due to the violence that had occurred at their embassy."
+  },
+  {
+   "date": "2023-03-10",
+   "ar": "أعلنت الدولتان استئناف العلاقات بعد اتفاق رعته الصين",
+   "en": "The two countries announced the resumption of relations following a deal brokered by China.",
+   "source": "https://en.wikipedia.org/wiki/Iran%E2%80%93Saudi_Arabia_relations",
+   "snapshot": "private/references/events/Iran---Saudi_Arabia_relations.html",
+   "quote": "The two countries announced the resumption of relations on 10 March 2023, following a deal brokered by China."
+  }
+ ],
+ "EGY-TUR": [
+  {
+   "date": "2013-11-23",
+   "ar": "طردت مصر السفير التركي بعد أزمة دبلوماسية دامت أشهراً",
+   "en": "Egypt expelled the Turkish ambassador after a months-long diplomatic crisis.",
+   "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
+   "snapshot": "private/references/events/Egypt---Turkey_relations.html",
+   "quote": "On 23 November 2013, the Egyptian government expelled the Turkish ambassador in Cairo after a months-long diplomatic crisis."
+  },
+  {
+   "date": "2024-02-14",
+   "ar": "زار أردوغان مصر لأول مرة منذ 12 عاماً، ووقّع مع السيسي عدة اتفاقيات",
+   "en": "Erdoğan visited Egypt for the first time in 12 years and signed several agreements with al-Sisi.",
+   "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
+   "snapshot": "private/references/events/Egypt---Turkey_relations.html",
+   "quote": "On 14 February 2024, President Erdoğan visited Egypt for the first time in 12 years and was welcomed by President al-Sisi, in which the pair signed several agreements."
+  },
+  {
+   "date": "2026-02",
+   "ar": "زار أردوغان مصر مجدداً ووقّع مع السيسي اتفاقيات ثنائية إضافية",
+   "en": "Erdoğan visited Egypt again and signed additional bilateral agreements with El-Sisi.",
+   "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
+   "snapshot": "private/references/events/Egypt---Turkey_relations.html",
+   "quote": "In February 2026, President Erdoğan visited Egypt, where he met with President El-Sisi to discuss regional issues and signed additional bilateral agreements, further strengthening relations."
+  }
+ ],
+ "IRN-ISR": [
+  {
+   "date": "2025-06-13",
+   "ar": "اندلعت «حرب الاثني عشر يوماً» بين إيران وإسرائيل، واستمرت حتى 24 يونيو 2025",
+   "en": "The Twelve-Day War between Iran and Israel broke out, lasting until 24 June 2025.",
+   "source": "https://en.wikipedia.org/wiki/Twelve-Day_War",
+   "snapshot": "private/references/events/Twelve-Day_War.html",
+   "quote": "The Twelve-Day War was an armed conflict between Iran and Israel which lasted from 13 to 24 June 2025."
+  },
+  {
+   "date": "2025-06-24",
+   "ar": "اتفقت إسرائيل وإيران على وقف إطلاق النار تحت ضغط أمريكي",
+   "en": "Israel and Iran agreed to a ceasefire under US pressure.",
+   "source": "https://en.wikipedia.org/wiki/Twelve-Day_War",
+   "snapshot": "private/references/events/Twelve-Day_War.html",
+   "quote": "On 24 June, Israel and Iran agreed to a ceasefire under US pressure."
+  },
+  {
+   "date": "2024-04-01",
+   "ar": "قصفت إسرائيل ملحق القنصلية الإيرانية المجاور للسفارة الإيرانية في دمشق، فقُتل 16 شخصاً",
+   "en": "Israel bombed the Iranian consulate annex next to the Iranian embassy in Damascus, killing 16 people.",
+   "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
+   "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
+   "quote": "On 1 April 2024, Israel bombed the Iranian consulate annex building next to the Iranian embassy in Damascus, Syria , killing 16 people"
+  },
+  {
+   "date": "2024-04-13",
+   "ar": "شنّ الحرس الثوري الإيراني مع حلفاء في العراق ولبنان واليمن هجوماً بالمسيّرات والصواريخ على إسرائيل والجولان المحتل",
+   "en": "Iran's IRGC, with allies in Iraq, Lebanon and Yemen, launched drone and missile attacks on Israel and the occupied Golan Heights.",
+   "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
+   "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
+   "quote": "On 13 April 2024, the Islamic Revolutionary Guards Corps (IRGC), a branch of the Iranian Armed Forces , in collaboration with the Islamic Resistance in Iraq , Lebanese militant group Hezbollah , and the Ansar Allah (Houthis) , launched attacks against Israel and the Israeli-occupied Golan Heights with loitering munitions , cruise missiles , and ballistic missiles ."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت الولايات المتحدة وإسرائيل حرباً على إيران وحلفائها الإقليميين، وما زالت قائمة وفق المقالة في ديسمبر 2026",
+   "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "اغتالت ضربات الحرب الأولى المرشد الأعلى الإيراني علي خامنئي",
+   "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
+  }
+ ],
+ "QAT-SAU": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "ARE-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "BHR-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "EGY-QAT": [
+  {
+   "date": "2017-06-05",
+   "ar": "أعلنت السعودية والإمارات ومصر والبحرين (ومعها اليمن والمالديف) قطع العلاقات الدبلوماسية مع قطر",
+   "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+  },
+  {
+   "date": "2021-01-05",
+   "ar": "أنهى اتفاق وبيان ختامي وُقّعا بعد قمة مجلس التعاون في العُلا الأزمةَ مع قطر",
+   "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
+   "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
+   "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+  }
+ ],
+ "IRN-USA": [
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت الولايات المتحدة وإسرائيل حرباً على إيران وحلفائها الإقليميين، وما زالت قائمة وفق المقالة في ديسمبر 2026",
+   "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "اغتالت ضربات الحرب الأولى المرشد الأعلى الإيراني علي خامنئي",
+   "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
+  },
+  {
+   "date": "2026-04-08",
+   "ar": "اتُّفق على وقف مؤقت لإطلاق النار بين إيران والولايات المتحدة يشمل إعادة فتح مضيق هرمز",
+   "en": "A temporary Iran–US ceasefire was agreed, to include reopening the Strait of Hormuz.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 8 April [[2026 Iran war ceasefire|a temporary ceasefire]] between Iran and the US was agreed and was to involve the reopening of the strait."
+  },
+  {
+   "date": "2026-06-17",
+   "ar": "وقّع ترامب والرئيس الإيراني بزشكيان مذكرة تفاهم لإنهاء الحرب وحصار المضيق",
+   "en": "Trump and Iranian president Pezeshkian signed a memorandum of understanding to end the war and the blockades of the strait.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 17 June, Trump and Iranian president [[Masoud Pezeshkian]] signed [[Islamabad Memorandum|a memorandum of understanding]] to end the war and the blockades of the strait."
+  },
+  {
+   "date": "2026-07-08",
+   "ar": "انهار اتفاق الهدنة المؤقتة بين الولايات المتحدة وإيران بعد ضرب إيران سفناً تجارية في مضيق هرمز",
+   "en": "The interim US–Iran truce broke down after Iran struck commercial ships in the Strait of Hormuz.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "On 8 July, the interim truce agreement between the US and Iran broke down after [[List of ships attacked during the 2026 Iran war|Iran struck multiple commercial ships in the Strait of Hormuz]]."
+  }
+ ],
+ "RUS-UKR": [
+  {
+   "date": "2022-02-24",
+   "ar": "غزت روسيا أوكرانيا، فبدأت أكبر حرب في أوروبا وأشدها دموية منذ الحرب العالمية الثانية",
+   "en": "Russia invaded Ukraine, starting the largest and deadliest war in Europe since World War II.",
+   "source": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
+   "snapshot": "private/references/events/Russo-Ukrainian_war_(2022–present)_section0.wikitext",
+   "quote": "On 24 February 2022, {{not a typo|[[Russia]] invaded [[Ukraine]]}}, starting the largest and deadliest war in Europe since [[World War II]]"
+  }
+ ]
 }

@@ -37,6 +37,12 @@ def words(s):
     return {w for w in re.findall(r"[a-z]{3,}", s) if w not in STOP}
 
 
+def near(ours, box):
+    """تطابق كلمة مميزة واحدة على الأقل، مع تسامح في التهجئة (Sarra Zaafrani وSara Zaafarani): نسبة تشابه 0.85 فأعلى."""
+    import difflib
+    return bool(ours & box) or any(difflib.SequenceMatcher(None, a, b).ratio() >= 0.85 for a in ours for b in box if min(len(a), len(b)) >= 5)
+
+
 def clean(x):
     x = re.sub(r"<ref[^>]*/>|<ref[^>]*>.*?</ref>", "", x)
     x = re.sub(r"\{\{(?:nowrap|nobr|lang\|[a-z-]+)\|([^{}]*)\}\}", r"\1", x, flags=re.I)  # قوالب تلف الاسم: يبقى الاسم
@@ -49,6 +55,7 @@ def clean(x):
 def leaders_from_wikitext(wt):
     """أزواج (المنصب، الاسم) من أسطر leader_titleN/leader_nameN في صندوق المعلومات، كلُّ سطر كاملاً.
     قالب «Current leader» يحسب الاسم عند العرض فلا يُقرأ: يُترك فارغاً ولا يُنبَّه عليه."""
+    wt = re.sub(r"(?s)<!--.*?-->", "", wt)  # تعليق محرر قبل الحقل في السطر نفسه يُخفيه (رئيس وزراء الكونغو الديمقراطية)
     fields = dict(re.findall(r"(?m)^\s*\|\s*(leader_(?:title|name)\d+)\s*=\s*(.*)$", wt))
     out = []
     for k, v in fields.items():
@@ -84,9 +91,8 @@ def main():
             continue
         title = titles[iso]
         try:
-            j = json.loads(get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(
-                {"action": "parse", "page": title, "prop": "wikitext", "section": 0, "format": "json", "redirects": 1})))
-            wt = j["parse"]["wikitext"]["*"]
+            # action=raw تخدمه طبقة التخزين المؤقت، فلا يخنقه ما يخنق action=parse (اختبار 2026-12-15: 429 على parse و200 على raw)
+            wt = get("https://en.wikipedia.org/w/index.php?" + urllib.parse.urlencode({"title": title, "action": "raw", "section": 0})).decode("utf-8")
         except Exception as e:
             rows.append({"iso": iso, "error": str(e)[:100]})
             continue
@@ -98,7 +104,9 @@ def main():
         miss = {}
         for k, names in ours.items():
             fixed = k in (d.get("gov_fix") or {})
-            if names and box and not fixed and not any(words(n) & boxwords for n in names):
+            if not any(words(n) for n in names):  # الاسم في السجل بلا صيغة لاتينية (تسمية عربية وحدها): لا مقارنة، فلا حكم
+                continue
+            if names and box and not fixed and not any(near(words(n), boxwords) for n in names):
                 miss[k] = names
         rows.append({"iso": iso, "url": "https://en.wikipedia.org/wiki/" + title.replace(" ", "_"), "ours": ours, "box": box, "miss": miss})
         time.sleep(gap)

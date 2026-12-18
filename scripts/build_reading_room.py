@@ -56,7 +56,8 @@ LABEL_AR = {
 
 # «شكل الحكم» يُعرض شكلاً دستورياً (ملكية، جمهورية، برلمانية…). التصنيفات التقويمية أو الخلافية التي يضيفها محررو ويكي بيانات
 # تُسقط من كل الدول بقاعدة واحدة، لا لدولة دون أخرى: هي حكم على النظام لا وصف لشكله
-GOV_DROP = {"islamic theocracy", "communist dictatorship", "family dictatorship", "apartheid"}
+# وكذلك أشكال تاريخية انقضت بقيت في السجل بلا تاريخ انتهاء (إمبراطورية المكسيك في القرن التاسع عشر، «ديمقراطية الأسياد» في ليبيريا)
+GOV_DROP = {"islamic theocracy", "communist dictatorship", "family dictatorship", "apartheid", "empire", "herrenvolk democracy"}
 CORR = json.loads((ROOT / "scripts/config/profile_corrections.json").read_text(encoding="utf-8"))
 _SEAL = ROOT / "data/verify/leaders.json"  # ختم التحقق من الرؤساء (scripts/verify_leaders.py)
 SEAL = json.loads(_SEAL.read_text(encoding="utf-8"))["countries"] if _SEAL.exists() else {}
@@ -67,7 +68,7 @@ def profiles():
     prof, orgs, mem = {}, {}, {}
     prof_en = {}
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/state_profile.csv"):
-        if r["prop"] == "government" and r["valEn"] in GOV_DROP:
+        if r["prop"] == "government" and (r["valEn"] or "").lower() in GOV_DROP:
             continue
         if r["prop"] in CORR.get(r["iso"], {}):  # تصحيح معلن يحل محل قيمة السجل
             continue

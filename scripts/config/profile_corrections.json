@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "تصحيحات معلنة على ملامح الدول من ويكي بيانات حين يتأخر السجل عن واقعة رسمية. كل تصحيح له مرجع (ref) وتاريخ (since) وسبب (why)، ويظهر في الملف موسوماً «تصحيح الأطلس» مع مرجعه. verified: تاريخ مطابقة الاقتباس لنص المرجع. المرجع خبر صحفي (الطبقة C: إحالة بلا استخراج)، فالاقتباس نفسه ونسخة الصفحة في private/references/ لا في المستودع العام، ويُثبت هنا ببصمته quote_sha256؛ وما لم يُطابَق فالتصحيح «بانتظار مطابقة الاقتباس». لا يُضاف تصحيح بغير مرجع. snapshot: نسخة المرجع في private/references/ يُطابَق فيها quote عند البناء إن وُجدت (مرجع ويكيبيديا، CC BY-SA، فالاقتباس القصير في الإعداد). since اختياري: لا يُكتب تاريخ لم يُقرأ في مرجع.",
-    "checked": "2026-12-11"
+    "checked": "2026-12-15"
   },
   "SAU": {
     "head_of_government": {
@@ -50,6 +50,391 @@
       "snapshot": "private/references/wikipedia/Sudan_section0.json",
       "quote": "leader_name3           = [[Kamil Idris]]",
       "verified": "2026-12-12"
+    }
+  },
+  "BGD": {
+    "head_of_state": {
+      "ar": [
+        "ميرزا فخر الإسلام عالمكير"
+      ],
+      "en": [
+        "Mirza Fakhrul Islam Alamgir"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر محمد شهاب الدين، وصندوق معلومات مقالة بنغلاديش يذكر ميرزا فخر الإسلام عالمكير رئيساً",
+      "ref": "https://en.wikipedia.org/wiki/Bangladesh",
+      "snapshot": "private/references/wikipedia/Bangladesh_section0.wikitext",
+      "quote": "leader_name1           = [[Mirza Fakhrul Islam Alamgir]]",
+      "verified": "2026-12-15",
+      "priority": 2
+    }
+  },
+  "BRB": {
+    "head_of_state": {
+      "ar": [
+        "جيفري بوستيك"
+      ],
+      "en": [
+        "Jeffrey Bostic"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر ساندرا ماسون، وصندوق معلومات مقالة بربادوس يذكر جيفري بوستيك رئيساً",
+      "ref": "https://en.wikipedia.org/wiki/Barbados",
+      "snapshot": "private/references/wikipedia/Barbados_section0.wikitext",
+      "quote": "leader_name1           = [[Jeffrey Bostic]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "BEN": {
+    "head_of_government": {
+      "ar": [
+        "روموالد واداني"
+      ],
+      "en": [
+        "Romuald Wadagni"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر رؤساء وزراء سابقين، وصندوق معلومات مقالة بنين يذكر روموالد واداني رئيساً ولا يذكر رئيس وزراء: في النظام الرئاسي يرأس الرئيس الحكومة",
+      "ref": "https://en.wikipedia.org/wiki/Benin",
+      "snapshot": "private/references/wikipedia/Benin_section0.wikitext",
+      "quote": "leader_name1           = [[Romuald Wadagni]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "BFA": {
+    "head_of_government": {
+      "ar": [
+        "Jean Emmanuel Ouédraogo"
+      ],
+      "en": [
+        "Jean Emmanuel Ouédraogo"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر أبولينير كييليم دي تامبيلا، وصندوق معلومات مقالة بوركينا فاسو يذكر جان إيمانويل ويدراوغو رئيساً للوزراء بالنيابة. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "ref": "https://en.wikipedia.org/wiki/Burkina_Faso",
+      "snapshot": "private/references/wikipedia/Burkina_Faso_section0.wikitext",
+      "quote": "leader_name3           = [[Jean Emmanuel Ouédraogo]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "COD": {
+    "head_of_government": {
+      "ar": [
+        "جوديث سومينوا"
+      ],
+      "en": [
+        "Judith Suminwa"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر سيلفستر إيلونغا إيلونكامبا، وصندوق معلومات مقالة الكونغو الديمقراطية يذكر جوديث سومينوا رئيسة للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo",
+      "snapshot": "private/references/wikipedia/Democratic_Republic_of_the_Congo_section0.wikitext",
+      "quote": "leader_name2           = [[Judith Suminwa]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "FJI": {
+    "head_of_state": {
+      "ar": [
+        "Naiqama Lalabalavu"
+      ],
+      "en": [
+        "Naiqama Lalabalavu"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر وليام كاتونيفيري، وصندوق معلومات مقالة فيجي يذكر نايكاما لالابالافو رئيساً. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "ref": "https://en.wikipedia.org/wiki/Fiji",
+      "snapshot": "private/references/wikipedia/Fiji_section0.wikitext",
+      "quote": "leader_name1           = [[Naiqama Lalabalavu]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "GAB": {
+    "head_of_government": {
+      "ar": [
+        "بريس أوليغي"
+      ],
+      "en": [
+        "Brice Oligui Nguema"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر ريموند ندونغ سيما رئيساً للوزراء، وصندوق معلومات مقالة الغابون يذكر بريس أوليغي نغيما رئيساً ولا يذكر رئيس وزراء: الرئيس يرأس الحكومة",
+      "ref": "https://en.wikipedia.org/wiki/Gabon",
+      "snapshot": "private/references/wikipedia/Gabon_section0.wikitext",
+      "quote": "leader_name1           = [[Brice Oligui Nguema]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "GHA": {
+    "head_of_government": {
+      "ar": [
+        "جون دراماني ماهاما"
+      ],
+      "en": [
+        "John Mahama"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر نانا أكوفو أدو رئيساً للحكومة، وصندوق معلومات مقالة غانا يذكر جون دراماني ماهاما رئيساً: في النظام الرئاسي يرأس الرئيس الحكومة",
+      "ref": "https://en.wikipedia.org/wiki/Ghana",
+      "snapshot": "private/references/wikipedia/Ghana_section0.wikitext",
+      "quote": "leader_name1           = [[John Mahama|John Dramani Mahama]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "GNB": {
+    "head_of_state": {
+      "ar": [
+        "هورتا إنتا"
+      ],
+      "en": [
+        "Horta Inta-A Na Man"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر عمر سيسكو إمبالو، وصندوق معلومات مقالة غينيا بيساو يذكر هورتا إنتا رئيساً انتقالياً بصفته رئيس القيادة العسكرية العليا",
+      "ref": "https://en.wikipedia.org/wiki/Guinea-Bissau",
+      "snapshot": "private/references/wikipedia/Guinea-Bissau_section0.wikitext",
+      "quote": "leader_name1             = [[Horta Inta-A Na Man]]",
+      "verified": "2026-12-15"
+    },
+    "head_of_government": {
+      "ar": [
+        "إيليديو فييرا تي"
+      ],
+      "en": [
+        "Ilídio Vieira Té"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر روي دوارتي دي باروس، وصندوق معلومات مقالة غينيا بيساو يذكر إيليديو فييرا تي رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Guinea-Bissau",
+      "snapshot": "private/references/wikipedia/Guinea-Bissau_section0.wikitext",
+      "quote": "leader_name2             = [[Ilídio Vieira Té]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "HTI": {
+    "head_of_state": {
+      "ar": [
+        "شاغر"
+      ],
+      "en": [
+        "Vacant"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر المجلس الرئاسي الانتقالي، وصندوق معلومات مقالة هايتي يذكر منصب الرئيس شاغراً ويذكر أليكس ديدييه فيس-إيميه رئيساً للوزراء بالنيابة",
+      "ref": "https://en.wikipedia.org/wiki/Haiti",
+      "snapshot": "private/references/wikipedia/Haiti_section0.wikitext",
+      "quote": "leader_name1           = ''Vacant''",
+      "verified": "2026-12-15"
+    }
+  },
+  "MMR": {
+    "head_of_state": {
+      "ar": [
+        "مين أونغ هلاينغ"
+      ],
+      "en": [
+        "Min Aung Hlaing"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر مينت سوي، وصندوق معلومات مقالة ميانمار يذكر مين أونغ هلاينغ رئيساً",
+      "ref": "https://en.wikipedia.org/wiki/Myanmar",
+      "snapshot": "private/references/wikipedia/Myanmar_section0.wikitext",
+      "quote": "leader_name1           = [[Min Aung Hlaing]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "MNG": {
+    "head_of_state": {
+      "ar": [
+        "سانداغين بيامباتسوغت"
+      ],
+      "en": [
+        "Sandagiin Byambatsogt"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر أوخنانغين خورلسوخ، وصندوق معلومات مقالة منغوليا يذكر سانداغين بيامباتسوغت رئيساً بالنيابة، وهو رئيس البرلمان",
+      "ref": "https://en.wikipedia.org/wiki/Mongolia",
+      "snapshot": "private/references/wikipedia/Mongolia_section0.wikitext",
+      "quote": "leader_name1           = [[Sandagiin Byambatsogt]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "MUS": {
+    "head_of_government": {
+      "ar": [
+        "نافين رامغولام"
+      ],
+      "en": [
+        "Navin Ramgoolam"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر برافيند جوكناوت، وصندوق معلومات مقالة موريشيوس يذكر نافين رامغولام رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Mauritius",
+      "snapshot": "private/references/wikipedia/Mauritius_section0.wikitext",
+      "quote": "leader_name3           = [[Navin Ramgoolam]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "MWI": {
+    "head_of_government": {
+      "ar": [
+        "بيتر موثاريكا"
+      ],
+      "en": [
+        "Peter Mutharika"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر لازاروس تشاكويرا رئيساً للحكومة، وصندوق معلومات مقالة ملاوي يذكر بيتر موثاريكا رئيساً: في النظام الرئاسي يرأس الرئيس الحكومة",
+      "ref": "https://en.wikipedia.org/wiki/Malawi",
+      "snapshot": "private/references/wikipedia/Malawi_section0.wikitext",
+      "quote": "leader_name1           = [[Peter Mutharika]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "NPL": {
+    "head_of_government": {
+      "ar": [
+        "باليندرا شاه"
+      ],
+      "en": [
+        "Balendra Shah"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر بوشبا كمال داهال، وصندوق معلومات مقالة نيبال يذكر باليندرا شاه رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Nepal",
+      "snapshot": "private/references/wikipedia/Nepal_section0.wikitext",
+      "quote": "leader_name3           = [[Balen Shah|Balendra Shah]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "SLB": {
+    "head_of_government": {
+      "ar": [
+        "ماثيو ويل"
+      ],
+      "en": [
+        "Matthew Wale"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر جيريمايا مانيلي، وصندوق معلومات مقالة جزر سليمان يذكر ماثيو ويل رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Solomon_Islands",
+      "snapshot": "private/references/wikipedia/Solomon_Islands_section0.wikitext",
+      "quote": "leader_name3           = [[Matthew Wale]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "SWZ": {
+    "head_of_government": {
+      "ar": [
+        "Russell Dlamini"
+      ],
+      "en": [
+        "Russell Dlamini"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر اسماً لا يرد في المقالة، وصندوق معلومات مقالة إسواتيني يذكر راسل دلاميني رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "ref": "https://en.wikipedia.org/wiki/Eswatini",
+      "snapshot": "private/references/wikipedia/Eswatini_section0.wikitext",
+      "quote": "leader_name3           = [[Russell Dlamini]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "THA": {
+    "head_of_government": {
+      "ar": [
+        "أنوتين تشارنفيراكول"
+      ],
+      "en": [
+        "Anutin Charnvirakul"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر بايتونغتارن شيناواترا، وصندوق معلومات مقالة تايلاند يذكر أنوتين تشارنفيراكول رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Thailand",
+      "snapshot": "private/references/wikipedia/Thailand_section0.wikitext",
+      "quote": "leader_name2             = [[Anutin Charnvirakul]]",
+      "verified": "2026-12-15",
+      "priority": 2
+    }
+  },
+  "TUV": {
+    "head_of_government": {
+      "ar": [
+        "فيليتي تيو"
+      ],
+      "en": [
+        "Feleti Teo"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر اسماً لا يرد في المقالة، وصندوق معلومات مقالة توفالو يذكر فيليتي تيو رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Tuvalu",
+      "snapshot": "private/references/wikipedia/Tuvalu_section0.wikitext",
+      "quote": "leader_name3           = [[Feleti Teo]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "VUT": {
+    "head_of_government": {
+      "ar": [
+        "Jotham Napat"
+      ],
+      "en": [
+        "Jotham Napat"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر بوب لافمان، وصندوق معلومات مقالة فانواتو يذكر جوثام نابات رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "ref": "https://en.wikipedia.org/wiki/Vanuatu",
+      "snapshot": "private/references/wikipedia/Vanuatu_section0.wikitext",
+      "quote": "leader_name2           = [[Jotham Napat]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "WSM": {
+    "head_of_government": {
+      "ar": [
+        "Laʻauli Leuatea Schmidt"
+      ],
+      "en": [
+        "Laʻauli Leuatea Schmidt"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر رئيسَي وزراء سابقين، وصندوق معلومات مقالة ساموا يذكر لاأولي ليواتيا شميت رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "ref": "https://en.wikipedia.org/wiki/Samoa",
+      "snapshot": "private/references/wikipedia/Samoa_section0.wikitext",
+      "quote": "leader_name2           = [[Laʻauli Leuatea Schmidt]]",
+      "verified": "2026-12-15"
+    }
+  },
+  "YEM": {
+    "head_of_government": {
+      "ar": [
+        "شايع محسن الزنداني"
+      ],
+      "en": [
+        "Shaya al-Zindani"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر سالم صالح بن بريك، وصندوق معلومات مقالة اليمن يذكر شايع الزنداني رئيساً للوزراء، وتنازعه حكومة الحوثيين في صنعاء",
+      "ref": "https://en.wikipedia.org/wiki/Yemen",
+      "snapshot": "private/references/wikipedia/Yemen_section0.wikitext",
+      "quote": "leader_name2             = [[Shaya al-Zindani]]",
+      "verified": "2026-12-15",
+      "priority": 3
+    }
+  },
+  "ZMB": {
+    "head_of_government": {
+      "ar": [
+        "هاكيندي هيشيليما"
+      ],
+      "en": [
+        "Hakainde Hichilema"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر إدغار لونغو رئيساً للحكومة، وصندوق معلومات مقالة زامبيا يذكر هاكيندي هيشيليما رئيساً: في النظام الرئاسي يرأس الرئيس الحكومة",
+      "ref": "https://en.wikipedia.org/wiki/Zambia",
+      "snapshot": "private/references/wikipedia/Zambia_section0.wikitext",
+      "quote": "leader_name1           = [[Hakainde Hichilema]]",
+      "verified": "2026-12-15"
     }
   }
 }
