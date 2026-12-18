@@ -88,5 +88,29 @@
   "license": "CC BY-4.0",
   "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
   "source": "International Migrant Stock, United Nations (UN), publisher: UN Population Division"
+ },
+ "NY.GDP.PETR.RT.ZS": {
+  "name": "Oil rents (% of GDP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "The Changing Wealth of Nations, World Bank (WB), uri: https://www.worldbank.org/en/publication/changing-wealth-of-nations/data, note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations., publisher: World Bank (WB);\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations."
+ },
+ "NY.GDP.NGAS.RT.ZS": {
+  "name": "Natural gas rents (% of GDP)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "The Changing Wealth of Nations, World Bank (WB), uri: https://www.worldbank.org/en/publication/changing-wealth-of-nations/data, note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations., publisher: World Bank (WB);\nStaff estimates, World Bank (WB), note: World Bank staff estimates based on sources and methods described in the World Bank's The Changing Wealth of Nations."
+ },
+ "EG.ELC.ACCS.ZS": {
+  "name": "Access to electricity (% of population)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "SDG 7.1.1 Electrification Dataset, World Bank (WB), uri: https://trackingsdg7.esmap.org/downloads, note: Data is downloaded from ESMAP website. Data is released when a new Tracking SDG7 report is released., publisher: World Bank (WB), date accessed: 2024-05-16, date published: 2023"
+ },
+ "EG.FEC.RNEW.ZS": {
+  "name": "Renewable energy consumption (% of total final energy consumption)",
+  "license": "CC BY-4.0",
+  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+  "source": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25"
  }
 }

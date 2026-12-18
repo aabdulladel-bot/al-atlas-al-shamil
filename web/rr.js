@@ -147,7 +147,7 @@
           <div id="ask-a"></div><span class="ask-w">في علاقتها بـ</span><div id="ask-b"></div>
           <button type="submit">اقرأ</button></form>
         <div class="tries" aria-label="أمثلة جاهزة"><span>جرّب:</span>
-          <a href="#/rel/EGY-TUR">مصر وتركيا</a><a href="#/rel/SAU-IDN">السعودية وإندونيسيا</a><a href="#/compare/SAU/EGY,TUR,IDN">قارن: مصر وتركيا وإندونيسيا للسعودية</a><a href="#/c/IRN">ملف إيران</a><a href="#/orbit/SAU">مدار السعودية</a><a href="#/wall">من حكم الشام عبر التاريخ؟</a></div>
+          <a href="#/rel/EGY-TUR">مصر وتركيا</a><a href="#/energy">مرصد الطاقة بعد هرمز</a><a href="#/rel/SAU-IDN">السعودية وإندونيسيا</a><a href="#/compare/SAU/EGY,TUR,IDN">قارن: مصر وتركيا وإندونيسيا للسعودية</a><a href="#/c/IRN">ملف إيران</a><a href="#/orbit/SAU">مدار السعودية</a><a href="#/wall">من حكم الشام عبر التاريخ؟</a></div>
         <div id="news-strip"></div>
         <div class="doors">
           <a href="#/countries"><b><i style="background:var(--accent)"></i>الدول</b><span>ملف لكل دولة: موقعها وإرثها وما يُراقَب</span></a>
@@ -262,6 +262,9 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       E.tourism && ["إيرادات السياحة", usd(E.tourism[0]), `${yr("tourism")} (آخر سنة قبل الجائحة)`, ctx("tourism")],
       E.energy_imp && ["الطاقة", energyTxt(E.energy_imp[0]), `صافي الواردات من الاستهلاك، ${yr("energy_imp")}`, ""],
       E.fuel_x && ["الوقود من صادراتها السلعية", `${Math.round(E.fuel_x[0])}٪`, yr("fuel_x"), ""],
+      (E.oil_rent || E.gas_rent) && ["ريع النفط والغاز", `${((E.oil_rent?.[0] || 0) + (E.gas_rent?.[0] || 0)).toFixed(1)}٪ من الناتج`, `${E.oil_rent ? `النفط ${E.oil_rent[0]}٪` : ""}${E.oil_rent && E.gas_rent ? " · " : ""}${E.gas_rent ? `الغاز ${E.gas_rent[0]}٪` : ""}، ${yr(E.oil_rent ? "oil_rent" : "gas_rent")}`, ""],
+      E.elec && E.elec[0] < 99.5 && ["الحصول على الكهرباء", `${Math.round(E.elec[0])}٪ من السكان`, yr("elec"), ""],
+      E.renew && ["الطاقة المتجددة", `${Math.round(E.renew[0])}٪ من الاستهلاك`, yr("renew"), ""],
       E.oda && E.oda[0] > 0 && ["المساعدات الإنمائية المستلمة", usd(E.oda[0]), yr("oda"), ""],
       E.migrants && ["المهاجرون المقيمون فيها", ppl(E.migrants[0]), `${yr("migrants")}${c.pop ? ` · ${((E.migrants[0] / c.pop[0]) * 100).toFixed(1)}٪ من السكان` : ""}`, ""],
     ].filter(Boolean);
@@ -339,7 +342,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="#/compare/${c.id}/${c.partners.slice(0, 3).map(([pid]) => pid).join(",")}">قارن شركاءها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
-      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-econ">الاقتصاد والجاليات</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
+      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-econ">الاقتصاد والطاقة والجاليات</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
       ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
       <div class="nums" id="dz-nums">${nums}</div>
       <div class="two"><div class="panel" id="dz-gov"><h2>النظام السياسي</h2>${gov}</div>
@@ -972,6 +975,39 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
   }
   const yearLabelEn = (y) => (String(y) === "modern" ? "today" : Number(y) < 0 ? `${-Number(y)} BC` : `${y} AD`);
 
+  // ---------- مرصد الطاقة ----------
+  // من web/data/rr/energy.json (scripts/build_reading_room.py): قوائم مرتّبة من مؤشرات البنك الدولي، وسياق الوقائع الكبرى باقتباس مطابق.
+  let enRegion = "all";
+  const EN_SECS = [
+    ["rents", "الأكثر اعتماداً على ريع النفط والغاز", "ريع النفط والغاز معاً، نسبةً من الناتج المحلي: كم من اقتصادها ثروةٌ تُستخرج", (v) => `${v}٪ من الناتج`, 1],
+    ["exporters", "أكبر المصدّرين الصافين للطاقة", "بكم يفوق إنتاجها من الطاقة استهلاكها", (v) => `فائض ${Math.round(-v)}٪`, -1],
+    ["importers", "الأكثر انكشافاً على الطاقة المستوردة", "صافي واردات الطاقة نسبةً من استهلاكها: كلما ارتفع زاد أثر أي انقطاع في الإمداد عليها. وفوق 100٪ تستورد أكثر مما تستهلك لتعيد التصدير أو تموّن السفن (مراكز التجارة والموانئ)", (v) => `تستورد ${Math.round(v)}٪`, 1],
+    ["fuel_x", "صادرات رهينة الوقود", "الوقود نسبةً من صادراتها السلعية: كلما ارتفع تبعت ميزانيتها سعر النفط", (v) => `${Math.round(v)}٪ من الصادرات`, 1],
+    ["dark", "الأقل حصولاً على الكهرباء", "نسبة السكان الذين يصلهم التيار الكهربائي", (v) => `${Math.round(v)}٪ من السكان`, 1],
+    ["renew", "الأعلى حصةً من الطاقة المتجددة", "الطاقة المتجددة نسبةً من الاستهلاك النهائي للطاقة (وتدخل فيها الكتلة الحيوية التقليدية كالحطب في الدول الفقيرة)", (v) => `${Math.round(v)}٪`, 1],
+  ];
+  async function energy() {
+    const EN = await getJson("data/rr/energy.json"), M = D._meta, C = (id) => byId()[id]?.[1];
+    const ctx = EN.context.map((x) => `<li><time>${esc(x.date)}</time><div><b>${esc(x.title)}</b><p>${esc(x.ar)} <a href="${esc(x.source)}" target="_blank" rel="noopener">المصدر</a></p></div></li>`).join("");
+    $("#v-energy").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>مرصد الطاقة</b></nav>
+      <h1 class="sec">مرصد الطاقة</h1>
+      <p class="lead">من يعيش على النفط والغاز، ومن ينكشف على انقطاعهما، ومن لم يصله التيار بعد. قوائم مرتّبة من بيانات البنك الدولي بين الدول التي يبلغ سكانها مليوناً فأكثر، وكل دولة تفتح ملفها.</p>
+      ${ctx ? `<div class="panel en-ctx"><h2>ما يحرّك سوق الطاقة الآن</h2><ol class="en-tl">${ctx}</ol></div>` : ""}
+      <div class="filters" id="enf"><button type="button" data-r="all" aria-pressed="${enRegion === "all"}">كل الأقاليم</button>${Object.entries(M.regions).map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="${enRegion === id}">${esc(ar)}</button>`).join("")}</div>
+      <div class="en-grid" id="en-grid"></div>
+      <p class="note">${esc(EN._meta.note)} آخر سنة منشورة تختلف بين المؤشرات: ريع النفط والغاز حتى 2021، والمتجددة حتى 2021–2022، والكهرباء وواردات الطاقة وصادرات الوقود أحدث. السنة بجانب كل رقم.</p>`;
+    const draw = () => {
+      $("#en-grid").innerHTML = EN_SECS.map(([k, title, sub, fmt, sign]) => {
+        const xs = EN.lists[k].filter(([id]) => C(id) && (enRegion === "all" || C(id).region === enRegion)).slice(0, 10);
+        const mx = Math.max(...xs.map(([, v]) => Math.abs(v)), 1);
+        const w = (v) => k === "dark" ? 100 - v : Math.min(100, (Math.abs(v) / mx) * 100);
+        return `<section class="panel en-sec" id="en-${k}"><h2>${title}</h2><p class="sub">${sub}</p>${xs.length ? `<ol class="en-list">${xs.map(([id, v, y]) => `<li><a href="#/c/${id}">${shapeSvg(id, C(id).region)}<span>${esc(C(id).ar)}</span></a><span class="en-bar" aria-hidden="true"><i style="width:${w(v).toFixed(0)}%;background:${rc(C(id).region)}"></i></span><b>${fmt(v)}</b><small>${y}</small></li>`).join("")}</ol>` : `<p class="note">لا دول في هذا الإقليم لها هذا المؤشر.</p>`}</section>`;
+      }).join("");
+    };
+    draw();
+    $("#enf").addEventListener("click", (e) => { const b = e.target.closest("[data-r]"); if (!b) return; enRegion = b.dataset.r; for (const x of $("#enf").querySelectorAll("[data-r]")) x.setAttribute("aria-pressed", String(x === b)); draw(); });
+  }
+
   // ---------- التكتلات ----------
   // من web/data/rr/blocs.json (scripts/build_reading_room.py): العضوية من ويكي بيانات، والأرقام من ملفات الأطلس.
   const blocsReady = () => getJson("data/rr/blocs.json");
@@ -1079,7 +1115,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
   // من web/data/rr/changes.json (scripts/refresh_data.py): تغيّرات ملامح الدول وعضوياتها وسنوات المؤشرات بين تحديث وآخر
   const changesReady = () => getJson("data/rr/changes.json");
   const KIND = { gov: ["الحكم", "var(--warm)"], join: ["انضمام", "var(--accent)"], leave: ["خروج", "var(--rose)"] };
-  const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "السياحة", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون" };
+  const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "السياحة", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون", oil_rent: "ريع النفط", gas_rent: "ريع الغاز", elec: "الحصول على الكهرباء", renew: "الطاقة المتجددة" };
   async function changes() {
     const [C, V] = await Promise.all([changesReady().catch(() => ({ runs: [] })), getJson("data/rr/verified.json").catch(() => ({ items: [] }))]);
     const runs = C.runs || [], fixes = V.items || [];
@@ -1136,6 +1172,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     }
     if (h === "#/blocs") { show("blocs"); setTitle("التكتلات"); if (!rendered.has("blocs")) { await blocs(); rendered.add("blocs"); } return; }
     if ((m = h.match(/^#\/bloc\/(Q\d+)$/))) { show("bloc"); return bloc(m[1]); }
+    if (h === "#/energy") { show("energy"); setTitle("مرصد الطاقة"); if (!rendered.has("energy")) { await energy(); rendered.add("energy"); } return; }
     if (h === "#/changes") { show("changes"); setTitle("ما الذي تغيّر؟"); if (!rendered.has("changes")) { await changes(); rendered.add("changes"); } return; }
     if (h === "#/method") { show("method"); setTitle("المنهج والمصادر"); if (!rendered.has("method")) { await method(); rendered.add("method"); } return; }
     if (h === "#/countries") { show("countries"); setTitle("الدول"); if (!rendered.has("countries")) { countries(); rendered.add("countries"); } return; }

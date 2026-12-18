@@ -4,7 +4,9 @@
 
 الترخيص: لكل مؤشر حقل License_Type في بياناته الوصفية على واجهة البنك الدولي، وكل المؤشرات هنا CC BY-4.0.
 ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions» لا CC BY. ويتوقف الجلب إن صار ترخيص مؤشر غير CC BY-4.0.
-الاستعمال: python3 -I scripts/fetch_wdi.py
+الاستعمال: python3 -I scripts/fetch_wdi.py [رمز مؤشر ...]
+وبرموز مؤشرات يُجلب ما سُمّي وحده ويُدمج في المستخلص القائم (تبقى قيم المؤشرات الأخرى كما هي): أخف على واجهة البنك الدولي
+التي تعيد 502 أحياناً للمؤشرات الكبيرة.
 """
 import csv
 import gzip
@@ -26,6 +28,8 @@ SERIES = [
     "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "ST.INT.RCPT.CD",
     "EG.IMP.CONS.ZS", "TX.VAL.FUEL.ZS.UN", "TM.VAL.FUEL.ZS.UN",
     "DT.ODA.ODAT.CD", "SM.POP.TOTL",
+    # مرصد الطاقة: ريع النفط والغاز من الناتج، والحصول على الكهرباء، والمتجددة من الاستهلاك النهائي
+    "NY.GDP.PETR.RT.ZS", "NY.GDP.NGAS.RT.ZS", "EG.ELC.ACCS.ZS", "EG.FEC.RNEW.ZS",
 ]
 FROM = 2000
 
@@ -42,8 +46,15 @@ def get(url):
 
 
 def main():
+    only = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if any(a not in SERIES for a in only):
+        sys.exit("مؤشر ليس في قائمة SERIES")
     lic, rows = {}, []
-    for s in SERIES:
+    if only:  # دمج: صفوف المؤشرات الأخرى وتراخيصها من المستخلص القائم
+        with gzip.open(OUT, "rt", encoding="utf-8") as g:
+            rows = [(r["iso3"], r["series"], int(r["year"]), r["value"]) for r in csv.DictReader(g) if r["series"] not in only]  # القيمة نصّها كما كُتب
+        lic = {k: v for k, v in json.loads(LIC.read_text(encoding="utf-8")).items() if k not in only}
+    for s in only or SERIES:
         meta = get(f"https://api.worldbank.org/v2/sources/2/series/{s}/metadata?format=json")
         v = {x["id"]: x["value"] for x in meta["source"][0]["concept"][0]["variable"][0]["metatype"]}
         if v.get("License_Type") != "CC BY-4.0":
@@ -54,7 +65,7 @@ def main():
             if d["value"] is not None and d["countryiso3code"]:
                 rows.append((d["countryiso3code"], s, int(d["date"]), d["value"]))
         time.sleep(0.5)
-    rows.sort()
+    rows.sort(key=lambda r: r[:3])  # (الدولة، المؤشر، السنة) فريد
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["iso3", "series", "year", "value"])
@@ -62,6 +73,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with gzip.GzipFile(OUT, "wb", mtime=0) as g:
         g.write(buf.getvalue().encode("utf-8"))
+    lic = {k: lic[k] for k in SERIES if k in lic}
     LIC.write_text(json.dumps(lic, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("كُتب", OUT, len(rows), "قيمة لـ", len(SERIES), "مؤشراً")
 

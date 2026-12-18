@@ -2040,26 +2040,26 @@
       "id": "worldbank-wdi",
       "file": "data/raw/worldbank/wdi_extract.csv.gz",
       "url": "https://api.worldbank.org/v2/country/all/indicator/<SERIES>?format=json (scripts/fetch_wdi.py)",
-      "license": "CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات الخمسة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions».",
+      "license": "CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات التسعة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions».",
       "tier": "A",
       "landing": "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators",
       "attribution": "World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والأمم المتحدة للسياحة، والوكالة الدولية للطاقة، ولجنة المساعدات الإنمائية، وشعبة السكان).",
-      "note": "المستخلص من scripts/fetch_wdi.py: لكل دولة (ISO3) ومؤشر وسنة منذ 2000 قيمة المؤشر: الناتج المحلي، والتجارة من الناتج، والاستثمار الأجنبي المباشر الوارد والصادر، والتحويلات المستلمة والمدفوعة ونسبتها من الناتج، وصادرات الخدمات ووارداتها، وإيرادات السياحة، وصافي واردات الطاقة، والوقود من الصادرات والواردات السلعية، والمساعدات الإنمائية المستلمة، ورصيد المهاجرين. ومعه لقطة ترخيص كل مؤشر ومصدره الأول.",
+      "note": "المستخلص من scripts/fetch_wdi.py: لكل دولة (ISO3) ومؤشر وسنة منذ 2000 قيمة المؤشر: الناتج المحلي، والتجارة من الناتج، والاستثمار الأجنبي المباشر الوارد والصادر، والتحويلات المستلمة والمدفوعة ونسبتها من الناتج، وصادرات الخدمات ووارداتها، وإيرادات السياحة، وصافي واردات الطاقة، والوقود من الصادرات والواردات السلعية، والمساعدات الإنمائية المستلمة، ورصيد المهاجرين؛ ولمرصد الطاقة (منذ 2026-12-18): ريع النفط وريع الغاز من الناتج، ونسبة الحصول على الكهرباء، والطاقة المتجددة من الاستهلاك النهائي (أُضيفت بدمج لا يغيّر قيم المؤشرات الأخرى). ومعه لقطة ترخيص كل مؤشر ومصدره الأول.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/worldbank/wdi_extract.csv.gz",
-          "sha256": "3a466b79ac3773eb6efbb77f41d3ec2ae1e4190e474d0ec24341e34c23f17538",
-          "bytes": 862107
+          "sha256": "cf7e0b12304ac7ab21c417c438aa8d4994f8b2bd098ec3928d277867349fc631",
+          "bytes": 1027658
         },
         {
           "file": "data/raw/worldbank/wdi_series_licence.json",
-          "sha256": "3f768a3ada08882c5a77b6363e70bcb874e06ed6a5b142a60170594f20a020fa",
-          "bytes": 5911
+          "sha256": "963f88b0e97f0d408b79c5d0ca706ada79b7fd3a262406b505c6b921bef7fffe",
+          "bytes": 8084
         }
       ],
       "retrieved_at": "2026-12-09T14:40:00Z",
-      "license_verified_at": "2026-12-09",
+      "license_verified_at": "2026-12-18",
       "license_evidence": {
         "url": "https://api.worldbank.org/v2/sources/2/series/BX.KLT.DINV.CD.WD/metadata?format=json",
         "quote": "License_Type: CC BY-4.0"

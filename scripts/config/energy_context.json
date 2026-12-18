@@ -1,0 +1,40 @@
+{
+ "_meta": {
+  "note": "سياق مرصد الطاقة: وقائع كبرى تحرّك أسواق الطاقة، لكلٍّ مصدره واقتباس مطابق منه، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. الواقعة سياق لا حكم. الترتيب في الصفحة ترتيب هذا الملف (زمنياً).",
+  "checked": "2026-12-18"
+ },
+ "items": [
+  {
+   "date": "2026-02-28",
+   "title": "إغلاق مضيق هرمز",
+   "ar": "حجبت إيران معظم الملاحة في مضيق هرمز منذ بدء الحرب الأمريكية الإسرائيلية عليها في 28 فبراير 2026. وكان يمر من المضيق قبل الحرب نحو 25٪ من تجارة النفط المنقولة بحراً في العالم، و20٪ من الغاز الطبيعي المسال.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "Until the war's start, about 25% of the world's seaborne [[List of countries by oil exports|oil trade]] and 20% of the world's [[liquefied natural gas]] (LNG) passed through the strait."
+  },
+  {
+   "date": "2026-03-08",
+   "title": "النفط فوق 100 دولار",
+   "ar": "تجاوز سعر خام برنت 100 دولار للبرميل في 8 مارس 2026 لأول مرة منذ أربع سنوات، وبلغ في ذروته 126 دولاراً.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "[[Brent Crude|Brent crude oil]] prices surpassed US$100 per [[Barrel (unit)|barrel]] on 8{{nbsp}}March for the first time in four years, rising to US$126{{nbsp}}per barrel at their peak."
+  },
+  {
+   "date": "2026",
+   "title": "أكبر اضطراب في إمدادات الطاقة منذ السبعينيات",
+   "ar": "صار إغلاق المضيق أكبر اضطراب في إمدادات الطاقة العالمية منذ أزمة الطاقة في سبعينيات القرن العشرين.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "The closure of the strait became the largest disruption to world energy supply since the [[1970s energy crisis]]"
+  },
+  {
+   "date": "2026-05-01",
+   "title": "خروج الإمارات من أوبك",
+   "ar": "أعلنت الإمارات، ثالث أكبر منتج في أوبك حينها، انسحابها من أوبك وأوبك+ اعتباراً من 1 مايو 2026.",
+   "source": "https://en.wikipedia.org/wiki/OPEC",
+   "snapshot": "private/references/wikipedia/Q7795.html",
+   "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026."
+  }
+ ]
+}
