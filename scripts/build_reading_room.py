@@ -295,6 +295,45 @@ def pair_events():
     return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}
 
 
+def energy_doc(C):
+    """مرصد الطاقة (#/energy): قوائم مرتّبة من مؤشرات البنك الدولي بين الدول التي يبلغ سكانها مليوناً فأكثر، وسياق الوقائع الكبرى
+    من scripts/config/energy_context.json باقتباس مطابق. كل عنصر [المعرّف، القيمة، السنة]."""
+    def ranked(fn, n=None, rev=True):  # كل الدول مرتّبة: الواجهة تقطع أولها بعد تصفية الإقليم
+        xs = [(v, c["id"], y) for c in C.values() for v, y in [fn(c["econ"])] if v is not None]
+        return [[i, round(v, 1), y] for v, i, y in sorted(xs, reverse=rev)[:n]]
+    def one(k):
+        return lambda e: (e[k][0], e[k][1]) if e.get(k) else (None, None)
+    def rents(e):  # ريع النفط والغاز معاً من الناتج، في السنة نفسها
+        o, g = e.get("oil_rent"), e.get("gas_rent")
+        if not o and not g:
+            return None, None
+        if o and g and o[1] != g[1]:
+            return None, None
+        return (o[0] if o else 0) + (g[0] if g else 0), (o or g)[1]
+    cfg = json.loads((ROOT / "scripts/config/energy_context.json").read_text(encoding="utf-8"))
+    ctx = []
+    for e in cfg["items"]:
+        snap = ROOT / e["snapshot"] if e.get("snapshot") else None
+        if snap and snap.exists():
+            import html as _h
+            import re as _re
+            t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
+            if _re.sub(r"\s+", " ", e["quote"]) not in t:
+                sys.exit(f"اقتباس سياق الطاقة «{e['title']}» لا يطابق نسخة مصدره")
+        ctx.append({k: e[k] for k in ("date", "title", "ar", "source")})
+    return {"_meta": {"note": "مرصد الطاقة: قوائم من مؤشرات التنمية العالمية (البنك الدولي، CC BY 4.0) بين الدول التي يبلغ سكانها مليوناً فأكثر، آخر سنة منشورة لكل دولة؛ "
+                              "وصافي واردات الطاقة والمتجددة أصلهما الوكالة الدولية للطاقة عبر البنك الدولي. والسياق من مصادر مقتبسة.", "min_pop": MIN_POP},
+            "context": ctx,
+            "lists": {
+                "rents": ranked(rents),
+                "exporters": ranked(one("energy_imp"), rev=False),
+                "importers": ranked(one("energy_imp")),
+                "fuel_x": ranked(one("fuel_x")),
+                "dark": ranked(one("elec"), rev=False),
+                "renew": ranked(one("renew")),
+            }}
+
+
 def verified_log(countries, orgs):
     """سجل التصحيحات الموثّقة لصفحة «ما الذي تغيّر؟»: ما صُحّح على سجل ويكي بيانات بمصدر واقتباس (قوائم أعضاء التكتلات من
     org_verified.json، وملامح الدول من profile_corrections.json)، الأحدث أولاً. بلا هذا يبقى أكبر تغيّر في السنة (خروج الإمارات
@@ -337,6 +376,7 @@ WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز الم�
     "remit_in": "BX.TRF.PWKR.CD.DT", "remit_out": "BM.TRF.PWKR.CD.DT", "remit_gdp": "BX.TRF.PWKR.DT.GD.ZS",
     "svc_x": "BX.GSR.NFSV.CD", "svc_m": "BM.GSR.NFSV.CD", "tourism": "ST.INT.RCPT.CD", "energy_imp": "EG.IMP.CONS.ZS",
     "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "oda": "DT.ODA.ODAT.CD", "migrants": "SM.POP.TOTL",
+    "oil_rent": "NY.GDP.PETR.RT.ZS", "gas_rent": "NY.GDP.NGAS.RT.ZS", "elec": "EG.ELC.ACCS.ZS", "renew": "EG.FEC.RNEW.ZS",
 }
 AVG5 = {"fdi_in", "fdi_out"}  # الاستثمار المباشر متقلّب: متوسط آخر خمس سنوات منشورة بدل سنة واحدة
 MAX_YEAR = {"tourism": 2019}  # سلسلة السياحة تنتهي في 2020، سنة الجائحة: تُؤخذ آخر سنة كاملة قبلها
@@ -554,6 +594,7 @@ def main():
     ]
     counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
     blocs = build_blocs(countries, rel_files, orgs)
+    energy = energy_doc(C)
     # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
     # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
     # وزن المنظمة: مجموع تجارة أعضائها السلعية بمليارات الدولارات، لترتيب «البوابات» بالأهمية لا بصغر العضوية
@@ -586,6 +627,7 @@ def main():
         "sources.json": sources_doc(),
         "verified.json": verified_log(countries, orgs),
         "events.json": pair_events(),
+        "energy.json": energy,
         **details,
     }
 

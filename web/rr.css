@@ -621,3 +621,29 @@ body.rel-open { overflow: hidden; }
 /* أحداث مفصلية في مختبر العلاقة */
 .rl-ev { margin: 0; padding-inline-start: 18px; line-height: 1.9; }
 .rl-ev b { color: var(--warm); margin-inline-end: 6px; }
+
+/* مرصد الطاقة */
+.en-ctx { margin-bottom: 16px; border-color: rgba(242, 180, 65, 0.35); }
+.en-tl { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.en-tl li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start; }
+.en-tl time { color: var(--warm); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.en-tl b { font-size: 14px; }
+.en-tl p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.en-tl a { color: var(--accent); }
+.en-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+.en-sec .sub { margin: -4px 0 10px; }
+.en-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.en-list li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(40px, 1fr) auto 38px; gap: 10px; align-items: center; min-height: 34px; font-size: 14px; }
+.en-list a { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); min-width: 0; }
+.en-list a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.en-list a:hover span { text-decoration: underline; }
+.en-list .shape { width: 22px; height: 22px; flex: none; }
+.en-bar { height: 6px; border-radius: 99px; background: var(--card2); overflow: hidden; }
+.en-bar i { display: block; height: 100%; border-radius: 99px; opacity: 0.85; }
+.en-list b { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.en-list small { color: var(--muted); font-size: 12px; text-align: end; }
+@media (max-width: 560px) {
+  .en-tl li { grid-template-columns: 1fr; gap: 0; }
+  .en-list li { grid-template-columns: minmax(0, 1fr) auto 34px; }
+  .en-bar { display: none; }
+}
