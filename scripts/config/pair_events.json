@@ -1,7 +1,7 @@
 {
  "_meta": {
   "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها.",
-  "checked": "2026-12-15"
+  "checked": "2026-12-18"
  },
  "SAU-YEM": [
   {
@@ -65,6 +65,22 @@
    "source": "https://en.wikipedia.org/wiki/Iran%E2%80%93Saudi_Arabia_relations",
    "snapshot": "private/references/events/Iran---Saudi_Arabia_relations.html",
    "quote": "The two countries announced the resumption of relations on 10 March 2023, following a deal brokered by China."
+  },
+  {
+   "date": "2026-02-28",
+   "ar": "تعرّضت مواقع في أنحاء السعودية لضربات صاروخية إيرانية انتقامية متعددة منذ بدء الحرب الأمريكية الإسرائيلية على إيران، وطالت مصافي نفط",
+   "en": "Locations across Saudi Arabia came under multiple retaliatory Iranian missile strikes after the US–Israeli war on Iran began, including oil refineries.",
+   "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Saudi_Arabia_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "Since the [[2026 Iran war]] began with [[United States]] and [[Israel|Israeli]] strikes on [[Iran]] on 28 February 2026, locations across [[Saudi Arabia]] have been subject to multiple retaliatory Iranian missile strikes. The strikes also targeted oil refineries in Saudi Arabia."
+  },
+  {
+   "date": "2026",
+   "ar": "ردّ سلاح الجو الملكي السعودي سراً بضرب مواقع إطلاق المسيّرات والصواريخ في إيران، وميليشيات مدعومة من إيران في العراق",
+   "en": "The Royal Saudi Air Force secretly struck Iranian drone and missile-launch sites in Iran, and Iranian-backed militias in Iraq.",
+   "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Saudi_Arabia_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "In response, the [[Royal Saudi Air Force]] secretly carried out strikes on Iranian drone and missile-launch sites in Iran, and struck [[Private militias in Iraq|Iranian-backed militias]] in [[Iraq]]."
   }
  ],
  "EGY-TUR": [
@@ -265,6 +281,96 @@
    "source": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
    "snapshot": "private/references/events/Russo-Ukrainian_war_(2022–present)_section0.wikitext",
    "quote": "On 24 February 2022, {{not a typo|[[Russia]] invaded [[Ukraine]]}}, starting the largest and deadliest war in Europe since [[World War II]]"
+  }
+ ],
+ "ARE-IRN": [
+  {
+   "date": "2026-02-28",
+   "ar": "أطلقت إيران سلسلة ضربات صاروخية وبالمسيّرات على الإمارات استمرت أياماً، بعد الضربات الأمريكية الإسرائيلية عليها",
+   "en": "Iran launched a multiday series of missile and drone strikes on the UAE after the US–Israeli strikes on Iran.",
+   "source": "https://en.wikipedia.org/wiki/United_Arab_Emirates_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/United_Arab_Emirates_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "At around 12:53{{nbsp}}p.m. on 28 February 2026, following the coordinated [[2026 Iran war|2026 United States–Israeli strikes on Iran]], the [[Iran|Islamic Republic of Iran]] launched a multiday series of missile and drone airstrikes on the [[United Arab Emirates]]."
+  },
+  {
+   "date": "2026",
+   "ar": "واجهت الإمارات من الهجمات الإيرانية بالمسيّرات والصواريخ أكثر مما واجهته أي دولة أخرى منذ بدء الحرب",
+   "en": "The UAE faced more Iranian drone and missile attacks than any other country since the war began.",
+   "source": "https://en.wikipedia.org/wiki/United_Arab_Emirates_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/United_Arab_Emirates_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "The UAE has faced more Iranian drone and missile attacks than any other country since [[2026 Iran war]] began on 28 February 2026."
+  },
+  {
+   "date": "2026",
+   "ar": "ردّت الإمارات بضرب بنى تحتية إيرانية بالطائرات والمسيّرات، ومنها الهجوم على جزيرة لاوان، بحسب وول ستريت جورنال",
+   "en": "According to the Wall Street Journal, the UAE responded with strikes on Iranian infrastructure, including the Lavan Island attack.",
+   "source": "https://en.wikipedia.org/wiki/United_Arab_Emirates_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/United_Arab_Emirates_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "According to the [[The Wall Street Journal|''Wall Street Journal'']], the UAE responded with strikes on Iranian infrastructure using warplanes and drones, which included the [[2026 Lavan Island attack|Lavan Island attack]]."
+  }
+ ],
+ "IRN-QAT": [
+  {
+   "date": "2026-02-28",
+   "ar": "تعرّضت مواقع في أنحاء قطر لضربات صاروخية إيرانية منذ بدء الحرب الأمريكية الإسرائيلية على إيران",
+   "en": "Locations across Qatar came under Iranian missile strikes after the US–Israeli war on Iran began.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Qatar",
+   "snapshot": "private/references/events/2026_Iranian_strikes_on_Qatar_section0.wikitext",
+   "quote": "locations across [[Qatar]] have been subject to Iranian missile strikes."
+  },
+  {
+   "date": "2026",
+   "ar": "استهدفت ضربة إيرانية منشأة للغاز الطبيعي المسال في رأس لفان، فانخفضت طاقة قطر على تصدير الغاز المسال بنحو 17٪ لثلاث إلى خمس سنوات",
+   "en": "An Iranian strike hit an LNG facility at Ras Laffan, cutting Qatar's LNG export capacity by nearly 17 percent for 3–5 years.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Qatar",
+   "snapshot": "private/references/events/2026_Iranian_strikes_on_Qatar_section0.wikitext",
+   "quote": "One of those Iranian strikes targeted a Qatari liquefied natural gas facility in [[Ras Laffan Industrial City|Ras Laffan]], leading to a significant reduction in the country's LNG export capacity by nearly 17 percent for 3–5 years."
+  }
+ ],
+ "BHR-IRN": [
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت إيران ضربات انتقامية بالصواريخ والمسيّرات على البحرين، أولها على مبانٍ في المنامة حيث مقر الأسطول الأمريكي الخامس",
+   "en": "Iran began retaliatory missile and drone strikes on Bahrain, first on buildings in Manama, home to the US Fifth Fleet headquarters.",
+   "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "These began on 28 February 2026 with strikes on buildings in the capital of [[Manama]], including the district of [[Juffair]], where the [[United States Fifth Fleet|US Navy's 5th Fleet]] is headquartered at [[Naval Support Activity Bahrain]]."
+  },
+  {
+   "date": "2026-07",
+   "ar": "ردّت البحرين والكويت بضرب إيران، بدعم من الإمارات",
+   "en": "Bahrain and Kuwait struck back at Iran, with UAE support.",
+   "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE."
+  }
+ ],
+ "IRN-KWT": [
+  {
+   "date": "2026-02-28",
+   "ar": "بدأت إيران ضربات انتقامية على أهداف أمريكية وقواعد للولايات المتحدة داخل الكويت",
+   "en": "Iran began retaliatory strikes on American targets and US bases inside Kuwait.",
+   "source": "https://en.wikipedia.org/wiki/Kuwait_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Kuwait_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "On 28 February 2026, during the [[2026 Iran war]], Iran began launching a series of retaliatory strikes on American targets and U.S. bases within the territory of Kuwait."
+  },
+  {
+   "date": "2026-07",
+   "ar": "ردّت البحرين والكويت بضرب إيران، بدعم من الإمارات",
+   "en": "Bahrain and Kuwait struck back at Iran, with UAE support.",
+   "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
+   "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
+   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE."
+  }
+ ],
+ "IRN-OMN": [
+  {
+   "date": "2026-03-01",
+   "ar": "بدأت إيران ضربات بالمسيّرات والصواريخ على مواقع في عُمان ومياهها الإقليمية، منها ميناءا الدقم وصلالة اللذان تستعملهما الولايات المتحدة",
+   "en": "Iran began drone and missile strikes on sites in Oman and its territorial waters, including the ports of Duqm and Salalah used by the United States.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Oman",
+   "snapshot": "private/references/events/2026_Iranian_strikes_on_Oman_section0.wikitext",
+   "quote": "Since 1 March 2026, as part of the [[2026 Iran war]], Iran has been launching a series of drone and missile strikes on sites in Oman and its territorial waters. This includes the [[Duqm Port|Port of Duqm]] and the [[Port of Salalah]], which are used by the United States."
   }
  ]
 }

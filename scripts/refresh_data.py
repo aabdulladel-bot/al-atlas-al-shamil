@@ -61,9 +61,22 @@ def manifest_update(changed_sources, now):
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     before = snapshot()
+    problems = []  # مصادر تعذّر جلبها: تبقى ملفاتها السابقة ويُكتب ذلك في الملخص، ولا يسقط التحديث كله (ولا التحقق بعده)
     if "--no-fetch" not in sys.argv:
-        for script in SOURCES.values():
-            subprocess.run([sys.executable, "-I", str(ROOT / script)], check=True)
+        man = {x["id"]: x for x in json.loads(MAN.read_text(encoding="utf-8"))["sources"]}
+        for sid, script in SOURCES.items():
+            keep = {f["file"]: (ROOT / f["file"]).read_bytes() for f in man[sid].get("files", []) if (ROOT / f["file"]).exists()}
+            try:
+                subprocess.run([sys.executable, "-I", str(ROOT / script)], check=True, timeout=2400)
+            except Exception as e:  # noqa: BLE001
+                for path, b in keep.items():  # جلب انقطع في منتصفه لا يترك ملفاً نصف مكتوب
+                    (ROOT / path).write_bytes(b)
+                problems.append(f"{sid}: تعذّر الجلب فبقيت ملفاته السابقة ({str(e)[:160]})")
+        kept = ROOT / "out/wdi_kept.json"
+        if kept.exists() and json.loads(kept.read_text(encoding="utf-8")):
+            problems.append("worldbank-wdi: بقيت القيم السابقة لمؤشرات تعذّر جلبها: " + "، ".join(json.loads(kept.read_text(encoding="utf-8"))))
+    (ROOT / "out").mkdir(exist_ok=True)
+    (ROOT / "out/fetch_problems.json").write_text(json.dumps(problems, ensure_ascii=False) + "\n", encoding="utf-8")
     changed = []
     manifest_update(changed, now)
     subprocess.run([sys.executable, "-I", str(ROOT / "scripts/build_reading_room.py")], check=True)
@@ -110,6 +123,7 @@ def main():
         blocs_md += f"\n### التحقق من رؤساء الدول والحكومات\n\nتعذّر: {str(e)[:200]}\n"
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"## تحديث البيانات الدوري ({now[:10]})", "", f"المصادر التي تغيّرت ملفاتها: {'، '.join(changed) or 'لا شيء'}", "",
+             *(["### مصادر تعذّر جلبها", *[f"- {x}" for x in problems], ""] if problems else []),
              f"### تغيّرات الدول ({len(items)})", *[f"- {i['text']}" for i in items[:80]], "" if len(items) <= 80 else f"- …و{len(items) - 80} غيرها",
              "", "### سنوات جديدة في مؤشرات البنك الدولي", *[f"- {k}: {n} دولة" for k, n in run["econ_new_year"].items()],
              "", blocs_md,
