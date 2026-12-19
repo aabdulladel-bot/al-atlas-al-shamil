@@ -291,7 +291,12 @@ def pair_events():
                 t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
                 if e["quote"] not in t:
                     sys.exit(f"اقتباس حدث {key} ({e['date']}) لا يطابق نسخة مصدره")
-        out["-".join(sorted(key.split("-")))] = sorted(({k: e.get(k) for k in ("date", "ar", "en", "source")} for e in evs), key=lambda e: e["date"], reverse=True)
+        # حدث بتاريخ السنة وحدها (لا يذكر المصدر يومه) يتبع الحدث المؤرَّخ قبله في الإعداد: ردٌّ أو أثرٌ لا يسبق ما أثاره
+        keyed, anchor = [], ""
+        for i, e in enumerate(evs):
+            anchor = e["date"] if len(e["date"]) > 4 or not anchor.startswith(e["date"]) else anchor
+            keyed.append(((anchor, i), {k: e.get(k) for k in ("date", "ar", "en", "source")}))
+        out["-".join(sorted(key.split("-")))] = [x for _, x in sorted(keyed, key=lambda t: t[0], reverse=True)]
     return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}
 
 
