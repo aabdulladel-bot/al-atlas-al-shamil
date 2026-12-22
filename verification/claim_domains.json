@@ -2553,6 +2553,128 @@
     "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
     "decision": "merge"
    }
+  },
+  "cl_000000472": {
+   "domains": [
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000473": {
+   "domains": [
+    "politics",
+    "religion"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000474": {
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000475": {
+   "domains": [
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000476": {
+   "domains": [
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000477": {
+   "domains": [
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000478": {
+   "domains": [
+    "knowledge"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000479": {
+   "domains": [
+    "society",
+    "economy",
+    "agriculture"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000480": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000481": {
+   "domains": [
+    "economy",
+    "institutions",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000466": {
+   "domains": [
+    "politics",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000467": {
+   "domains": [
+    "war",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000468": {
+   "domains": [
+    "trade",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000469": {
+   "domains": [
+    "agriculture"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000482": {
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000483": {
+   "domains": [
+    "trade",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000470": {
+   "domains": [
+    "trade",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000471": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "model_draft"
   }
  }
 }

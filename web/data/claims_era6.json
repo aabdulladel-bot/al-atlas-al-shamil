@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 6,
-    "count": 18,
+    "count": 20,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -297,6 +297,38 @@
         "knowledge"
       ],
       "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000482",
+      "statement": "تصف يومية دا غاما مقديشو في يناير 1499 مدينة كبيرة على البحر، بيوتها طبقات وفيها قصور وأربعة أبراج، وأن السفن أطلقت مدافعها عندها",
+      "quote": "This town faced the sea, belonged to the Moors, and was called Magadoxo",
+      "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+      "chapter": "يومية الرحلة",
+      "domains": [
+        "trade",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000483",
+      "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+      "quote": "no more ships from Mecca, nor from Quambaye",
+      "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
+      "layer": "contemporary_witness",
+      "type": "event",
+      "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+      "chapter": "يومية الرحلة",
+      "domains": [
+        "trade",
+        "politics"
+      ],
+      "domains_status": "model_draft",
       "reviewed": false
     }
   ]

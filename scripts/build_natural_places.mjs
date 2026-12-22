@@ -11,7 +11,7 @@ const nePath = path.join(ROOT, process.argv[3] ?? "data/raw/naturalearth/ne_50m_
 const STATUSES = ["natural-earth-modern-city", "wikidata-modern-city"];
 const wikidataDir = path.join(ROOT, "data/raw/wikidata");
 const wikidata = {};
-for (const f of fs.existsSync(wikidataDir) ? fs.readdirSync(wikidataDir) : []) {
+for (const f of fs.existsSync(wikidataDir) ? fs.readdirSync(wikidataDir).filter((x) => /^wikidata_Q.*\.json$/.test(x)) : []) {
   Object.assign(wikidata, JSON.parse(fs.readFileSync(path.join(wikidataDir, f), "utf8")).entities);
 }
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));

@@ -188,6 +188,89 @@
       ],
       "pleiades_id": "884119",
       "expected_title": "Ardabil"
+    },
+    {
+      "slug": "dilmun-tylos",
+      "name_ar": "البحرين (دلمون)",
+      "name_en": "Dilmun/Tylos",
+      "aliases": [
+        "البحرين"
+      ],
+      "pleiades_id": "932485",
+      "expected_title": "Tylos (island)",
+      "note": "مطابقة دلمون بجزيرة البحرين هي الراجحة عند الباحثين"
+    },
+    {
+      "slug": "gaza",
+      "name_ar": "غزة",
+      "name_en": "Gaza",
+      "aliases": [
+        "غزة"
+      ],
+      "pleiades_id": "687902",
+      "expected_title": "Gaza"
+    },
+    {
+      "slug": "aila",
+      "name_ar": "أيلة (العقبة)",
+      "name_en": "Aila",
+      "aliases": [
+        "أيلة"
+      ],
+      "pleiades_id": "746700",
+      "expected_title": "Aelana/Aila"
+    },
+    {
+      "slug": "deire",
+      "name_ar": "باب المندب (الضفة الغربية)",
+      "name_en": "Deire",
+      "aliases": [
+        "باب المندب"
+      ],
+      "pleiades_id": "39335",
+      "expected_title": "Deire",
+      "note": "النقطة موضع ديرة القديمة على الضفة الغربية للمضيق، في جيبوتي اليوم"
+    },
+    {
+      "slug": "old-dongola",
+      "name_ar": "دنقلة القديمة",
+      "name_en": "Old Dongola",
+      "aliases": [
+        "دنقلة"
+      ],
+      "pleiades_id": "865674318",
+      "expected_title": "Dongola"
+    },
+    {
+      "slug": "qalhat",
+      "name_ar": "قلهات",
+      "name_en": "Qalhat",
+      "aliases": [
+        "قلهات"
+      ],
+      "pleiades_id": "431950550",
+      "expected_title": "Qalhat"
+    },
+    {
+      "slug": "saldae",
+      "name_ar": "بجاية",
+      "name_en": "Béjaïa (Saldae)",
+      "aliases": [
+        "بجاية"
+      ],
+      "pleiades_id": "305142",
+      "expected_title": "Saldae"
+    },
+    {
+      "slug": "cinyps",
+      "name_ar": "كينوبس (قرب لبدة الكبرى)",
+      "name_en": "Cinyps, near Lepcis Magna",
+      "aliases": [
+        "كينوبس"
+      ],
+      "pleiades_id": "344448",
+      "expected_title": "Neapolis/Lepcis Magna",
+      "note": "النقطة موقع لبدة الكبرى، والوادي إلى شرقها"
     }
   ]
 }

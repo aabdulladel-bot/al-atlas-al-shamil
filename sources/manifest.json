@@ -2064,6 +2064,30 @@
         "url": "https://api.worldbank.org/v2/sources/2/series/BX.KLT.DINV.CD.WD/metadata?format=json",
         "quote": "License_Type: CC BY-4.0"
       }
+    },
+    {
+      "id": "wikidata-claim-places",
+      "file": "data/raw/wikidata/claim_places.json",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/<QID>.json",
+      "license": "CC0 1.0 (Wikidata)",
+      "tier": "A",
+      "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "attribution": "Wikidata (CC0)",
+      "note": "إحداثيات مكانين لادعاءات لا يوجدان في Pleiades ولا Natural Earth 50m: صعدة (Q991395) وأرغين (Q651207)، من الخاصية P625.",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/wikidata/claim_places.json",
+          "sha256": "76f9fab3c27b95feabfe3f242cef89f6a86f9e595489acc6a861593f35b51521",
+          "bytes": 470
+        }
+      ],
+      "license_verified_at": "2026-12-22",
+      "license_evidence": {
+        "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+        "quote": "All data in Wikidata has a CC0 license."
+      },
+      "retrieved_at": "2026-12-22T14:40:00Z"
     }
   ]
 }

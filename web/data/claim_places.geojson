@@ -5,7 +5,7 @@
     "status": "pleiades-verified",
     "source": "Pleiades (pleiades.stoa.org)، ملف places-latest، ترخيص CC BY 3.0، يتطلب الإسناد",
     "raw_sha256": "aa521b916561a45560249f0bf1b9e5cd53696c5646101906b2ce431d4dd6af82",
-    "matched": "18 من 18",
+    "matched": "26 من 26",
     "generated_by": "scripts/build_places.mjs",
     "note": "الإحداثيات الممثّلة في Pleiades نقاط تمثيلية لا مواقع مساحية."
   },
@@ -367,6 +367,166 @@
         "coord_status": "pleiades-representative",
         "pleiades_id": "884119",
         "pleiades_title": "Ardabil",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dilmun-tylos",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50.5472,
+          26.0097
+        ]
+      },
+      "properties": {
+        "name_ar": "البحرين (دلمون)",
+        "name_en": "Dilmun/Tylos",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "932485",
+        "pleiades_title": "Tylos (island)",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gaza",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          34.4517,
+          31.5202
+        ]
+      },
+      "properties": {
+        "name_ar": "غزة",
+        "name_en": "Gaza",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "687902",
+        "pleiades_title": "Gaza",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "aila",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35,
+          29.5306
+        ]
+      },
+      "properties": {
+        "name_ar": "أيلة (العقبة)",
+        "name_en": "Aila",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "746700",
+        "pleiades_title": "Aelana/Aila",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "deire",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.3112,
+          12.4377
+        ]
+      },
+      "properties": {
+        "name_ar": "باب المندب (الضفة الغربية)",
+        "name_en": "Deire",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "39335",
+        "pleiades_title": "Deire",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "old-dongola",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.7435,
+          18.2267
+        ]
+      },
+      "properties": {
+        "name_ar": "دنقلة القديمة",
+        "name_en": "Old Dongola",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "865674318",
+        "pleiades_title": "Dongola",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "qalhat",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          59.3769,
+          22.697
+        ]
+      },
+      "properties": {
+        "name_ar": "قلهات",
+        "name_en": "Qalhat",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "431950550",
+        "pleiades_title": "Qalhat",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "saldae",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.058,
+          36.7409
+        ]
+      },
+      "properties": {
+        "name_ar": "بجاية",
+        "name_en": "Béjaïa (Saldae)",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "305142",
+        "pleiades_title": "Saldae",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cinyps",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.2971,
+          32.6364
+        ]
+      },
+      "properties": {
+        "name_ar": "كينوبس (قرب لبدة الكبرى)",
+        "name_en": "Cinyps, near Lepcis Magna",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "344448",
+        "pleiades_title": "Neapolis/Lepcis Magna",
         "pleiades_location_precision": "precise"
       }
     }

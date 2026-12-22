@@ -1,0 +1,39 @@
+{
+  "era": 4,
+  "source": {
+    "source_id": "procopius-dewing-1914-vol1",
+    "file": "verification/era4/procopius_dewing_vol1.txt",
+    "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+    "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون"
+  },
+  "items": [
+    {
+      "slug": "aila-gulf",
+      "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
+      "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "بروكوبيوس يصف المنطقة في سياق السفارة إلى الحبشة وحمير، ولا يذكر أنه زارها",
+      "mentions": {
+        "places": [
+          "أيلة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "persian-silk-harbours",
+      "quote": "it was impossible for the Aethiopians to buy silk from the Indians, for the Persian merchants always locate themselves at the very harbours where the Indian ships first put in",
+      "statement": "يعلل بروكوبيوس عجز الأحباش عن شراء الحرير من الهنود بأن تجار الفرس يقيمون في الموانئ التي ترسو فيها السفن الهندية أولاً ويشترون الحمولات كلها",
+      "type": "cause",
+      "layer": "contemporary_witness",
+      "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+      "mentions": {
+        "places": [],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

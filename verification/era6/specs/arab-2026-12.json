@@ -1,0 +1,41 @@
+{
+  "era": 6,
+  "source": {
+    "source_id": "gama-hakluyt-1898",
+    "file": "verification/era6/gama_ravenstein1898.txt",
+    "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
+    "chapter": "يومية الرحلة"
+  },
+  "items": [
+    {
+      "slug": "mogadishu-towers",
+      "quote": "This town faced the sea, belonged to the Moors, and was called Magadoxo",
+      "statement": "تصف يومية دا غاما مقديشو في يناير 1499 مدينة كبيرة على البحر، بيوتها طبقات وفيها قصور وأربعة أبراج، وأن السفن أطلقت مدافعها عندها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+      "mentions": {
+        "places": [
+          "مقديشو"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "mecca-ships-calicut",
+      "quote": "no more ships from Mecca, nor from Quambaye",
+      "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+      "type": "event",
+      "layer": "contemporary_witness",
+      "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+      "mentions": {
+        "places": [
+          "جدة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "مكتبة الأطلس الشامل: الشواهد الموثّقة",
-  "count": 197,
+  "count": 215,
   "built_by": "scripts/build_library.mjs من verification/era*/claims.json وpassages.json والدرجات والمجالات",
   "rule": "كل اقتباس مطابق لنص مصدره بـ checkQuote. الشاهد فرضية موثّقة الأصل، لا حكم الأطلس، وتحفّظه جزء منه.",
   "grading": "source_grade بنظام الأدميرالية (A–F) وinfo_grade (1–6) بنطاقها scope (fact أو attribution)، كما في verification/GRADING.md",
@@ -3968,6 +3968,362 @@
     "culture",
     "religion",
     "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000466",
+   "link": "#c466",
+   "era": 2,
+   "statement": "تذكر حوليات سرجون الثاني أن أوبيري ملك دلمون، المقيم في وسط بحر المشرق، سمع بقوة الملك الآشوري فأرسل هداياه",
+   "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+   "quote": "heard of my lordly might and brought his gifts",
+   "hedge": "نقش ملكي دعائي يصوّر الهدية خضوعاً، وقد تكون تبادلاً بين ندّين. ومطابقة دلمون بالبحرين هي الراجحة عند الباحثين، لا نص النقش",
+   "chapter": "حوليات سرجون الثاني",
+   "source_id": "luckenbill",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000467",
+   "link": "#c467",
+   "era": 2,
+   "statement": "يقول سرجون الثاني في نقشه إنه أسر حنّون ملك غزة بيده",
+   "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+   "quote": "Hanno, king of Gaza, I seized with my own hand.",
+   "hedge": "صيغة ملكية تنسب الفعل إلى الملك نفسه، والأسر من جيشه على الأرجح. ولم تُقابل بمصدر آخر في الأطلس",
+   "chapter": "حوليات سرجون الثاني",
+   "source_id": "luckenbill",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "war",
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000468",
+   "link": "#c468",
+   "era": 2,
+   "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+   "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+   "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
+   "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+   "chapter": "حوليات سرجون الثاني",
+   "source_id": "luckenbill",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000469",
+   "link": "#c469",
+   "era": 2,
+   "statement": "يذكر هيرودوت أن أرض كينوبس في ليبيا تغلّ ثلاثمئة ضعف ما يُبذر فيها، وأنها أخصب من بقية ليبيا",
+   "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+   "quote": "But the Cinyps-region yields three hundred-fold.",
+   "hedge": "رقم مبالغ فيه لا إحصاء، وهيرودوت لم يذكر أنه زارها. ووادي كينوبس قرب لبدة الكبرى، فنقطة الخريطة موقع المدينة",
+   "chapter": "الكتاب الرابع، الفقرة 198: خصب ليبيا",
+   "source_id": "herodotus",
+   "source_grade": "C",
+   "info_grade": 4,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "agriculture"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000470",
+   "link": "#c470",
+   "era": 4,
+   "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+   "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+   "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
+   "hedge": "بروكوبيوس يصف المنطقة في سياق السفارة إلى الحبشة وحمير، ولا يذكر أنه زارها",
+   "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
+   "source_id": "procopius-dewing-1914-vol1",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000471",
+   "link": "#c471",
+   "era": 4,
+   "statement": "يعلل بروكوبيوس عجز الأحباش عن شراء الحرير من الهنود بأن تجار الفرس يقيمون في الموانئ التي ترسو فيها السفن الهندية أولاً ويشترون الحمولات كلها",
+   "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+   "quote": "it was impossible for the Aethiopians to buy silk from the Indians, for the Persian merchants always locate themselves at the very harbours where the Indian ships first put in",
+   "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+   "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
+   "source_id": "procopius-dewing-1914-vol1",
+   "source_grade": "B",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000472",
+   "link": "#c472",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن السفن الذاهبة من اليمن إلى السويس قرب القاهرة تمر من مضيق باب المندب",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "Cest par là que passent les vaisseaux qui se rendent du Yémen à Sues, port voisin du Caire",
+   "hedge": "وصف جغرافي ينقله ابن خلدون عن كتب الجغرافيين لا عن مشاهدة. ونص التفريغ الضوئي فيه أخطاء حروف (Sues للسويس)",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000473",
+   "link": "#c473",
+   "era": 5,
+   "statement": "يصف ابن خلدون صعدة بأنها مقر الأئمة الزيدية في اليمن",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "puis la ville de Sâda, résidence des imams zeïdiens",
+   "hedge": "خبر عن اليمن من بعيد، يصف زمن ابن خلدون أو ما قبله بقليل، ولا يُستدل به على حال المدينة اليوم",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "religion"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000474",
+   "link": "#c474",
+   "era": 5,
+   "statement": "يصف ابن خلدون مقديشو على البحر الهندي بأنها كثيرة السكان، حالها حال البداوة، وفيها كثير من التجار",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "son état de civilisation est celui de la vie nomade, et Ton y voit beau- coup de marchands",
+   "hedge": "نقل عن الجغرافيين لا مشاهدة، ووصفها بالبداوة حكم من ابن خلدون بمقاييسه للعمران",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000475",
+   "link": "#c475",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، وأنها على الضفة اليسرى للنيل",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "Dongola, la capitale de la Nubie, est située sur la rive gauche de ce fleuve",
+   "hedge": "نقل عن الجغرافيين. ودنقلة القديمة على الضفة الشرقية بحسب الأثريين، فتحديد الضفة محل نظر، ونقطة الخريطة تقديرية",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000476",
+   "link": "#c476",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن قلهات على بحر العرب ميناء لبلاد الشحر",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "est située la ville de Calhat, qui sert de port à Es-Chiher",
+   "hedge": "نقل عن الجغرافيين. وقلهات في عُمان اليوم بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000477",
+   "link": "#c477",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن جدة ميناء مكة، وأنها تقابل عيذاب على الساحل الآخر للبحر",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "Son port est la ville, de Djedda",
+   "hedge": "وصف جغرافي منقول، وابن خلدون حج بعد كتابة أكثر المقدمة. والتفريغ الضوئي فيه فاصلة زائدة",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000478",
+   "link": "#c478",
+   "era": 5,
+   "statement": "ينقل ابن خلدون أن نيل السودان يصب في المحيط عند جزيرة أوليل",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "où il verse ses eaux auprès de l'île d'Aoulîl",
+   "hedge": "خطأ جغرافي معروف عند جغرافيي العرب: خلطوا نهر السنغال بنهر النيجر. ومطابقة أوليل بنواحي أرغين من حاشية دي سلان، فالنقطة تقديرية",
+   "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 5,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "knowledge"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000479",
+   "link": "#c479",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن الرجل من أهل فاس يدّخر قمح سنين، ثم يخرج كل صباح إلى السوق ليشتري قوت يومه ولا يمسّ مخزونه",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "il ira, chaque matin, au marché pour acheter sa nour^ riture journalière",
+   "hedge": "تعميم على أهل مدينة عرفها ابن خلدون وأقام فيها، ساقه مثالاً على أثر الهواء في الطباع، وهي نظرية لا يسندها العلم اليوم",
+   "chapter": "المقدمة: أثر الهواء في أخلاق البشر",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "society",
+    "economy",
+    "agriculture"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000480",
+   "link": "#c480",
+   "era": 5,
+   "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّه تملقاً للخلفاء العباسيين الضعفاء",
+   "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+   "quote": "cadia de Beghdad apposèrent lears noms sur un doeoment",
+   "hedge": "تعليل ابن خلدون لحدث سبقه بأربعة قرون، وهو رأي يخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
+   "chapter": "المقدمة: في فضل علم التاريخ",
+   "source_id": "khaldun-slane-1863",
+   "source_grade": "B",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000481",
+   "link": "#c481",
+   "era": 5,
+   "statement": "يروي ابن بطوطة أن أمير بجاية انتزع من الأمين ثلاثة آلاف دينار ذهباً تركها تاجر تونسي لورثته، ويعدّها أول ظلم رآه من عمال الموحدين",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، 1853)",
+   "quote": "enleva la somme des mains du dépositaire",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. وفي الصفحة نقص حروف من التفريغ الضوئي",
+   "chapter": "الرحلة من طنجة: بجاية",
+   "source_id": "battuta-defremery",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "economy",
+    "institutions",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000482",
+   "link": "#c482",
+   "era": 6,
+   "statement": "تصف يومية دا غاما مقديشو في يناير 1499 مدينة كبيرة على البحر، بيوتها طبقات وفيها قصور وأربعة أبراج، وأن السفن أطلقت مدافعها عندها",
+   "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
+   "quote": "This town faced the sea, belonged to the Moors, and was called Magadoxo",
+   "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+   "chapter": "يومية الرحلة",
+   "source_id": "gama-hakluyt-1898",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000483",
+   "link": "#c483",
+   "era": 6,
+   "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+   "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
+   "quote": "no more ships from Mecca, nor from Quambaye",
+   "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+   "chapter": "يومية الرحلة",
+   "source_id": "gama-hakluyt-1898",
+   "source_grade": "B",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "politics"
    ],
    "owner_reviewed": false
   }

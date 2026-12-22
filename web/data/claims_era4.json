@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 4,
-    "count": 27,
+    "count": 29,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -436,6 +436,38 @@
         "society"
       ],
       "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000470",
+      "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+      "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
+      "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "بروكوبيوس يصف المنطقة في سياق السفارة إلى الحبشة وحمير، ولا يذكر أنه زارها",
+      "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
+      "domains": [
+        "trade",
+        "politics"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000471",
+      "statement": "يعلل بروكوبيوس عجز الأحباش عن شراء الحرير من الهنود بأن تجار الفرس يقيمون في الموانئ التي ترسو فيها السفن الهندية أولاً ويشترون الحمولات كلها",
+      "quote": "it was impossible for the Aethiopians to buy silk from the Indians, for the Persian merchants always locate themselves at the very harbours where the Indian ships first put in",
+      "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+      "layer": "contemporary_witness",
+      "type": "cause",
+      "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+      "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
+      "domains": [
+        "trade",
+        "economy"
+      ],
+      "domains_status": "model_draft",
       "reviewed": false
     }
   ]

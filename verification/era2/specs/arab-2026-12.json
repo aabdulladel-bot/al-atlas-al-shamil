@@ -1,0 +1,64 @@
+{
+  "era": 2,
+  "source": {
+    "source_id": "luckenbill",
+    "file": "verification/era2/luckenbill.txt",
+    "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+    "chapter": "حوليات سرجون الثاني"
+  },
+  "items": [
+    {
+      "slug": "dilmun-gifts",
+      "quote": "heard of my lordly might and brought his gifts",
+      "statement": "تذكر حوليات سرجون الثاني أن أوبيري ملك دلمون، المقيم في وسط بحر المشرق، سمع بقوة الملك الآشوري فأرسل هداياه",
+      "type": "event",
+      "layer": "material",
+      "hedge": "نقش ملكي دعائي يصوّر الهدية خضوعاً، وقد تكون تبادلاً بين ندّين. ومطابقة دلمون بالبحرين هي الراجحة عند الباحثين، لا نص النقش",
+      "mentions": {
+        "places": [
+          "البحرين"
+        ],
+        "persons": [
+          "سرجون الثاني",
+          "أوبيري"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "hanno-gaza",
+      "quote": "Hanno, king of Gaza, I seized with my own hand.",
+      "statement": "يقول سرجون الثاني في نقشه إنه أسر حنّون ملك غزة بيده",
+      "type": "event",
+      "layer": "material",
+      "hedge": "صيغة ملكية تنسب الفعل إلى الملك نفسه، والأسر من جيشه على الأرجح. ولم تُقابل بمصدر آخر في الأطلس",
+      "mentions": {
+        "places": [
+          "غزة"
+        ],
+        "persons": [
+          "سرجون الثاني",
+          "حنّون"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "sabaean-tribute",
+      "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
+      "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+      "type": "quantity",
+      "layer": "material",
+      "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+      "mentions": {
+        "places": [],
+        "persons": [
+          "سرجون الثاني",
+          "يثع أمر",
+          "شمسي"
+        ],
+        "dates": []
+      }
+    }
+  ]
+}

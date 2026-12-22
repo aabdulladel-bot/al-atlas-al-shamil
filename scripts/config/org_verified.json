@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت. official: تأكيد من الموقع الرسمي للتكتل (مرجع بلا استخراج، الطبقة C): الرابط والتاريخ وبصمة الاقتباس، والاقتباس ونسخة الصفحة في private/references/. priority: ترتيب التصحيح في سجل «ما الذي تغيّر؟» بين ما يتشارك تاريخه (الأعلى أولاً).",
-    "checked": "2026-12-12",
+    "note": "تحقق معلن من قوائم أعضاء تكتلات بارزة حين يخالف سجلُّ ويكي بيانات الواقعَ الموثّق. set: القائمة الكاملة تحل محل السجل؛ add/remove: تصحيح عضو بعينه؛ suspended: عضو معلّقة عضويته. لكل تصحيح مصدره (مقالة ويكيبيديا الإنجليزية، CC BY-SA 4.0، بتاريخ قراءتها) واقتباس مطابق لنصها، ونسخة المقالة محفوظة في private/references/wikipedia/ وتُطابق عند البناء إن وُجدت. official: تأكيد من الموقع الرسمي للتكتل (مرجع بلا استخراج، الطبقة C): الرابط والتاريخ وبصمة الاقتباس، والاقتباس ونسخة الصفحة في private/references/. priority: ترتيب التصحيح في سجل «ما الذي تغيّر؟» بين ما يتشارك تاريخه (الأعلى أولاً). وتكتل بلا فرق عن السجل يُكتب بـ add فارغة: ختمُ مطابقةٍ لا تصحيح. وmatch: true ختمٌ بلا تغيير في الأعضاء، فلا يُدرج في سجل التصحيحات.",
+    "checked": "2026-12-22",
     "licence": "CC BY-SA 4.0 (ويكيبيديا): اقتباسات قصيرة مع الإسناد"
   },
   "Q7795": {
@@ -144,5 +144,154 @@
     "quote": "as well as Hong Kong, which entered APEC as a British colony but it is now a Special Administrative Region of the People's Republic of China .",
     "note": "21 اقتصاداً عضواً (لا «دولة»)، منها هونغ كونغ وتايوان باسم «تايبيه الصينية»؛ هونغ كونغ ناقصة من سجل ويكي بيانات",
     "checked": "2026-12-12"
+  },
+  "Q217172": {
+    "set": [
+      "ARE",
+      "BHR",
+      "KWT",
+      "OMN",
+      "QAT",
+      "SAU"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Gulf_Cooperation_Council",
+    "quote": "comprising Bahrain, Kuwait, Oman, Qatar, Saudi Arabia, and the United Arab Emirates",
+    "note": "ست دول، قوبلت القائمة عضواً عضواً",
+    "checked": "2026-12-22",
+    "official": {
+      "url": "https://www.gcc-sg.org/en/AboutUs/Pages/default.aspx",
+      "checked": "2026-12-22",
+      "quote_sha256": "361ee0833d63d51d70383bfa17b1e1ebcb89d8353fa908aa85d796f323b1d849"
+    },
+    "match": true
+  },
+  "Q7172": {
+    "add": [],
+    "source": "https://en.wikipedia.org/wiki/Arab_League",
+    "quote": "Currently, the League has 22 members, including three non-Arab countries, namely Comoros, Djibouti and Somalia.",
+    "note": "22 دولة، قوبلت القائمة عضواً عضواً. ووصف المقالة جزر القمر وجيبوتي والصومال بغير العربية رأي فيها لا في الأطلس",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q7159": {
+    "add": [],
+    "suspended": [
+      "MLI",
+      "SDN",
+      "BFA",
+      "NER",
+      "MDG",
+      "GNB"
+    ],
+    "source": "https://en.wikipedia.org/wiki/African_Union",
+    "quote": "is a continental union of 55 member states located on the continent of Africa",
+    "note": "55 عضواً في المقالة والموقع الرسمي، و54 في الأطلس لأن الجمهورية الصحراوية لا تُضاف إلى كيان «الصحراء الغربية». وعضوية ست دول معلّقة بعد انقلابات",
+    "checked": "2026-12-22",
+    "official": {
+      "url": "https://au.int/en/member_states/countryprofiles2",
+      "checked": "2026-12-22",
+      "quote_sha256": "1a89f4aea3d56afd961b2929e37b0fcc2e9abbf7ed73f60a1638b6b6e19af78c"
+    },
+    "match": true
+  },
+  "Q458": {
+    "add": [],
+    "source": "https://en.wikipedia.org/wiki/European_Union",
+    "quote": "the national central banks (NCBs) of all 27 member states of the European Union",
+    "note": "27 دولة، قوبلت القائمة عضواً عضواً",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q7184": {
+    "add": [],
+    "source": "https://en.wikipedia.org/wiki/NATO",
+    "quote": "between 32 member states (thirty in Europe and two in North America)",
+    "note": "32 دولة، والعدد مطابق للأطلس",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q243630": {
+    "add": [],
+    "source": "https://en.wikipedia.org/wiki/BRICS",
+    "quote": "The website of the 2025 Brazilian BRICS presidency described BRICS as consisting of eleven countries, including Saudi Arabia, and listed the kingdom among the group's member countries.",
+    "note": "11 دولة بحسب الرئاسة البرازيلية في 2025، ومنها السعودية التي لم تؤكد عضويتها علناً، فتبقى موسومة «غير محسومة»",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q19771": {
+    "set": [
+      "ARG",
+      "AUS",
+      "BRA",
+      "CAN",
+      "CHN",
+      "FRA",
+      "DEU",
+      "IND",
+      "IDN",
+      "ITA",
+      "JPN",
+      "MEX",
+      "RUS",
+      "SAU",
+      "ZAF",
+      "KOR",
+      "TUR",
+      "GBR",
+      "USA"
+    ],
+    "source": "https://en.wikipedia.org/wiki/G20",
+    "quote": "As of 2026, there are 21 members in the group: Argentina, Australia, Brazil, Canada, China, France, Germany, India, Indonesia, Italy, Japan, Mexico, Russia, Saudi Arabia, South Africa, South Korea, Turkey, the United Kingdom, the United States, the European Union and the African Union.",
+    "note": "19 دولة ومعها الاتحادان الأوروبي والأفريقي، والأطلس يعدّ الدول وحدها",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q485207": {
+    "set": [
+      "CHN",
+      "IND",
+      "RUS",
+      "KAZ",
+      "PAK",
+      "UZB",
+      "KGZ",
+      "IRN",
+      "BLR",
+      "TJK"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Shanghai_Cooperation_Organisation",
+    "quote": "Iran joined the group in July 2023, and Belarus in July 2024.",
+    "note": "عشر دول، قوبلت القائمة عضواً عضواً",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q193272": {
+    "add": [],
+    "suspended": [
+      "GNB"
+    ],
+    "source": "https://en.wikipedia.org/wiki/ECOWAS",
+    "quote": "ECOWAS currently has 12 member states",
+    "note": "12 دولة بعد خروج مالي والنيجر وبوركينا فاسو في يناير 2025، وعضوية غينيا بيساو معلّقة",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q41550": {
+    "add": [],
+    "source": "https://en.wikipedia.org/wiki/OECD",
+    "quote": "with 38 member countries",
+    "note": "38 دولة، قوبلت القائمة عضواً عضواً",
+    "checked": "2026-12-22",
+    "match": true
+  },
+  "Q50828855": {
+    "remove": [
+      "ERI"
+    ],
+    "priority": 2,
+    "source": "https://en.wikipedia.org/wiki/African_Continental_Free_Trade_Area",
+    "quote": "leaving Eritrea as the only one of the 55 African Union Member States not to sign up to the deal",
+    "note": "54 دولة موقّعة حتى مايو 2026، صدّقت منها 49. إريتريا لم توقّع، وكانت مسجّلة عضواً في ويكي بيانات خطأً؛ والجمهورية الصحراوية موقّعة ولا تُضاف إلى الأطلس",
+    "checked": "2026-12-22"
   }
 }

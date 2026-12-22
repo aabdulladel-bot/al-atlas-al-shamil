@@ -2162,6 +2162,132 @@
     "resolution": "أُبقي التقييم الأول: رواية مصدر واحد لحادثة بعينها، وهو ما يعطيه الأطلس الدرجة 3 (كما في حسم الادعاء 458)، والمراجع نفسه أجاز 3. وأُخذ بتنبيهه فذُكر اسم الملك وغرض غريغوريوس في التحفظ",
     "decision": "keep"
    }
+  },
+  "cl_000000472": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف طريق بحري قائم في زمن المؤلف، وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة",
+   "status": "model_draft"
+  },
+  "cl_000000473": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر عن مقر حكم معروف في زمن المؤلف أو قبله بقليل، ولم يُقابل بمصدر يمني في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000474": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 3,
+   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، ووصف البداوة حكم من المؤلف",
+   "status": "model_draft"
+  },
+  "cl_000000475": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 3,
+   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، والضفة المذكورة محل نظر",
+   "status": "model_draft"
+  },
+  "cl_000000476": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 3,
+   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، وربطها بالشحر محل نظر",
+   "status": "model_draft"
+  },
+  "cl_000000477": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف ميناء معروف ومستمر، وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة",
+   "status": "model_draft"
+  },
+  "cl_000000478": {
+   "source": "khaldun-slane-1863",
+   "scope": "fact",
+   "info": 5,
+   "why": "خطأ جغرافي معروف: خلط نهر السنغال بنهر النيجر",
+   "status": "model_draft"
+  },
+  "cl_000000479": {
+   "source": "khaldun-slane-1863",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن حكم ابن خلدون في أهل فاس، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
+   "status": "model_draft"
+  },
+  "cl_000000480": {
+   "source": "khaldun-slane-1863",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن رأي ابن خلدون في المحضر، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
+   "status": "model_draft"
+  },
+  "cl_000000481": {
+   "source": "battuta-defremery",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد لحدث بعينه، لا يؤيدها غيره في الأطلس ولا ينقضها",
+   "status": "model_draft"
+  },
+  "cl_000000466": {
+   "source": "luckenbill",
+   "scope": "fact",
+   "info": 3,
+   "why": "نقش ملكي دعائي، والهدية ممكنة ودلالتها على الخضوع محل شك",
+   "status": "model_draft"
+  },
+  "cl_000000467": {
+   "source": "luckenbill",
+   "scope": "fact",
+   "info": 3,
+   "why": "نقش ملكي ينسب الأسر إلى الملك نفسه، ولم يُقابل بمصدر آخر في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000468": {
+   "source": "luckenbill",
+   "scope": "fact",
+   "info": 3,
+   "why": "قائمة في نقش ملكي تجمع ثلاثة ملوك، فلا يُفصل نصيب كل منهم",
+   "status": "model_draft"
+  },
+  "cl_000000469": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 4,
+   "why": "غلّة ثلاثمئة ضعف مبالغة لا قياس",
+   "status": "model_draft"
+  },
+  "cl_000000482": {
+   "source": "gama-hakluyt-1898",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة عيان من السفينة، ولم ينزل أصحابها إلى المدينة",
+   "status": "model_draft"
+  },
+  "cl_000000483": {
+   "source": "gama-hakluyt-1898",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية طرف في الخصومة عن كلام الطرف الآخر",
+   "status": "model_draft"
+  },
+  "cl_000000470": {
+   "source": "procopius-dewing-1914-vol1",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف موقع مدينة في زمن المؤلف، يوافق موقعها المعروف",
+   "status": "model_draft"
+  },
+  "cl_000000471": {
+   "source": "procopius-dewing-1914-vol1",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن تعليل بروكوبيوس، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
+   "status": "model_draft"
   }
  }
 }

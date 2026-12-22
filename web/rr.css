@@ -660,3 +660,5 @@ body.rel-open { overflow: hidden; }
 .ev-k.truce { color: var(--accent); border-color: var(--accent); }
 /* روابط طويلة في صفحة المنهج كانت توسّع الصفحة في الجوال */
 #v-method a { overflow-wrap: anywhere; }
+
+.ev-note { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
