@@ -19,7 +19,8 @@
   // العدد والمعدود: مليون، مليونا، 3 ملايين، 11 مليوناً… والكسر يبقى مفرداً (1.5 مليار)
   const unit = (x, [one, two, few, many]) => (!Number.isInteger(+x) ? `${x} ${one}` : +x === 1 ? one : +x === 2 ? two : +x <= 10 ? `${x} ${few}` : +x % 100 >= 11 || +x % 100 === 0 ? `${x} ${many}` : `${x} ${one}`);
   const U = { b: ["مليار", "مليارا", "مليارات", "مليار"], m: ["مليون", "مليونا", "ملايين", "مليون"], k: ["ألف", "ألفا", "آلاف", "ألف"] };
-  const money = (k) => { const v = k * 1000; return `${v >= 1e9 ? unit((v / 1e9).toFixed(v >= 1e10 ? 0 : 1).replace(/\.0$/, ""), U.b) : v >= 1e6 ? unit(String(Math.round(v / 1e6)), U.m) : unit(String(Math.max(1, Math.round(v / 1e3))), U.k)} دولار`; };
+  // الصفر في BACI غياب تسجيل لا «ألف دولار»
+  const money = (k) => { if (!k) return "لا تجارة مسجّلة"; const v = k * 1000; return `${v >= 1e9 ? unit((v / 1e9).toFixed(v >= 1e10 ? 0 : 1).replace(/\.0$/, ""), U.b) : v >= 1e6 ? unit(String(Math.round(v / 1e6)), U.m) : unit(String(Math.max(1, Math.round(v / 1e3))), U.k)} دولار`; };
   const pct = (x) => (x >= 0.1 ? `${Math.round(x * 100)}٪` : x >= 0.01 ? `${(x * 100).toFixed(1)}٪` : x > 0 ? "أقل من 1٪" : "0٪");
   const count = (n, [zero, one, two, few, many]) => (n === 0 ? zero : n === 1 ? one : n === 2 ? two : n <= 10 ? `${n} ${few}` : `${n} ${many}`);
   // عدد الناس بالعربية الواضحة، وعتبة «الجالية الكبيرة» (مئة ألف) في زوايا المبادرة
@@ -104,6 +105,8 @@
     // أحداث مفصلية موثّقة بين الدولتين (data/rr/events.json): سياق لا تقوله الأرقام
     const EVF = (EVS ??= getJson("data/rr/events.json").catch(() => ({ pairs: {} })));
     const ev = ((await EVF).pairs ?? {})[[ca.id, cb.id].sort().join("-")] ?? [];
+    // أعمال قتالية بين الدولتين بعد سنة أرقام التجارة: يُنبَّه إلى أن الأرقام أقدم منها
+    const stale = ev.find((e) => e.kind === "war" && Number(e.date.slice(0, 4)) > Number(Y[1]))?.date.slice(0, 4) ?? null;
     // التجارة
     const ab = A.trade.partners[cb.id] ?? [0, 0, 0, 0, [], []];
     const ba = B.trade.partners[ca.id] ?? [0, 0, 0, 0, [], []];
@@ -160,7 +163,7 @@
     const early = avg5(hs.slice(0, 5)), late = avg5(hs.slice(-5));
     // الناس بين الدولتين (رصيد المهاجرين الدولي 2024، الأمم المتحدة): [2010، 2024]
     const migAB = XA?.mig_out?.[cb.id] ?? null, migBA = XA?.mig_in?.[cb.id] ?? null;
-    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer, migAB, migBA, ev,
+    return { a, b, ca, cb, A, B, XA, XB, RA, RB, fa, fb, M, G, la, lb, Y, ab, ba, tot, tot0, totA, totB, rA, rB, shA, shB, ua, ub, lA, lB, dist, d0, d1, closer, migAB, migBA, ev, stale,
       both, bilat, multi, jointSC, sh, shEnt, pa, pb, ORG, sharedOrgs, selShared, onlyA, onlyB, SN, pairSunan, pairClaims, hs, early, late, knotsA: knots(fa), knotsB: knots(fb) };
   }
   // الخلاصة أولاً: جمل بقوالب ثابتة من أرقام العلاقة
@@ -170,6 +173,7 @@
     // الخلاصة أولاً
     const bluf = [];
     if (S.ev?.length) bluf.push(`آخر حدث مفصلي (${S.ev[0].date}): ${S.ev[0].ar}`);
+    if (S.stale) bluf.push(`تنبيه زمني: الأعمال القتالية بينهما في ${S.stale} أحدث من الأرقام التالية: التجارة لسنة ${Y[1]}${lA ? `، والتصويت لدورة ${lA[0]}` : ""}.`);
     bluf.push(tot ? `التجارة السلعية بين ${la} و${lb} في ${Y[1]} نحو ${money(tot)} (${chg(tot0, tot)} عن ${Y[0]}): من ${la} إلى ${lb} ${money(ab[1])}، ومن ${lb} إلى ${la} ${money(ab[3])}. و${lb} الشريك رقم ${rA} ${li(la)} (${pct(shA)} من تجارتها)، و${la} رقم ${rB} ${li(lb)} (${pct(shB)}).` : `لا تجارة سلعية مسجّلة بين ${la} و${lb} في BACI لسنة ${Y[1]}.`);
     if (early > 0 && late > 0) bluf.push(`وعلى ثلاثين سنة: متوسط تجارتهما السنوي ${late >= early ? `تضاعف ${(late / early).toFixed(1)} مرة` : `تراجع إلى ${Math.round((late / early) * 100)}٪`} بين النصف الثاني من التسعينيات (${Math.round(early)} مليون دولار) والسنوات الخمس الأخيرة (${Math.round(late)} مليون).`);
     if (XA && XB) bluf.push(migAB || migBA ? `الناس: ${migAB ? `يقيم في ${lb} من مواليد ${la} ${people(migAB[1])}${migAB[0] ? ` (${migAB[1] >= migAB[0] ? "بعد" : "بعد أن كانوا"} ${people(migAB[0])} في 2010)` : ""}` : `لا جالية مسجّلة من مواليد ${la} في ${lb}`}، و${migBA ? `في ${la} من مواليد ${lb} ${people(migBA[1])}` : `لا جالية مسجّلة من مواليد ${lb} في ${la}`} (الأمم المتحدة، 2024).` : `الناس: لا جالية مسجّلة بينهما فوق خمسمئة شخص في رصيد المهاجرين الدولي (الأمم المتحدة، 2024).`);

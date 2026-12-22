@@ -1,7 +1,7 @@
 {
   "_meta": {
     "note": "تصحيحات معلنة على ملامح الدول من ويكي بيانات حين يتأخر السجل عن واقعة رسمية. كل تصحيح له مرجع (ref) وتاريخ (since) وسبب (why)، ويظهر في الملف موسوماً «تصحيح الأطلس» مع مرجعه. verified: تاريخ مطابقة الاقتباس لنص المرجع. المرجع خبر صحفي (الطبقة C: إحالة بلا استخراج)، فالاقتباس نفسه ونسخة الصفحة في private/references/ لا في المستودع العام، ويُثبت هنا ببصمته quote_sha256؛ وما لم يُطابَق فالتصحيح «بانتظار مطابقة الاقتباس». لا يُضاف تصحيح بغير مرجع. snapshot: نسخة المرجع في private/references/ يُطابَق فيها quote عند البناء إن وُجدت (مرجع ويكيبيديا، CC BY-SA، فالاقتباس القصير في الإعداد). since اختياري: لا يُكتب تاريخ لم يُقرأ في مرجع.",
-    "checked": "2026-12-15"
+    "checked": "2026-12-22"
   },
   "SAU": {
     "head_of_government": {
@@ -110,7 +110,7 @@
         "Jean Emmanuel Ouédraogo"
       ],
       "since": null,
-      "why": "ويكي بيانات ما زالت تذكر أبولينير كييليم دي تامبيلا، وصندوق معلومات مقالة بوركينا فاسو يذكر جان إيمانويل ويدراوغو رئيساً للوزراء بالنيابة. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "why": "ويكي بيانات ما زالت تذكر أبولينير كييليم دي تامبيلا، وصندوق معلومات مقالة بوركينا فاسو يذكر جان إيمانويل ويدراوغو رئيساً للوزراء بالنيابة. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
       "ref": "https://en.wikipedia.org/wiki/Burkina_Faso",
       "snapshot": "private/references/wikipedia/Burkina_Faso_section0.wikitext",
       "quote": "leader_name3           = [[Jean Emmanuel Ouédraogo]]",
@@ -142,7 +142,7 @@
         "Naiqama Lalabalavu"
       ],
       "since": null,
-      "why": "ويكي بيانات ما زالت تذكر وليام كاتونيفيري، وصندوق معلومات مقالة فيجي يذكر نايكاما لالابالافو رئيساً. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "why": "ويكي بيانات ما زالت تذكر وليام كاتونيفيري، وصندوق معلومات مقالة فيجي يذكر نايكاما لالابالافو رئيساً. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
       "ref": "https://en.wikipedia.org/wiki/Fiji",
       "snapshot": "private/references/wikipedia/Fiji_section0.wikitext",
       "quote": "leader_name1           = [[Naiqama Lalabalavu]]",
@@ -332,7 +332,7 @@
         "Russell Dlamini"
       ],
       "since": null,
-      "why": "ويكي بيانات تذكر اسماً لا يرد في المقالة، وصندوق معلومات مقالة إسواتيني يذكر راسل دلاميني رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "why": "ويكي بيانات تذكر اسماً لا يرد في المقالة، وصندوق معلومات مقالة إسواتيني يذكر راسل دلاميني رئيساً للوزراء. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
       "ref": "https://en.wikipedia.org/wiki/Eswatini",
       "snapshot": "private/references/wikipedia/Eswatini_section0.wikitext",
       "quote": "leader_name3           = [[Russell Dlamini]]",
@@ -381,7 +381,7 @@
         "Jotham Napat"
       ],
       "since": null,
-      "why": "ويكي بيانات ما زالت تذكر بوب لافمان، وصندوق معلومات مقالة فانواتو يذكر جوثام نابات رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "why": "ويكي بيانات ما زالت تذكر بوب لافمان، وصندوق معلومات مقالة فانواتو يذكر جوثام نابات رئيساً للوزراء. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
       "ref": "https://en.wikipedia.org/wiki/Vanuatu",
       "snapshot": "private/references/wikipedia/Vanuatu_section0.wikitext",
       "quote": "leader_name2           = [[Jotham Napat]]",
@@ -397,7 +397,7 @@
         "Laʻauli Leuatea Schmidt"
       ],
       "since": null,
-      "why": "ويكي بيانات تذكر رئيسَي وزراء سابقين، وصندوق معلومات مقالة ساموا يذكر لاأولي ليواتيا شميت رئيساً للوزراء. الاسم العربي غير مسجّل في ويكي بيانات فيبقى بالحرف اللاتيني",
+      "why": "ويكي بيانات تذكر رئيسَي وزراء سابقين، وصندوق معلومات مقالة ساموا يذكر لاأولي ليواتيا شميت رئيساً للوزراء. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
       "ref": "https://en.wikipedia.org/wiki/Samoa",
       "snapshot": "private/references/wikipedia/Samoa_section0.wikitext",
       "quote": "leader_name2           = [[Laʻauli Leuatea Schmidt]]",
@@ -435,6 +435,222 @@
       "snapshot": "private/references/wikipedia/Zambia_section0.wikitext",
       "quote": "leader_name1           = [[Hakainde Hichilema]]",
       "verified": "2026-12-15"
+    }
+  },
+  "BDI": {
+    "head_of_government": {
+      "ar": [
+        "نيستور نتهونتوي"
+      ],
+      "en": [
+        "Nestor Ntahontuye"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر جيرفي نديراكوبوكا، وصندوق معلومات مقالة بوروندي يذكر نيستور نتهونتوي رئيساً للوزراء، ونديراكوبوكا رئيساً لمجلس الشيوخ",
+      "ref": "https://en.wikipedia.org/wiki/Burundi",
+      "snapshot": "private/references/wikipedia/Burundi_section0.wikitext",
+      "quote": "leader_name3           = [[Nestor Ntahontuye]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "DJI": {
+    "head_of_government": {
+      "ar": [
+        "عبد القادر كميل محمد"
+      ],
+      "en": [
+        "Abdoulkader Kamil Mohamed"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر معه رئيس وزراء سابقاً (دليته محمد دليته)، وصندوق معلومات مقالة جيبوتي يذكر عبد القادر كميل محمد وحده",
+      "ref": "https://en.wikipedia.org/wiki/Djibouti",
+      "snapshot": "private/references/wikipedia/Djibouti_section0.wikitext",
+      "quote": "leader_name2           = [[Abdoulkader Kamil Mohamed]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "GUY": {
+    "head_of_government": {
+      "ar": [
+        "مارك فيليبس (Mark Phillips)"
+      ],
+      "en": [
+        "Mark Phillips"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر هوغو تشافيز خطأً، وصندوق معلومات مقالة غيانا يذكر مارك فيليبس رئيساً للوزراء ونائباً أول للرئيس. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
+      "ref": "https://en.wikipedia.org/wiki/Guyana",
+      "snapshot": "private/references/wikipedia/Guyana_section0.wikitext",
+      "quote": "leader_name2           = {{no wrap|[[Mark Phillips (Guyanese politician)|Mark Phillips]]}}",
+      "verified": "2026-12-22"
+    }
+  },
+  "KGZ": {
+    "head_of_government": {
+      "ar": [
+        "أديلبيك قاسيمالييف (Adylbek Kasymaliev)"
+      ],
+      "en": [
+        "Adylbek Kasymaliev"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر معه ثمانية رؤساء حكومة سابقين، وصندوق معلومات مقالة قرغيزستان يذكر أديلبيك قاسيمالييف وحده. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
+      "ref": "https://en.wikipedia.org/wiki/Kyrgyzstan",
+      "snapshot": "private/references/wikipedia/Kyrgyzstan_section0.wikitext",
+      "quote": "leader_name2           = [[Adylbek Kasymaliev]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "KWT": {
+    "head_of_government": {
+      "ar": [
+        "أحمد عبد الله الأحمد الصباح"
+      ],
+      "en": [
+        "Ahmad Al-Abdullah Al-Sabah"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر صباح خالد الصباح، وصندوق معلومات مقالة الكويت يذكر أحمد عبد الله الأحمد الصباح رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Kuwait",
+      "snapshot": "private/references/wikipedia/Kuwait_section0.wikitext",
+      "quote": "leader_name3           = [[Ahmad Al-Abdullah Al-Sabah]]",
+      "verified": "2026-12-22",
+      "priority": 4
+    }
+  },
+  "LAO": {
+    "head_of_government": {
+      "ar": [
+        "ساليومكسي كوماسيث"
+      ],
+      "en": [
+        "Saleumxay Kommasith"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر سونيكساي سيفاندون، وصندوق معلومات مقالة لاوس يذكر ساليومكسي كوماسيث رئيساً للوزراء، وسيفاندون رئيساً للجمعية الوطنية",
+      "ref": "https://en.wikipedia.org/wiki/Laos",
+      "snapshot": "private/references/wikipedia/Laos_section0.wikitext",
+      "quote": "leader_name3           = [[Saleumxay Kommasith]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "SEN": {
+    "head_of_government": {
+      "ar": [
+        "أحمدو الأمينو لو"
+      ],
+      "en": [
+        "Ahmadou Al Aminou Lo"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر الرئيس في الخانتين، وصندوق معلومات مقالة السنغال يذكر أحمدو الأمينو لو رئيساً للوزراء. ويُعرض هنا رئيس الوزراء حيث يوجد منصبه في صندوق المقالة",
+      "ref": "https://en.wikipedia.org/wiki/Senegal",
+      "snapshot": "private/references/wikipedia/Senegal_section0.wikitext",
+      "quote": "leader_name2           = [[Ahmadou Al Aminou Lo]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "TCD": {
+    "head_of_government": {
+      "ar": [
+        "ألاماي هالينا"
+      ],
+      "en": [
+        "Allamaye Halina"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر ألبير باهيمي باداكي وإدريس ديبي، وصندوق معلومات مقالة تشاد يذكر ألاماي هالينا رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Chad",
+      "snapshot": "private/references/wikipedia/Chad_section0.wikitext",
+      "quote": "leader_name2           = [[Allamaye Halina]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "TZA": {
+    "head_of_government": {
+      "ar": [
+        "مويجولو نشيمبا"
+      ],
+      "en": [
+        "Mwigulu Nchemba"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر الرئيسة في الخانتين، وصندوق معلومات مقالة تنزانيا يذكر مويجولو نشيمبا رئيساً للوزراء. ويُعرض هنا رئيس الوزراء حيث يوجد منصبه في صندوق المقالة",
+      "ref": "https://en.wikipedia.org/wiki/Tanzania",
+      "snapshot": "private/references/wikipedia/Tanzania_section0.wikitext",
+      "quote": "leader_name3           = [[Mwigulu Nchemba]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "UZB": {
+    "head_of_government": {
+      "ar": [
+        "عبد الله عارفوف"
+      ],
+      "en": [
+        "Abdulla Aripov"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر الرئيس في الخانتين، وصندوق معلومات مقالة أوزبكستان يذكر عبد الله عارفوف رئيساً للوزراء. ويُعرض هنا رئيس الوزراء حيث يوجد منصبه في صندوق المقالة",
+      "ref": "https://en.wikipedia.org/wiki/Uzbekistan",
+      "snapshot": "private/references/wikipedia/Uzbekistan_section0.wikitext",
+      "quote": "leader_name3           = [[Abdulla Aripov]]",
+      "verified": "2026-12-22"
+    }
+  },
+  "VNM": {
+    "head_of_government": {
+      "ar": [
+        "لي مينه هونغ"
+      ],
+      "en": [
+        "Lê Minh Hưng"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر فام مينه تشينه، وصندوق معلومات مقالة فيتنام يذكر لي مينه هونغ رئيساً للوزراء",
+      "ref": "https://en.wikipedia.org/wiki/Vietnam",
+      "snapshot": "private/references/wikipedia/Vietnam_section0.wikitext",
+      "quote": "leader_name2           = [[Lê Minh Hưng]]",
+      "verified": "2026-12-22",
+      "priority": 1
+    }
+  },
+  "BIH": {
+    "head_of_state": {
+      "ar": [
+        "جليكا تسفيانوفتش",
+        "داريانا فيليبوفيتش",
+        "دينيس بيتشيروفيتش"
+      ],
+      "en": [
+        "Željka Cvijanović",
+        "Darijana Filipović",
+        "Denis Bećirović"
+      ],
+      "since": null,
+      "why": "ويكي بيانات ما زالت تذكر جيليكو كومشيتش عضواً في مجلس الرئاسة، وصندوق معلومات مقالة البوسنة والهرسك يذكر داريانا فيليبوفيتش مكانه، والرئاسة ثلاثية",
+      "ref": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina",
+      "snapshot": "private/references/wikipedia/Bosnia_and_Herzegovina_section0.wikitext",
+      "quote": "leader_name2           = {{nowrap|[[Željka Cvijanović]] ([[Chairman of the Presidency of Bosnia and Herzegovina|Chairwoman]])<br>[[Darijana Filipović]]<br>[[Denis Bećirović]]}}",
+      "verified": "2026-12-22"
+    }
+  },
+  "SMR": {
+    "head_of_state": {
+      "ar": [
+        "جيراردو جوفانيولي (Gerardo Giovagnoli)",
+        "ويليام كاسالي (William Casali)"
+      ],
+      "en": [
+        "Gerardo Giovagnoli",
+        "William Casali"
+      ],
+      "since": null,
+      "why": "ويكي بيانات تذكر الحاكمين السابقين، وللجمهورية حاكمان يتبدلان دورياً، وصندوق معلومات مقالة سان مارينو يذكر جيراردو جوفانيولي وويليام كاسالي. النقل العربي حرفي من الأطلس: لا اسم عربياً له في ويكي بيانات",
+      "ref": "https://en.wikipedia.org/wiki/San_Marino",
+      "snapshot": "private/references/wikipedia/San_Marino_captains_regent_expanded.txt",
+      "quote": "Gerardo Giovagnoli]] and [[William Casali",
+      "verified": "2026-12-22"
     }
   }
 }

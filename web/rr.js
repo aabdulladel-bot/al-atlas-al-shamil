@@ -31,7 +31,7 @@
     const tip = `${yearText(y)}: ${k ? (e?.ar ?? k) : "لا كيان يبلغ الربع"}`;
     return `<${tagName} class="${cls}" style="--h:${k ? hue(k) : 0}" title="${esc(tip)}" data-tip="${esc(tip)}"${link ? ` href="map.html#t${String(y) === "modern" ? "now" : String(y).startsWith("-") ? `b${-y}` : y}"` : ""}></${tagName}>`;
   }).join("");
-  const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
+  const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}${c.post ? ` <small title="بيانات النزاع في المصفوفة حتى ${D._meta.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}">· بيانات ${D._meta.conflict_end}، قبل حرب ${c.post}</small>` : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
   const shared = (a, b) => a.dna.reduce((n, k, i) => n + (k && k === b.dna[i] && ent(k)?.pol ? 1 : 0), 0);
   const tip = $("#tip");
   const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = `${x}px`; tip.style.top = `${e.clientY + 14}px`; };
@@ -138,6 +138,7 @@
     setTimeout(newsStrip, 0);
     const M = D._meta, cnt = M.scenario_counts;
     const regions = Object.entries(M.regions);
+    const posts = Object.values(D.countries).filter((c) => c.post).sort((a, b) => a.ar.localeCompare(b.ar, "ar"));
     $("#v-brief").innerHTML = `
       <div class="hero">
         <div class="kick">الأطلس الشامل</div>
@@ -160,7 +161,8 @@
       <p class="lead"><span class="tag-exp">تجريبية</span>كل نقطة دولة من دول اليوم على سؤالين: هل تحفظ الدولة الأمن ${help("security")}، وهل التبادل متصل ${help("exchange")}. الحجم بالسكان، واللون بالإقليم. ${help("scenario")} اضغط دولة لتفتح ملفها.</p>
       <div class="mx-wrap"><div class="mx" id="mx"></div>
         <div><label class="sr" for="mx-q">ابحث عن دولة في المصفوفة</label><input id="mx-q" class="mx-q" type="search" placeholder="أين تقع…؟ اكتب دولة" autocomplete="off"><div class="legend" id="mx-legend">${regions.map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="true"><i style="background:${rc(id)}"></i>${esc(ar)}</button>`).join("")}</div>
-        <p class="note">${M.scenarios.map((s) => `${esc(s.name)}: ${cnt[s.id] ?? 0}`).join(" · ")}</p></div></div>
+        <p class="note">${M.scenarios.map((s) => `${esc(s.name)}: ${cnt[s.id] ?? 0}`).join(" · ")}</p>
+        ${posts.length ? `<p class="note mx-post"><i></i>الحلقة البرتقالية: ${posts.length} دولة وصلت أعمال قتالية إلى أرضها أو أجوائها بعد ${M.conflict_end}، آخر سنة في بيانات النزاع. موقعها هنا يسبق الحرب: ${posts.map((c) => `<a href="#/c/${c.id}">${esc(c.ar)}</a>`).join("، ")}.</p>` : ""}</div></div>
       <h2 class="sec">الموجز</h2>
       <p class="lead">قوائم مرتّبة من بيانات الأطلس نفسها، بين الدول التي يبلغ سكانها مليوناً فأكثر. كل اسم يفتح ملفه.</p>
       <div class="cards">${M.insights.map(card).join("")}</div>
@@ -207,7 +209,7 @@
     const X = (ex) => W - ex * W, Y = (st) => (1 - st) * H;
     const quad = (x, y, s, ax, ay) => `<rect class="q" x="${x}" y="${y}" width="${W / 2 - 3}" height="${H / 2 - 3}" rx="14"/><text class="qn" x="${ax}" y="${ay}" text-anchor="middle">${esc(s.name)}</text><text class="qc" x="${ax}" y="${ay + 18}" text-anchor="middle">${cnt[s.id] ?? 0} دولة</text>`;
     const pts = Object.entries(D.countries).filter(([, c]) => c.ax[0] != null && c.ax[1] != null && on.has(c.region)).sort((a, b) => (b[1].pop?.[0] ?? 0) - (a[1].pop?.[0] ?? 0));
-    const dots = pts.map(([n, c]) => { const r = Math.min(24, 3 + Math.sqrt((c.pop?.[0] ?? 1e5) / 1e6) * 0.75); return `<circle class="d" data-id="${c.id}" cx="${X(c.ax[1]).toFixed(1)}" cy="${Y(c.ax[0]).toFixed(1)}" r="${r.toFixed(1)}" fill="${rc(c.region)}"/>`; }).join("");
+    const dots = pts.map(([n, c]) => { const r = Math.min(24, 3 + Math.sqrt((c.pop?.[0] ?? 1e5) / 1e6) * 0.75); return `<circle class="d${c.post ? " post" : ""}" data-id="${c.id}" cx="${X(c.ax[1]).toFixed(1)}" cy="${Y(c.ax[0]).toFixed(1)}" r="${r.toFixed(1)}" fill="${rc(c.region)}"/>`; }).join("");
     const labels = pts.filter(([, c]) => (c.pop?.[0] ?? 0) >= 6e7).map(([, c]) => `<text class="lb" x="${X(c.ax[1]).toFixed(1)}" y="${(Y(c.ax[0]) - Math.min(24, 3 + Math.sqrt(c.pop[0] / 1e6) * 0.75) - 3).toFixed(1)}" text-anchor="middle">${esc(c.ar)}</text>`).join("");
     $("#mx").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مصفوفة السيناريوهات الأربعة ودول اليوم عليها">
       ${quad(W / 2 + 3, 0, q("held", "fragmented"), W * 0.75, 30)}${quad(0, 0, q("held", "connected"), W * 0.25, 30)}
@@ -216,7 +218,7 @@
       <text class="axl" x="${W - 8}" y="${H / 2 - 8}" text-anchor="start" direction="rtl">تبادل متفكك</text><text class="axl" x="8" y="${H / 2 - 8}" text-anchor="end" direction="rtl">تبادل متصل</text>
       ${dots}${labels}</svg>`;
     const svg = $("#mx svg");
-    svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.d"); if (!t) return hideTip(); const [n, c] = byId()[t.dataset.id]; showTip(e, `<b>${esc(c.ar)}</b><small>${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}</small>`); });
+    svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.d"); if (!t) return hideTip(); const [n, c] = byId()[t.dataset.id]; showTip(e, `<b>${esc(c.ar)}</b><small>${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}${c.post ? `<br>الموقع ببيانات ${D._meta.conflict_end}: لا يرى حرب ${c.post}` : ""}</small>`); });
     svg.addEventListener("mouseleave", hideTip);
     svg.addEventListener("click", (e) => {
       const t = e.target.closest("circle.d"); if (!t) return;
@@ -296,6 +298,11 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       [`التجارة السلعية ${M.trade_year}`, money(c.trade), `صادرات وواردات (BACI)`, "trade"],
       c.unga != null && [`موقعها في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
     ].filter(Boolean).map(([k, v, s2, key]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s2}</small>${ctx(key)}</div>`).join("");
+    // أحداثها المفصلية مع كل الدول، الأحدث أولاً (من scripts/config/pair_events.json باقتباس مطابق)
+    const KIND = { war: "قتال", truce: "هدنة أو اتفاق", diplomacy: "علاقات", economy: "اقتصاد" };
+    const evLi = ([d, withs, ar, src, kind]) => `<li><b>${esc(d)}</b> <span class="ev-k ${esc(kind)}">${esc(KIND[kind] ?? "")}</span> ${esc(ar)} <small>${withs.map((o) => byId()[o] ? `<a href="#/rel/${c.id}-${o}">علاقتها ب${esc(arOf(o))}</a>` : "").filter(Boolean).join(" · ")} · <a href="${esc(src)}" target="_blank" rel="noopener">المصدر</a></small></li>`;
+    const evs = f.events ?? [];
+    const eventsHtml = evs.length ? `<div class="panel" id="dz-events"><h2>أحداث مفصلية</h2><ul class="rl-ev">${evs.slice(0, 5).map(evLi).join("")}</ul>${evs.length > 5 ? `<details class="more"><summary>الأقدم (${evs.length - 5})</summary><ul class="rl-ev">${evs.slice(5).map(evLi).join("")}</ul></details>` : ""}<p class="note">وقائع موثّقة باقتباس مطابق من مصدرها، وليست سجلاً شاملاً. المصدر الحالي مقالات ويكيبيديا الإنجليزية، فتُراجَع مراجعها قبل الاستشهاد.</p></div>` : "";
     const entsUsed = [...new Set([...(c.dna || []), ...(c.dna_pop || [])].filter(Boolean))];
     const why = f.why ? `<div class="why">${["u_state", "u_exchange"].map((a) => `<div><b>${a === "u_state" ? "الدولة تحفظ الأمن" : "التبادل متصل"}: ${c.ax[a === "u_state" ? 0 : 1] == null ? "—" : c.ax[a === "u_state" ? 0 : 1].toFixed(2)}</b>${f.why[a].map((part) => `<small>${esc(part.ar)} ${part.score == null ? "—" : part.score.toFixed(2)}: ${part.facts.map(([k, v]) => `${esc(k)} ${v == null ? "غير منشور" : Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 })}`).join(" · ")}</small>`).join("")}</div>`).join("")}</div>` : "";
     const quadCls = (ps, pe) => (sc && sc.poles.u_state === ps && sc.poles.u_exchange === pe ? "cur" : "");
@@ -320,12 +327,12 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const seal = (k) => {
       if (k !== "head_of_state" && k !== "head_of_government") return "";
       const fx = f.gov_fix?.[k], sl = f.gov_seal;
-      if (fx) return ` <small class="seal fix" title="${esc(fx.why)}">✓ صحّحناه بمرجع${fx.since ? ` (منذ ${esc(fx.since)})` : fx.verified ? ` (${esc(fx.verified)})` : ""} · <a href="${esc(fx.ref)}" target="_blank" rel="noopener">المرجع</a></small>`;
+      if (fx && !sl?.miss?.includes(k)) return ` <small class="seal fix" title="${esc(fx.why)}">✓ صحّحناه بمرجع${fx.since ? ` (منذ ${esc(fx.since)})` : fx.verified ? ` (${esc(fx.verified)})` : ""} · <a href="${esc(fx.ref)}" target="_blank" rel="noopener">المرجع</a></small>`;
       if (sl && sl.miss?.includes(k)) return ` <small class="seal bad">⚠ يخالف المصدر (${esc(sl.checked)}): سجل ويكي بيانات متأخر على الأرجح · <a href="${esc(sl.url)}" target="_blank" rel="noopener">المقالة</a></small>`;
-      if (sl) return ` <small class="seal ok">✓ تحقّقنا منه ${esc(sl.checked)} · <a href="${esc(sl.url)}" target="_blank" rel="noopener">المصدر</a></small>`;
+      if (sl?.seen?.includes(k)) return ` <small class="seal ok">✓ تحقّقنا منه ${esc(sl.checked)} · <a href="${esc(sl.url)}" target="_blank" rel="noopener">المصدر</a></small>`;
       return ` <small class="seal none">بلا تحقق</small>`;
     };
-    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}${seal(k)}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}. وبجانب رأس الدولة ورأس الحكومة ختمُ ثقة: «تحقّقنا منه» إن طابق صندوق معلومات مقالة الدولة في ويكيبيديا، و«صحّحناه» إن تأخر السجل فصُحّح بمرجع، و«يخالف المصدر» إن خالفها ولم يُصحَّح بعد، و«بلا تحقق» إن لم يُقارَن.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
+    const gov = Object.keys(G).length ? `<dl class="gov">${[["شكل الحكم", "government"], ["رئيس الدولة", "head_of_state"], ["رئيس الحكومة", "head_of_government"], ["العاصمة", "capital"], ["اللغات الرسمية", "official_language"], ["العملة", "currency"]].filter(([, k]) => G[k]).map(([t, k]) => `<dt>${t}</dt><dd>${esc(gl(k))}${seal(k)}</dd>`).join("")}</dl><p class="note">من ويكي بيانات كما في ${esc(M.profile_date)}. وبجانب رأس الدولة ورأس الحكومة ختمُ ثقة: «تحقّقنا منه» إن طابق صاحبَ المنصب نفسه في صندوق معلومات مقالة الدولة في ويكيبيديا، و«صحّحناه» إن تأخر السجل فصُحّح بمرجع، و«يخالف المصدر» إن خالفها ولم يُصحَّح بعد، و«بلا تحقق» إن لم يُقارَن.</p>` : `<p class="note">لا ملامح في ويكي بيانات لهذا الإقليم.</p>`;
     const orgs = (f.orgs || []).map(([q, ...o]) => [q, o]).sort((a, b) => a[1][2] - b[1][2]);
     const sel = orgs.filter(([, o]) => o[2] <= 60 && !o[3] && !o[5]), wide = orgs.filter(([, o]) => (o[2] > 60 || o[3]) && !o[5]), open = orgs.filter(([, o]) => o[5]);
     const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small>${o[5] ? ` <small class="open-m">غير محسومة</small>` : ""}${o[6] ? ` <small class="seal-tick" title="قائمة أعضائه مطابقة لمصدر موثّق (${esc(o[6])})">✓</small>` : ""}</${o[2] >= 3 ? "a" : "span"}>`;
@@ -342,8 +349,9 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <div class="dz-acts"><div id="dz-with" class="dz-with"></div>
           <a class="btn ghost" href="#/orbit/${c.id}">مدار علاقاتها</a><a class="btn ghost" href="#/compare/${c.id}/${c.partners.slice(0, 3).map(([pid]) => pid).join(",")}">قارن شركاءها</a><a class="btn ghost" href="map.html#c-${c.id}">على الخريطة</a>
           <button type="button" class="btn ghost" id="dz-copy">انسخ الخلاصة</button><button type="button" class="btn ghost" id="dz-print">اطبع الملف</button></div></div></div>
-      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a><a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-econ">الاقتصاد والطاقة والجاليات</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
+      <nav class="secnav" aria-label="أقسام الملف"><a href="#dz-bluf">الخلاصة</a>${f.events?.length ? `<a href="#dz-events">الأحداث</a>` : ""}<a href="#dz-nums">الأرقام</a><a href="#dz-gov">النظام</a><a href="#dz-orgs">التكتلات</a><a href="#dz-dna">الإرث</a><a href="#dz-pos">الموقع</a><a href="#dz-watch">ما يُراقَب</a><a href="#dz-part">الشركاء</a><a href="#dz-vote">التصويت</a><a href="#dz-econ">الاقتصاد والطاقة والجاليات</a><a href="#dz-sunan">الفرضيات والشواهد</a></nav>
       ${f.bluf ? `<div class="bluf" id="dz-bluf"><span class="k">الخلاصة أولاً</span>${f.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : ""}
+      ${eventsHtml}
       <div class="nums" id="dz-nums">${nums}</div>
       <div class="two"><div class="panel" id="dz-gov"><h2>النظام السياسي</h2>${gov}</div>
         <div class="panel" id="dz-orgs"><h2>التكتلات والمنظمات (${orgs.length})</h2>${orgsHtml}</div></div>
@@ -354,7 +362,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <div class="ent-list">${entsUsed.map((k) => `<span><i style="--h:${hue(k)}"></i>${esc(ent(k)?.ar ?? k)}</span>`).join("")}</div>
         ${circles ? `<div class="dna-lab">دوائر إرثها المشترك: دول حكم أرضها الكيان نفسه</div><div class="chips">${circles}</div>` : ""}</div>
       <div class="two">
-        <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${mini}${why}</div>
+        <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${c.post ? `<div class="flag r">موقعها هنا ببيانات نزاع تنتهي في ${M.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}. فلا يُقرأ وصفاً لحالها اليوم.</div>` : ""}${mini}${why}</div>
         <div class="panel" id="dz-watch"><h2>ما يُراقَب</h2><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
         <div class="panel" id="dz-part"><h2>تجارتها منذ 1995</h2><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h2 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h2><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
         <div class="panel" id="dz-vote"><h2>أقرب الدول ذات الوزن إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
@@ -706,6 +714,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة."];
     const now = [
       ...(S.ev ?? []).slice(0, 3).map((e) => `${e.date}: ${e.ar}`),
+      S.stale && `تنبيه زمني: الأعمال القتالية بينهما في ${S.stale} أحدث من أرقام هذه الورقة: التجارة لسنة ${S.Y[1]}، والتصويت لدورة ${S.lA?.[0] ?? "—"}.`,
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
       S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (آخر خمس سنوات).` : "",
       S.dist != null ? `التصويت: المسافة ${S.dist.toFixed(2)} (${H.distWord(S.dist)}) في ${S.lA[0]}${S.d0 != null && S.d1 != null ? `، بعد ${S.d0.toFixed(2)} في التسعينيات (${S.d1 < S.d0 ? "تقارب" : "تباعد"})` : ""}.` : "",
@@ -878,6 +887,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     // 6. Present and past
     const now = [
       ...(S.ev ?? []).filter((e) => e.en).slice(0, 3).map((e) => `${e.date}: ${e.en}`),
+      S.stale && `Timing: the hostilities between them in ${S.stale} are more recent than the figures in this paper (trade ${S.Y[1]}, voting ${S.lA?.[0] ?? "—"}).`,
       S.tot ? `Goods trade ${S.Y[1]}: ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}). ${lb} is ${la}'s no. ${S.rA} partner; ${la} is ${lb}'s no. ${S.rB}.` : "",
       S.early > 0 && S.late > 0 ? `Over thirty years: from an average of $${nf(Math.round(S.early), 0)} million a year (1995–1999) to $${nf(Math.round(S.late), 0)} million (last five years).` : "",
       S.dist != null ? `Voting: distance ${S.dist.toFixed(2)} (${window.relationsHelpers.distWord(S.dist, true)}) in ${S.lA[0]}${S.d0 != null && S.d1 != null ? `, after ${S.d0.toFixed(2)} in the 1990s (${S.d1 < S.d0 ? "convergence" : "divergence"})` : ""}.` : "",

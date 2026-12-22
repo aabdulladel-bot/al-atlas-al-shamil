@@ -1,0 +1,37 @@
+{
+ "_meta": {
+  "note": "أسماء رؤساء الدول والحكومات التي لا تسمية عربية لها في ويكي بيانات. arwiki: عنوان مقالة الشخص في ويكيبيديا العربية، فيُعرض وحده. translit: نقل حرفي من الأطلس لا اسم موثّق، فيُعرض ومعه الأصل اللاتيني بين قوسين ليتحقق منه القارئ، ويُصحَّح بمراجعة لغوية.",
+  "checked": "2026-12-22"
+ },
+ "arwiki": {
+  "Jennifer Geerlings-Simons": "جينيفر سيمونز",
+  "Justin Nsengiyumva": "جاستن نسينغيومبا",
+  "Luca Niculescu": "لوكا نيكوليسكو"
+ },
+ "translit": {
+  "Raffaella Petrini": "رافايلا بيتريني",
+  "Jotham Napat": "جوثام نابات",
+  "Wesley Simina": "ويسلي سيمينا",
+  "Russell Dlamini": "راسل دلاميني",
+  "David Sengeh": "ديفيد سنغيه",
+  "Laʻauli Leuatea Schmidt": "لاأولي ليواتيا شميت",
+  "Terrance Drew": "تيرانس درو",
+  "Elijah Ngurare": "إيليجاه نغوراري",
+  "Uchral Nyam-Osor": "أوتشرال نيام أوسور",
+  "Dharam Gokhool": "دارام غوكول",
+  "Abdoulaye Maïga": "عبد الله مايغا",
+  "Gordana Siljanovska-Davkova": "غوردانا سيليانوفسكا دافكوفا",
+  "Alix Didier Fils-Aimé": "أليكس ديدييه فيس إيميه",
+  "Dickon Mitchell": "ديكون ميتشل",
+  "Naiqama Lalabalavu": "نايكاما لالابالافو",
+  "Manuel Osa Nsue Nsua": "مانويل أوسا نسوي نسوا",
+  "Sylvanie Burton": "سيلفاني بورتون",
+  "Anatole Collinet Makosso": "أناتول كولينيه ماكوسو",
+  "Félix Moloua": "فيليكس مولوا",
+  "Jean Emmanuel Ouédraogo": "جان إيمانويل ويدراوغو",
+  "Philip \"Brave\" Davis": "فيليب ديفيس"
+ },
+ "en": {
+  "كلوديا شينباوم": "Claudia Sheinbaum"
+ }
+}
