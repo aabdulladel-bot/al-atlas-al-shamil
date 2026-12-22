@@ -642,7 +642,7 @@
     "layer": "contemporary_witness",
     "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
     "isnad": null,
-    "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+    "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة. والمخطوط يؤرخها بفبراير، ويناير تصحيح المترجم",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -667,18 +667,18 @@
       "verified_by": "pilot-era6"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000483",
     "passage_id": "gama-hakluyt-1898:mecca-ships-calicut",
     "quote": "no more ships from Mecca, nor from Quambaye",
-    "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+    "statement": "تذكر يومية دا غاما أن تجاراً مسلمين في كاليكوت، من مكة وغيرها، قالوا لملكها إن البرتغاليين إن بلغوا بلاده انقطعت عنه السفن القادمة من مكة وكمباي",
     "type": "event",
     "layer": "contemporary_witness",
     "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
     "isnad": null,
-    "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+    "hedge": "سماع: نقله إلى البرتغاليين رجل من مسلمي البلد، عن كلام خصومهم للملك. ولا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجارة الحجاز عامة لا لميناء",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -703,6 +703,6 @@
       "verified_by": "pilot-era6"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   }
 ]

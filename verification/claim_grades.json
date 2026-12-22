@@ -2166,240 +2166,405 @@
   "cl_000000472": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 2,
-   "why": "وصف طريق بحري قائم في زمن المؤلف، وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة",
-   "status": "model_draft"
+   "info": 1,
+   "why": "يؤيده: باب المندب هو المدخل البحري الجنوبي الوحيد للبحر الأحمر، ويصفه دليل البحر الإريتري (Periplus) ممراً للسفن. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000473": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 2,
-   "why": "خبر عن مقر حكم معروف في زمن المؤلف أو قبله بقليل، ولم يُقابل بمصدر يمني في الأطلس",
-   "status": "model_draft"
+   "info": 1,
+   "why": "صعدة مركز الإمامة الزيدية منذ الهادي يحيى بن الحسين في أواخر القرن الثالث الهجري، وتؤيد ذلك سيرته التي كتبها علي بن محمد العلوي. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000474": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 3,
-   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، ووصف البداوة حكم من المؤلف",
-   "status": "model_draft"
+   "info": 2,
+   "why": "كبر المدينة وكثرة تجارها يتفقان مع وصف ابن بطوطة، أما وصف حالها بالبداوة فحكم لا يؤيده وصفه لها.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: الخبر متسق ومعقول، وسببه أقوى",
+    "decision": "adopt"
+   }
   },
   "cl_000000475": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 3,
-   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، والضفة المذكورة محل نظر",
-   "status": "model_draft"
+   "info": 5,
+   "why": "كونها عاصمة النوبة صحيح، لكن موضع الضفة تنقضه آثار دنقلة العجوز على الضفة الشرقية (اليمنى). الدرجة لخطأ الموضع",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "5 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: موضع الضفة تنقضه الآثار",
+    "decision": "adopt"
+   }
   },
   "cl_000000476": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 3,
-   "why": "وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة، وربطها بالشحر محل نظر",
-   "status": "model_draft"
+   "info": 4,
+   "why": "قلهات ميناء ثابت، لكن كونها ميناءً للشحر مشكوك فيه لبعد ما بينهما، وهو نقل عن كتب الجغرافيين.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "4 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: الربط بين قلهات والشحر مشكوك فيه لبعد ما بينهما",
+    "decision": "adopt"
+   }
   },
   "cl_000000477": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
-   "info": 2,
-   "why": "وصف ميناء معروف ومستمر، وصف جغرافي منقول عن كتب الجغرافيين لا عن مشاهدة",
-   "status": "model_draft"
+   "info": 1,
+   "why": "جدة ميناء مكة وعيذاب مقابلها، ويؤيده ابن جبير الذي عبر من عيذاب إلى جدة في رحلته. (نصه في الأطلس: يذكر ابن جبير مركباً يأتي بالحجاج من جدة إلى عيذاب)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000478": {
    "source": "khaldun-slane-1863",
    "scope": "fact",
    "info": 5,
    "why": "خطأ جغرافي معروف: خلط نهر السنغال بنهر النيجر",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000479": {
    "source": "khaldun-slane-1863",
-   "scope": "attribution",
-   "info": 1,
-   "why": "الادعاء عن حكم ابن خلدون في أهل فاس، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
-   "status": "model_draft"
+   "scope": "fact",
+   "info": 3,
+   "why": "وصف من رجل أقام في فاس، لكنه تعميم سيق مثالاً لنظرية ولا يؤيده مصدر آخر أعرفه.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "3 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: البيان وصف لعادة أهل مدينة لا رأي، فنطاقه واقعة، وهو تعميم من مصدر واحد",
+    "decision": "adopt"
+   }
   },
   "cl_000000480": {
    "source": "khaldun-slane-1863",
    "scope": "attribution",
    "info": 1,
    "why": "الادعاء عن رأي ابن خلدون في المحضر، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000481": {
    "source": "battuta-defremery",
    "scope": "fact",
    "info": 3,
    "why": "رواية مصدر واحد لحدث بعينه، لا يؤيدها غيره في الأطلس ولا ينقضها",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000466": {
    "source": "luckenbill",
    "scope": "fact",
    "info": 3,
    "why": "نقش ملكي دعائي، والهدية ممكنة ودلالتها على الخضوع محل شك",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي التقييم الأول: رواية نقش ملكي واحد لحادثة بعينها، وهو ما يعطيه الأطلس الدرجة 3 (كما في حسم الادعاء 465)، والمراجع نفسه لم يسمِّ مصدراً مستقلاً",
+    "decision": "keep"
+   }
   },
   "cl_000000467": {
    "source": "luckenbill",
    "scope": "fact",
    "info": 3,
    "why": "نقش ملكي ينسب الأسر إلى الملك نفسه، ولم يُقابل بمصدر آخر في الأطلس",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي التقييم الأول: لا يُعرف الأسر إلا من نقوش سرجون كما قال المراجع نفسه، فهو رواية مصدر واحد، ودرجتها 3",
+    "decision": "keep"
+   }
   },
   "cl_000000468": {
    "source": "luckenbill",
    "scope": "fact",
    "info": 3,
    "why": "قائمة في نقش ملكي تجمع ثلاثة ملوك، فلا يُفصل نصيب كل منهم",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي التقييم الأول: رواية نقش ملكي واحد بلا مصدر مستقل، ودرجتها 3. وأُخذ بتنبيه المراجع فذُكر أن النقش يسمّي المأخوذ جزية",
+    "decision": "keep"
+   }
   },
   "cl_000000469": {
    "source": "herodotus",
    "scope": "fact",
    "info": 4,
    "why": "غلّة ثلاثمئة ضعف مبالغة لا قياس",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000482": {
    "source": "gama-hakluyt-1898",
    "scope": "fact",
    "info": 2,
    "why": "شهادة عيان من السفينة، ولم ينزل أصحابها إلى المدينة",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000483": {
    "source": "gama-hakluyt-1898",
    "scope": "fact",
-   "info": 3,
-   "why": "رواية طرف في الخصومة عن كلام الطرف الآخر",
-   "status": "model_draft"
+   "info": 4,
+   "why": "سماع غير مباشر: نقله إلى البرتغاليين رجل من مسلمي البلد عن كلام خصومهم للملك.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "4 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: الخبر سماع نقله وسيط عن خصوم البرتغاليين",
+    "decision": "adopt"
+   }
   },
   "cl_000000470": {
    "source": "procopius-dewing-1914-vol1",
    "scope": "fact",
-   "info": 2,
-   "why": "وصف موقع مدينة في زمن المؤلف، يوافق موقعها المعروف",
-   "status": "model_draft"
+   "info": 1,
+   "why": "أيلة ميناء روماني ثابت على رأس خليج العقبة: تذكرها وثيقة Notitia Dignitatum مقراً للفرقة العاشرة، وتؤكدها حفريات العقبة. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000471": {
    "source": "procopius-dewing-1914-vol1",
    "scope": "attribution",
    "info": 1,
    "why": "الادعاء عن تعليل بروكوبيوس، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000484": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 2,
    "why": "تعداد مدن معروفة قائمة إلى اليوم، ولم يذكر أنه زارها",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000485": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 2,
-   "why": "خبر سياسي معاصر يكرره المؤلف في موضعين، ولم يُقابل في الأطلس بمصدر مستقل",
-   "status": "model_draft"
+   "why": "خبر سياسي معاصر يكرره المؤلف في موضعين، ويؤيد ماركو بولو تبعية قلهات وحدها لهرمز. أما «أكثر البلاد» فتقدير المؤلف",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "3 (واقعة)",
+    "resolution": "أُبقي التقييم الأول: يذكر ابن بطوطة الخبر في موضعين، ويؤيد ماركو بولو تبعية قلهات لهرمز كما في مقدمة المترجمَين. وعبارة «أكثر بلاد عُمان» تقدير المؤلف، وهي في السبب",
+    "decision": "keep"
+   }
   },
   "cl_000000486": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 2,
-   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "info": 1,
+   "why": "يؤيده ماركو بولو في وصف قلهات (Calatu): ميناء تقصده سفن الهند، وحبوبه تُجلب إليه بحراً. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000487": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 2,
-   "why": "خبر عن مذهب مدينة معروفة به، من زائر يخالف أهلها",
-   "status": "model_draft"
+   "info": 1,
+   "why": "نزوى مركز الإمامة الإباضية في عُمان منذ القرن الثاني الهجري، وتؤيده تواريخ عُمان الإباضية مثل «تحفة الأعيان» للسالمي. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000488": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 3,
    "why": "رواية مصدر واحد، وفي الموضع نفسه مبالغة ظاهرة في مدة الغوص",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي التقييم الأول: رواية مصدر واحد، وفي الفقرة نفسها مبالغة في مدة الغوص لم تكن في سياق المراجع",
+    "decision": "keep"
+   }
   },
   "cl_000000489": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 3,
    "why": "رواية مصدر واحد، والمدينة المقصودة غير محددة",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000490": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 2,
-   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "info": 1,
+   "why": "يؤيده ناصر خسرو في «سفرنامه» إذ يصف القطيف مدينة كبيرة كثيرة النخل، وتشيّع أهلها معروف تاريخياً. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000491": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 2,
-   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "info": 1,
+   "why": "تجارة عدن مع الهند ومصر ثابتة في وثائق جنيزة القاهرة وفي «تاريخ المستبصر» لابن المجاور. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   },
   "cl_000000492": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 3,
-   "why": "رواية مصدر واحد لحال متكررة، لا يؤيدها غيره في الأطلس ولا ينقضها",
-   "status": "model_draft"
+   "info": 2,
+   "why": "شحّ الماء العذب في عدن معروف، أما منع العرب له ومصالحتهم بالمال والثياب فرواية معقولة لم تُقابل.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: الخبر متسق ومعقول، وسببه أقوى",
+    "decision": "adopt"
+   }
   },
   "cl_000000493": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 2,
    "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000494": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
-   "info": 3,
-   "why": "رواية مصدر واحد عن وجهة التصدير، بلا شاهد من الطرف المصري",
-   "status": "model_draft"
+   "info": 2,
+   "why": "خبر معقول من زائر للمدينة عن صناعتها وتجارتها، ولا مؤيد مستقل متيقناً من الطرف المصري.",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: الخبر متسق ومعقول، وسببه أقوى",
+    "decision": "adopt"
+   }
   },
   "cl_000000495": {
    "source": "battuta-defremery-vol2",
    "scope": "fact",
    "info": 2,
    "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000496": {
    "source": "battuta-defremery-vol4",
    "scope": "fact",
    "info": 2,
    "why": "أسعار نقلها زائر مرّ بالمدينتين، ولم تُقابل بمصدر مستقل في الأطلس",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000497": {
    "source": "battuta-defremery-vol4",
    "scope": "fact",
    "info": 2,
    "why": "خبر زائر دخل المدينة وسمّى نائبها",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000498": {
    "source": "battuta-defremery-vol4",
    "scope": "fact",
    "info": 2,
    "why": "شهادة زائر للموضع، وفيها تعميم",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000499": {
    "source": "battuta-defremery-vol4",
    "scope": "fact",
-   "info": 2,
-   "why": "وصف زائر لعادة تعامل، بلا تحديد مدينة",
-   "status": "model_draft"
+   "info": 1,
+   "why": "يؤيده البكري الذي يذكر الملح بين ما يتبايع به أهل سِلّى في بلاد السودان. (المؤيد من المعرفة التاريخية، ولم يُقابل نصه في الأطلس)",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: سمّى مؤيداً مستقلاً لم يذكره الأول",
+    "decision": "adopt"
+   }
   }
  }
 }

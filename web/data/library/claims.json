@@ -3984,7 +3984,7 @@
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
     "trade"
@@ -4004,7 +4004,7 @@
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "war",
     "politics"
@@ -4015,19 +4015,20 @@
    "id": "cl_000000468",
    "link": "#c468",
    "era": 2,
-   "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+   "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر ويسمّيه جزية: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
    "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
    "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
-   "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+   "hedge": "النقش يجمع ما جاء من ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منه. و«الجزية» وصف النقش الملكي، وقد تكون هدية أو تجارة",
    "chapter": "حوليات سرجون الثاني",
    "source_id": "luckenbill",
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "politics"
+    "politics",
+    "economy"
    ],
    "owner_reviewed": false
   },
@@ -4044,9 +4045,10 @@
    "source_grade": "C",
    "info_grade": 4,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "agriculture"
+    "agriculture",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4054,19 +4056,20 @@
    "id": "cl_000000470",
    "link": "#c470",
    "era": 4,
-   "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+   "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر في أرض الروم",
    "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
    "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
    "hedge": "بروكوبيوس يصف المنطقة في سياق السفارة إلى الحبشة وحمير، ولا يذكر أنه زارها",
    "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
    "source_id": "procopius-dewing-1914-vol1",
    "source_grade": "B",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "politics"
+    "politics",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4077,16 +4080,17 @@
    "statement": "يعلل بروكوبيوس عجز الأحباش عن شراء الحرير من الهنود بأن تجار الفرس يقيمون في الموانئ التي ترسو فيها السفن الهندية أولاً ويشترون الحمولات كلها",
    "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
    "quote": "it was impossible for the Aethiopians to buy silk from the Indians, for the Persian merchants always locate themselves at the very harbours where the Indian ships first put in",
-   "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+   "hedge": "تعليل مؤرخ من الطرف البيزنطي في الحرب مع الفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
    "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
    "source_id": "procopius-dewing-1914-vol1",
    "source_grade": "B",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "economy"
+    "economy",
+    "politics"
    ],
    "owner_reviewed": false
   },
@@ -4101,11 +4105,12 @@
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "trade"
+    "trade",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4120,9 +4125,9 @@
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
     "religion"
@@ -4140,12 +4145,13 @@
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 3,
+   "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "society"
+    "society",
+    "population"
    ],
    "owner_reviewed": false
   },
@@ -4153,18 +4159,19 @@
    "id": "cl_000000475",
    "link": "#c475",
    "era": 5,
-   "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، وأنها على الضفة اليسرى للنيل",
+   "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، ويجعلها على الضفة اليسرى للنيل",
    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
    "quote": "Dongola, la capitale de la Nubie, est située sur la rive gauche de ce fleuve",
-   "hedge": "نقل عن الجغرافيين. ودنقلة القديمة على الضفة الشرقية بحسب الأثريين، فتحديد الضفة محل نظر، ونقطة الخريطة تقديرية",
+   "hedge": "نقل عن الجغرافيين. كونها عاصمة النوبة صحيح، أما الضفة فخطأ: آثار دنقلة العجوز على الضفة الشرقية (اليمنى)",
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 3,
+   "info_grade": 5,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "politics"
+    "politics",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4172,18 +4179,19 @@
    "id": "cl_000000476",
    "link": "#c476",
    "era": 5,
-   "statement": "يذكر ابن خلدون أن قلهات على بحر العرب ميناء لبلاد الشحر",
+   "statement": "يذكر ابن خلدون أن قلهات على بحر فارس، وأنها ميناء لبلاد الشحر",
    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
    "quote": "est située la ville de Calhat, qui sert de port à Es-Chiher",
-   "hedge": "نقل عن الجغرافيين. وقلهات في عُمان اليوم بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
+   "hedge": "نقل عن الجغرافيين. و«بحر فارس» عنده أوسع من الخليج اليوم. وقلهات في عُمان بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 3,
+   "info_grade": 4,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "trade"
+    "trade",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4198,11 +4206,13 @@
    "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "trade"
+    "trade",
+    "religion",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4219,9 +4229,10 @@
    "source_grade": "B",
    "info_grade": 5,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "knowledge"
+    "knowledge",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4236,9 +4247,9 @@
    "chapter": "المقدمة: أثر الهواء في أخلاق البشر",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
-   "info_grade": 1,
-   "scope": "attribution",
-   "grade_status": "model_draft",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
    "domains": [
     "society",
     "economy",
@@ -4250,19 +4261,20 @@
    "id": "cl_000000480",
    "link": "#c480",
    "era": 5,
-   "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّه تملقاً للخلفاء العباسيين الضعفاء",
+   "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّ الطعن في نسبهم تملقاً للخلفاء العباسيين الضعفاء",
    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
    "quote": "cadia de Beghdad apposèrent lears noms sur un doeoment",
-   "hedge": "تعليل ابن خلدون لحدث سبقه بأربعة قرون، وهو رأي يخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
+   "hedge": "الاقتباس يثبت التوقيع، والتعليل في الجملة التي قبله. وهو تعليل ابن خلدون لحدث سبقه بنحو أربعة قرون، ويخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
    "chapter": "المقدمة: في فضل علم التاريخ",
    "source_id": "khaldun-slane-1863",
    "source_grade": "B",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "institutions"
+    "institutions",
+    "religion"
    ],
    "owner_reviewed": false
   },
@@ -4273,13 +4285,13 @@
    "statement": "يروي ابن بطوطة أن أمير بجاية انتزع من الأمين ثلاثة آلاف دينار ذهباً تركها تاجر تونسي لورثته، ويعدّها أول ظلم رآه من عمال الموحدين",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، 1853)",
    "quote": "enleva la somme des mains du dépositaire",
-   "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. وفي الصفحة نقص حروف من التفريغ الضوئي",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. و«الموحدون» في عبارته هم الحفصيون في بجاية، لا الدولة الموحدية التي سقطت قبل ذلك. وفي الصفحة نقص حروف من التفريغ الضوئي",
    "chapter": "الرحلة من طنجة: بجاية",
    "source_id": "battuta-defremery",
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
     "institutions",
@@ -4294,16 +4306,17 @@
    "statement": "تصف يومية دا غاما مقديشو في يناير 1499 مدينة كبيرة على البحر، بيوتها طبقات وفيها قصور وأربعة أبراج، وأن السفن أطلقت مدافعها عندها",
    "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
    "quote": "This town faced the sea, belonged to the Moors, and was called Magadoxo",
-   "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+   "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة. والمخطوط يؤرخها بفبراير، ويناير تصحيح المترجم",
    "chapter": "يومية الرحلة",
    "source_id": "gama-hakluyt-1898",
    "source_grade": "B",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "society"
+    "society",
+    "war"
    ],
    "owner_reviewed": false
   },
@@ -4311,16 +4324,16 @@
    "id": "cl_000000483",
    "link": "#c483",
    "era": 6,
-   "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+   "statement": "تذكر يومية دا غاما أن تجاراً مسلمين في كاليكوت، من مكة وغيرها، قالوا لملكها إن البرتغاليين إن بلغوا بلاده انقطعت عنه السفن القادمة من مكة وكمباي",
    "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
    "quote": "no more ships from Mecca, nor from Quambaye",
-   "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+   "hedge": "سماع: نقله إلى البرتغاليين رجل من مسلمي البلد، عن كلام خصومهم للملك. ولا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجارة الحجاز عامة لا لميناء",
    "chapter": "يومية الرحلة",
    "source_id": "gama-hakluyt-1898",
    "source_grade": "B",
-   "info_grade": 3,
+   "info_grade": 4,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
     "politics"
@@ -4334,16 +4347,17 @@
    "statement": "يعدّ ابن بطوطة كلباء وخورفكان وصحار من مدن عُمان، ويصفها بأنها ذات أنهار وحدائق ونخل",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
    "quote": "Chaba, Calba, Khaour-Fouc- can et Souhàr",
-   "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
+   "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«الأنهار» لفظ الأصل العربي، وتترجمها الفرنسية «قنوات»، والأرجح أنها الأفلاج. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
    "chapter": "عُمان ومدنها",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "agriculture",
-    "society"
+    "society",
+    "environment"
    ],
    "owner_reviewed": false
   },
@@ -4360,7 +4374,7 @@
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics"
    ],
@@ -4377,12 +4391,13 @@
    "chapter": "قلهات",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "economy"
+    "economy",
+    "agriculture"
    ],
    "owner_reviewed": false
   },
@@ -4397,9 +4412,9 @@
    "chapter": "نزوى",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "religion",
     "society"
@@ -4410,7 +4425,7 @@
    "id": "cl_000000488",
    "link": "#c488",
    "era": 5,
-   "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين",
+   "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين أو بقدره",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
    "quote": "La plupart sont créanciers des plongeurs, et reçoivent toutes les perles en échange de leur créance",
    "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وفي الموضع نفسه مبالغة في مدة الغوص (ساعة أو ساعتان)، فلا تُؤخذ تفاصيله كلها على ظاهرها",
@@ -4419,7 +4434,7 @@
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
     "trade",
@@ -4440,7 +4455,7 @@
    "source_grade": "C",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "environment",
     "trade"
@@ -4454,16 +4469,17 @@
    "statement": "يصف ابن بطوطة القطيف مدينةً كبيرة كثيرة النخل، تسكنها قبائل عربية شيعية",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
    "quote": "C’est une place grande, belle et possédant beaucoup de palmiers.",
-   "hedge": "الرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
+   "hedge": "الاقتباس يثبت الكبر والنخل، والقبائل والتشيّع في الجملة التالية له. والرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
    "chapter": "القطيف",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "agriculture",
-    "society"
+    "society",
+    "religion"
    ],
    "owner_reviewed": false
   },
@@ -4478,11 +4494,12 @@
    "chapter": "عدن",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
-    "trade"
+    "trade",
+    "population"
    ],
    "owner_reviewed": false
   },
@@ -4490,19 +4507,20 @@
    "id": "cl_000000492",
    "link": "#c492",
    "era": 5,
-   "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب كثيراً ما يمنعونه عن أهلها حتى يصالحوهم بالمال والثياب",
+   "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب ربما منعوه عن أهلها حتى يصالحوهم بالمال والثياب",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
    "quote": "se mettent entre les eaux et les ha- bitants de la ville",
-   "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة",
+   "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة. والبيان يتبع الأصل العربي «فربما منعته العرب»، والترجمة الفرنسية تجعله كثيراً (Souvent)",
    "chapter": "عدن",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 3,
+   "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "environment",
-    "society"
+    "society",
+    "economy"
    ],
    "owner_reviewed": false
   },
@@ -4519,10 +4537,11 @@
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "society"
+    "society",
+    "health"
    ],
    "owner_reviewed": false
   },
@@ -4537,9 +4556,9 @@
    "chapter": "مقديشو",
    "source_id": "battuta-defremery-vol2",
    "source_grade": "C",
-   "info_grade": 3,
+   "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "industry",
     "trade"
@@ -4559,10 +4578,11 @@
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "institutions"
+    "institutions",
+    "culture"
    ],
    "owner_reviewed": false
   },
@@ -4570,7 +4590,7 @@
    "id": "cl_000000496",
    "link": "#c496",
    "era": 5,
-   "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين",
+   "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين، وربما بلغ أربعين",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
    "quote": "Une charge de chameau de ce minéral se vend, à îouâlâten, de huit à dix mithkâls",
    "hedge": "أسعار نقلها رحّالة مرّ مرة واحدة، ولا يُعرف منها تغيّر السعر بين السنين",
@@ -4579,7 +4599,7 @@
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
     "economy"
@@ -4590,16 +4610,16 @@
    "id": "cl_000000497",
    "link": "#c497",
    "era": 5,
-   "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان اسمه فربا حسين",
+   "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان رجلاً اسمه حسين، ولقبه «فربا» أي النائب",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
    "quote": "le lieutenant du sultan, dans cette ville, était Ferbâ Hoçaïn",
-   "hedge": "رواية ابن بطوطة وحده. و«فربا» لقب يفسّره هو بالنائب",
+   "hedge": "رواية ابن بطوطة وحده، وتفسير اللقب له",
    "chapter": "ولاتة",
    "source_id": "battuta-defremery-vol4",
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
     "institutions"
@@ -4610,7 +4630,7 @@
    "id": "cl_000000498",
    "link": "#c498",
    "era": 5,
-   "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة وحبوب بلاد السودان",
+   "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة ولحم الإبل وحبوب بلاد السودان",
    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
    "quote": "Taghâza est habité uniquement par les esclaves des Mes- soûfites, esclaves qui s’occupent de l’extraction du sel",
    "hedge": "وصف زائر، وقوله إنه لا يسكنها غيرهم تعميم",
@@ -4619,7 +4639,7 @@
    "source_grade": "C",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "industry",
     "society",
@@ -4638,9 +4658,9 @@
    "chapter": "تغازى",
    "source_id": "battuta-defremery-vol4",
    "source_grade": "C",
-   "info_grade": 2,
+   "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
     "trade"
