@@ -13,7 +13,7 @@ import zlib from "node:zlib";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const { chromium } = require("/opt/node-tools/node_modules/playwright");
-const PORT = 8765;
+const PORT = Number(process.env.SMOKE_PORT || 8765); // منفذ لكل تشغيل: SMOKE_ONLY=desktop وSMOKE_ONLY=mobile معاً على منفذين
 const URL = `http://127.0.0.1:${PORT}/map.html`;
 fs.mkdirSync(path.join(ROOT, "out"), { recursive: true });
 

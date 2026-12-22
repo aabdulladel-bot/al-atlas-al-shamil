@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "gov_en", "gov_fix", "gov_seal", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
+DETAIL = ("gov", "gov_en", "gov_fix", "gov_seal", "events", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
 CHECK = "--check" in sys.argv
 
 
@@ -63,6 +63,12 @@ _SEAL = ROOT / "data/verify/leaders.json"  # ختم التحقق من الرؤس
 SEAL = json.loads(_SEAL.read_text(encoding="utf-8"))["countries"] if _SEAL.exists() else {}
 
 
+# أسماء بلا تسمية عربية في ويكي بيانات: عنوان المقالة العربية، أو نقل حرفي معلن مع الأصل اللاتيني (scripts/config/person_names.json)
+_PN = json.loads((ROOT / "scripts/config/person_names.json").read_text(encoding="utf-8"))
+PERSON_AR = {**_PN["arwiki"], **{en: f"{ar} ({en})" for en, ar in _PN["translit"].items()}}
+PERSON_EN = _PN["en"]  # تسمية إنجليزية ناقصة في السجل: بلاها لا يُقارَن الاسم بالمصدر
+
+
 def profiles():
     """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
     prof, orgs, mem = {}, {}, {}
@@ -72,13 +78,13 @@ def profiles():
             continue
         if r["prop"] in CORR.get(r["iso"], {}):  # تصحيح معلن يحل محل قيمة السجل
             continue
-        en = r["valEn"] or r["valAr"]
+        en = r["valEn"] or PERSON_EN.get(r["valAr"]) or r["valAr"]
         if en and not en.startswith("http"):
             le = prof_en.setdefault(r["iso"], {}).setdefault(r["prop"], [])
             if en not in le:
                 le.append(en)
         # التسميات التي لا عربية لها في ويكي بيانات: أسماء الأشخاص تبقى بالإنجليزية، وأنواع الحكم واللغات تُترجم ترجمة معلنة
-        name = r["valAr"] or LABEL_AR.get(r["valEn"]) or r["valEn"]
+        name = r["valAr"] or LABEL_AR.get(r["valEn"]) or PERSON_AR.get(r["valEn"]) or r["valEn"]
         if name and not name.startswith("http"):
             lst = prof.setdefault(r["iso"], {}).setdefault(r["prop"], [])
             if name not in lst:
@@ -90,7 +96,7 @@ def profiles():
             snap = ROOT / c["snapshot"] if c.get("snapshot") else None
             if snap and snap.exists() and c["quote"] not in snap.read_text(encoding="utf-8"):
                 sys.exit(f"اقتباس تصحيح {iso}/{prop} لا يطابق نسخة مرجعه")
-            prof.setdefault(iso, {})[prop] = list(c["ar"])
+            prof.setdefault(iso, {})[prop] = [PERSON_AR.get(x, x) for x in c["ar"]]
             prof_en.setdefault(iso, {})[prop] = list(c["en"])
     notes = json.loads((ROOT / "scripts/config/org_notes.json").read_text(encoding="utf-8"))
     for r in raw_csv("wikidata-state-profile", "data/raw/wikidata/memberships.csv"):
@@ -279,7 +285,7 @@ def build_blocs(countries, rel_files, orgs):
 def pair_events():
     """أحداث مفصلية بين أزواج الدول (scripts/config/pair_events.json) بمصادرها واقتباساتها المطابقة، لمختبر العلاقة وورقة المبادرة."""
     cfg = json.loads((ROOT / "scripts/config/pair_events.json").read_text(encoding="utf-8"))
-    out = {}
+    out, by = {}, {}
     for key, evs in cfg.items():
         if key == "_meta":
             continue
@@ -295,9 +301,46 @@ def pair_events():
         keyed, anchor = [], ""
         for i, e in enumerate(evs):
             anchor = e["date"] if len(e["date"]) > 4 or not anchor.startswith(e["date"]) else anchor
-            keyed.append(((anchor, i), {k: e.get(k) for k in ("date", "ar", "en", "source")}))
+            when = (anchor if len(anchor) > 4 else anchor + "-03", i)  # السنة وحدها بلا سابق: في أول السنة
+            keyed.append((when, {k: e.get(k) for k in ("date", "ar", "en", "source", "kind")}))
+            for iso in key.split("-"):  # أحداث كل دولة: الواقعة الواحدة مع أكثر من دولة سطر واحد
+                x = by.setdefault(iso, {}).setdefault(e["ar"], {"when": when, "date": e["date"], "with": [], "ar": e["ar"], "source": e["source"], "kind": e["kind"], "on": iso in e.get("on", [])})
+                x["with"] += [o for o in key.split("-") if o != iso and o not in x["with"]]
         out["-".join(sorted(key.split("-")))] = [x for _, x in sorted(keyed, key=lambda t: t[0], reverse=True)]
-    return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}
+    by = {iso: sorted(xs.values(), key=lambda x: x["when"], reverse=True) for iso, xs in by.items()}
+    return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}, by
+
+
+def conflict_end():
+    """آخر سنة في بيانات النزاع التي تبني محور الدولة في المصفوفة، من تسمية مكوّنه («سنوات نزاع على أرضها 2016–2025»)."""
+    import re
+    ys = {int(m.group(1)) for c in FOR["countries"].values() for part in ((c.get("why") or {}).get("u_state") or []) for k, _ in part["facts"] for m in [re.search(r"نزاع.*–(\d{4})", k)] if m}
+    if len(ys) != 1:
+        sys.exit(f"سنة نهاية بيانات النزاع غير محسومة: {ys}")
+    return ys.pop()
+
+
+def time_warnings(countries, by):
+    """أحداث كل دولة في ملفها، وتنبيه زمني لمن وصلت أعمال قتالية إلى أرضها أو أجوائها بعد آخر سنة في بيانات النزاع:
+    أرقام الملف والمصفوفة لا ترى الحرب بعد. التنبيه يُبنى من الأحداث الموثّقة، ولا يُعدَّل به موقع ولا رقم."""
+    end, ty = conflict_end(), RI["_meta"]["trade_years"][1]
+    for c in countries.values():
+        evs = by.get(c["id"], [])
+        c["events"] = [[x["date"], x["with"], x["ar"], x["source"], x["kind"], 1 if x["on"] else 0] for x in evs[:10]] or None
+        late = sorted({x["date"][:4] for x in evs if x["on"] and x["kind"] == "war" and int(x["date"][:4]) > end})
+        lines = []
+        if late:
+            c["post"] = int(late[-1])
+            uy = next((ri["unga"][0] for ri in RI["countries"].values() if ri["id"] == c["id"] and ri["unga"] and ri["unga"][0]), None)
+            lines.append(f"تنبيه زمني: وصلت أعمال قتالية إلى أرضها أو أجوائها في {' و'.join(late)}، وأرقام هذا الملف أقدم منها: النزاع حتى {end}، والتجارة السلعية {ty}"
+                         f"{f'، والتصويت {uy}' if uy else ''}. فموقعها على المصفوفة لا يرى هذه الحرب بعد.")
+        if evs:
+            lines.append(f"آخر حدث مفصلي موثّق ({evs[0]['date']}): {evs[0]['ar']}.")
+        if lines and c.get("bluf"):
+            # «أقرب السيناريوهات إليها اليوم» لا يُقال عن موقع يسبق الحرب
+            rest = [x.replace(f"إلى {c['ar']} اليوم:", f"إلى {c['ar']} ببيانات {end}:") for x in c["bluf"]] if late else c["bluf"]
+            c["bluf"] = lines + rest
+    return end
 
 
 def energy_doc(C):
@@ -357,7 +400,7 @@ def verified_log(countries, orgs):
         c = by_iso[iso]
         for prop, x in props.items():
             items.append({"date": x.get("verified") or x.get("since") or "", "p": x.get("priority", 0), "kind": "gov", "id": c["id"], "title": f"{c['ar']}: {lab.get(prop, prop)}",
-                          "text": f"{'، '.join(x['ar'])}{' منذ ' + x['since'] if x.get('since') else ''}. {x['why']}", "source": x["ref"]})
+                          "text": f"{'، '.join(PERSON_AR.get(a, a) for a in x['ar'])}{' منذ ' + x['since'] if x.get('since') else ''}. {x['why']}", "source": x["ref"]})
     return {"_meta": {"note": "تصحيحات موثّقة على سجل ويكي بيانات، بمصدر واقتباس مطابق؛ ويُتحقق من التكتلات البارزة ورؤساء الدول والحكومات شهرياً."},
             "items": sorted(items, key=lambda x: (x["date"], x["p"], x["title"]), reverse=True)}
 
@@ -600,6 +643,8 @@ def main():
     counts = {s["id"]: sum(1 for c in countries.values() if c["sc"] == s["id"]) for s in FOR["_meta"]["scenarios"]}
     blocs = build_blocs(countries, rel_files, orgs)
     energy = energy_doc(C)
+    events, by_country = pair_events()
+    end = time_warnings(countries, by_country)
     # تفاصيل الملف في ملف لكل دولة (d/<ID>.json) لا يُحمَّل إلا عند فتح ملفها أو علاقتها، فيبقى countries.json خفيفاً للموجز والقوائم.
     # المنظمات والسنن تُكتب فيه بأسمائها، فلا يحتاج الملف إلى فهرس عام.
     # وزن المنظمة: مجموع تجارة أعضائها السلعية بمليارات الدولارات، لترتيب «البوابات» بالأهمية لا بصغر العضوية
@@ -623,7 +668,7 @@ def main():
             "_meta": {"note": "غرفة القراءة: موجز كل دولة من أدوات الأطلس كلها، وبطاقات الموجز. يُبنى من depth.json وforesight.json وrelations/ وNatural Earth.",
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
-                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE, "featured_blocs": FEATURED_BLOCS,
+                      "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE, "conflict_end": end, "featured_blocs": FEATURED_BLOCS,
                       "knots_en": {k["id"]: k["en"] for k in json.loads((ROOT / "scripts/config/knots.json").read_text(encoding="utf-8"))["knots"]},
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},
@@ -631,7 +676,7 @@ def main():
         "blocs.json": blocs,
         "sources.json": sources_doc(),
         "verified.json": verified_log(countries, orgs),
-        "events.json": pair_events(),
+        "events.json": events,
         "energy.json": energy,
         **details,
     }

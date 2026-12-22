@@ -1,13 +1,13 @@
 {
  "_meta": {
   "note": "سياق مرصد الطاقة: وقائع كبرى تحرّك أسواق الطاقة، لكلٍّ مصدره واقتباس مطابق منه، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. الواقعة سياق لا حكم. الترتيب في الصفحة ترتيب هذا الملف (زمنياً).",
-  "checked": "2026-12-18"
+  "checked": "2026-12-22"
  },
  "items": [
   {
    "date": "2026-02-28",
    "title": "إغلاق مضيق هرمز",
-   "ar": "حجبت إيران معظم الملاحة في مضيق هرمز منذ بدء الحرب الأمريكية الإسرائيلية عليها في 28 فبراير 2026. وكان يمر من المضيق قبل الحرب نحو 25٪ من تجارة النفط المنقولة بحراً في العالم، و20٪ من الغاز الطبيعي المسال.",
+   "ar": "حجبت إيران معظم الملاحة في مضيق هرمز مع بدء الحرب الأمريكية الإسرائيلية عليها في 28 فبراير 2026. وكان يمر من المضيق قبل الحرب نحو 25٪ من تجارة النفط المنقولة بحراً في العالم، و20٪ من الغاز الطبيعي المسال.",
    "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
    "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
    "quote": "Until the war's start, about 25% of the world's seaborne [[List of countries by oil exports|oil trade]] and 20% of the world's [[liquefied natural gas]] (LNG) passed through the strait."
@@ -43,6 +43,22 @@
    "source": "https://en.wikipedia.org/wiki/OPEC",
    "snapshot": "private/references/wikipedia/Q7795.html",
    "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026."
+  },
+  {
+   "date": "2026-10-21",
+   "title": "تعافي معظم التدفق عبر هرمز",
+   "ar": "قُدّر التدفق عبر هرمز بنحو 14 مليون برميل يومياً، أي 82٪ من مستواه قبل الحرب (تقديرات أولية)، وبقيت كلفة الشحن مرتفعة.",
+   "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
+   "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
+   "quote": "at approximately 14 million barrels per day, or 82% of pre-war levels"
+  },
+  {
+   "date": "2026-12",
+   "title": "صادرات إيران النفطية إلى الصفر",
+   "ar": "قدّر صندوق النقد الدولي أن الحرب والحصار البحري الأمريكي خفّضا صادرات إيران النفطية المنقولة بحراً من نحو 1.8 مليون برميل يومياً إلى الصفر.",
+   "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
+   "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
+   "quote": "assessed that the war and US naval blockade had cut Iran's seaborne [[Petroleum industry in Iran|oil exports]] from roughly 1.8 million barrels per day pre-war to zero."
   }
  ]
 }

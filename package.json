@@ -40,6 +40,7 @@
     "check:launch": "node scripts/build_licenses.mjs --check && node scripts/check_licenses.mjs",
     "build:licenses": "node scripts/build_licenses.mjs",
     "test:ui": "node scripts/ui_smoke.mjs",
+    "test:rr": "node scripts/rr_smoke.mjs",
     "test:search": "node scripts/search_check.mjs",
     "test:tools": "node scripts/research_tools_check.mjs",
     "fetch:extras": "python3 -I scripts/fetch_wikidata_extras.py",
