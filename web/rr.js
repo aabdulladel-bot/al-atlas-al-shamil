@@ -714,7 +714,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const memory = [mem(P[0]), mem(P[1]), S.sh.length ? `المشترك: ${S.shEnt.map((k) => `${ent(k)?.ar ?? k} (${S.sh.filter(([, x]) => x === k).map(([y]) => yearText(y)).join("، ")})`).join("؛ ")}. والإرث المشترك واقعة تحليلية لا دعوى حق، وقد تحمل ذاكرة خلافية.` : "لا إرث سياسي مشترك في خرائط الأطلس: لم يحكم كيانٌ واحد أرضَيهما في خريطة واحدة."];
     const now = [
       ...(S.ev ?? []).slice(0, 3).map((e) => `${e.date}: ${e.ar}`),
-      S.stale && `تنبيه زمني: الأعمال القتالية بينهما في ${S.stale} أحدث من أرقام هذه الورقة: التجارة لسنة ${S.Y[1]}، والتصويت لدورة ${S.lA?.[0] ?? "—"}.`,
+      S.stale && `تنبيه زمني: في ${S.stale} أعمال قتالية تمسّ هذه العلاقة، وهي أحدث من أرقام هذه الورقة: التجارة لسنة ${S.Y[1]}، والتصويت لدورة ${S.lA?.[0] ?? "—"}.`,
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
       S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (آخر خمس سنوات).` : "",
       S.dist != null ? `التصويت: المسافة ${S.dist.toFixed(2)} (${H.distWord(S.dist)}) في ${S.lA[0]}${S.d0 != null && S.d1 != null ? `، بعد ${S.d0.toFixed(2)} في التسعينيات (${S.d1 < S.d0 ? "تقارب" : "تباعد"})` : ""}.` : "",
@@ -887,7 +887,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     // 6. Present and past
     const now = [
       ...(S.ev ?? []).filter((e) => e.en).slice(0, 3).map((e) => `${e.date}: ${e.en}`),
-      S.stale && `Timing: the hostilities between them in ${S.stale} are more recent than the figures in this paper (trade ${S.Y[1]}, voting ${S.lA?.[0] ?? "—"}).`,
+      S.stale && `Timing: hostilities affecting this relationship in ${S.stale} are more recent than the figures in this paper (trade ${S.Y[1]}, voting ${S.lA?.[0] ?? "—"}).`,
       S.tot ? `Goods trade ${S.Y[1]}: ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}). ${lb} is ${la}'s no. ${S.rA} partner; ${la} is ${lb}'s no. ${S.rB}.` : "",
       S.early > 0 && S.late > 0 ? `Over thirty years: from an average of $${nf(Math.round(S.early), 0)} million a year (1995–1999) to $${nf(Math.round(S.late), 0)} million (last five years).` : "",
       S.dist != null ? `Voting: distance ${S.dist.toFixed(2)} (${window.relationsHelpers.distWord(S.dist, true)}) in ${S.lA[0]}${S.d0 != null && S.d1 != null ? `, after ${S.d0.toFixed(2)} in the 1990s (${S.d1 < S.d0 ? "convergence" : "divergence"})` : ""}.` : "",
