@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها. kind: نوع الواقعة (war أعمال قتالية، truce هدنة أو اتفاق لإنهائها، diplomacy علاقات، economy اقتصاد). on: الدول التي ضُربت أرضها أو أجواؤها في الواقعة بنص المصدر، فيُنبَّه في ملفها إلى أن بيانات النزاع والتجارة أقدم من ذلك.",
+  "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها. kind: نوع الواقعة (war أعمال قتالية، truce هدنة أو اتفاق لإنهائها، diplomacy علاقات، economy اقتصاد). on: الدول التي ضُربت أرضها أو أجواؤها في الواقعة بنص المصدر، فيُنبَّه في ملفها إلى أن بيانات النزاع والتجارة أقدم من ذلك. second: مصدر ثانٍ مستقل عن الأول (خبر صحفي أو وثيقة أممية)، إحالةً بلا استخراج: الرابط وتاريخ المطابقة وبصمة الاقتباس quote_sha256، والاقتباس ونسخة الصفحة في private/references/events2/ يُطابَقان عند البناء إن وُجدا. note: تحفظ يُعرض مع الواقعة (نفي، أو اختلاف في التاريخ أو الحصيلة). وواقعة مصدرها الأول خبر صحفي تحمل quote_sha256 بدل quote.",
   "checked": "2026-12-22"
  },
  "SAU-YEM": [
@@ -14,7 +14,15 @@
    "en": "Gulf Cooperation Council states (except Oman) announced in a joint statement their decision to intervene against the Houthis in Yemen at the request of Hadi's government.",
    "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
    "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
-   "quote": "In March 2015, in a joint statement, the member states of the Gulf Cooperation Council (with the exception of Oman ) said they had decided to intervene against the Houthis at the request of Hadi's government."
+   "quote": "In March 2015, in a joint statement, the member states of the Gulf Cooperation Council (with the exception of Oman ) said they had decided to intervene against the Houthis at the request of Hadi's government.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2015/3/26/saudi-and-arab-allies-bomb-houthi-positions-in-yemen",
+     "checked": "2026-12-22",
+     "quote_sha256": "46ba448bbb8aeaf176fe47d4e9355659406c3c3820d364f354291fc17cacea29"
+    }
+   ]
   },
   {
    "date": "2022-04-02",
@@ -23,7 +31,15 @@
    "en": "A UN-brokered nationwide truce in Yemen took effect.",
    "source": "https://en.wikipedia.org/wiki/Saudi_Arabian-led_intervention_in_Yemen",
    "snapshot": "private/references/events/Saudi_Arabian---led_intervention_in_Yemen.html",
-   "quote": "A more substantial easing followed the UN-brokered nationwide truce that took effect on 2 April 2022."
+   "quote": "A more substantial easing followed the UN-brokered nationwide truce that took effect on 2 April 2022.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2022/4/1/yemens-warring-parties-agree-to-two-month-truce-un-says",
+     "checked": "2026-12-22",
+     "quote_sha256": "97a4a8a6ae799f85666404a75a4054e865b65cde73b4597483f77f9f40d50e52"
+    }
+   ]
   },
   {
    "date": "2026-10",
@@ -36,7 +52,27 @@
    "en": "The Houthis launched a wave of drone and missile attacks on Saudi Arabia, after an offensive begun in September escalated the Yemeni civil war.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "In September, Iran's [[Houthi forces|Houthi]] allies launched [[Bab al-Mandab Strait crisis|an offensive]], [[2026 Yemen offensives|escalating]] the [[Yemeni civil war (2014–present)|Yemeni civil war]] and launching [[2026 Houthi attacks on Saudi airports|a wave of drone and missile attacks]] on Saudi Arabia in October."
+   "quote": "In September, Iran's [[Houthi forces|Houthi]] allies launched [[Bab al-Mandab Strait crisis|an offensive]], [[2026 Yemen offensives|escalating]] the [[Yemeni civil war (2014–present)|Yemeni civil war]] and launching [[2026 Houthi attacks on Saudi airports|a wave of drone and missile attacks]] on Saudi Arabia in October.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/10/30/houthi-forces-claim-six-attacks-on-saudi-airports-oil-facilities",
+     "checked": "2026-12-22",
+     "quote_sha256": "aa561786384672c094a1d29d6526a7e7f749fe617c821460cc20c27d5ccd0a00"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-10",
+   "kind": "war",
+   "on": [
+    "SAU"
+   ],
+   "ar": "قالت السعودية إن هجوماً حوثياً على مطار الملك خالد في الرياض قتل 12 شخصاً على الأقل وجرح أكثر من 300",
+   "en": "Saudi Arabia said a Houthi attack on King Khalid International Airport in Riyadh killed at least 12 people and wounded more than 300.",
+   "source": "https://www.aljazeera.com/news/2026/10/10/attack-on-airport-in-saudi-capital-riyadh-leaves-several-injured",
+   "quote_sha256": "42bee9beb91b064c38a65fac6a9e97e9518bd104c777d6001eceae5ebdba7d13",
+   "note": "الحصيلة أولية، وتختلف في التقارير اللاحقة"
   }
  ],
  "IND-PAK": [
@@ -50,7 +86,15 @@
    "en": "A brief armed conflict between India and Pakistan began with Indian missile strikes (Operation Sindoor).",
    "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
    "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
-   "quote": "A brief armed conflict between India and Pakistan began on 7 May 2025, after India launched missile strikes on Pakistan, in a military campaign codenamed Operation Sindoor ."
+   "quote": "A brief armed conflict between India and Pakistan began on 7 May 2025, after India launched missile strikes on Pakistan, in a military campaign codenamed Operation Sindoor .",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/5/7/pakistan-decries-act-of-war-vows-retaliation-as-india-launches-strikes",
+     "checked": "2026-12-22",
+     "quote_sha256": "e22342a5802d48fe32132a64ac70354b29725a374049a2d2dd5d7003b5fc4780"
+    }
+   ]
   },
   {
    "date": "2025-05-10",
@@ -59,7 +103,15 @@
    "en": "Both countries announced a ceasefire after a four-day conflict.",
    "source": "https://en.wikipedia.org/wiki/2025_India%E2%80%93Pakistan_conflict",
    "snapshot": "private/references/events/2025_India---Pakistan_conflict.html",
-   "quote": "After the four-day military conflict, both India and Pakistan announced that a ceasefire had been agreed after a hotline communication between their DGMOs (Directors General of Military Operations) on 10 May 2025."
+   "quote": "After the four-day military conflict, both India and Pakistan announced that a ceasefire had been agreed after a hotline communication between their DGMOs (Directors General of Military Operations) on 10 May 2025.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/amp/news/2026/5/10/two-wins-two-losses-what-india-pakistan-have-learned-a-year-after-war",
+     "checked": "2026-12-22",
+     "quote_sha256": "57b4d9198ee37460eed82d3e65613fbfa56811cc462cd4b1ac5fb3c4a95f4e05"
+    }
+   ]
   }
  ],
  "ARE-SAU": [
@@ -70,7 +122,15 @@
    "en": "The UAE, then OPEC's third-largest producer, withdrew from OPEC and OPEC+.",
    "source": "https://en.wikipedia.org/wiki/OPEC",
    "snapshot": "private/references/wikipedia/Q7795.html",
-   "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026."
+   "quote": "The UAE, the third-largest producer in OPEC at the time, announced it was withdrawing from OPEC and OPEC+ in effective May 1, 2026.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/4/28/uae-leaves-opec-and-opec",
+     "checked": "2026-12-22",
+     "quote_sha256": "03da105d383f985ae59bd6366bd03db20b669470a58b9ace0606b9c98c04020e"
+    }
+   ]
   }
  ],
  "IRN-SAU": [
@@ -81,7 +141,15 @@
    "en": "Saudi Arabia's foreign ministry announced it would cut diplomatic ties with Iran over the violence at its embassy.",
    "source": "https://en.wikipedia.org/wiki/Iran%E2%80%93Saudi_Arabia_relations",
    "snapshot": "private/references/events/Iran---Saudi_Arabia_relations.html",
-   "quote": "On 3 January 2016, Saudi Arabia's foreign ministry announced that it would cut diplomatic ties with Iran due to the violence that had occurred at their embassy."
+   "quote": "On 3 January 2016, Saudi Arabia's foreign ministry announced that it would cut diplomatic ties with Iran due to the violence that had occurred at their embassy.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2016/1/4/saudi-arabia-cuts-diplomatic-ties-with-iran",
+     "checked": "2026-12-22",
+     "quote_sha256": "ff6afc46f1ffdb46c0f3f9bed324d063b2f23d6f646836e3ff61fdca06c12f73"
+    }
+   ]
   },
   {
    "date": "2023-03-10",
@@ -90,7 +158,15 @@
    "en": "The two countries announced the resumption of relations following a deal brokered by China.",
    "source": "https://en.wikipedia.org/wiki/Iran%E2%80%93Saudi_Arabia_relations",
    "snapshot": "private/references/events/Iran---Saudi_Arabia_relations.html",
-   "quote": "The two countries announced the resumption of relations on 10 March 2023, following a deal brokered by China."
+   "quote": "The two countries announced the resumption of relations on 10 March 2023, following a deal brokered by China.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2023/3/10/iran-and-saudi-agree-to-restore-relations",
+     "checked": "2026-12-22",
+     "quote_sha256": "e80e323b01face99f80543ca0b900f606453d423bdaf8e6615431aa8282756d9"
+    }
+   ]
   },
   {
    "date": "2026-02-28",
@@ -102,7 +178,15 @@
    "en": "Locations across Saudi Arabia came under multiple retaliatory Iranian missile strikes after the US–Israeli war on Iran began, including oil refineries.",
    "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Saudi_Arabia_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "Since the [[2026 Iran war]] began with [[United States]] and [[Israel|Israeli]] strikes on [[Iran]] on 28 February 2026, locations across [[Saudi Arabia]] have been subject to multiple retaliatory Iranian missile strikes. The strikes also targeted oil refineries in Saudi Arabia."
+   "quote": "Since the [[2026 Iran war]] began with [[United States]] and [[Israel|Israeli]] strikes on [[Iran]] on 28 February 2026, locations across [[Saudi Arabia]] have been subject to multiple retaliatory Iranian missile strikes. The strikes also targeted oil refineries in Saudi Arabia.",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   },
   {
    "date": "2026",
@@ -114,7 +198,16 @@
    "en": "The Royal Saudi Air Force secretly struck Iranian drone and missile-launch sites in Iran, and Iranian-backed militias in Iraq.",
    "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Saudi_Arabia_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "In response, the [[Royal Saudi Air Force]] secretly carried out strikes on Iranian drone and missile-launch sites in Iran, and struck [[Private militias in Iraq|Iranian-backed militias]] in [[Iraq]]."
+   "quote": "In response, the [[Royal Saudi Air Force]] secretly carried out strikes on Iranian drone and missile-launch sites in Iran, and struck [[Private militias in Iraq|Iranian-backed militias]] in [[Iraq]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/12/18/why-iran-is-demanding-compensation-from-five-arab-countries-over-iran-war",
+     "checked": "2026-12-22",
+     "quote_sha256": "2eb767fb7c7d25302cd629d728aa2d437ebd11c5a2505517c4467a2b834b8dc9"
+    }
+   ],
+   "note": "المصدر الأول يصفها بالسرية، وتؤرّخها الجزيرة بيوليو 2026"
   }
  ],
  "EGY-TUR": [
@@ -125,7 +218,15 @@
    "en": "Egypt expelled the Turkish ambassador after a months-long diplomatic crisis.",
    "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
    "snapshot": "private/references/events/Egypt---Turkey_relations.html",
-   "quote": "On 23 November 2013, the Egyptian government expelled the Turkish ambassador in Cairo after a months-long diplomatic crisis."
+   "quote": "On 23 November 2013, the Egyptian government expelled the Turkish ambassador in Cairo after a months-long diplomatic crisis.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2013/11/23/egypt-expels-turkeys-ambassador/",
+     "checked": "2026-12-22",
+     "quote_sha256": "c50659eda5b9e282de7b9a45469e5b7058bc40db83dbf1e942c2cf3d7f645c43"
+    }
+   ]
   },
   {
    "date": "2024-02-14",
@@ -134,7 +235,15 @@
    "en": "Erdoğan visited Egypt for the first time in 12 years and signed several agreements with al-Sisi.",
    "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
    "snapshot": "private/references/events/Egypt---Turkey_relations.html",
-   "quote": "On 14 February 2024, President Erdoğan visited Egypt for the first time in 12 years and was welcomed by President al-Sisi, in which the pair signed several agreements."
+   "quote": "On 14 February 2024, President Erdoğan visited Egypt for the first time in 12 years and was welcomed by President al-Sisi, in which the pair signed several agreements.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2024/2/14/turkey-and-egypt-seal-diplomatic-thaw-at-cairo-summit",
+     "checked": "2026-12-22",
+     "quote_sha256": "badb448565502d11759b51ae8e8ed7141d812e1182069b9c015781ae5188ccb5"
+    }
+   ]
   },
   {
    "date": "2026-02",
@@ -143,7 +252,15 @@
    "en": "Erdoğan visited Egypt again and signed additional bilateral agreements with El-Sisi.",
    "source": "https://en.wikipedia.org/wiki/Egypt%E2%80%93Turkey_relations",
    "snapshot": "private/references/events/Egypt---Turkey_relations.html",
-   "quote": "In February 2026, President Erdoğan visited Egypt, where he met with President El-Sisi to discuss regional issues and signed additional bilateral agreements, further strengthening relations."
+   "quote": "In February 2026, President Erdoğan visited Egypt, where he met with President El-Sisi to discuss regional issues and signed additional bilateral agreements, further strengthening relations.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/2/4/gaza-on-the-agenda-as-turkiyes-erdogan-meets-egypts-el-sisi-in-cairo",
+     "checked": "2026-12-22",
+     "quote_sha256": "f3b189af62a0e7992a4a3dfadf438eca75e4feb276ee1218ba54fe8d9779611e"
+    }
+   ]
   }
  ],
  "IRN-ISR": [
@@ -158,7 +275,15 @@
    "en": "The Twelve-Day War between Iran and Israel broke out, lasting until 24 June 2025.",
    "source": "https://en.wikipedia.org/wiki/Twelve-Day_War",
    "snapshot": "private/references/events/Twelve-Day_War.html",
-   "quote": "The Twelve-Day War was an armed conflict between Iran and Israel which lasted from 13 to 24 June 2025."
+   "quote": "The Twelve-Day War was an armed conflict between Iran and Israel which lasted from 13 to 24 June 2025.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/6/24/israel-and-iran-agree-ceasefire-amid-waves-of-missiles",
+     "checked": "2026-12-22",
+     "quote_sha256": "a5c1532c1939e1586a11a0025ebb5297eda830be597b18e5729a73241cd33eca"
+    }
+   ]
   },
   {
    "date": "2025-06-24",
@@ -167,7 +292,15 @@
    "en": "Israel and Iran agreed to a ceasefire under US pressure.",
    "source": "https://en.wikipedia.org/wiki/Twelve-Day_War",
    "snapshot": "private/references/events/Twelve-Day_War.html",
-   "quote": "On 24 June, Israel and Iran agreed to a ceasefire under US pressure."
+   "quote": "On 24 June, Israel and Iran agreed to a ceasefire under US pressure.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/6/24/israel-and-iran-agree-ceasefire-amid-waves-of-missiles",
+     "checked": "2026-12-22",
+     "quote_sha256": "a5c1532c1939e1586a11a0025ebb5297eda830be597b18e5729a73241cd33eca"
+    }
+   ]
   },
   {
    "date": "2024-04-01",
@@ -176,7 +309,16 @@
    "en": "Israel bombed the Iranian consulate annex next to the Iranian embassy in Damascus, killing 16 people.",
    "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
    "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
-   "quote": "On 1 April 2024, Israel bombed the Iranian consulate annex building next to the Iranian embassy in Damascus, Syria , killing 16 people"
+   "quote": "On 1 April 2024, Israel bombed the Iranian consulate annex building next to the Iranian embassy in Damascus, Syria , killing 16 people",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2024/4/14/iran-attacks-israel-with-over-300-drones-missiles-what-you-need-to-know",
+     "checked": "2026-12-22",
+     "quote_sha256": "09a83eb8beeb916be6e8f0d734420d7125d98c6f8b65785aceb5aa123625c2af"
+    }
+   ],
+   "note": "لم تعلن إسرائيل مسؤوليتها رسمياً، والحصيلة تختلف: 16 في المصدر الأول و13 في الثاني"
   },
   {
    "date": "2024-04-13",
@@ -188,7 +330,15 @@
    "en": "Iran's IRGC, with allies in Iraq, Lebanon and Yemen, launched drone and missile attacks on Israel and the occupied Golan Heights.",
    "source": "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel",
    "snapshot": "private/references/events/April_2024_Iranian_strikes_on_Israel.html",
-   "quote": "On 13 April 2024, the Islamic Revolutionary Guards Corps (IRGC), a branch of the Iranian Armed Forces , in collaboration with the Islamic Resistance in Iraq , Lebanese militant group Hezbollah , and the Ansar Allah (Houthis) , launched attacks against Israel and the Israeli-occupied Golan Heights with loitering munitions , cruise missiles , and ballistic missiles ."
+   "quote": "On 13 April 2024, the Islamic Revolutionary Guards Corps (IRGC), a branch of the Iranian Armed Forces , in collaboration with the Islamic Resistance in Iraq , Lebanese militant group Hezbollah , and the Ansar Allah (Houthis) , launched attacks against Israel and the Israeli-occupied Golan Heights with loitering munitions , cruise missiles , and ballistic missiles .",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2024/4/14/iran-attacks-israel-with-over-300-drones-missiles-what-you-need-to-know",
+     "checked": "2026-12-22",
+     "quote_sha256": "f19f4ecad687bdd59afa17fe4cecd7c2361289cca13df1be0e72697002455858"
+    }
+   ]
   },
   {
    "date": "2026-02-28",
@@ -200,7 +350,15 @@
    "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/2/28/multiple-gulf-arab-states-that-host-us-assets-targeted-in-iran-retaliation",
+     "checked": "2026-12-22",
+     "quote_sha256": "163c0b9898d21935097258f587d21687345d09eeaf8059f0e6bf4eeb91a9f1c9"
+    }
+   ]
   },
   {
    "date": "2026-02-28",
@@ -212,7 +370,15 @@
    "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/2/28/irans-supreme-leader-ali-khamenei-killed-in-us-israeli-attacks-reports",
+     "checked": "2026-12-22",
+     "quote_sha256": "6584ecb4129c432b1320304b8ff632ed1b14e5d64e1612af7d1f2b05308eb99d"
+    }
+   ]
   },
   {
    "date": "2026",
@@ -224,7 +390,15 @@
    "en": "Iran responded with missile and drone attacks on Israel and on US military bases in the Middle East.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "Iran responded with missile and drone attacks against Israel and [[US military bases in the Middle East]]"
+   "quote": "Iran responded with missile and drone attacks against Israel and [[US military bases in the Middle East]]",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/3/3/is-iran-expanding-attacks-to-target-energy-and-civilian-sites-in-the-gulf",
+     "checked": "2026-12-22",
+     "quote_sha256": "6dc164f0b50170a5a1d54fac693c2e4e3c3de4406daf286d2ae724bf69ee1f6f"
+    }
+   ]
   }
  ],
  "QAT-SAU": [
@@ -235,7 +409,15 @@
    "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2017/6/5/saudi-arabia-uae-egypt-bahrain-cut-ties-to-qatar",
+     "checked": "2026-12-22",
+     "quote_sha256": "1bf56c151245cd0b9e4fcdd98e573856d4a9bb55e68fd00a7a1d01e9c4ad623d"
+    }
+   ]
   },
   {
    "date": "2021-01-05",
@@ -244,7 +426,15 @@
    "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2021/1/5/saudi-says-full-ties-restored-between-qatar-and-embargo-nations",
+     "checked": "2026-12-22",
+     "quote_sha256": "0a523c3b68a679f82116b5da594e16de3226560442f2b2d70347aeda0e9201fd"
+    }
+   ]
   }
  ],
  "ARE-QAT": [
@@ -255,7 +445,15 @@
    "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2017/6/5/saudi-arabia-uae-egypt-bahrain-cut-ties-to-qatar",
+     "checked": "2026-12-22",
+     "quote_sha256": "1bf56c151245cd0b9e4fcdd98e573856d4a9bb55e68fd00a7a1d01e9c4ad623d"
+    }
+   ]
   },
   {
    "date": "2021-01-05",
@@ -264,7 +462,15 @@
    "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2021/1/5/saudi-says-full-ties-restored-between-qatar-and-embargo-nations",
+     "checked": "2026-12-22",
+     "quote_sha256": "0a523c3b68a679f82116b5da594e16de3226560442f2b2d70347aeda0e9201fd"
+    }
+   ]
   }
  ],
  "BHR-QAT": [
@@ -275,7 +481,15 @@
    "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2017/6/5/saudi-arabia-uae-egypt-bahrain-cut-ties-to-qatar",
+     "checked": "2026-12-22",
+     "quote_sha256": "1bf56c151245cd0b9e4fcdd98e573856d4a9bb55e68fd00a7a1d01e9c4ad623d"
+    }
+   ]
   },
   {
    "date": "2021-01-05",
@@ -284,7 +498,15 @@
    "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2021/1/5/saudi-says-full-ties-restored-between-qatar-and-embargo-nations",
+     "checked": "2026-12-22",
+     "quote_sha256": "0a523c3b68a679f82116b5da594e16de3226560442f2b2d70347aeda0e9201fd"
+    }
+   ]
   }
  ],
  "EGY-QAT": [
@@ -295,7 +517,15 @@
    "en": "Saudi Arabia, the UAE, Egypt and Bahrain (along with Yemen and the Maldives) announced they were cutting diplomatic ties with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar."
+   "quote": "Between 5 and 6 June 2017, Saudi Arabia, the UAE, Yemen, Egypt, the Maldives , and Bahrain all separately announced that they were cutting diplomatic ties with Qatar.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2017/6/5/saudi-arabia-uae-egypt-bahrain-cut-ties-to-qatar",
+     "checked": "2026-12-22",
+     "quote_sha256": "1bf56c151245cd0b9e4fcdd98e573856d4a9bb55e68fd00a7a1d01e9c4ad623d"
+    }
+   ]
   },
   {
    "date": "2021-01-05",
@@ -304,7 +534,15 @@
    "en": "An agreement and final communiqué signed after the GCC summit at al-Ula ended the crisis with Qatar.",
    "source": "https://en.wikipedia.org/wiki/Qatar_diplomatic_crisis",
    "snapshot": "private/references/events/Qatar_diplomatic_crisis.html",
-   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis."
+   "quote": "An agreement and final communiqué signed on 5 January 2021 following a GCC summit at al-Ula marked the resolution of the crisis.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2021/1/5/saudi-says-full-ties-restored-between-qatar-and-embargo-nations",
+     "checked": "2026-12-22",
+     "quote_sha256": "0a523c3b68a679f82116b5da594e16de3226560442f2b2d70347aeda0e9201fd"
+    }
+   ]
   }
  ],
  "IRN-USA": [
@@ -318,7 +556,15 @@
    "en": "The United States and Israel went to war with Iran and its regional allies; the article still describes the war as ongoing in December 2026.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]]."
+   "quote": "Since 28 February 2026, the [[United States]] and [[Israel]] have been at war with [[Iran]] and [[Axis of Resistance|its regional allies]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/2/28/multiple-gulf-arab-states-that-host-us-assets-targeted-in-iran-retaliation",
+     "checked": "2026-12-22",
+     "quote_sha256": "163c0b9898d21935097258f587d21687345d09eeaf8059f0e6bf4eeb91a9f1c9"
+    }
+   ]
   },
   {
    "date": "2026-02-28",
@@ -330,7 +576,15 @@
    "en": "The opening strikes of the war assassinated Iran's Supreme Leader Ali Khamenei.",
    "source": "https://en.wikipedia.org/wiki/2026_Iran_war",
    "snapshot": "private/references/events/2026_Iran_war_section0.wikitext",
-   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]"
+   "quote": "the war began when the US and Israel conducted hundreds of air strikes on targets across Iran, including strikes that assassinated [[Supreme Leader of Iran|Supreme Leader]] [[assassination of Ali Khamenei|Ali Khamenei]]",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/2/28/irans-supreme-leader-ali-khamenei-killed-in-us-israeli-attacks-reports",
+     "checked": "2026-12-22",
+     "quote_sha256": "6584ecb4129c432b1320304b8ff632ed1b14e5d64e1612af7d1f2b05308eb99d"
+    }
+   ]
   },
   {
    "date": "2026-04-08",
@@ -339,7 +593,15 @@
    "en": "A temporary Iran–US ceasefire was agreed, to include reopening the Strait of Hormuz.",
    "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
    "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
-   "quote": "On 8 April [[2026 Iran war ceasefire|a temporary ceasefire]] between Iran and the US was agreed and was to involve the reopening of the strait."
+   "quote": "On 8 April [[2026 Iran war ceasefire|a temporary ceasefire]] between Iran and the US was agreed and was to involve the reopening of the strait.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/4/8/uae-kuwait-bahrain-report-attacks-despite-iran-us-ceasefire",
+     "checked": "2026-12-22",
+     "quote_sha256": "7a96b0c69d51c9acffa27f68e748a086ac112535b71eeaf30e0015dd542a90dd"
+    }
+   ]
   },
   {
    "date": "2026-06-17",
@@ -348,7 +610,15 @@
    "en": "Trump and Iranian president Pezeshkian signed a memorandum of understanding to end the war and the blockades of the strait.",
    "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
    "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
-   "quote": "On 17 June, Trump and Iranian president [[Masoud Pezeshkian]] signed [[Islamabad Memorandum|a memorandum of understanding]] to end the war and the blockades of the strait."
+   "quote": "On 17 June, Trump and Iranian president [[Masoud Pezeshkian]] signed [[Islamabad Memorandum|a memorandum of understanding]] to end the war and the blockades of the strait.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/6/17/iran-confirms-that-mou-has-been-signed-electronically-by-both-sides",
+     "checked": "2026-12-22",
+     "quote_sha256": "fbf0a9c7ea4f517a82010a1e0821581c1e0b8debe4f87d363a02236c6b4f8dab"
+    }
+   ]
   },
   {
    "date": "2026-07-08",
@@ -357,7 +627,15 @@
    "en": "The interim US–Iran truce broke down after Iran struck commercial ships in the Strait of Hormuz.",
    "source": "https://en.wikipedia.org/wiki/2026_Strait_of_Hormuz_crisis",
    "snapshot": "private/references/events/2026_Strait_of_Hormuz_crisis_section0.wikitext",
-   "quote": "On 8 July, the interim truce agreement between the US and Iran broke down after [[List of ships attacked during the 2026 Iran war|Iran struck multiple commercial ships in the Strait of Hormuz]]."
+   "quote": "On 8 July, the interim truce agreement between the US and Iran broke down after [[List of ships attacked during the 2026 Iran war|Iran struck multiple commercial ships in the Strait of Hormuz]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/7/8/why-have-us-iran-strikes-resumed-and-what-does-it-mean-for-peace-talks",
+     "checked": "2026-12-22",
+     "quote_sha256": "1b81fe53066b9ae074b1860502c3314c7c30040583e2419200da644faadc1eb1"
+    }
+   ]
   }
  ],
  "RUS-UKR": [
@@ -371,7 +649,15 @@
    "en": "Russia invaded Ukraine, starting the largest and deadliest war in Europe since World War II.",
    "source": "https://en.wikipedia.org/wiki/Russo-Ukrainian_war_(2022%E2%80%93present)",
    "snapshot": "private/references/events/Russo-Ukrainian_war_(2022–present)_section0.wikitext",
-   "quote": "On 24 February 2022, {{not a typo|[[Russia]] invaded [[Ukraine]]}}, starting the largest and deadliest war in Europe since [[World War II]]"
+   "quote": "On 24 February 2022, {{not a typo|[[Russia]] invaded [[Ukraine]]}}, starting the largest and deadliest war in Europe since [[World War II]]",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2022/2/24/putin-orders-military-operations-in-eastern-ukraine-as-un-meets",
+     "checked": "2026-12-22",
+     "quote_sha256": "fb825f3637768d7689a4015a4fab726f675788d008b29f931e943ea73383f1f9"
+    }
+   ]
   }
  ],
  "ARE-IRN": [
@@ -385,7 +671,15 @@
    "en": "Iran launched a multiday series of missile and drone strikes on the UAE after the US–Israeli strikes on Iran.",
    "source": "https://en.wikipedia.org/wiki/United_Arab_Emirates_in_the_2026_Iran_war",
    "snapshot": "private/references/events/United_Arab_Emirates_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "At around 12:53{{nbsp}}p.m. on 28 February 2026, following the coordinated [[2026 Iran war|2026 United States–Israeli strikes on Iran]], the [[Iran|Islamic Republic of Iran]] launched a multiday series of missile and drone airstrikes on the [[United Arab Emirates]]."
+   "quote": "At around 12:53{{nbsp}}p.m. on 28 February 2026, following the coordinated [[2026 Iran war|2026 United States–Israeli strikes on Iran]], the [[Iran|Islamic Republic of Iran]] launched a multiday series of missile and drone airstrikes on the [[United Arab Emirates]].",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   },
   {
    "date": "2026",
@@ -409,7 +703,22 @@
    "en": "According to the Wall Street Journal, the UAE responded with strikes on Iranian infrastructure, including the Lavan Island attack.",
    "source": "https://en.wikipedia.org/wiki/United_Arab_Emirates_in_the_2026_Iran_war",
    "snapshot": "private/references/events/United_Arab_Emirates_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "According to the [[The Wall Street Journal|''Wall Street Journal'']], the UAE responded with strikes on Iranian infrastructure using warplanes and drones, which included the [[2026 Lavan Island attack|Lavan Island attack]]."
+   "quote": "According to the [[The Wall Street Journal|''Wall Street Journal'']], the UAE responded with strikes on Iranian infrastructure using warplanes and drones, which included the [[2026 Lavan Island attack|Lavan Island attack]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/5/12/why-is-iran-increasingly-targeting-the-uae-in-its-war-messaging",
+     "checked": "2026-12-22",
+     "quote_sha256": "84a11240baf80dccd9d85c051dab985776302af013b200ab75774df384609898"
+    },
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/12/18/why-iran-is-demanding-compensation-from-five-arab-countries-over-iran-war",
+     "checked": "2026-12-22",
+     "quote_sha256": "2eb767fb7c7d25302cd629d728aa2d437ebd11c5a2505517c4467a2b834b8dc9"
+    }
+   ],
+   "note": "لم تعلّق الإمارات رسمياً على هجوم لاوان، وتذكر الجزيرة ضربات إماراتية في يوليو 2026"
   }
  ],
  "IRN-QAT": [
@@ -423,10 +732,18 @@
    "en": "Locations across Qatar came under Iranian missile strikes after the US–Israeli war on Iran began.",
    "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Qatar",
    "snapshot": "private/references/events/2026_Iranian_strikes_on_Qatar_section0.wikitext",
-   "quote": "locations across [[Qatar]] have been subject to Iranian missile strikes."
+   "quote": "locations across [[Qatar]] have been subject to Iranian missile strikes.",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   },
   {
-   "date": "2026",
+   "date": "2026-03",
    "kind": "war",
    "on": [
     "QAT"
@@ -435,7 +752,15 @@
    "en": "An Iranian strike hit an LNG facility at Ras Laffan, cutting Qatar's LNG export capacity by nearly 17 percent for 3–5 years.",
    "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Qatar",
    "snapshot": "private/references/events/2026_Iranian_strikes_on_Qatar_section0.wikitext",
-   "quote": "One of those Iranian strikes targeted a Qatari liquefied natural gas facility in [[Ras Laffan Industrial City|Ras Laffan]], leading to a significant reduction in the country's LNG export capacity by nearly 17 percent for 3–5 years."
+   "quote": "One of those Iranian strikes targeted a Qatari liquefied natural gas facility in [[Ras Laffan Industrial City|Ras Laffan]], leading to a significant reduction in the country's LNG export capacity by nearly 17 percent for 3–5 years.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/3/24/qatarenergy-declares-force-majeure-on-some-lng-contracts",
+     "checked": "2026-12-22",
+     "quote_sha256": "d3c78cd5640aaf6d356699ccb0cf109189b4075e1a6a9feeff72d3e02d41e254"
+    }
+   ]
   }
  ],
  "BHR-IRN": [
@@ -449,7 +774,15 @@
    "en": "Iran began retaliatory missile and drone strikes on Bahrain, first on buildings in Manama, home to the US Fifth Fleet headquarters.",
    "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "These began on 28 February 2026 with strikes on buildings in the capital of [[Manama]], including the district of [[Juffair]], where the [[United States Fifth Fleet|US Navy's 5th Fleet]] is headquartered at [[Naval Support Activity Bahrain]]."
+   "quote": "These began on 28 February 2026 with strikes on buildings in the capital of [[Manama]], including the district of [[Juffair]], where the [[United States Fifth Fleet|US Navy's 5th Fleet]] is headquartered at [[Naval Support Activity Bahrain]].",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   },
   {
    "date": "2026-07",
@@ -461,7 +794,15 @@
    "en": "Bahrain and Kuwait struck back at Iran, with UAE support.",
    "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE."
+   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/12/18/why-iran-is-demanding-compensation-from-five-arab-countries-over-iran-war",
+     "checked": "2026-12-22",
+     "quote_sha256": "2eb767fb7c7d25302cd629d728aa2d437ebd11c5a2505517c4467a2b834b8dc9"
+    }
+   ]
   }
  ],
  "IRN-KWT": [
@@ -475,7 +816,15 @@
    "en": "Iran began retaliatory strikes on American targets and US bases inside Kuwait.",
    "source": "https://en.wikipedia.org/wiki/Kuwait_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Kuwait_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "On 28 February 2026, during the [[2026 Iran war]], Iran began launching a series of retaliatory strikes on American targets and U.S. bases within the territory of Kuwait."
+   "quote": "On 28 February 2026, during the [[2026 Iran war]], Iran began launching a series of retaliatory strikes on American targets and U.S. bases within the territory of Kuwait.",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   },
   {
    "date": "2026-07",
@@ -487,7 +836,15 @@
    "en": "Bahrain and Kuwait struck back at Iran, with UAE support.",
    "source": "https://en.wikipedia.org/wiki/Bahrain_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Bahrain_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE."
+   "quote": "Bahrain and Kuwait struck back at Iran in July, with support from the UAE.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/12/18/why-iran-is-demanding-compensation-from-five-arab-countries-over-iran-war",
+     "checked": "2026-12-22",
+     "quote_sha256": "2eb767fb7c7d25302cd629d728aa2d437ebd11c5a2505517c4467a2b834b8dc9"
+    }
+   ]
   }
  ],
  "IRN-OMN": [
@@ -501,7 +858,22 @@
    "en": "Iran began drone and missile strikes on sites in Oman and its territorial waters, including the ports of Duqm and Salalah used by the United States.",
    "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Oman",
    "snapshot": "private/references/events/2026_Iranian_strikes_on_Oman_section0.wikitext",
-   "quote": "Since 1 March 2026, as part of the [[2026 Iran war]], Iran has been launching a series of drone and missile strikes on sites in Oman and its territorial waters. This includes the [[Duqm Port|Port of Duqm]] and the [[Port of Salalah]], which are used by the United States."
+   "quote": "Since 1 March 2026, as part of the [[2026 Iran war]], Iran has been launching a series of drone and missile strikes on sites in Oman and its territorial waters. This includes the [[Duqm Port|Port of Duqm]] and the [[Port of Salalah]], which are used by the United States.",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    },
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/3/13/two-killed-in-oman-by-drones-several-also-fired-at-saudi-arabia",
+     "checked": "2026-12-22",
+     "quote_sha256": "62f7db73fec70bdc525324dc27188310e427b62438f2c4cf183a35a0ad391933"
+    }
+   ],
+   "note": "نفت إيران مسؤوليتها عن ضربة ميناء صلالة"
   }
  ],
  "ISR-LBN": [
@@ -515,7 +887,15 @@
    "en": "War broke out in Lebanon between Israel and Hezbollah, with Israel invading parts of the country.",
    "source": "https://en.wikipedia.org/wiki/2026_Lebanon_war",
    "snapshot": "private/references/events/2026_Lebanon_war_section0.wikitext",
-   "quote": "Since 2 March 2026, there has been an ongoing war in Lebanon between Israel and the militant group [[Hezbollah]], with Israel invading parts of Lebanon."
+   "quote": "Since 2 March 2026, there has been an ongoing war in Lebanon between Israel and the militant group [[Hezbollah]], with Israel invading parts of Lebanon.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/4/16/trump-says-israel-and-lebanon-agree-to-temporary-ceasefire",
+     "checked": "2026-12-22",
+     "quote_sha256": "741f0baa95e8999d059a52c85dcbd8afeedae691c53ee0b338ecf41469c2ded8"
+    }
+   ]
   },
   {
    "date": "2026-04-16",
@@ -524,7 +904,15 @@
    "en": "Israel and Lebanon agreed to a 10-day ceasefire, later extended more than once.",
    "source": "https://en.wikipedia.org/wiki/2026_Lebanon_war",
    "snapshot": "private/references/events/2026_Lebanon_war_section0.wikitext",
-   "quote": "On 16 April, Israel and Lebanon agreed to a 10-day [[2026 Israel–Lebanon ceasefire|ceasefire]], later extended more than once."
+   "quote": "On 16 April, Israel and Lebanon agreed to a 10-day [[2026 Israel–Lebanon ceasefire|ceasefire]], later extended more than once.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/4/16/trump-says-israel-and-lebanon-agree-to-temporary-ceasefire",
+     "checked": "2026-12-22",
+     "quote_sha256": "fbc1903074be4f482ff552f3de0d70f96c90f7189221cb71aa573a02a4eec0d0"
+    }
+   ]
   },
   {
    "date": "2026-06-26",
@@ -533,7 +921,15 @@
    "en": "The US secretary of state announced a framework deal between Israel and Lebanon; Hezbollah rejected it.",
    "source": "https://en.wikipedia.org/wiki/2026_Lebanon_war",
    "snapshot": "private/references/events/2026_Lebanon_war_section0.wikitext",
-   "quote": "On 26 June, US secretary of state [[Marco Rubio]] announced a framework deal between Israel and Lebanon for \"lasting peace and security\". The agreement includes full disarmament of Hezbollah; it was rejected by Hezbollah."
+   "quote": "On 26 June, US secretary of state [[Marco Rubio]] announced a framework deal between Israel and Lebanon for \"lasting peace and security\". The agreement includes full disarmament of Hezbollah; it was rejected by Hezbollah.",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/6/27/hezbollah-rejects-israel-lebanon-agreement-as-israeli-attacks-hit-south",
+     "checked": "2026-12-22",
+     "quote_sha256": "206d6580bd4b79aa69e6fec7d0d87df04f9e84a2303318a51b4d9f305b71bd9c"
+    }
+   ]
   }
  ],
  "IRN-IRQ": [
@@ -547,7 +943,15 @@
    "en": "Iranian forces and allied militias struck facilities inside Iraq, primarily American, mostly in the Kurdistan Region and Baghdad.",
    "source": "https://en.wikipedia.org/wiki/Iraq_in_the_2026_Iran_war",
    "snapshot": "private/references/events/Iraq_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "The [[2026 Iran war]] has involved [[Iraq]], where [[Islamic Republic of Iran Armed Forces|Iranian forces]] and allied militias based in the country have conducted [[missile]] and [[Drone warfare|drone]] strikes against facilities primarily of the [[United States]], mostly in the [[Kurdistan Region]] and [[Baghdad]]."
+   "quote": "The [[2026 Iran war]] has involved [[Iraq]], where [[Islamic Republic of Iran Armed Forces|Iranian forces]] and allied militias based in the country have conducted [[missile]] and [[Drone warfare|drone]] strikes against facilities primarily of the [[United States]], mostly in the [[Kurdistan Region]] and [[Baghdad]].",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/3/3/is-iran-expanding-attacks-to-target-energy-and-civilian-sites-in-the-gulf",
+     "checked": "2026-12-22",
+     "quote_sha256": "6dc164f0b50170a5a1d54fac693c2e4e3c3de4406daf286d2ae724bf69ee1f6f"
+    }
+   ]
   }
  ],
  "IRN-JOR": [
@@ -561,7 +965,15 @@
    "en": "Iranian projectiles crossed into Jordanian airspace on the first day of the war and were intercepted by Jordanian and US forces.",
    "source": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Jordan",
    "snapshot": "private/references/events/Jordan_in_the_2026_Iran_war_section0.wikitext",
-   "quote": "Several projectiles crossed into [[Jordan]]ian airspace and were intercepted by the [[Jordanian Armed Forces]] and [[United States Armed Forces]] operating in the country."
+   "quote": "Several projectiles crossed into [[Jordan]]ian airspace and were intercepted by the [[Jordanian Armed Forces]] and [[United States Armed Forces]] operating in the country.",
+   "second": [
+    {
+     "name": "مجلس الأمن، القرار 2817",
+     "url": "https://digitallibrary.un.org/record/4105562",
+     "checked": "2026-12-22",
+     "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
+    }
+   ]
   }
  ]
 }

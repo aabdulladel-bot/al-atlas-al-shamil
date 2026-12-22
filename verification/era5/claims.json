@@ -605,5 +605,369 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000472",
+    "passage_id": "khaldun-slane-1863:bab-el-mandeb-route",
+    "quote": "Cest par là que passent les vaisseaux qui se rendent du Yémen à Sues, port voisin du Caire",
+    "statement": "يذكر ابن خلدون أن السفن الذاهبة من اليمن إلى السويس قرب القاهرة تمر من مضيق باب المندب",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "وصف جغرافي ينقله ابن خلدون عن كتب الجغرافيين لا عن مشاهدة. ونص التفريغ الضوئي فيه أخطاء حروف (Sues للسويس)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "باب المندب"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000473",
+    "passage_id": "khaldun-slane-1863:saada-zaydi-imams",
+    "quote": "puis la ville de Sâda, résidence des imams zeïdiens",
+    "statement": "يصف ابن خلدون صعدة بأنها مقر الأئمة الزيدية في اليمن",
+    "type": "state",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "خبر عن اليمن من بعيد، يصف زمن ابن خلدون أو ما قبله بقليل، ولا يُستدل به على حال المدينة اليوم",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "صعدة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000474",
+    "passage_id": "khaldun-slane-1863:mogadishu-merchants",
+    "quote": "son état de civilisation est celui de la vie nomade, et Ton y voit beau- coup de marchands",
+    "statement": "يصف ابن خلدون مقديشو على البحر الهندي بأنها كثيرة السكان، حالها حال البداوة، وفيها كثير من التجار",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "نقل عن الجغرافيين لا مشاهدة، ووصفها بالبداوة حكم من ابن خلدون بمقاييسه للعمران",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "مقديشو"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000475",
+    "passage_id": "khaldun-slane-1863:dongola-capital",
+    "quote": "Dongola, la capitale de la Nubie, est située sur la rive gauche de ce fleuve",
+    "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، وأنها على الضفة اليسرى للنيل",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "نقل عن الجغرافيين. ودنقلة القديمة على الضفة الشرقية بحسب الأثريين، فتحديد الضفة محل نظر، ونقطة الخريطة تقديرية",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "دنقلة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000476",
+    "passage_id": "khaldun-slane-1863:qalhat-port",
+    "quote": "est située la ville de Calhat, qui sert de port à Es-Chiher",
+    "statement": "يذكر ابن خلدون أن قلهات على بحر العرب ميناء لبلاد الشحر",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "نقل عن الجغرافيين. وقلهات في عُمان اليوم بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "قلهات"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000477",
+    "passage_id": "khaldun-slane-1863:jeddah-port-mecca",
+    "quote": "Son port est la ville, de Djedda",
+    "statement": "يذكر ابن خلدون أن جدة ميناء مكة، وأنها تقابل عيذاب على الساحل الآخر للبحر",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "وصف جغرافي منقول، وابن خلدون حج بعد كتابة أكثر المقدمة. والتفريغ الضوئي فيه فاصلة زائدة",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "جدة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000478",
+    "passage_id": "khaldun-slane-1863:awlil-river-mouth",
+    "quote": "où il verse ses eaux auprès de l'île d'Aoulîl",
+    "statement": "ينقل ابن خلدون أن نيل السودان يصب في المحيط عند جزيرة أوليل",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "خطأ جغرافي معروف عند جغرافيي العرب: خلطوا نهر السنغال بنهر النيجر. ومطابقة أوليل بنواحي أرغين من حاشية دي سلان، فالنقطة تقديرية",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "أوليل"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000479",
+    "passage_id": "khaldun-slane-1863:fez-grain-reserve",
+    "quote": "il ira, chaque matin, au marché pour acheter sa nour^ riture journalière",
+    "statement": "يذكر ابن خلدون أن الرجل من أهل فاس يدّخر قمح سنين، ثم يخرج كل صباح إلى السوق ليشتري قوت يومه ولا يمسّ مخزونه",
+    "type": "judgment",
+    "layer": "contemporary_witness",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "تعميم على أهل مدينة عرفها ابن خلدون وأقام فيها، ساقه مثالاً على أثر الهواء في الطباع، وهي نظرية لا يسندها العلم اليوم",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "فاس"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000480",
+    "passage_id": "khaldun-slane-1863:baghdad-qadis-fatimids",
+    "quote": "cadia de Beghdad apposèrent lears noms sur un doeoment",
+    "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّه تملقاً للخلفاء العباسيين الضعفاء",
+    "type": "judgment",
+    "layer": "later_historian",
+    "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
+    "isnad": null,
+    "hedge": "تعليل ابن خلدون لحدث سبقه بأربعة قرون، وهو رأي يخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بغداد"
+      ],
+      "persons": [
+        "العبيديون"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000481",
+    "passage_id": "battuta-defremery:bougie-merchant-estate",
+    "quote": "enleva la somme des mains du dépositaire",
+    "statement": "يروي ابن بطوطة أن أمير بجاية انتزع من الأمين ثلاثة آلاف دينار ذهباً تركها تاجر تونسي لورثته، ويعدّها أول ظلم رآه من عمال الموحدين",
+    "type": "event",
+    "layer": "contemporary_witness",
+    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، 1853)",
+    "isnad": null,
+    "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. وفي الصفحة نقص حروف من التفريغ الضوئي",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بجاية"
+      ],
+      "persons": [
+        "ابن سيد الناس"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era5"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era5"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

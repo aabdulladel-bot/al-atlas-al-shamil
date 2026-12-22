@@ -1,0 +1,26 @@
+{
+  "era": 2,
+  "source": {
+    "source_id": "herodotus",
+    "file": "verification/era2/herodotus.txt",
+    "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+    "chapter": "الكتاب الرابع، الفقرة 198: خصب ليبيا"
+  },
+  "items": [
+    {
+      "slug": "cinyps-yield",
+      "quote": "But the Cinyps-region yields three hundred-fold.",
+      "statement": "يذكر هيرودوت أن أرض كينوبس في ليبيا تغلّ ثلاثمئة ضعف ما يُبذر فيها، وأنها أخصب من بقية ليبيا",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "رقم مبالغ فيه لا إحصاء، وهيرودوت لم يذكر أنه زارها. ووادي كينوبس قرب لبدة الكبرى، فنقطة الخريطة موقع المدينة",
+      "mentions": {
+        "places": [
+          "كينوبس"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

@@ -945,5 +945,75 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000470",
+    "passage_id": "procopius-dewing-1914-vol1:aila-gulf",
+    "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
+    "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+    "isnad": null,
+    "hedge": "بروكوبيوس يصف المنطقة في سياق السفارة إلى الحبشة وحمير، ولا يذكر أنه زارها",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "أيلة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000471",
+    "passage_id": "procopius-dewing-1914-vol1:persian-silk-harbours",
+    "quote": "it was impossible for the Aethiopians to buy silk from the Indians, for the Persian merchants always locate themselves at the very harbours where the Indian ships first put in",
+    "statement": "يعلل بروكوبيوس عجز الأحباش عن شراء الحرير من الهنود بأن تجار الفرس يقيمون في الموانئ التي ترسو فيها السفن الهندية أولاً ويشترون الحمولات كلها",
+    "type": "cause",
+    "layer": "contemporary_witness",
+    "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
+    "isnad": null,
+    "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+    "author_preference": null,
+    "mentions": {
+      "places": [],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

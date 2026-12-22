@@ -69,6 +69,32 @@ PERSON_AR = {**_PN["arwiki"], **{en: f"{ar} ({en})" for en, ar in _PN["translit"
 PERSON_EN = _PN["en"]  # تسمية إنجليزية ناقصة في السجل: بلاها لا يُقارَن الاسم بالمصدر
 
 
+def page_text(path, press=False):
+    """نص نسخة المرجع بلا وسوم، بمسافات موحّدة. نسخ الصحافة تُحذف وسومها بلا مسافة، فلا تنقطع الجملة داخل رابط."""
+    import html as _h
+    import re as _re
+    t = path.read_text(encoding="utf-8")
+    if not press:
+        t = _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", t)
+    return _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " " if not press or path.name.startswith("undl") else "", t))).replace("\u2060", "")
+
+
+def wiki_plain(t):
+    """نص المقالة من صيغة ويكي بلا حواشٍ ولا روابط، ليُطابَق به اقتباس كما يقرؤه القارئ."""
+    import html as _h
+    import re as _re
+    t = _re.sub(r"(?s)<ref[^>]*/>|<ref[^>]*>.*?</ref>|<!--.*?-->", "", t)
+    t = _re.sub(r"\{\{(?:nowrap|as of|As of)\|([^{}|]*)[^{}]*\}\}", lambda m: ("As of " if "of|" in m.group(0)[:8].lower() else "") + m.group(1), t)
+    t = _re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+    return _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>|'{2,}", "", t)))
+
+
+def flat(t):
+    """المسافة قبل علامة الترقيم أثرُ حذف الوسوم لا فرقٌ في النص."""
+    import re as _re
+    return _re.sub(r"([(\[])\s+", r"\1", _re.sub(r"\s+([,.;:)\]])", r"\1", t))
+
+
 def profiles():
     """ملامح الدولة وعضوياتها (ويكي بيانات): {ISO3: {...}}، وقاموس المنظمات."""
     prof, orgs, mem = {}, {}, {}
@@ -112,13 +138,9 @@ def profiles():
     for q, v in VER.items():
         if q == "_meta" or q not in orgs:
             continue
-        snap = ROOT / f"private/references/wikipedia/{q}.html"
-        if snap.exists():  # نسخة المقالة محلية فقط: يُطابَق الاقتباس إن وُجدت
-            import html as _h
-            import re as _re
-            t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
-            if v["quote"] not in t:
-                sys.exit(f"اقتباس التحقق من {q} لا يطابق نسخة المقالة")
+        for snap in (ROOT / f"private/references/wikipedia/{q}{x}" for x in (".html", ".wikitext")):  # نسخة المقالة محلية فقط
+            if snap.exists() and flat(v["quote"]) not in flat(page_text(snap) if snap.suffix == ".html" else wiki_plain(snap.read_text(encoding="utf-8"))):
+                sys.exit(f"اقتباس التحقق من {q} لا يطابق نسخة المقالة {snap.name}")
         want = set(v["set"]) if "set" in v else None
         for iso, lst in mem.items():
             has = q in lst
@@ -130,7 +152,7 @@ def profiles():
         for iso in (want or set(v.get("add", []))) - set(mem):
             mem[iso] = [q]
         orgs[q]["n"] = sum(1 for lst in mem.values() if q in lst)
-        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", []), "priority": v.get("priority", 0),
+        orgs[q]["verified"] = {"source": v["source"], "checked": v["checked"], "note": v.get("note"), "suspended": v.get("suspended", []), "priority": v.get("priority", 0), "match": bool(v.get("match")),
                                "official": {k: v["official"][k] for k in ("url", "checked")} if v.get("official") else None}
         orgs[q]["wide"] = None if "set" in v else orgs[q]["wide"]
     # سجل الأعضاء ناقص لكثير من المنظمات العالمية: منظومة الأمم المتحدة، وما عدده المعلن المؤرَّخ فوق حدّ الانتقائية، لا تُعدّ انتقائية
@@ -155,15 +177,16 @@ def claims_by_country():
     """الشواهد الموثّقة بموضع داخل حدود كل دولة اليوم (بهامش خُمس درجة)، من claim_points.geojson."""
     from shapely.geometry import Point
     pts = json.loads((W / "claim_points.geojson").read_text(encoding="utf-8"))["features"]
-    polys = [(f["properties"]["NAME"], shape(f["geometry"]).buffer(0.2)) for f in NE]
+    polys = [(f["properties"]["NAME"], shape(f["geometry"])) for f in NE]
     out = {}
     for f in pts:
         p = Point(f["geometry"]["coordinates"])
-        for name, g in polys:
-            if g.contains(p):
-                for c in json.loads(f["properties"]["claims"]):
-                    out.setdefault(name, []).append([int(str(c["id"])[3:]), c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
-                break
+        # الدولة التي تحوي النقطة، وإلا فالأقرب ضمن الهامش (ميناء على الساحل يقع في البحر بخريطة 1:50 مليون): لا أول دولة يشملها
+        # الهامش، وإلا نُسبت غزة والعقبة إلى جارتهما
+        near = sorted((g.distance(p), name) for name, g in polys)
+        if near and near[0][0] <= 0.2:
+            for c in json.loads(f["properties"]["claims"]):
+                out.setdefault(near[0][1], []).append([int(str(c["id"])[3:]), c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
     return out
 
 
@@ -282,6 +305,20 @@ def build_blocs(countries, rel_files, orgs):
                       "featured": [q for q in FEATURED_BLOCS if q in out]}, "blocs": out}
 
 
+def check_second(refs, what):
+    """المراجع الصحفية والأممية: في المستودع العام بصمة الاقتباس وحدها، والاقتباس ونسخة الصفحة في private/references/events2/.
+    يُطابَق الاقتباس بالبصمة وبنص الصفحة إن وُجدت النسخة."""
+    import hashlib
+    d = ROOT / "private/references/events2"
+    if not (d / "quotes.json").exists():
+        return
+    Q = json.loads((d / "quotes.json").read_text(encoding="utf-8"))
+    for r in refs:
+        q = Q.get(r["quote_sha256"])
+        if not q or hashlib.sha256(q["quote"].encode("utf-8")).hexdigest() != r["quote_sha256"] or q["quote"] not in page_text(d / q["file"], press=True).replace("\u200b", "").replace("\ufeff", ""):
+            sys.exit(f"اقتباس المرجع الثاني لا يطابق نسخته: {what}")
+
+
 def pair_events():
     """أحداث مفصلية بين أزواج الدول (scripts/config/pair_events.json) بمصادرها واقتباساتها المطابقة، لمختبر العلاقة وورقة المبادرة."""
     cfg = json.loads((ROOT / "scripts/config/pair_events.json").read_text(encoding="utf-8"))
@@ -291,20 +328,20 @@ def pair_events():
             continue
         for e in evs:
             snap = ROOT / e["snapshot"] if e.get("snapshot") else None
-            if snap and snap.exists():
-                import html as _h
-                import re as _re
-                t = _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"(?s)<style.*?</style>|<sup.*?</sup>", " ", snap.read_text(encoding="utf-8")))))
-                if e["quote"] not in t:
-                    sys.exit(f"اقتباس حدث {key} ({e['date']}) لا يطابق نسخة مصدره")
+            if snap and snap.exists() and e["quote"] not in page_text(snap):
+                sys.exit(f"اقتباس حدث {key} ({e['date']}) لا يطابق نسخة مصدره")
+            if not e.get("quote") and not e.get("quote_sha256"):
+                sys.exit(f"حدث {key} ({e['date']}) بلا اقتباس ولا بصمته")
+            check_second([*e.get("second", []), *([e] if e.get("quote_sha256") else [])], f"{key} ({e['date']})")
+            e["more"] = [[r["name"], r["url"]] for r in e.get("second", [])]
         # حدث بتاريخ السنة وحدها (لا يذكر المصدر يومه) يتبع الحدث المؤرَّخ قبله في الإعداد: ردٌّ أو أثرٌ لا يسبق ما أثاره
         keyed, anchor = [], ""
         for i, e in enumerate(evs):
             anchor = e["date"] if len(e["date"]) > 4 or not anchor.startswith(e["date"]) else anchor
             when = (anchor if len(anchor) > 4 else anchor + "-03", i)  # السنة وحدها بلا سابق: في أول السنة
-            keyed.append((when, {k: e.get(k) for k in ("date", "ar", "en", "source", "kind")}))
+            keyed.append((when, {**{k: e.get(k) for k in ("date", "ar", "en", "source", "kind")}, **({"more": e["more"]} if e["more"] else {}), **({"note": e["note"]} if e.get("note") else {})}))
             for iso in key.split("-"):  # أحداث كل دولة: الواقعة الواحدة مع أكثر من دولة سطر واحد
-                x = by.setdefault(iso, {}).setdefault(e["ar"], {"when": when, "date": e["date"], "with": [], "ar": e["ar"], "source": e["source"], "kind": e["kind"], "on": iso in e.get("on", [])})
+                x = by.setdefault(iso, {}).setdefault(e["ar"], {"when": when, "date": e["date"], "with": [], "ar": e["ar"], "source": e["source"], "kind": e["kind"], "on": iso in e.get("on", []), "more": e["more"], "note": e.get("note")})
                 x["with"] += [o for o in key.split("-") if o != iso and o not in x["with"]]
         out["-".join(sorted(key.split("-")))] = [x for _, x in sorted(keyed, key=lambda t: t[0], reverse=True)]
     by = {iso: sorted(xs.values(), key=lambda x: x["when"], reverse=True) for iso, xs in by.items()}
@@ -326,7 +363,7 @@ def time_warnings(countries, by):
     end, ty = conflict_end(), RI["_meta"]["trade_years"][1]
     for c in countries.values():
         evs = by.get(c["id"], [])
-        c["events"] = [[x["date"], x["with"], x["ar"], x["source"], x["kind"], 1 if x["on"] else 0] for x in evs[:10]] or None
+        c["events"] = [[x["date"], x["with"], x["ar"], x["source"], x["kind"], 1 if x["on"] else 0, x["more"], x["note"]] for x in evs[:10]] or None
         late = sorted({x["date"][:4] for x in evs if x["on"] and x["kind"] == "war" and int(x["date"][:4]) > end})
         lines = []
         if late:
@@ -391,7 +428,7 @@ def verified_log(countries, orgs):
     items = []
     for q, o in orgs.items():
         v = o.get("verified")
-        if v and v.get("note"):
+        if v and v.get("note") and not v["match"]:  # ختم المطابقة ليس تصحيحاً
             items.append({"date": v["checked"], "p": v.get("priority", 0), "kind": "bloc", "q": q, "title": o["ar"] or o["en"], "text": v["note"], "source": v["source"],
                           "official": (v.get("official") or {}).get("url")})
     for iso, props in CORR.items():

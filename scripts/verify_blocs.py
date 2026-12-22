@@ -57,6 +57,11 @@ def text_of(h):
     return re.sub(r'\{"[^}]*\}', " ", t)  # بقايا بيانات القوالب في نسخة Parsoid
 
 
+def flat(t):
+    """المسافة قبل علامة الترقيم أثرُ حذف الوسوم لا فرقٌ في النص (كما في build_reading_room.py)."""
+    return re.sub(r"([(\[])\s+", r"\1", re.sub(r"\s+([,.;:)\]])", r"\1", t))
+
+
 def num(s):
     return int(s) if s.isdigit() else WORDS.get(s.lower())
 
@@ -120,12 +125,13 @@ def main():
         n_at = len(b["members"])
         v, kd = ver.get(q), known.get(q)
         # قائمة موثّقة كاملة (set) باقتباس قائم: الاقتباس هو الحَكَم، وأعداد المقدمة التاريخية («أربع دول مؤسسة») لا تُنبّه
-        settled = bool(v and "set" in v and v["quote"] in t)
+        said_n = {num(x) for x in re.findall(rf"\b{NUM}\b", v["quote"])} if v else set()  # واقتباس قائم يذكر عدد الأطلس نفسه حَكَم كذلك
+        settled = bool(v and ("set" in v or n_at in said_n) and flat(v["quote"]) in flat(t))
         n_wp = None if settled or not counts or n_at in counts else min(counts, key=lambda n: abs(n - n_at))
         said = counts.get(n_wp) if n_wp else None
         known_ok = bool(kd and n_wp == kd["article"] and n_at == kd["atlas"])
         row = {"q": q, "ar": b["ar"], "url": url, "atlas": n_at, "article": n_wp, "said": said, "known": kd["why"] if known_ok else None,
-               "quote_ok": (v["quote"] in t) if v else None, "recent": recent_changes(t, year)}
+               "quote_ok": (flat(v["quote"]) in flat(t)) if v else None, "recent": recent_changes(t, year)}
         row["flags"] = [f for f in (
             "count" if n_wp and not known_ok else None,
             "quote" if row["quote_ok"] is False else None,

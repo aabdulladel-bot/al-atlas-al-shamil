@@ -1,0 +1,28 @@
+{
+  "era": 5,
+  "source": {
+    "source_id": "battuta-defremery",
+    "file": "verification/era5/battuta.txt",
+    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، 1853)",
+    "chapter": "الرحلة من طنجة: بجاية"
+  },
+  "items": [
+    {
+      "slug": "bougie-merchant-estate",
+      "quote": "enleva la somme des mains du dépositaire",
+      "statement": "يروي ابن بطوطة أن أمير بجاية انتزع من الأمين ثلاثة آلاف دينار ذهباً تركها تاجر تونسي لورثته، ويعدّها أول ظلم رآه من عمال الموحدين",
+      "type": "event",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. وفي الصفحة نقص حروف من التفريغ الضوئي",
+      "mentions": {
+        "places": [
+          "بجاية"
+        ],
+        "persons": [
+          "ابن سيد الناس"
+        ],
+        "dates": []
+      }
+    }
+  ]
+}

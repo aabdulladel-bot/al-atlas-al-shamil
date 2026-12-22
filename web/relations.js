@@ -26,6 +26,9 @@
   // عدد الناس بالعربية الواضحة، وعتبة «الجالية الكبيرة» (مئة ألف) في زوايا المبادرة
   const people = (n) => { if (n >= 1e6) return `${(n / 1e6).toFixed(1)} مليون`; if (n < 1e3) return `${n}`; const k = Math.round(n / 1e3); return k === 1 ? "ألف" : k === 2 ? "ألفان" : k <= 10 ? `${k} آلاف` : `${k} ألفاً`; };
   const DIASPORA_BIG = 100000;
+  // مراجع الحدث: المصدر الأول، ثم المصادر الثانية المستقلة بأسمائها، ثم التحفظ إن وُجد (نفي أو اختلاف في التاريخ أو الحصيلة)
+  const srcName = (u) => (/wikipedia\.org/.test(u) ? "ويكيبيديا" : /aljazeera\.com/.test(u) ? "الجزيرة" : "المصدر");
+  const evRefs = (src, more, note) => `${[[srcName(src), src], ...(more ?? [])].map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(" · ")}${note ? `<em class="ev-note">${esc(note)}.</em>` : ""}`;
   const RES = ["لا قرار", "قرار واحد", "قراران", "قرارات", "قراراً"], TRT = ["لا معاهدة", "معاهدة واحدة", "معاهدتان", "معاهدات", "معاهدة"];
   // لام الجر مع «ال»: «للسعودية» لا «لـالسعودية»
   const li = (n) => (n.startsWith("ال") ? `لل${n.slice(2)}` : `ل${n}`);
@@ -224,7 +227,7 @@
       <div class="rd-bluf rl-bluf" role="note"><span class="rd-k">الخلاصة أولاً</span>${bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
       ${angles.length ? `<section class="rl-sec rl-angles"><h3>زوايا المبادرة</h3><div class="rl-ang">${angles.map(([t, d]) => `<div class="rl-a"><b>${esc(t)}</b><p>${esc(d)}</p></div>`).join("")}</div><p class="sub">${esc(G._why)}</p></section>` : ""}
       <div class="rl-grid">
-        ${S.ev?.length ? `<section class="rl-sec"><h3>أحداث مفصلية</h3><ul class="rl-ev">${S.ev.map((e) => `<li><b>${esc(e.date)}</b> ${esc(e.ar)} <small><a href="${esc(e.source)}" target="_blank" rel="noopener">المصدر</a></small></li>`).join("")}</ul><p class="sub">وقائع موثّقة باقتباس مطابق من مصدرها، تضع الأرقام في سياقها؛ لا حكم عليها.</p></section>` : ""}
+        ${S.ev?.length ? `<section class="rl-sec"><h3>أحداث مفصلية</h3><ul class="rl-ev">${S.ev.map((e) => `<li><b>${esc(e.date)}</b> ${esc(e.ar)} <small>${evRefs(e.source, e.more, e.note)}</small></li>`).join("")}</ul><p class="sub">وقائع موثّقة باقتباس مطابق من مصدرها، تضع الأرقام في سياقها؛ لا حكم عليها.</p></section>` : ""}
         <section class="rl-sec"><h3>الاقتصاد: التجارة السلعية</h3>
           <div class="rl-kvs">${kv(`من ${la} إلى ${lb}`, money(ab[1]), `${Y[1]} · ${chg(ab[0], ab[1])} عن ${Y[0]}`)}${kv(`من ${lb} إلى ${la}`, money(ab[3]), `${Y[1]} · ${chg(ab[2], ab[3])} عن ${Y[0]}`)}${kv(`ترتيب ${lb} عند ${la}`, rA ? `رقم ${rA}` : "—", pct(shA))}${kv(`ترتيب ${la} عند ${lb}`, rB ? `رقم ${rB}` : "—", pct(shB))}</div>
           ${XA && XB ? `<div class="rl-kvs">${kv(`مواليد ${la} في ${lb}`, S.migAB ? people(S.migAB[1]) : "—", S.migAB ? `2024 · ${chg(S.migAB[0], S.migAB[1])} عن 2010` : "أقل من 500")}${kv(`مواليد ${lb} في ${la}`, S.migBA ? people(S.migBA[1]) : "—", S.migBA ? `2024 · ${chg(S.migBA[0], S.migBA[1])} عن 2010` : "أقل من 500")}</div>` : ""}
@@ -352,7 +355,7 @@
     const G = IDX?._meta?.angles ?? { close_unga: 0.5, far_unga: 1.5 };
     return d <= G.close_unga ? (en ? "close" : "قريبة") : d >= G.far_unga ? (en ? "far apart" : "بعيدة") : (en ? "moderate" : "متوسطة");
   };
-  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT, people, DIASPORA_BIG, distWord };
+  window.relationsHelpers = { money, pct, count, li, chg, chAr, RES, TRT, people, DIASPORA_BIG, distWord, evRefs };
   window.relationsIndex = ensure;
   // رابط مشارَك: #rel-EGY-TUR
   const m = location.hash.match(/^#rel-([A-Z0-9]{3})-([A-Z0-9]{3})$/);

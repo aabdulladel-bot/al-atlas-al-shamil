@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 2,
-    "count": 23,
+    "count": 27,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -371,6 +371,69 @@
       ],
       "domains_status": "delegated_review",
       "reviewed": true
+    },
+    {
+      "id": "cl_000000466",
+      "statement": "تذكر حوليات سرجون الثاني أن أوبيري ملك دلمون، المقيم في وسط بحر المشرق، سمع بقوة الملك الآشوري فأرسل هداياه",
+      "quote": "heard of my lordly might and brought his gifts",
+      "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+      "layer": "material",
+      "type": "event",
+      "hedge": "نقش ملكي دعائي يصوّر الهدية خضوعاً، وقد تكون تبادلاً بين ندّين. ومطابقة دلمون بالبحرين هي الراجحة عند الباحثين، لا نص النقش",
+      "chapter": "حوليات سرجون الثاني",
+      "domains": [
+        "politics",
+        "trade"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000467",
+      "statement": "يقول سرجون الثاني في نقشه إنه أسر حنّون ملك غزة بيده",
+      "quote": "Hanno, king of Gaza, I seized with my own hand.",
+      "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+      "layer": "material",
+      "type": "event",
+      "hedge": "صيغة ملكية تنسب الفعل إلى الملك نفسه، والأسر من جيشه على الأرجح. ولم تُقابل بمصدر آخر في الأطلس",
+      "chapter": "حوليات سرجون الثاني",
+      "domains": [
+        "war",
+        "politics"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000468",
+      "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+      "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
+      "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
+      "layer": "material",
+      "type": "quantity",
+      "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+      "chapter": "حوليات سرجون الثاني",
+      "domains": [
+        "trade",
+        "politics"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000469",
+      "statement": "يذكر هيرودوت أن أرض كينوبس في ليبيا تغلّ ثلاثمئة ضعف ما يُبذر فيها، وأنها أخصب من بقية ليبيا",
+      "quote": "But the Cinyps-region yields three hundred-fold.",
+      "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+      "layer": "contemporary_witness",
+      "type": "quantity",
+      "hedge": "رقم مبالغ فيه لا إحصاء، وهيرودوت لم يذكر أنه زارها. ووادي كينوبس قرب لبدة الكبرى، فنقطة الخريطة موقع المدينة",
+      "chapter": "الكتاب الرابع، الفقرة 198: خصب ليبيا",
+      "domains": [
+        "agriculture"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
     }
   ]
 }

@@ -1,9 +1,107 @@
 {
-  "_note": "أماكن حديثة تُربط بها الادعاءات، من Natural Earth (ملك عام). المواقع مدن حديثة لا أثرية، وتُوسم كذلك. الاسم والدولة يُطابقان حرفياً، والالتباس يفشل البناء.",
+  "_note": "أماكن حديثة تُربط بها الادعاءات، من Natural Earth (ملك عام). المواقع مدن حديثة لا أثرية، وتُوسم كذلك. الاسم والدولة يُطابقان حرفياً، والالتباس يفشل البناء. وwikidata_places: أماكن ليست في Pleiades ولا في Natural Earth، إحداثياتها من ويكي بيانات (CC0، data/raw/wikidata/claim_places.json).",
   "places": [
-    { "slug": "beijing", "name_ar": "بكين", "name_en": "Beijing", "aliases": ["بكين"], "ne_name": "Beijing", "ne_adm0": "China" },
-    { "slug": "nanjing", "name_ar": "نانجينغ", "name_en": "Nanjing", "aliases": ["نانجينغ"], "ne_name": "Nanjing", "ne_adm0": "China" },
-    { "slug": "tabriz", "name_ar": "تبريز", "name_en": "Tabriz", "aliases": ["تبريز"], "ne_name": "Tabriz", "ne_adm0": "Iran" },
-    { "slug": "tlatelolco", "name_ar": "تلاتيلولكو", "name_en": "Tlatelolco (Mexico City)", "aliases": ["تلاتيلولكو"], "ne_name": "Mexico City", "ne_adm0": "Mexico", "note": "سوق تلاتيلولكو اليوم داخل مدينة مكسيكو؛ النقطة موقع المدينة الحديثة من Natural Earth، لا موقع السوق." }
+    {
+      "slug": "beijing",
+      "name_ar": "بكين",
+      "name_en": "Beijing",
+      "aliases": [
+        "بكين"
+      ],
+      "ne_name": "Beijing",
+      "ne_adm0": "China"
+    },
+    {
+      "slug": "nanjing",
+      "name_ar": "نانجينغ",
+      "name_en": "Nanjing",
+      "aliases": [
+        "نانجينغ"
+      ],
+      "ne_name": "Nanjing",
+      "ne_adm0": "China"
+    },
+    {
+      "slug": "tabriz",
+      "name_ar": "تبريز",
+      "name_en": "Tabriz",
+      "aliases": [
+        "تبريز"
+      ],
+      "ne_name": "Tabriz",
+      "ne_adm0": "Iran"
+    },
+    {
+      "slug": "tlatelolco",
+      "name_ar": "تلاتيلولكو",
+      "name_en": "Tlatelolco (Mexico City)",
+      "aliases": [
+        "تلاتيلولكو"
+      ],
+      "ne_name": "Mexico City",
+      "ne_adm0": "Mexico",
+      "note": "سوق تلاتيلولكو اليوم داخل مدينة مكسيكو؛ النقطة موقع المدينة الحديثة من Natural Earth، لا موقع السوق."
+    },
+    {
+      "slug": "mogadishu",
+      "name_ar": "مقديشو",
+      "name_en": "Mogadishu",
+      "aliases": [
+        "مقديشو"
+      ],
+      "ne_name": "Mogadishu",
+      "ne_adm0": "Somalia"
+    },
+    {
+      "slug": "jeddah",
+      "name_ar": "جدة",
+      "name_en": "Jeddah",
+      "aliases": [
+        "جدة"
+      ],
+      "ne_name": "Jeddah",
+      "ne_adm0": "Saudi Arabia"
+    },
+    {
+      "slug": "fez",
+      "name_ar": "فاس",
+      "name_en": "Fez",
+      "aliases": [
+        "فاس"
+      ],
+      "ne_name": "Fez",
+      "ne_adm0": "Morocco"
+    },
+    {
+      "slug": "baghdad",
+      "name_ar": "بغداد",
+      "name_en": "Baghdad",
+      "aliases": [
+        "بغداد"
+      ],
+      "ne_name": "Baghdad",
+      "ne_adm0": "Iraq"
+    }
+  ],
+  "wikidata_places": [
+    {
+      "slug": "saada",
+      "name_ar": "صعدة",
+      "name_en": "Saada",
+      "aliases": [
+        "صعدة"
+      ],
+      "wikidata_id": "Q991395"
+    },
+    {
+      "slug": "awlil",
+      "name_ar": "أوليل (نواحي أرغين)",
+      "name_en": "Awlil (Arguin area)",
+      "aliases": [
+        "أوليل"
+      ],
+      "wikidata_id": "Q651207",
+      "note": "موقع تقديري: مطابقة أوليل بنواحي أرغين من حاشية دي سلان على المقدمة"
+    }
   ]
 }
