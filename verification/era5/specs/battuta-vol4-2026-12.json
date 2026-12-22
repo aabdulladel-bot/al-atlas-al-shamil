@@ -1,0 +1,75 @@
+{
+  "era": 5,
+  "source": {
+    "source_id": "battuta-defremery-vol4",
+    "file": "verification/era5/battuta_defremery_vol4.txt",
+    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+    "chapter": "الرحلة"
+  },
+  "items": [
+    {
+      "slug": "walata-salt-price",
+      "quote": "Une charge de chameau de ce minéral se vend, à îouâlâten, de huit à dix mithkâls",
+      "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "أسعار نقلها رحّالة مرّ مرة واحدة، ولا يُعرف منها تغيّر السعر بين السنين",
+      "chapter": "تغازى وولاتة",
+      "mentions": {
+        "places": [
+          "ولاتة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "walata-mali-deputy",
+      "quote": "le lieutenant du sultan, dans cette ville, était Ferbâ Hoçaïn",
+      "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان اسمه فربا حسين",
+      "type": "state",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده. و«فربا» لقب يفسّره هو بالنائب",
+      "chapter": "ولاتة",
+      "mentions": {
+        "places": [
+          "ولاتة"
+        ],
+        "persons": [
+          "فربا حسين"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "taghaza-slave-miners",
+      "quote": "Taghâza est habité uniquement par les esclaves des Mes- soûfites, esclaves qui s’occupent de l’extraction du sel",
+      "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة وحبوب بلاد السودان",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف زائر، وقوله إنه لا يسكنها غيرهم تعميم",
+      "chapter": "تغازى",
+      "mentions": {
+        "places": [
+          "تغازى"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "salt-as-money",
+      "quote": "ils coupent le sel en morceaux, et tra> Tiquent avec ceux-ci",
+      "statement": "يذكر ابن بطوطة أن أهل بلاد السودان يتعاملون بالملح مقطّعاً كما يُتعامل بالذهب والفضة",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف عام لا يحدد مدينة. وفي الكلمة المقتبسة خطأ من المسح الضوئي (trafiquent)",
+      "chapter": "تغازى",
+      "mentions": {
+        "places": [],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

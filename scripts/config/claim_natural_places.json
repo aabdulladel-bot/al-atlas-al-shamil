@@ -102,6 +102,78 @@
       ],
       "wikidata_id": "Q651207",
       "note": "موقع تقديري: مطابقة أوليل بنواحي أرغين من حاشية دي سلان على المقدمة"
+    },
+    {
+      "slug": "kalba",
+      "name_ar": "كلباء",
+      "name_en": "Kalba",
+      "aliases": [
+        "كلباء"
+      ],
+      "wikidata_id": "Q2204078"
+    },
+    {
+      "slug": "khor-fakkan",
+      "name_ar": "خورفكان",
+      "name_en": "Khor Fakkan",
+      "aliases": [
+        "خورفكان"
+      ],
+      "wikidata_id": "Q764279"
+    },
+    {
+      "slug": "nizwa",
+      "name_ar": "نزوى",
+      "name_en": "Nizwa",
+      "aliases": [
+        "نزوى"
+      ],
+      "wikidata_id": "Q1915327"
+    },
+    {
+      "slug": "qatif",
+      "name_ar": "القطيف",
+      "name_en": "Qatif",
+      "aliases": [
+        "القطيف"
+      ],
+      "wikidata_id": "Q847660"
+    },
+    {
+      "slug": "zeila",
+      "name_ar": "زيلع",
+      "name_en": "Zeila",
+      "aliases": [
+        "زيلع"
+      ],
+      "wikidata_id": "Q157800"
+    },
+    {
+      "slug": "walata",
+      "name_ar": "ولاتة",
+      "name_en": "Walata",
+      "aliases": [
+        "ولاتة"
+      ],
+      "wikidata_id": "Q162281"
+    },
+    {
+      "slug": "aden",
+      "name_ar": "عدن",
+      "name_en": "Aden",
+      "aliases": [
+        "عدن"
+      ],
+      "wikidata_id": "Q131694"
+    },
+    {
+      "slug": "taghaza",
+      "name_ar": "تغازى",
+      "name_en": "Taghaza",
+      "aliases": [
+        "تغازى"
+      ],
+      "wikidata_id": "Q966431"
     }
   ]
 }

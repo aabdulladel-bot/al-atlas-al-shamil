@@ -1,0 +1,204 @@
+{
+  "era": 5,
+  "source": {
+    "source_id": "battuta-defremery-vol2",
+    "file": "verification/era5/battuta_defremery_vol2.txt",
+    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+    "chapter": "الرحلة"
+  },
+  "items": [
+    {
+      "slug": "kalba-khor-fakkan",
+      "quote": "Chaba, Calba, Khaour-Fouc- can et Souhàr",
+      "statement": "يعدّ ابن بطوطة كلباء وخورفكان وصحار من مدن عُمان، ويصفها بأنها ذات أنهار وحدائق ونخل",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
+      "chapter": "عُمان ومدنها",
+      "mentions": {
+        "places": [
+          "كلباء",
+          "خورفكان"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "oman-under-hormuz",
+      "quote": "La plus grande partie du pays d'Omân est placée sous le gouvernement de Hormouz.",
+      "statement": "يذكر ابن بطوطة أن أكثر بلاد عُمان كان تحت حكم هرمز",
+      "type": "state",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وللنباهنة سلطان في نزوى في الوقت نفسه بحسب روايته",
+      "chapter": "عُمان ومدنها",
+      "mentions": {
+        "places": [
+          "قلهات"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "qalhat-india-trade",
+      "quote": "Kalhèt est habité par des mar- chands, qui tirent leur subsistance de ce qui leur arrive par la mer de l'Inde.",
+      "statement": "يصف ابن بطوطة أهل قلهات بأنهم تجار، معيشتهم مما يأتيهم من بحر الهند، وأرزّهم مجلوب منها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف زائر يعمّم على أهل المدينة كلهم",
+      "chapter": "قلهات",
+      "mentions": {
+        "places": [
+          "قلهات"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "nizwa-ibadi",
+      "quote": "Ils sont de la secte ibâdhite",
+      "statement": "يذكر ابن بطوطة أن أهل نزوى، قاعدة عُمان، على المذهب الإباضي",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف رحّالة سنّي لمذهب يخالفه، وفي تفصيله للشعائر ما يحتاج إلى مقابلة بمصدر إباضي",
+      "chapter": "نزوى",
+      "mentions": {
+        "places": [
+          "نزوى"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "pearl-divers-debt",
+      "quote": "La plupart sont créanciers des plongeurs, et reçoivent toutes les perles en échange de leur créance",
+      "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وفي الموضع نفسه مبالغة في مدة الغوص (ساعة أو ساعتان)، فلا تُؤخذ تفاصيله كلها على ظاهرها",
+      "chapter": "مغاص اللؤلؤ بين سيراف والبحرين",
+      "mentions": {
+        "places": [
+          "البحرين"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "bahrain-oman-road-sand",
+      "quote": "On ne se rend plus d'Omäân en cette ville, si ce n’est par mer.",
+      "statement": "يذكر ابن بطوطة أن الرمال غطّت الطريق بين البحرين وعُمان، فلم يعد يُوصل من عُمان إليها إلا بحراً",
+      "type": "state",
+      "layer": "contemporary_witness",
+      "hedge": "«مدينة البحرين» عنده غير محددة: يضعها المترجمان على ساحل جزيرة العرب، وقد تكون الجزيرة، فنقطة الخريطة تقديرية",
+      "chapter": "مدينة البحرين",
+      "mentions": {
+        "places": [
+          "البحرين"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "qatif-palms",
+      "quote": "C’est une place grande, belle et possédant beaucoup de palmiers.",
+      "statement": "يصف ابن بطوطة القطيف مدينةً كبيرة كثيرة النخل، تسكنها قبائل عربية شيعية",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "الرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
+      "chapter": "القطيف",
+      "mentions": {
+        "places": [
+          "القطيف"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "aden-foreign-merchants",
+      "quote": "Des négociants de l'Inde demeurent dans cette ville, ainsi que des négociants égyp- tiens.",
+      "statement": "يذكر ابن بطوطة أن تجاراً من الهند ومصر يقيمون في عدن، وأن مراكب كبيرة تأتيها من موانئ الهند ومنها كمباي وكاليكوت",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وتعداد الموانئ من ذاكرته لا من سجل",
+      "chapter": "عدن",
+      "mentions": {
+        "places": [
+          "عدن"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "aden-water",
+      "quote": "se mettent entre les eaux et les ha- bitants de la ville",
+      "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب كثيراً ما يمنعونه عن أهلها حتى يصالحوهم بالمال والثياب",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة",
+      "chapter": "عدن",
+      "mentions": {
+        "places": [
+          "عدن"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "zeila-market",
+      "quote": "qui possède un marché consi- dérable",
+      "statement": "يصف ابن بطوطة زيلع مدينةً كبيرة فيها سوق عظيمة، ويشكو من نتنها لكثرة السمك ودماء الإبل المذبوحة في أزقتها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "انطباع زائر آثر المبيت في البحر على المبيت في المدينة",
+      "chapter": "زيلع",
+      "mentions": {
+        "places": [
+          "زيلع"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "mogadishu-cloth-export",
+      "quote": "De Makdachaou on les exporte en Égypte et ail- leurs.",
+      "statement": "يذكر ابن بطوطة أن ثياباً تُنسب إلى مقديشو تُصنع فيها وتُصدّر إلى مصر وغيرها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. ولا شاهد في الأطلس من الطرف المصري",
+      "chapter": "مقديشو",
+      "mentions": {
+        "places": [
+          "مقديشو"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "mogadishu-host-broker",
+      "quote": "Aucun trafiquant ne descend du vaisseau, que pour se rendre à la maison de son hôte",
+      "statement": "يصف ابن بطوطة عادةً في مقديشو: ينزل التاجر القادم عند مضيف من أهلها، فيبيع له بضاعته",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "عادة شاهدها في زيارة واحدة، ويستثني منها التاجر الذي يتردد على المدينة ويعرف أهلها",
+      "chapter": "مقديشو",
+      "mentions": {
+        "places": [
+          "مقديشو"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

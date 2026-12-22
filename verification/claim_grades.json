@@ -2288,6 +2288,118 @@
    "info": 1,
    "why": "الادعاء عن تعليل بروكوبيوس، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
    "status": "model_draft"
+  },
+  "cl_000000484": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "تعداد مدن معروفة قائمة إلى اليوم، ولم يذكر أنه زارها",
+   "status": "model_draft"
+  },
+  "cl_000000485": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر سياسي معاصر يكرره المؤلف في موضعين، ولم يُقابل في الأطلس بمصدر مستقل",
+   "status": "model_draft"
+  },
+  "cl_000000486": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000487": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر عن مذهب مدينة معروفة به، من زائر يخالف أهلها",
+   "status": "model_draft"
+  },
+  "cl_000000488": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد، وفي الموضع نفسه مبالغة ظاهرة في مدة الغوص",
+   "status": "model_draft"
+  },
+  "cl_000000489": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد، والمدينة المقصودة غير محددة",
+   "status": "model_draft"
+  },
+  "cl_000000490": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000491": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000492": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد لحال متكررة، لا يؤيدها غيره في الأطلس ولا ينقضها",
+   "status": "model_draft"
+  },
+  "cl_000000493": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000494": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد عن وجهة التصدير، بلا شاهد من الطرف المصري",
+   "status": "model_draft"
+  },
+  "cl_000000495": {
+   "source": "battuta-defremery-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر رأى المدينة، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000496": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "أسعار نقلها زائر مرّ بالمدينتين، ولم تُقابل بمصدر مستقل في الأطلس",
+   "status": "model_draft"
+  },
+  "cl_000000497": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر زائر دخل المدينة وسمّى نائبها",
+   "status": "model_draft"
+  },
+  "cl_000000498": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر للموضع، وفيها تعميم",
+   "status": "model_draft"
+  },
+  "cl_000000499": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف زائر لعادة تعامل، بلا تحديد مدينة",
+   "status": "model_draft"
   }
  }
 }
