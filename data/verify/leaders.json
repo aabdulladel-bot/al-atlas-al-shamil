@@ -115,11 +115,10 @@
   },
   "BDI": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Burundi"
@@ -196,12 +195,11 @@
   },
   "BIH": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
-    "head_of_government"
+    "head_of_government",
+    "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina"
   },
@@ -306,12 +304,12 @@
   },
   "CHE": {
    "checked": "2026-12-22",
-   "miss": [
+   "miss": [],
+   "ok": true,
+   "seen": [
     "head_of_government",
     "head_of_state"
    ],
-   "ok": false,
-   "seen": [],
    "url": "https://en.wikipedia.org/wiki/Switzerland"
   },
   "CHL": {
@@ -456,11 +454,10 @@
   },
   "DJI": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Djibouti"
@@ -717,11 +714,10 @@
   },
   "GUY": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Guyana"
@@ -898,11 +894,10 @@
   },
   "KGZ": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Kyrgyzstan"
@@ -949,22 +944,20 @@
   },
   "KWT": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Kuwait"
   },
   "LAO": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Laos"
@@ -991,11 +984,10 @@
   },
   "LBY": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Libya"
@@ -1072,12 +1064,11 @@
   },
   "MAR": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
-    "head_of_government"
+    "head_of_government",
+    "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Morocco"
   },
@@ -1120,6 +1111,16 @@
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Maldives"
+  },
+  "MEX": {
+   "checked": "2026-12-22",
+   "miss": [],
+   "ok": true,
+   "seen": [
+    "head_of_government",
+    "head_of_state"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Mexico"
   },
   "MHL": {
    "checked": "2026-12-22",
@@ -1502,11 +1503,10 @@
   },
   "SEN": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Senegal"
@@ -1553,11 +1553,11 @@
   },
   "SMR": {
    "checked": "2026-12-22",
-   "miss": [
+   "miss": [],
+   "ok": true,
+   "seen": [
     "head_of_state"
    ],
-   "ok": false,
-   "seen": [],
    "url": "https://en.wikipedia.org/wiki/San_Marino"
   },
   "SOM": {
@@ -1660,11 +1660,10 @@
   },
   "TCD": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Chad"
@@ -1681,12 +1680,11 @@
   },
   "THA": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_state"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
-    "head_of_government"
+    "head_of_government",
+    "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Thailand"
   },
@@ -1782,11 +1780,10 @@
   },
   "TZA": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Tanzania"
@@ -1833,11 +1830,10 @@
   },
   "UZB": {
    "checked": "2026-12-22",
-   "miss": [
-    "head_of_government"
-   ],
-   "ok": false,
+   "miss": [],
+   "ok": true,
    "seen": [
+    "head_of_government",
     "head_of_state"
    ],
    "url": "https://en.wikipedia.org/wiki/Uzbekistan"
