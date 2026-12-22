@@ -2073,13 +2073,13 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "إحداثيات مكانين لادعاءات لا يوجدان في Pleiades ولا Natural Earth 50m: صعدة (Q991395) وأرغين (Q651207)، من الخاصية P625.",
+      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، من الخاصية P625.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/wikidata/claim_places.json",
-          "sha256": "76f9fab3c27b95feabfe3f242cef89f6a86f9e595489acc6a861593f35b51521",
-          "bytes": 470
+          "sha256": "c3cedf44258d71e4af86944fc6cb6e7e0ea2d3eb48b0648edea933129ab6625d",
+          "bytes": 1504
         }
       ],
       "license_verified_at": "2026-12-22",
@@ -2088,6 +2088,50 @@
         "quote": "All data in Wikidata has a CC0 license."
       },
       "retrieved_at": "2026-12-22T14:40:00Z"
+    },
+    {
+      "id": "battuta-defremery-vol2",
+      "file": "verification/era5/battuta_defremery_vol2.txt",
+      "url": "https://archive.org/details/ldpd_5998008_001",
+      "license": "ملك عام: نُشر المجلد أول مرة سنة 1854، ونسخة الأرشيف طبعة ثانية مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/ldpd_5998008_001",
+      "attribution": "Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الثاني (1854، طبعة ثانية مؤرخة 1874 في سجل المكتبة): بلاد فارس والعراق واليمن وساحل أفريقيا الشرقي وعُمان والبحرين",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه وصف البصرة وعدن ومقديشو وقلهات والبحرين والقطيف. المسح الضوئي يخلط الأصل العربي بالترجمة وفيه أخطاء حروف؛ الاقتباسات المعتمدة مطابقة حرفياً. قَبِله صاحب المشروع في 2026-12-22 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-22T14:05:00.000Z",
+      "sha256": "a8e49a05ff2e1a249e7f0dd1aa69af6eed3144a4502f79703847f191437ed775",
+      "bytes": 944048,
+      "files": [
+        {
+          "file": "verification/era5/battuta_defremery_vol2.txt",
+          "sha256": "a8e49a05ff2e1a249e7f0dd1aa69af6eed3144a4502f79703847f191437ed775",
+          "bytes": 944048
+        }
+      ],
+      "license_verified_at": "2026-12-22"
+    },
+    {
+      "id": "battuta-defremery-vol4",
+      "file": "verification/era5/battuta_defremery_vol4.txt",
+      "url": "https://archive.org/details/ldpd_5998008_003",
+      "license": "ملك عام: نُشر المجلد أول مرة سنة 1858، ونسخة الأرشيف طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/ldpd_5998008_003",
+      "attribution": "Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الرابع (1858، طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة): الهند والصين والعودة وبلاد السودان",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه وصف تغازى وولاتة ومالي. المسح الضوئي يخلط الأصل العربي بالترجمة وفيه أخطاء حروف؛ الاقتباسات المعتمدة مطابقة حرفياً. قَبِله صاحب المشروع في 2026-12-22 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-22T14:05:00.000Z",
+      "sha256": "75b70335d4b5ae8bd8559fc54e49fda9c928b772e440082735b4f97ed3bd212d",
+      "bytes": 917706,
+      "files": [
+        {
+          "file": "verification/era5/battuta_defremery_vol4.txt",
+          "sha256": "75b70335d4b5ae8bd8559fc54e49fda9c928b772e440082735b4f97ed3bd212d",
+          "bytes": 917706
+        }
+      ],
+      "license_verified_at": "2026-12-22"
     }
   ]
 }

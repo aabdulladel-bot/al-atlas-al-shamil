@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "مكتبة الأطلس الشامل: الشواهد الموثّقة",
-  "count": 215,
+  "count": 231,
   "built_by": "scripts/build_library.mjs من verification/era*/claims.json وpassages.json والدرجات والمجالات",
   "rule": "كل اقتباس مطابق لنص مصدره بـ checkQuote. الشاهد فرضية موثّقة الأصل، لا حكم الأطلس، وتحفّظه جزء منه.",
   "grading": "source_grade بنظام الأدميرالية (A–F) وinfo_grade (1–6) بنطاقها scope (fact أو attribution)، كما في verification/GRADING.md",
@@ -4324,6 +4324,326 @@
    "domains": [
     "trade",
     "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000484",
+   "link": "#c484",
+   "era": 5,
+   "statement": "يعدّ ابن بطوطة كلباء وخورفكان وصحار من مدن عُمان، ويصفها بأنها ذات أنهار وحدائق ونخل",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "Chaba, Calba, Khaour-Fouc- can et Souhàr",
+   "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
+   "chapter": "عُمان ومدنها",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "agriculture",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000485",
+   "link": "#c485",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن أكثر بلاد عُمان كان تحت حكم هرمز",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "La plus grande partie du pays d'Omân est placée sous le gouvernement de Hormouz.",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وللنباهنة سلطان في نزوى في الوقت نفسه بحسب روايته",
+   "chapter": "عُمان ومدنها",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000486",
+   "link": "#c486",
+   "era": 5,
+   "statement": "يصف ابن بطوطة أهل قلهات بأنهم تجار، معيشتهم مما يأتيهم من بحر الهند، وأرزّهم مجلوب منها",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "Kalhèt est habité par des mar- chands, qui tirent leur subsistance de ce qui leur arrive par la mer de l'Inde.",
+   "hedge": "وصف زائر يعمّم على أهل المدينة كلهم",
+   "chapter": "قلهات",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000487",
+   "link": "#c487",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن أهل نزوى، قاعدة عُمان، على المذهب الإباضي",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "Ils sont de la secte ibâdhite",
+   "hedge": "وصف رحّالة سنّي لمذهب يخالفه، وفي تفصيله للشعائر ما يحتاج إلى مقابلة بمصدر إباضي",
+   "chapter": "نزوى",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "religion",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000488",
+   "link": "#c488",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "La plupart sont créanciers des plongeurs, et reçoivent toutes les perles en échange de leur créance",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وفي الموضع نفسه مبالغة في مدة الغوص (ساعة أو ساعتان)، فلا تُؤخذ تفاصيله كلها على ظاهرها",
+   "chapter": "مغاص اللؤلؤ بين سيراف والبحرين",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "economy",
+    "trade",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000489",
+   "link": "#c489",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن الرمال غطّت الطريق بين البحرين وعُمان، فلم يعد يُوصل من عُمان إليها إلا بحراً",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "On ne se rend plus d'Omäân en cette ville, si ce n’est par mer.",
+   "hedge": "«مدينة البحرين» عنده غير محددة: يضعها المترجمان على ساحل جزيرة العرب، وقد تكون الجزيرة، فنقطة الخريطة تقديرية",
+   "chapter": "مدينة البحرين",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "environment",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000490",
+   "link": "#c490",
+   "era": 5,
+   "statement": "يصف ابن بطوطة القطيف مدينةً كبيرة كثيرة النخل، تسكنها قبائل عربية شيعية",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "C’est une place grande, belle et possédant beaucoup de palmiers.",
+   "hedge": "الرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
+   "chapter": "القطيف",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "agriculture",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000491",
+   "link": "#c491",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن تجاراً من الهند ومصر يقيمون في عدن، وأن مراكب كبيرة تأتيها من موانئ الهند ومنها كمباي وكاليكوت",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "Des négociants de l'Inde demeurent dans cette ville, ainsi que des négociants égyp- tiens.",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وتعداد الموانئ من ذاكرته لا من سجل",
+   "chapter": "عدن",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000492",
+   "link": "#c492",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب كثيراً ما يمنعونه عن أهلها حتى يصالحوهم بالمال والثياب",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "se mettent entre les eaux et les ha- bitants de la ville",
+   "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة",
+   "chapter": "عدن",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "environment",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000493",
+   "link": "#c493",
+   "era": 5,
+   "statement": "يصف ابن بطوطة زيلع مدينةً كبيرة فيها سوق عظيمة، ويشكو من نتنها لكثرة السمك ودماء الإبل المذبوحة في أزقتها",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "qui possède un marché consi- dérable",
+   "hedge": "انطباع زائر آثر المبيت في البحر على المبيت في المدينة",
+   "chapter": "زيلع",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000494",
+   "link": "#c494",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن ثياباً تُنسب إلى مقديشو تُصنع فيها وتُصدّر إلى مصر وغيرها",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "De Makdachaou on les exporte en Égypte et ail- leurs.",
+   "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. ولا شاهد في الأطلس من الطرف المصري",
+   "chapter": "مقديشو",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "industry",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000495",
+   "link": "#c495",
+   "era": 5,
+   "statement": "يصف ابن بطوطة عادةً في مقديشو: ينزل التاجر القادم عند مضيف من أهلها، فيبيع له بضاعته",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
+   "quote": "Aucun trafiquant ne descend du vaisseau, que pour se rendre à la maison de son hôte",
+   "hedge": "عادة شاهدها في زيارة واحدة، ويستثني منها التاجر الذي يتردد على المدينة ويعرف أهلها",
+   "chapter": "مقديشو",
+   "source_id": "battuta-defremery-vol2",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000496",
+   "link": "#c496",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "Une charge de chameau de ce minéral se vend, à îouâlâten, de huit à dix mithkâls",
+   "hedge": "أسعار نقلها رحّالة مرّ مرة واحدة، ولا يُعرف منها تغيّر السعر بين السنين",
+   "chapter": "تغازى وولاتة",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000497",
+   "link": "#c497",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان اسمه فربا حسين",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "le lieutenant du sultan, dans cette ville, était Ferbâ Hoçaïn",
+   "hedge": "رواية ابن بطوطة وحده. و«فربا» لقب يفسّره هو بالنائب",
+   "chapter": "ولاتة",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000498",
+   "link": "#c498",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة وحبوب بلاد السودان",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "Taghâza est habité uniquement par les esclaves des Mes- soûfites, esclaves qui s’occupent de l’extraction du sel",
+   "hedge": "وصف زائر، وقوله إنه لا يسكنها غيرهم تعميم",
+   "chapter": "تغازى",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "industry",
+    "society",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000499",
+   "link": "#c499",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن أهل بلاد السودان يتعاملون بالملح مقطّعاً كما يُتعامل بالذهب والفضة",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "ils coupent le sel en morceaux, et tra> Tiquent avec ceux-ci",
+   "hedge": "وصف عام لا يحدد مدينة. وفي الكلمة المقتبسة خطأ من المسح الضوئي (trafiquent)",
+   "chapter": "تغازى",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "economy",
+    "trade"
    ],
    "owner_reviewed": false
   }

@@ -108,8 +108,8 @@
    "about": "أماكن ادعاءات مطابقة الاقتباس لنص مصدرها، بحجم يتبع عدد الشواهد. وفي السُّنّة المختارة تُلوَّن بدورها: مؤيد أو مقيِّد.",
    "coverage": {
     "label": "الادعاءات المعروضة",
-    "text": "215 ادعاءً في 8 حقب",
-    "count": 215
+    "text": "231 ادعاءً في 8 حقب",
+    "count": 231
    },
    "sources": [
     {
@@ -419,6 +419,20 @@
      "license": "ملك عام: نُشر سنة 1898، والأرشيف يحمل علامة public-domain mark 1.0.",
      "attribution": "A Journal of the First Voyage of Vasco da Gama, 1497-1499، ترجمة E. G. Ravenstein، Hakluyt Society (1898)",
      "landing": "https://archive.org/details/bub_gb_13stAAAAMAAJ"
+    },
+    {
+     "id": "battuta-defremery-vol2",
+     "tier": "A",
+     "license": "ملك عام: نُشر المجلد أول مرة سنة 1854، ونسخة الأرشيف طبعة ثانية مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الثاني (1854، طبعة ثانية مؤرخة 1874 في سجل المكتبة): بلاد فارس والعراق واليمن وساحل أفريقيا الشرقي وعُمان والبحرين",
+     "landing": "https://archive.org/details/ldpd_5998008_001"
+    },
+    {
+     "id": "battuta-defremery-vol4",
+     "tier": "A",
+     "license": "ملك عام: نُشر المجلد أول مرة سنة 1858، ونسخة الأرشيف طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الرابع (1858، طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة): الهند والصين والعودة وبلاد السودان",
+     "landing": "https://archive.org/details/ldpd_5998008_003"
     }
    ]
   },

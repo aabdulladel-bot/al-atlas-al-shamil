@@ -186,7 +186,12 @@ def claims_by_country():
         near = sorted((g.distance(p), name) for name, g in polys)
         if near and near[0][0] <= 0.2:
             for c in json.loads(f["properties"]["claims"]):
-                out.setdefault(near[0][1], []).append([int(str(c["id"])[3:]), c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
+                lst, n = out.setdefault(near[0][1], []), int(str(c["id"])[3:])
+                same = next((x for x in lst if x[0] == n), None)
+                if same:  # ادعاء واحد عن مكانين في الدولة نفسها يُعدّ مرة، بأسماء مكانيه
+                    same[4] += f"، {f['properties']['name_ar']}"
+                else:
+                    lst.append([n, c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
     return out
 
 

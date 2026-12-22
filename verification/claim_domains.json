@@ -2675,6 +2675,118 @@
     "economy"
    ],
    "status": "model_draft"
+  },
+  "cl_000000484": {
+   "domains": [
+    "agriculture",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000485": {
+   "domains": [
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000486": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000487": {
+   "domains": [
+    "religion",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000488": {
+   "domains": [
+    "economy",
+    "trade",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000489": {
+   "domains": [
+    "environment",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000490": {
+   "domains": [
+    "agriculture",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000491": {
+   "domains": [
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000492": {
+   "domains": [
+    "environment",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000493": {
+   "domains": [
+    "trade",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000494": {
+   "domains": [
+    "industry",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000495": {
+   "domains": [
+    "trade",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000496": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000497": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000498": {
+   "domains": [
+    "industry",
+    "society",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000499": {
+   "domains": [
+    "economy",
+    "trade"
+   ],
+   "status": "model_draft"
   }
  }
 }
