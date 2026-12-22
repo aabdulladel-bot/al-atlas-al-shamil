@@ -1441,6 +1441,16 @@
    ],
    "url": "https://en.wikipedia.org/wiki/Paraguay"
   },
+  "PSE": {
+   "checked": "2026-12-22",
+   "miss": [],
+   "ok": true,
+   "seen": [
+    "head_of_government",
+    "head_of_state"
+   ],
+   "url": "https://en.wikipedia.org/wiki/Palestine"
+  },
   "QAT": {
    "checked": "2026-12-22",
    "miss": [],
@@ -1578,6 +1588,16 @@
     "head_of_government"
    ],
    "url": "https://en.wikipedia.org/wiki/Serbia"
+  },
+  "SSD": {
+   "checked": "2026-12-22",
+   "miss": [],
+   "ok": true,
+   "seen": [
+    "head_of_government",
+    "head_of_state"
+   ],
+   "url": "https://en.wikipedia.org/wiki/South_Sudan"
   },
   "STP": {
    "checked": "2026-12-22",

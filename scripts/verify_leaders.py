@@ -186,14 +186,17 @@ def main():
          '?a schema:about ?c ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?t }')
     res = json.loads(get("https://query.wikidata.org/sparql?" + urllib.parse.urlencode({"query": q, "format": "json"})))
     titles = {r["iso"]["value"]: r["t"]["value"] for r in res["results"]["bindings"]}
-    isos = [f.stem for f in sorted((ROOT / "web/data/rr/d").glob("*.json")) if f.stem in titles and (not want or f.stem in want)]
+    # ملف الدولة باسم معرّفها، والختم برمزها الدولي: يختلفان في فلسطين (PSX وPSE) وجنوب السودان (SDS وSSD)
+    file_of = {c["iso3"]: c["id"] for c in json.loads((ROOT / "web/data/relations/index.json").read_text(encoding="utf-8"))["countries"].values() if c.get("iso3") in titles}
+    file_of.update({i: i for i in titles if (ROOT / f"web/data/rr/d/{i}.json").exists()})
+    isos = [i for i in sorted(file_of) if (ROOT / f"web/data/rr/d/{file_of[i]}.json").exists() and (not want or i in want)]
     texts = wikitexts([titles[i] for i in isos], t0 + budget, gap)
     exp = expand_computed(texts.values())
     snaps = OUT / "leader_wikitext"  # نص المقالة لكل دولة خالفت: نسخة المرجع عند كتابة التصحيح
     snaps.mkdir(parents=True, exist_ok=True)
     rows = []
     for iso in isos:
-        g = json.loads((ROOT / f"web/data/rr/d/{iso}.json").read_text(encoding="utf-8")).get("gov_en") or {}
+        g = json.loads((ROOT / f"web/data/rr/d/{file_of[iso]}.json").read_text(encoding="utf-8")).get("gov_en") or {}
         ours = {k: g.get(k) or [] for k in ("head_of_state", "head_of_government")}
         if not any(ours.values()):
             continue
