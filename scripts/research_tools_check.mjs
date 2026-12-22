@@ -15,7 +15,7 @@ const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "1
 await new Promise((r) => setTimeout(r, 1500));
 const problems = [];
 const ok = (cond, msg) => { if (!cond) problems.push(msg); console.log(`${cond ? "ok  " : "FAIL"} ${msg}`); };
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
+const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
 try {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 860 } });
   await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: BASE.slice(0, -1) });
@@ -51,7 +51,7 @@ try {
   const hrefs = await page.$$eval("#library-links a", (as) => as.map((a) => a.getAttribute("href")));
   ok(hrefs.length === 2, "رابطا تنزيل المكتبة في لوحة الادعاءات");
   for (const h of hrefs) {
-    const r = await page.request.get(BASE + h);
+    const r = await page.request.get(new URL(h, BASE).href);
     ok(r.status() === 200, `ملف المكتبة يصل: ${h}`);
   }
   ok(!errors.length, `لا أخطاء في الصفحة${errors.length ? `: ${errors[0]}` : ""}`);

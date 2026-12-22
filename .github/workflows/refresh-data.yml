@@ -13,6 +13,7 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  actions: write   # لتشغيل checks.yml على فرع التحديث
 
 concurrency:
   group: refresh-data
@@ -60,3 +61,5 @@ jobs:
           git commit -m "تحديث البيانات الدوري $(date -u +%F): ويكي بيانات والبنك الدولي"
           git push -u origin "$BR"
           gh pr create --draft --base main --head "$BR" --title "تحديث البيانات الدوري $(date -u +%F)" --body-file out/refresh_summary.md || echo "تعذّر فتح طلب الدمج آلياً؛ الفرع $BR مدفوع"
+          # طلب الدمج الذي يفتحه رمز الإجراءات لا يشغّل فحوص pull_request (قيد من GitHub)، فتُشغَّل هنا على الفرع نفسه
+          gh workflow run checks.yml --ref "$BR" || echo "تعذّر تشغيل الفحوص على $BR"
