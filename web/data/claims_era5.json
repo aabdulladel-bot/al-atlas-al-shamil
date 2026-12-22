@@ -285,9 +285,10 @@
       "hedge": "وصف جغرافي ينقله ابن خلدون عن كتب الجغرافيين لا عن مشاهدة. ونص التفريغ الضوئي فيه أخطاء حروف (Sues للسويس)",
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
-        "trade"
+        "trade",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -303,7 +304,7 @@
         "politics",
         "religion"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -317,39 +318,42 @@
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
         "trade",
-        "society"
+        "society",
+        "population"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000475",
-      "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، وأنها على الضفة اليسرى للنيل",
+      "statement": "يذكر ابن خلدون أن دنقلة عاصمة النوبة، ويجعلها على الضفة اليسرى للنيل",
       "quote": "Dongola, la capitale de la Nubie, est située sur la rive gauche de ce fleuve",
       "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
       "layer": "later_historian",
       "type": "description",
-      "hedge": "نقل عن الجغرافيين. ودنقلة القديمة على الضفة الشرقية بحسب الأثريين، فتحديد الضفة محل نظر، ونقطة الخريطة تقديرية",
+      "hedge": "نقل عن الجغرافيين. كونها عاصمة النوبة صحيح، أما الضفة فخطأ: آثار دنقلة العجوز على الضفة الشرقية (اليمنى)",
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
-        "politics"
+        "politics",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000476",
-      "statement": "يذكر ابن خلدون أن قلهات على بحر العرب ميناء لبلاد الشحر",
+      "statement": "يذكر ابن خلدون أن قلهات على بحر فارس، وأنها ميناء لبلاد الشحر",
       "quote": "est située la ville de Calhat, qui sert de port à Es-Chiher",
       "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
       "layer": "later_historian",
       "type": "description",
-      "hedge": "نقل عن الجغرافيين. وقلهات في عُمان اليوم بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
+      "hedge": "نقل عن الجغرافيين. و«بحر فارس» عنده أوسع من الخليج اليوم. وقلهات في عُمان بعيدة عن الشحر في حضرموت، فقد يكون الربط بينهما خلطاً في المصدر",
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
-        "trade"
+        "trade",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -362,9 +366,11 @@
       "hedge": "وصف جغرافي منقول، وابن خلدون حج بعد كتابة أكثر المقدمة. والتفريغ الضوئي فيه فاصلة زائدة",
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
-        "trade"
+        "trade",
+        "religion",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -377,9 +383,10 @@
       "hedge": "خطأ جغرافي معروف عند جغرافيي العرب: خلطوا نهر السنغال بنهر النيجر. ومطابقة أوليل بنواحي أرغين من حاشية دي سلان، فالنقطة تقديرية",
       "chapter": "المقدمة: تفصيل الكلام على الأقاليم",
       "domains": [
-        "knowledge"
+        "knowledge",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -388,7 +395,7 @@
       "quote": "il ira, chaque matin, au marché pour acheter sa nour^ riture journalière",
       "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
       "layer": "contemporary_witness",
-      "type": "judgment",
+      "type": "description",
       "hedge": "تعميم على أهل مدينة عرفها ابن خلدون وأقام فيها، ساقه مثالاً على أثر الهواء في الطباع، وهي نظرية لا يسندها العلم اليوم",
       "chapter": "المقدمة: أثر الهواء في أخلاق البشر",
       "domains": [
@@ -396,23 +403,24 @@
         "economy",
         "agriculture"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000480",
-      "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّه تملقاً للخلفاء العباسيين الضعفاء",
+      "statement": "يذكر ابن خلدون أن قضاة بغداد وقّعوا محضراً ينفي نسب العبيديين إلى بيت النبي ﷺ، ويعدّ الطعن في نسبهم تملقاً للخلفاء العباسيين الضعفاء",
       "quote": "cadia de Beghdad apposèrent lears noms sur un doeoment",
       "attributed_to": "ابن خلدون، المقدمة (ترجمة دي سلان، باريس، 1863)",
       "layer": "later_historian",
       "type": "judgment",
-      "hedge": "تعليل ابن خلدون لحدث سبقه بأربعة قرون، وهو رأي يخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
+      "hedge": "الاقتباس يثبت التوقيع، والتعليل في الجملة التي قبله. وهو تعليل ابن خلدون لحدث سبقه بنحو أربعة قرون، ويخالفه فيه مؤرخون. والتفريغ الضوئي فيه أخطاء حروف",
       "chapter": "المقدمة: في فضل علم التاريخ",
       "domains": [
         "politics",
-        "institutions"
+        "institutions",
+        "religion"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -422,14 +430,14 @@
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، 1853)",
       "layer": "contemporary_witness",
       "type": "event",
-      "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. وفي الصفحة نقص حروف من التفريغ الضوئي",
+      "hedge": "رواية ابن بطوطة وحده، أملاها بعد نحو ثلاثين سنة. و«الموحدون» في عبارته هم الحفصيون في بجاية، لا الدولة الموحدية التي سقطت قبل ذلك. وفي الصفحة نقص حروف من التفريغ الضوئي",
       "chapter": "الرحلة من طنجة: بجاية",
       "domains": [
         "economy",
         "institutions",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -439,13 +447,14 @@
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
       "layer": "contemporary_witness",
       "type": "description",
-      "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
+      "hedge": "لا يقول إنه زارها، وقد نصّ على أنه لم يزر مدينة زكي المذكورة قبلها. و«الأنهار» لفظ الأصل العربي، وتترجمها الفرنسية «قنوات»، والأرجح أنها الأفلاج. و«عُمان» عنده اسم إقليم أوسع من حدود اليوم",
       "chapter": "عُمان ومدنها",
       "domains": [
         "agriculture",
-        "society"
+        "society",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -460,7 +469,7 @@
       "domains": [
         "politics"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -474,9 +483,10 @@
       "chapter": "قلهات",
       "domains": [
         "trade",
-        "economy"
+        "economy",
+        "agriculture"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -492,12 +502,12 @@
         "religion",
         "society"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000488",
-      "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين",
+      "statement": "يذكر ابن بطوطة أن السلطان يأخذ خمس لؤلؤ المغاص بين سيراف والبحرين، وأن أكثر التجار دائنون للغواصين يأخذون اللؤلؤ وفاءً للدين أو بقدره",
       "quote": "La plupart sont créanciers des plongeurs, et reçoivent toutes les perles en échange de leur créance",
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
       "layer": "contemporary_witness",
@@ -509,7 +519,7 @@
         "trade",
         "society"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -525,7 +535,7 @@
         "environment",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -535,13 +545,14 @@
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
       "layer": "contemporary_witness",
       "type": "description",
-      "hedge": "الرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
+      "hedge": "الاقتباس يثبت الكبر والنخل، والقبائل والتشيّع في الجملة التالية له. والرحّالة يصف مذهب أهلها بعبارة خصم، فأُخذ الخبر وتُركت الصيغة",
       "chapter": "القطيف",
       "domains": [
         "agriculture",
-        "society"
+        "society",
+        "religion"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -554,25 +565,27 @@
       "hedge": "رواية ابن بطوطة وحده، أملاها بعد أكثر من عشرين سنة من الزيارة. وتعداد الموانئ من ذاكرته لا من سجل",
       "chapter": "عدن",
       "domains": [
-        "trade"
+        "trade",
+        "population"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000492",
-      "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب كثيراً ما يمنعونه عن أهلها حتى يصالحوهم بالمال والثياب",
+      "statement": "يذكر ابن بطوطة أن ماء عدن العذب بعيد عنها، وأن العرب ربما منعوه عن أهلها حتى يصالحوهم بالمال والثياب",
       "quote": "se mettent entre les eaux et les ha- bitants de la ville",
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الثاني، 1854)",
       "layer": "contemporary_witness",
       "type": "description",
-      "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة",
+      "hedge": "خبر رحّالة عابر، ولا مقابل له في الأطلس من أهل المدينة. والبيان يتبع الأصل العربي «فربما منعته العرب»، والترجمة الفرنسية تجعله كثيراً (Souvent)",
       "chapter": "عدن",
       "domains": [
         "environment",
-        "society"
+        "society",
+        "economy"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -586,9 +599,10 @@
       "chapter": "زيلع",
       "domains": [
         "trade",
-        "society"
+        "society",
+        "health"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -604,7 +618,7 @@
         "industry",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -618,14 +632,15 @@
       "chapter": "مقديشو",
       "domains": [
         "trade",
-        "institutions"
+        "institutions",
+        "culture"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000496",
-      "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين",
+      "statement": "يذكر ابن بطوطة أن حمل الجمل من الملح يباع في ولاتة بثمانية إلى عشرة مثاقيل ذهباً، وفي مدينة مالي بعشرين إلى ثلاثين، وربما بلغ أربعين",
       "quote": "Une charge de chameau de ce minéral se vend, à îouâlâten, de huit à dix mithkâls",
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
       "layer": "contemporary_witness",
@@ -636,28 +651,28 @@
         "trade",
         "economy"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000497",
-      "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان اسمه فربا حسين",
+      "statement": "يذكر ابن بطوطة أن نائب سلطان مالي في ولاتة كان رجلاً اسمه حسين، ولقبه «فربا» أي النائب",
       "quote": "le lieutenant du sultan, dans cette ville, était Ferbâ Hoçaïn",
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
       "layer": "contemporary_witness",
       "type": "state",
-      "hedge": "رواية ابن بطوطة وحده. و«فربا» لقب يفسّره هو بالنائب",
+      "hedge": "رواية ابن بطوطة وحده، وتفسير اللقب له",
       "chapter": "ولاتة",
       "domains": [
         "politics",
         "institutions"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000498",
-      "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة وحبوب بلاد السودان",
+      "statement": "يذكر ابن بطوطة أن سكان تغازى عبيد لمسّوفة يستخرجون الملح، وأن قوتهم من تمر درعة وسجلماسة ولحم الإبل وحبوب بلاد السودان",
       "quote": "Taghâza est habité uniquement par les esclaves des Mes- soûfites, esclaves qui s’occupent de l’extraction du sel",
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
       "layer": "contemporary_witness",
@@ -669,7 +684,7 @@
         "society",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -685,7 +700,7 @@
         "economy",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]

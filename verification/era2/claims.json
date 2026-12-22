@@ -890,12 +890,12 @@
     "id": "cl_000000468",
     "passage_id": "luckenbill:sabaean-tribute",
     "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
-    "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+    "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر ويسمّيه جزية: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
     "type": "quantity",
     "layer": "material",
     "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
     "isnad": null,
-    "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+    "hedge": "النقش يجمع ما جاء من ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منه. و«الجزية» وصف النقش الملكي، وقد تكون هدية أو تجارة",
     "author_preference": null,
     "mentions": {
       "places": [],
@@ -922,7 +922,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000469",

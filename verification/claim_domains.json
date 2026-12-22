@@ -2556,47 +2556,113 @@
   },
   "cl_000000472": {
    "domains": [
-    "trade"
+    "trade",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000473": {
    "domains": [
     "politics",
     "religion"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000474": {
    "domains": [
     "trade",
-    "society"
+    "society",
+    "population"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "society",
+     "trade",
+     "population"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000475": {
    "domains": [
-    "politics"
+    "politics",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "politics",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000476": {
    "domains": [
-    "trade"
+    "trade",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000477": {
    "domains": [
-    "trade"
+    "trade",
+    "religion",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "religion",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000478": {
    "domains": [
-    "knowledge"
+    "knowledge",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "environment",
+     "knowledge"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000479": {
    "domains": [
@@ -2604,14 +2670,35 @@
     "economy",
     "agriculture"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "society",
+     "agriculture",
+     "culture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000480": {
    "domains": [
     "politics",
-    "institutions"
+    "institutions",
+    "religion"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "politics",
+     "religion",
+     "institutions"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000481": {
    "domains": [
@@ -2619,89 +2706,189 @@
     "institutions",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "politics",
+     "economy",
+     "institutions"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000466": {
    "domains": [
     "politics",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000467": {
    "domains": [
     "war",
     "politics"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000468": {
    "domains": [
     "trade",
-    "politics"
+    "politics",
+    "economy"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "politics",
+     "economy"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000469": {
    "domains": [
-    "agriculture"
+    "agriculture",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "agriculture",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000482": {
    "domains": [
     "trade",
-    "society"
+    "society",
+    "war"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "society",
+     "trade",
+     "war"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000483": {
    "domains": [
     "trade",
     "politics"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000470": {
    "domains": [
     "trade",
-    "politics"
+    "politics",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000471": {
    "domains": [
     "trade",
-    "economy"
+    "economy",
+    "politics"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "economy",
+     "politics"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000484": {
    "domains": [
     "agriculture",
-    "society"
+    "society",
+    "environment"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "society",
+     "agriculture",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000485": {
    "domains": [
     "politics"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000486": {
    "domains": [
     "trade",
-    "economy"
+    "economy",
+    "agriculture"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "agriculture",
+     "economy"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000487": {
    "domains": [
     "religion",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000488": {
    "domains": [
@@ -2709,69 +2896,138 @@
     "trade",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000489": {
    "domains": [
     "environment",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000490": {
    "domains": [
     "agriculture",
-    "society"
+    "society",
+    "religion"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "society",
+     "religion",
+     "agriculture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000491": {
    "domains": [
-    "trade"
+    "trade",
+    "population"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "population"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000492": {
    "domains": [
     "environment",
-    "society"
+    "society",
+    "economy"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "environment",
+     "society",
+     "economy"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000493": {
    "domains": [
     "trade",
-    "society"
+    "society",
+    "health"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "society",
+     "health"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000494": {
    "domains": [
     "industry",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000495": {
    "domains": [
     "trade",
-    "institutions"
+    "institutions",
+    "culture"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "culture",
+     "society"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000496": {
    "domains": [
     "trade",
     "economy"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000497": {
    "domains": [
     "politics",
     "institutions"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000498": {
    "domains": [
@@ -2779,14 +3035,20 @@
     "society",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000499": {
    "domains": [
     "economy",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }

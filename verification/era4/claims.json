@@ -950,7 +950,7 @@
     "id": "cl_000000470",
     "passage_id": "procopius-dewing-1914-vol1:aila-gulf",
     "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
-    "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+    "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر في أرض الروم",
     "type": "description",
     "layer": "contemporary_witness",
     "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
@@ -980,7 +980,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000471",
@@ -991,7 +991,7 @@
     "layer": "contemporary_witness",
     "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
     "isnad": null,
-    "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+    "hedge": "تعليل مؤرخ من الطرف البيزنطي في الحرب مع الفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
     "author_preference": null,
     "mentions": {
       "places": [],
@@ -1014,6 +1014,6 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   }
 ]

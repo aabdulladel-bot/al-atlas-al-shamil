@@ -455,13 +455,19 @@
    "grade": "C",
    "kind": "traveller",
    "why": "رحالة يروي ما رآه وسمعه في العراق واليمن وساحل أفريقيا وعُمان والخليج، والنص ترجمة فرنسية حديثة من مخطوطات تختلف في بعض الأسماء",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "battuta-defremery-vol4": {
    "grade": "C",
    "kind": "traveller",
    "why": "رحالة يروي ما رآه وسمعه في الهند والصين وبلاد السودان، والنص ترجمة فرنسية حديثة من مخطوطات تختلف في بعض الأسماء",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }

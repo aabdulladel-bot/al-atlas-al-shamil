@@ -385,7 +385,7 @@
         "politics",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -401,23 +401,24 @@
         "war",
         "politics"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000468",
-      "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
+      "statement": "يعدّد سرجون الثاني ما تسلّمه من يثع أمر السبئي ومن شمسي ملكة العرب وفرعون مصر ويسمّيه جزية: ذهباً وأعشاباً جبلية وخيلاً وإبلاً",
       "quote": "Ithamar, the Sabean,—gold, herbs of the mountain, horses and camels, I received.",
       "attributed_to": "نقوش سرجون الثاني ملك آشور (ترجمة Luckenbill، Ancient Records of Assyria، المجلد الثاني، 1927)",
       "layer": "material",
       "type": "quantity",
-      "hedge": "النقش يجمع هدايا ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منها، وقد تكون تجارة أو هدية لا جزية",
+      "hedge": "النقش يجمع ما جاء من ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منه. و«الجزية» وصف النقش الملكي، وقد تكون هدية أو تجارة",
       "chapter": "حوليات سرجون الثاني",
       "domains": [
         "trade",
-        "politics"
+        "politics",
+        "economy"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -430,9 +431,10 @@
       "hedge": "رقم مبالغ فيه لا إحصاء، وهيرودوت لم يذكر أنه زارها. ووادي كينوبس قرب لبدة الكبرى، فنقطة الخريطة موقع المدينة",
       "chapter": "الكتاب الرابع، الفقرة 198: خصب ليبيا",
       "domains": [
-        "agriculture"
+        "agriculture",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]

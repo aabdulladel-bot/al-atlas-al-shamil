@@ -440,7 +440,7 @@
     },
     {
       "id": "cl_000000470",
-      "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر عند حدود أرض الروم",
+      "statement": "يذكر بروكوبيوس مدينة أيلة على الساحل حيث ينتهي البحر الأحمر في أرض الروم",
       "quote": "there is a city called Aelas on its shore, where the sea comes to an end",
       "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
       "layer": "contemporary_witness",
@@ -449,9 +449,10 @@
       "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
       "domains": [
         "trade",
-        "politics"
+        "politics",
+        "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -461,13 +462,14 @@
       "attributed_to": "بروكوبيوس، تاريخ الحروب، الكتاب الأول (ترجمة دوينغ، لوب، المجلد الأول، 1914)",
       "layer": "contemporary_witness",
       "type": "cause",
-      "hedge": "تعليل مؤرخ بيزنطي معادٍ للفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
+      "hedge": "تعليل مؤرخ من الطرف البيزنطي في الحرب مع الفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
       "chapter": "الكتاب الأول، الفصلان 19 و20: البحر الأحمر والحميريون",
       "domains": [
         "trade",
-        "economy"
+        "economy",
+        "politics"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]

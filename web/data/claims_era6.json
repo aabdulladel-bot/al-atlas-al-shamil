@@ -306,29 +306,30 @@
       "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
       "layer": "contemporary_witness",
       "type": "description",
-      "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة",
+      "hedge": "شهادة من البحر، لم ينزل أصحابها إلى المدينة. والمخطوط يؤرخها بفبراير، ويناير تصحيح المترجم",
       "chapter": "يومية الرحلة",
       "domains": [
         "trade",
-        "society"
+        "society",
+        "war"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
       "id": "cl_000000483",
-      "statement": "تذكر يومية دا غاما أن تجار مكة في كاليكوت حذّروا ملكها من أن السفن القادمة من مكة وكمباي ستنقطع عنه إن تاجر مع البرتغاليين",
+      "statement": "تذكر يومية دا غاما أن تجاراً مسلمين في كاليكوت، من مكة وغيرها، قالوا لملكها إن البرتغاليين إن بلغوا بلاده انقطعت عنه السفن القادمة من مكة وكمباي",
       "quote": "no more ships from Mecca, nor from Quambaye",
       "attributed_to": "يومية رحلة فاسكو دا غاما الأولى، 1497–1499 (ترجمة Ravenstein، جمعية هاكلوت، 1898)",
       "layer": "contemporary_witness",
       "type": "event",
-      "hedge": "رواية الطرف البرتغالي عن كلام خصومه، بلا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجار الحجاز عامة لا لميناء",
+      "hedge": "سماع: نقله إلى البرتغاليين رجل من مسلمي البلد، عن كلام خصومهم للملك. ولا شاهد من الطرف الآخر. و«مكة» فيها اسم لتجارة الحجاز عامة لا لميناء",
       "chapter": "يومية الرحلة",
       "domains": [
         "trade",
         "politics"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]
