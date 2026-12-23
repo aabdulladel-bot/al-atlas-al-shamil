@@ -29,7 +29,7 @@ SERIES = [
     "BX.TRF.PWKR.CD.DT", "BM.TRF.PWKR.CD.DT", "BX.TRF.PWKR.DT.GD.ZS",
     "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "BX.GSR.TRVL.ZS",  # السفر نسبةً من صادرات الخدمات: منه إيرادات السفر (ST.INT.RCPT.CD توقفت عند 2020)
     "EG.IMP.CONS.ZS", "TX.VAL.FUEL.ZS.UN", "TM.VAL.FUEL.ZS.UN",
-    "DT.ODA.ODAT.CD", "SM.POP.TOTL",
+    "SM.POP.TOTL",  # والمساعدات الإنمائية من fetch_oda.py منذ 2026-12-23
     # مرصد الطاقة: ريع النفط والغاز من الناتج، والحصول على الكهرباء، والمتجددة من الاستهلاك النهائي
     "NY.GDP.PETR.RT.ZS", "NY.GDP.NGAS.RT.ZS", "EG.ELC.ACCS.ZS", "EG.FEC.RNEW.ZS",
 ]

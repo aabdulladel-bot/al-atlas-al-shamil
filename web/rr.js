@@ -267,7 +267,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       (E.oil_rent || E.gas_rent) && ["ريع النفط والغاز", `${((E.oil_rent?.[0] || 0) + (E.gas_rent?.[0] || 0)).toFixed(1)}٪ من الناتج`, `${E.oil_rent ? `النفط ${E.oil_rent[0]}٪` : ""}${E.oil_rent && E.gas_rent ? " · " : ""}${E.gas_rent ? `الغاز ${E.gas_rent[0]}٪` : ""}، ${yr(E.oil_rent ? "oil_rent" : "gas_rent")}`, ""],
       E.elec && E.elec[0] < 99.5 && ["الحصول على الكهرباء", `${Math.round(E.elec[0])}٪ من السكان`, yr("elec"), ""],
       E.renew && ["الطاقة المتجددة", `${Math.round(E.renew[0])}٪ من الاستهلاك`, yr("renew"), ""],
-      E.oda && E.oda[0] > 0 && ["المساعدات الإنمائية المستلمة", usd(E.oda[0]), yr("oda"), ""],
+      E.oda && E.oda[0] > 0 && ["المساعدات الإنمائية المستلمة", usd(E.oda[0]), `${yr("oda")}، بأسعار ${E.oda_ctx.base}${E.oda_ctx.prev?.[0] > 0 ? ` · كانت ${usd(E.oda_ctx.prev[0])} في ${E.oda_ctx.prev[1]}` : ""}`, ""],
       E.migrants && ["المهاجرون المقيمون فيها", ppl(E.migrants[0]), `${yr("migrants")}${c.pop ? ` · ${((E.migrants[0] / c.pop[0]) * 100).toFixed(1)}٪ من السكان` : ""}`, ""],
     ].filter(Boolean);
     const chipsOf = (m) => Object.entries(m || {}).slice(0, 8).map(([id, [, n]]) => byId()[id] ? `<a class="chip" href="#/rel/${c.id}-${id}">${esc(arOf(id))} <small>${ppl(n)}</small></a>` : "").join("");
@@ -277,7 +277,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ${cells.length ? `<div class="ec-grid">${cells.map(([k, v, s2, cx]) => `<div class="ec"><span>${k}</span><b>${v}</b><small>${s2}</small>${cx}</div>`).join("")}</div>` : ""}
       <div class="two ec-mig"><div>${inn ? `<div class="dna-lab">أكبر الجاليات فيها (مواليد دول أخرى، 2024)</div><div class="chips">${inn}</div>` : `<p class="note">لا جاليات مسجّلة فوق 500 شخص.</p>`}</div>
         <div>${out ? `<div class="dna-lab">أين يقيم مواليدها في الخارج (2024)</div><div class="chips">${out}</div>` : `<p class="note">لا مواليد لها مسجّلين في الخارج فوق 500 شخص.</p>`}</div></div>
-      <p class="note">البنك الدولي، مؤشرات التنمية العالمية (CC BY 4.0)، آخر سنة منشورة لكل مؤشر، والاستثمار المباشر متوسط خمس سنوات لتقلّبه. والجاليات من رصيد المهاجرين الدولي 2024 (الأمم المتحدة، CC BY 3.0 IGO): المقيمون المولودون في بلد آخر، لا الجنسية. اضغط دولة لتفتح العلاقة.</p></div>`;
+      <p class="note">البنك الدولي، مؤشرات التنمية العالمية (CC BY 4.0)، آخر سنة منشورة لكل مؤشر، والاستثمار المباشر متوسط خمس سنوات لتقلّبه. والمساعدات من منظمة التعاون الاقتصادي والتنمية (OECD، DAC2A) بمعالجة <a href="https://ourworldindata.org/grapher/foreign-aid-received-net" target="_blank" rel="noopener">Our World in Data</a>، بالدولار الثابت. والجاليات من رصيد المهاجرين الدولي 2024 (الأمم المتحدة، CC BY 3.0 IGO): المقيمون المولودون في بلد آخر، لا الجنسية. اضغط دولة لتفتح العلاقة.</p></div>`;
   }
 
   // ---------- ملف الدولة ----------
@@ -1135,7 +1135,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <ul class="ch-list">${fixes.map((x) => `<li><span class="ch-k" style="--c:${x.kind === "gov" ? "var(--warm)" : "var(--accent)"}">${x.kind === "gov" ? "الحكم" : "التكتلات"}</span><a href="${x.kind === "gov" ? `#/c/${esc(x.id)}` : `#/bloc/${esc(x.q)}`}"><b>${esc(x.title)}</b></a>: ${esc(x.text)} <small>(${esc(x.date)} · <a href="${esc(x.source)}" target="_blank" rel="noopener">المصدر</a>${x.official ? ` · <a href="${esc(x.official)}" target="_blank" rel="noopener">الموقع الرسمي</a>` : ""})</small></li>`).join("")}</ul></section>` : "";
     $("#v-changes").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>ما الذي تغيّر؟</b></nav>
       <h1 class="sec">ما الذي تغيّر؟</h1>
-      <p class="lead">يُحدَّث الأطلس شهرياً من المصادر سريعة التغيّر: ملامح الدول وعضوياتها من ويكي بيانات، ومؤشرات البنك الدولي. هنا ما تغيّر بين تحديث وآخر: من تبدّل في الحكم، ومن انضم إلى تكتل أو خرج منه، وأي المؤشرات صدرت لها أرقام سنة جديدة.</p>
+      <p class="lead">يُحدَّث الأطلس شهرياً من المصادر سريعة التغيّر: ملامح الدول وعضوياتها من ويكي بيانات، ومؤشرات البنك الدولي، والمساعدات الإنمائية من OECD. هنا ما تغيّر بين تحديث وآخر: من تبدّل في الحكم، ومن انضم إلى تكتل أو خرج منه، وأي المؤشرات صدرت لها أرقام سنة جديدة.</p>
       ${fixHtml}
       ${runs.length ? runs.map((r) => `<section class="panel ch-run"><h2>تحديث ${esc(r.date)}</h2>
         <p class="note">المصادر التي تغيّرت ملفاتها: ${r.sources.length ? r.sources.map(esc).join("، ") : "لا شيء"}${Object.keys(r.econ_new_year || {}).length ? ` · أرقام سنة جديدة: ${Object.entries(r.econ_new_year).map(([k, n]) => `${esc(ECON_AR[k] ?? k)} (${n} دولة)`).join("، ")}` : ""}</p>

@@ -467,7 +467,7 @@ WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز الم�
     "gdp": "NY.GDP.MKTP.CD", "trade_gdp": "NE.TRD.GNFS.ZS", "fdi_in": "BX.KLT.DINV.CD.WD", "fdi_out": "BM.KLT.DINV.CD.WD",
     "remit_in": "BX.TRF.PWKR.CD.DT", "remit_out": "BM.TRF.PWKR.CD.DT", "remit_gdp": "BX.TRF.PWKR.DT.GD.ZS",
     "svc_x": "BX.GSR.NFSV.CD", "svc_m": "BM.GSR.NFSV.CD", "tourism": TRAVEL, "energy_imp": "EG.IMP.CONS.ZS",
-    "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "oda": "DT.ODA.ODAT.CD", "migrants": "SM.POP.TOTL",
+    "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "migrants": "SM.POP.TOTL",
     "oil_rent": "NY.GDP.PETR.RT.ZS", "gas_rent": "NY.GDP.NGAS.RT.ZS", "elec": "EG.ELC.ACCS.ZS", "renew": "EG.FEC.RNEW.ZS",
 }
 AVG5 = {"fdi_in", "fdi_out"}  # الاستثمار المباشر متقلّب: متوسط آخر خمس سنوات منشورة بدل سنة واحدة
@@ -516,6 +516,19 @@ def econ():
                 y, v = pts[-1]
                 e[k] = [round(v, 2) if abs(v) < 1000 else round(v), y]
         out[iso] = e
+    # المساعدات الإنمائية المستلمة (OECD عبر OWID) بالدولار الثابت: آخر سنة، ومعها قيمة ما قبلها بسنتين لأن المقارنة بالأسعار الثابتة جائزة
+    base = json.loads((ROOT / "data/raw/oecd/oda_meta.json").read_text(encoding="utf-8"))["base_year"]
+    oda = {}
+    for r in raw_gz("oecd-dac2a-oda", "data/raw/oecd/oda_received.csv.gz"):
+        oda.setdefault(r["iso3"], {})[int(r["year"])] = round(float(r["value"]))
+    last = max(y for d in oda.values() for y in d)
+    for iso, d in oda.items():
+        y = max(d)
+        if y <= last - STALE:
+            continue
+        e = out.setdefault(iso, {})
+        e["oda"] = [d[y], y]
+        e["oda_ctx"] = {"base": base, "prev": [d[y - 2], y - 2] if y - 2 in d else None}
     return out
 
 

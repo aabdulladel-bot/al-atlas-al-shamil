@@ -77,12 +77,6 @@
   "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
   "source": "Comtrade database, United Nations (UN), publisher: UN Statistics Division;\nWorld Integrated Trade Solution system (WITS);\nStaff estimates, World Bank (WB)"
  },
- "DT.ODA.ODAT.CD": {
-  "name": "Net official development assistance received (current US$)",
-  "license": "CC BY-4.0",
-  "license_url": "https://datacatalog.worldbank.org/public-licenses#cc-by",
-  "source": "Development Assistance Committee, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nGeographical Distribution of Financial Flows to Developing Countries, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nDevelopment Co-operation Report, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/;\nInternational Development Statistics database, Organisation for Economic Co-operation and Development (OECD), uri: https://stats.oecd.org/"
- },
  "SM.POP.TOTL": {
   "name": "International migrant stock, total",
   "license": "CC BY-4.0",

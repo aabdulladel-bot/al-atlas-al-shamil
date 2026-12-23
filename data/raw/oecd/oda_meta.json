@@ -1,0 +1,10 @@
+{
+ "base_year": 2024,
+ "unit": "constant 2024 US$",
+ "citation": "OECD (2026) – with major processing by Our World in Data. “Official development assistance (ODA) by recipient – OECD – Official donors” [dataset]. OECD, “OECD Official Development Assistance (ODA) – DAC2A: Aid (ODA) disbursements to countries and regions” [original data].",
+ "updated": "2026-12-18",
+ "license": {
+  "name": "OECD Terms & conditions",
+  "url": "https://www.oecd.org/en/about/terms-conditions.html"
+ }
+}

@@ -2040,22 +2040,22 @@
       "id": "worldbank-wdi",
       "file": "data/raw/worldbank/wdi_extract.csv.gz",
       "url": "https://api.worldbank.org/v2/country/all/indicator/<SERIES>?format=json (scripts/fetch_wdi.py)",
-      "license": "CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات التسعة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions».",
+      "license": "CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات الثمانية عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions».",
       "tier": "A",
       "landing": "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators",
-      "attribution": "World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والوكالة الدولية للطاقة، ولجنة المساعدات الإنمائية، وشعبة السكان).",
-      "note": "المستخلص من scripts/fetch_wdi.py: لكل دولة (ISO3) ومؤشر وسنة منذ 2000 قيمة المؤشر: الناتج المحلي، والتجارة من الناتج، والاستثمار الأجنبي المباشر الوارد والصادر، والتحويلات المستلمة والمدفوعة ونسبتها من الناتج، وصادرات الخدمات ووارداتها، ونسبة السفر من صادرات الخدمات (منذ 2026-12-23، بدل إيرادات السياحة ST.INT.RCPT.CD التي توقفت عند 2020)، وصافي واردات الطاقة، والوقود من الصادرات والواردات السلعية، والمساعدات الإنمائية المستلمة، ورصيد المهاجرين؛ ولمرصد الطاقة (منذ 2026-12-18): ريع النفط وريع الغاز من الناتج، ونسبة الحصول على الكهرباء، والطاقة المتجددة من الاستهلاك النهائي (أُضيفت بدمج لا يغيّر قيم المؤشرات الأخرى). ومعه لقطة ترخيص كل مؤشر ومصدره الأول.",
+      "attribution": "World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والوكالة الدولية للطاقة، وشعبة السكان).",
+      "note": "المستخلص من scripts/fetch_wdi.py: لكل دولة (ISO3) ومؤشر وسنة منذ 2000 قيمة المؤشر: الناتج المحلي، والتجارة من الناتج، والاستثمار الأجنبي المباشر الوارد والصادر، والتحويلات المستلمة والمدفوعة ونسبتها من الناتج، وصادرات الخدمات ووارداتها، ونسبة السفر من صادرات الخدمات (منذ 2026-12-23، بدل إيرادات السياحة ST.INT.RCPT.CD التي توقفت عند 2020)، وصافي واردات الطاقة، والوقود من الصادرات والواردات السلعية، ورصيد المهاجرين؛ ولمرصد الطاقة (منذ 2026-12-18): ريع النفط وريع الغاز من الناتج، ونسبة الحصول على الكهرباء، والطاقة المتجددة من الاستهلاك النهائي (أُضيفت بدمج لا يغيّر قيم المؤشرات الأخرى). ومعه لقطة ترخيص كل مؤشر ومصدره الأول. والمساعدات الإنمائية أُخرجت منه في 2026-12-23 إلى المصدر oecd-dac2a-oda.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/worldbank/wdi_extract.csv.gz",
-          "sha256": "c76cce00fcbcb45850b4760032e6e0405b12ae1c9f5c9d6a98bc550ee97b964f",
-          "bytes": 1071360
+          "sha256": "31b9d0c8b4c38af13bd157edfc8b446e0d5243343db9128d49c78015b7363552",
+          "bytes": 1019174
         },
         {
           "file": "data/raw/worldbank/wdi_series_licence.json",
-          "sha256": "d09981e1d18547eeca31f957fa023e37b5adf453d97141e7417a828c95db0e56",
-          "bytes": 8080
+          "sha256": "bc21074b8c0f76f64548e37dd626081a26bcebf165d60963eb394a4c790b9da3",
+          "bytes": 7309
         }
       ],
       "retrieved_at": "2026-12-23T04:22:37Z",
@@ -2064,6 +2064,37 @@
         "url": "https://api.worldbank.org/v2/sources/2/series/BX.KLT.DINV.CD.WD/metadata?format=json",
         "quote": "License_Type: CC BY-4.0"
       }
+    },
+    {
+      "id": "oecd-dac2a-oda",
+      "file": "data/raw/oecd/oda_received.csv.gz",
+      "url": "https://ourworldindata.org/grapher/foreign-aid-received-net.csv (scripts/fetch_oda.py)",
+      "license": "شروط OECD للبيانات (OECD Terms and Conditions، القسم 3 Data، لا CC BY): «you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use»، بشرط الإسناد وتمرير شرطه لمن يعيد الاستعمال. ومعالجة Our World in Data بترخيص CC BY 4.0.",
+      "tier": "A",
+      "landing": "https://ourworldindata.org/grapher/foreign-aid-received-net",
+      "attribution": "OECD (2026) – with major processing by Our World in Data. “Official development assistance (ODA) by recipient – OECD – Official donors” [dataset]. OECD, “OECD Official Development Assistance (ODA) – DAC2A: Aid (ODA) disbursements to countries and regions” [original data].",
+      "note": "صافي المساعدات الإنمائية الرسمية المستلمة من المانحين الرسميين، لكل دولة وسنة منذ 2000، بالدولار الثابت (سنة الأساس في oda_meta.json). لا يُجمع مع أرقام البنك الدولي بالأسعار الجارية.",
+      "status": "ok",
+      "files": [
+        {
+          "file": "data/raw/oecd/oda_received.csv.gz",
+          "sha256": "9e4161e7f746083a9109c29471540928e8769110951bc32a8a0af147100dc79a",
+          "bytes": 28253
+        },
+        {
+          "file": "data/raw/oecd/oda_meta.json",
+          "sha256": "294b8a7045e05073b45f2b1c0f7d1e379f50174cb20ba4ffaeaca81f4b029dee",
+          "bytes": 502
+        }
+      ],
+      "retrieved_at": "2026-12-23T19:59:22Z",
+      "license_verified_at": "2026-12-23",
+      "license_evidence": {
+        "url": "https://www.oecd.org/en/about/terms-conditions.html",
+        "quote": "you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use",
+        "via": "الصفحة تحجب القراءة الآلية (403). النص من لقطة Internet Archive بتاريخ 2026-12-03 المنقولة في مستودع github.com/datasets/hours-worked-by-country (archive/oecd-terms-and-conditions.txt)، ونسخته في private/references/oecd/"
+      },
+      "permission_basis": "قبول صاحب المشروع 2026-12-23"
     },
     {
       "id": "wikidata-claim-places",
