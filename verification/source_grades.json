@@ -473,25 +473,37 @@
    "grade": "B",
    "kind": "historian_with_documents",
    "why": "مؤرخ رسمي يكتب من سجلات حكومة الهند ويسمّي مصادره في الحواشي ويصرّح بتضارب الروايات. موقعه بريطاني، فأحكامه في خصوم بريطانيا أحكام طرف",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "lorimer-1908-vol2": {
    "grade": "B",
    "kind": "official_gazetteer",
    "why": "وصف رسمي معاصر لأول القرن العشرين معدّ لاستعمال الإدارة البريطانية نفسها. موقعه بريطاني، فأحكامه في خصوم بريطانيا أحكام طرف",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "aitchison-1933-vol11": {
    "grade": "A",
    "kind": "instrument",
    "why": "مجموعة رسمية لنصوص المعاهدات، يُستشهد بها على مضمون الوثائق وحدها، لا على سردها",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "palgrave-1865-vol2": {
    "grade": "C",
    "kind": "traveller",
-   "why": "رحّالة يروي ما رآه وسمعه، ونقل الأقوال بالإنجليزية من ذاكرته أو أوراقه، وردّ تقرير بريطاني معاصر بعض أخباره عن عُمان",
-   "status": "model_draft"
+   "why": "رحّالة يروي ما رآه وسمعه بأسلوب أدبي، وينقل بالإنجليزية كلاماً قيل بالعربية. ولوريمر، وهو ممن رجعوا إليه، يصف خبر رحلته إلى الخرفة بأنه لا يبعث على الثقة (ج2، ص 26)، ووصفه لأحد طرق نجد بأنه غير موثوق (ج2، ص 1333)",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }
