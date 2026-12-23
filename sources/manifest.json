@@ -2104,13 +2104,13 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، من الخاصية P625.",
+      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، من الخاصية P625.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/wikidata/claim_places.json",
-          "sha256": "c3cedf44258d71e4af86944fc6cb6e7e0ea2d3eb48b0648edea933129ab6625d",
-          "bytes": 1504
+          "sha256": "98ee3c21b9c1b9e99157d637314b0fd4f10af4e5728cff330a0f988604b75750",
+          "bytes": 1636
         }
       ],
       "license_verified_at": "2026-12-22",
@@ -2118,7 +2118,7 @@
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "quote": "All data in Wikidata has a CC0 license."
       },
-      "retrieved_at": "2026-12-22T14:40:00Z"
+      "retrieved_at": "2026-12-23T21:10:00Z"
     },
     {
       "id": "battuta-defremery-vol2",
@@ -2163,6 +2163,94 @@
         }
       ],
       "license_verified_at": "2026-12-22"
+    },
+    {
+      "id": "lorimer-1915-vol1-part1",
+      "file": "verification/era7/lorimer_gazetteer_1915_vol1_part1.txt",
+      "url": "https://archive.org/details/in.ernet.dli.2015.206962",
+      "license": "ملك عام: نُشر في كلكتا سنة 1915، وتوفي المؤلف سنة 1914، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/in.ernet.dli.2015.206962",
+      "attribution": "J. G. Lorimer، Gazetteer of the Persian Gulf, Oman and Central Arabia، المجلد الأول، التاريخي، القسم الأول (كلكتا، 1915)",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه تاريخ قطر والكويت والبحرين والأحساء وعُمان ونجد. مصدر رسمي لحكومة الهند البريطانية. النثر مقروء، والجداول والأسماء المعرّبة كثيرة الأخطاء. قوبلت الاقتباسات المعتمدة بصور الصفحات في 2026-12-23. قَبِله صاحب المشروع في 2026-12-23 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-23T20:00:00.000Z",
+      "sha256": "bf89414a09c01d646465b461d49ddf4f09dda4e0c6ca37b40c79a5deedf51ebc",
+      "bytes": 5481308,
+      "files": [
+        {
+          "file": "verification/era7/lorimer_gazetteer_1915_vol1_part1.txt",
+          "sha256": "bf89414a09c01d646465b461d49ddf4f09dda4e0c6ca37b40c79a5deedf51ebc",
+          "bytes": 5481308
+        }
+      ],
+      "license_verified_at": "2026-12-23"
+    },
+    {
+      "id": "lorimer-1908-vol2",
+      "file": "verification/era7/lorimer_gazetteer_1908_vol2.txt",
+      "url": "https://archive.org/details/in.ernet.dli.2015.206964",
+      "license": "ملك عام: نُشر في كلكتا سنة 1908، وتوفي المؤلف سنة 1914، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/in.ernet.dli.2015.206964",
+      "attribution": "J. G. Lorimer، Gazetteer of the Persian Gulf, Oman and Central Arabia، المجلد الثاني، الجغرافي والإحصائي (كلكتا، 1908)",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه وصف قطر والدوحة والكويت في أول القرن العشرين. الأعداد في الجداول لا تُؤخذ من النص الآلي بلا مقابلة بالصورة. قوبلت الاقتباسات المعتمدة بصور الصفحات في 2026-12-23. قَبِله صاحب المشروع في 2026-12-23 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-23T20:00:00.000Z",
+      "sha256": "7b79e922694448bdf4fae13fdd086e8c864eee70cab19980fcce4ab61c622ccd",
+      "bytes": 4634777,
+      "files": [
+        {
+          "file": "verification/era7/lorimer_gazetteer_1908_vol2.txt",
+          "sha256": "7b79e922694448bdf4fae13fdd086e8c864eee70cab19980fcce4ab61c622ccd",
+          "bytes": 4634777
+        }
+      ],
+      "license_verified_at": "2026-12-23"
+    },
+    {
+      "id": "aitchison-1933-vol11",
+      "file": "verification/era7/aitchison_treaties_1933_vol11.txt",
+      "url": "https://archive.org/details/in.ernet.dli.2015.206813",
+      "license": "ملك عام بتقديرنا لا برأي قانوني: مطبوع حكومي هندي (دلهي، 1933)، ومدة الأعمال الحكومية في قانون الهند ستون سنة من النشر، انتهت بنهاية 1993. والمقتبس نصّا وثيقتين رسميتين (1899 و1916). الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/in.ernet.dli.2015.206813",
+      "attribution": "C. U. Aitchison، A Collection of Treaties, Engagements and Sanads، المجلد 11 (دلهي، 1933)",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه معاهدات عدن وجنوب الجزيرة وإمارات الخليج ومسقط. يُستشهد به على نصوص الوثائق وحدها، لا على سرده. قوبلت الاقتباسات المعتمدة بصور الصفحات في 2026-12-23. قَبِله صاحب المشروع في 2026-12-23 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-23T20:00:00.000Z",
+      "sha256": "35db530eeb9b95bbaa06c917288cd76114bf378d6174aa30e63255496335a7c5",
+      "bytes": 1954157,
+      "files": [
+        {
+          "file": "verification/era7/aitchison_treaties_1933_vol11.txt",
+          "sha256": "35db530eeb9b95bbaa06c917288cd76114bf378d6174aa30e63255496335a7c5",
+          "bytes": 1954157
+        }
+      ],
+      "license_verified_at": "2026-12-23"
+    },
+    {
+      "id": "palgrave-1865-vol2",
+      "file": "verification/era7/palgrave_arabia_1865_vol2.txt",
+      "url": "https://archive.org/details/in.ernet.dli.2015.83029",
+      "license": "ملك عام: نُشر في لندن سنة 1865، وتوفي المؤلف سنة 1888. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/in.ernet.dli.2015.83029",
+      "attribution": "W. G. Palgrave، Narrative of a Year's Journey through Central and Eastern Arabia، المجلد الثاني (لندن، 1865)",
+      "note": "نص المجلد كاملاً من الأرشيف (نص djvu، بعد حذف قالب الصفحة). فيه فصل البحرين وقطر. قوبلت الاقتباسات المعتمدة بصور الصفحات في 2026-12-23. قَبِله صاحب المشروع في 2026-12-23 بعد تقييم في المجلد المؤقت.",
+      "status": "ok",
+      "retrieved_at": "2026-12-23T20:00:00.000Z",
+      "sha256": "90dac122a5f4dc0ff3577484913613cb0ac9a061567b974320ebe5cab916ab4e",
+      "bytes": 1026066,
+      "files": [
+        {
+          "file": "verification/era7/palgrave_arabia_1865_vol2.txt",
+          "sha256": "90dac122a5f4dc0ff3577484913613cb0ac9a061567b974320ebe5cab916ab4e",
+          "bytes": 1026066
+        }
+      ],
+      "license_verified_at": "2026-12-23"
     }
   ]
 }

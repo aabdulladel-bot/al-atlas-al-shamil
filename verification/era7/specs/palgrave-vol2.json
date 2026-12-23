@@ -1,0 +1,29 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "palgrave-1865-vol2",
+    "file": "verification/era7/palgrave_arabia_1865_vol2.txt",
+    "attributed_to": "بالغريف، رحلة سنة في وسط الجزيرة وشرقها، المجلد الثاني (لندن، 1865)",
+    "chapter": "البحرين وقطر، ص 232"
+  },
+  "items": [
+    {
+      "slug": "qatar-slaves-of-pearl",
+      "quote": "We are all from the highest to the lowest slaves of one master, Pearl",
+      "statement": "ينقل بالغريف عن محمد بن ثاني، شيخ البدع، قوله إن أهل قطر جميعاً، من أعلاهم إلى أدناهم، عبيد لسيد واحد هو اللؤلؤ",
+      "type": "reported_belief",
+      "layer": "contemporary_witness",
+      "hedge": "قول منقول بالإنجليزية عن حديث بالعربية، والناقل رحّالة ردّ معاصروه بعض أخباره. والبدع من أحياء الدوحة اليوم",
+      "chapter": "البحرين وقطر، ص 232",
+      "mentions": {
+        "places": [
+          "الدوحة"
+        ],
+        "persons": [
+          "محمد بن ثاني"
+        ],
+        "dates": []
+      }
+    }
+  ]
+}

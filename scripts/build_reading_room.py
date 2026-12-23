@@ -644,7 +644,7 @@ def main():
             "circles": [c[0] for c in d.get("circles", [])[:5]],
             # الأقاليم التابعة التي تحمل رمز دولتها (جزر المحيط الهندي وآشمور: AUS) لا ترث ملامحها ولا عضوياتها
             "gov": (prof.get(ri["iso3"]) or None) if owns_iso(n, ri) else None, "orgs": mem.get(ri["iso3"], []) if owns_iso(n, ri) else [],
-            "claims": cl.get(n, [])[:6], "sunan": sunan_for(fo),
+            "claims": cl.get(n, []), "sunan": sunan_for(fo),
             "bluf": fo.get("bluf"), "why": fo.get("why"),
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
             "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,

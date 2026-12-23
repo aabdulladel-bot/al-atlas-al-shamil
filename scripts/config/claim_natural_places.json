@@ -81,6 +81,26 @@
       ],
       "ne_name": "Baghdad",
       "ne_adm0": "Iraq"
+    },
+    {
+      "slug": "kuwait-city",
+      "name_ar": "الكويت",
+      "name_en": "Kuwait City",
+      "aliases": [
+        "الكويت"
+      ],
+      "ne_name": "Kuwait City",
+      "ne_adm0": "Kuwait"
+    },
+    {
+      "slug": "doha",
+      "name_ar": "الدوحة",
+      "name_en": "Doha",
+      "aliases": [
+        "الدوحة"
+      ],
+      "ne_name": "Doha",
+      "ne_adm0": "Qatar"
     }
   ],
   "wikidata_places": [
@@ -174,6 +194,15 @@
         "تغازى"
       ],
       "wikidata_id": "Q966431"
+    },
+    {
+      "slug": "zubarah",
+      "name_ar": "الزبارة",
+      "name_en": "Zubarah",
+      "aliases": [
+        "الزبارة"
+      ],
+      "wikidata_id": "Q2727469"
     }
   ]
 }

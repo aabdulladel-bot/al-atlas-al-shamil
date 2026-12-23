@@ -782,5 +782,491 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000500",
+    "passage_id": "lorimer-1915-vol1-part1:kuwait-foundation",
+    "quote": "Kuwait seems to have come into existence about the commencement of the 18th",
+    "statement": "يذكر لوريمر أن الكويت نشأت في ما يبدو نحو أول القرن الثامن عشر، في رواية سنة 1716، وأن أول من استقرها من العتوب على الأرجح",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "isnad": null,
+    "hedge": "المصدر نفسه يصرّح بأن روايات التأسيس متضاربة، وسنة 1716 رواية واحدة منها. كُتب بعد الحدث بنحو قرنين",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [],
+      "dates": [
+        "1716"
+      ]
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000501",
+    "passage_id": "lorimer-1915-vol1-part1:kuwait-early-growth",
+    "quote": "In the first fifty years after its foundation, the town of Kuwait grew rapidly in wealth and importance",
+    "statement": "يذكر لوريمر أن الكويت نمت سريعاً في الثروة والشأن خلال خمسين سنة من تأسيسها",
+    "type": "judgment",
+    "layer": "later_historian",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "isnad": null,
+    "hedge": "حكم عام كُتب بعد الوقائع بأكثر من قرن، بلا أرقام",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000502",
+    "passage_id": "lorimer-1915-vol1-part1:kuwait-no-taxes-subah",
+    "quote": "which was voluntarily contributed by merchants and others; and religious toleration, extending even to Jews, was the rule",
+    "statement": "يذكر لوريمر أن الكويت في عهد الشيخ صباح (نحو 1859–1866) لم تكن فيها جمارك ولا ضرائب، وأن المال العام كان نحو عشرين ألف دولار في السنة يتبرع بها التجار وغيرهم، وأن التسامح الديني كان القاعدة",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "isnad": null,
+    "hedge": "وصف كُتب بعد نحو نصف قرن من تقارير بريطانية، و«التبرع» قد يخفي عُرفاً ملزماً. ولا يحدد المصدر هنا نوع الدولار",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [
+        "الشيخ صباح بن جابر"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000503",
+    "passage_id": "lorimer-1915-vol1-part1:kuwait-customs-1899",
+    "quote": "began to realise an enhanced duty of 5 per cent",
+    "statement": "يذكر لوريمر أن الشيخ مبارك أقام في مايو 1899 جمارك منتظمة في الكويت، وحصّل رسماً مزيداً قدره خمسة في المئة على الواردات كلها، ومنها الآتي من البصرة وسائر الموانئ التركية وكان يمر بلا رسم",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "isnad": null,
+    "hedge": "مصدر رسمي بريطاني، يقرأ الخطوة على أنها تحدٍّ للترك. و«الرسم المزيد» يدل على رسم أقل منه قبلها لا يذكر المصدر هنا قدره",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [
+        "الشيخ مبارك الصباح"
+      ],
+      "dates": [
+        "1899"
+      ]
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000504",
+    "passage_id": "lorimer-1915-vol1-part1:qatar-zubarah-1766",
+    "quote": "The modern history of Qatar opens with the settlement at Zubarah",
+    "statement": "يجعل لوريمر أول تاريخ قطر الحديث نزول آل خليفة من العتوب الزبارة قادمين من الكويت، سنة 1766",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "isnad": null,
+    "hedge": "بداية اختارها المؤلف من سجلات حكومة الهند، ويقول في الحاشية إن المصادر غيرها قليلة. ويذكر هو نفسه أن الحويلة وفويرط والدوحة كانت قائمة قبل ذلك",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الزبارة"
+      ],
+      "persons": [],
+      "dates": [
+        "1766"
+      ]
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000505",
+    "passage_id": "lorimer-1908-vol2:kuwait-mubarak-household",
+    "quote": "his near relations are excluded from his counsels",
+    "statement": "يذكر لوريمر أن أكثر رؤساء الدوائر عند الشيخ مبارك من الرقيق، وأن أقاربه الأدنين مبعدون عن مشورته، وأن أبناءه بلا سلطة تنفيذية",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "مصدر رسمي بريطاني له مصلحة في الكويت. ووصفه لحاكم بعينه في سنوات قليلة (نحو 1904–1907)، لا لنظام الحكم في الكويت عامة",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [
+        "الشيخ مبارك الصباح"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000506",
+    "passage_id": "lorimer-1908-vol2:kuwait-one-town",
+    "quote": "wealth and prosperity upon the one town, and the political predominance of the capital is here greater than in almost any country",
+    "statement": "يرى لوريمر أن البلاد كلها تعتمد في ثروتها على مدينة الكويت وحدها، وأن غلبة العاصمة السياسية فيها أعظم منها في أي بلد تقريباً",
+    "type": "judgment",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "مقارنة انطباعية بلا قياس",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000507",
+    "passage_id": "lorimer-1908-vol2:qatar-pearl-livelihood",
+    "quote": "The principal and almost the exclusive source of livelihood in Qatar is",
+    "statement": "يذكر لوريمر أن الغوص على اللؤلؤ مورد الرزق الأول في قطر، ويكاد يكون الوحيد، ومعه تربية الإبل في بعض المواضع، ولا تكاد توجد زراعة",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "وصف يخص الحضر في أول القرن العشرين، ويستثني المصدر منه البدو. والنقطة على الخريطة للدوحة، والادعاء عن قطر كلها",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000508",
+    "passage_id": "lorimer-1908-vol2:doha-shaikhs-pearl-trade",
+    "quote": "ceased to be profitable and all of them have now taken their departure",
+    "statement": "يذكر لوريمر أن الهنود البريطانيين القلائل في الدوحة كسد عملهم بعد أن دخل شيوخ آل ثاني أنفسهم في تجارة اللؤلؤ، فرحلوا جميعاً",
+    "type": "cause",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "العدد صغير: قلة، منهم اثنان أو ثلاثة مقيمون دائماً. والمصدر البريطاني معنيّ برعايا بريطانيا، ولا يذكر أثر رحيلهم في الجباية، ولا رواية قطرية تقابله هنا",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000509",
+    "passage_id": "lorimer-1908-vol2:qatar-turkish-authority",
+    "quote": "is merely nominal extending to little or no distance beyond the walls of their military posts",
+    "statement": "يرى لوريمر أن السلطة التركية في قطر اسمية، لا تتجاوز أسوار مواقعها العسكرية إلا قليلاً، وإن أحكم الترك رقابتهم على العلاقات الخارجية لشيخ الدوحة",
+    "type": "judgment",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "بريطانيا كانت تنكر حق الدولة العثمانية في قطر، فالحكم هنا حكم خصم، ولا رواية عثمانية تقابله",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000510",
+    "passage_id": "lorimer-1908-vol2:doha-divers-health",
+    "quote": "this being a form of employment which places a severe strain on the human constitution",
+    "statement": "يذكر لوريمر أن أهل الدوحة تبدو عليهم في الغالب قلة العافية، وأن ذلك يُنسب إلى مواظبتهم على الغوص على اللؤلؤ",
+    "type": "cause",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "ملاحظة عامة منسوبة إلى غير مسمّى، بلا قياس طبي",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000511",
+    "passage_id": "palgrave-1865-vol2:qatar-slaves-of-pearl",
+    "quote": "We are all from the highest to the lowest slaves of one master, Pearl",
+    "statement": "ينقل بالغريف عن محمد بن ثاني، شيخ البدع، قوله إن أهل قطر جميعاً، من أعلاهم إلى أدناهم، عبيد لسيد واحد هو اللؤلؤ",
+    "type": "reported_belief",
+    "layer": "contemporary_witness",
+    "attributed_to": "بالغريف، رحلة سنة في وسط الجزيرة وشرقها، المجلد الثاني (لندن، 1865)",
+    "isnad": null,
+    "hedge": "قول منقول بالإنجليزية عن حديث بالعربية، والناقل رحّالة ردّ معاصروه بعض أخباره. والبدع من أحياء الدوحة اليوم",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [
+        "محمد بن ثاني"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000512",
+    "passage_id": "aitchison-1933-vol11:kuwait-agreement-1899",
+    "quote": "any portion of his territory to the Government or subjects of any other Power without the previous consent of Her Majesty’s Government",
+    "statement": "يتعهد الشيخ مبارك في اتفاق 1899، عن نفسه وورثته وخلفائه، ألا يتنازل عن شيء من أرضه، بيعاً أو تأجيراً أو رهناً، لحكومة أخرى أو رعاياها بلا موافقة بريطانية سابقة",
+    "type": "rule",
+    "layer": "material",
+    "attributed_to": "اتفاق 23 يناير 1899 بين الشيخ مبارك والحكومة البريطانية (ترجمة إنجليزية، في مجموعة آيتشيسون، المجلد 11، 1933)",
+    "isnad": null,
+    "hedge": "النص المنشور ترجمة إنجليزية للأصل العربي. وهو يثبت مضمون التعهد، لا ظروف توقيعه ولا العمل به",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكويت"
+      ],
+      "persons": [
+        "الشيخ مبارك الصباح"
+      ],
+      "dates": [
+        "1899"
+      ]
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

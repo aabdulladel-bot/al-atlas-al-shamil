@@ -3049,6 +3049,106 @@
    "review": {
     "agree": true
    }
+  },
+  "cl_000000500": {
+   "domains": [
+    "society",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000501": {
+   "domains": [
+    "economy",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000502": {
+   "domains": [
+    "economy",
+    "institutions",
+    "religion"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000503": {
+   "domains": [
+    "economy",
+    "trade",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000504": {
+   "domains": [
+    "politics",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000505": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000506": {
+   "domains": [
+    "politics",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000507": {
+   "domains": [
+    "economy",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000508": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000509": {
+   "domains": [
+    "politics",
+    "war"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000510": {
+   "domains": [
+    "health",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000511": {
+   "domains": [
+    "economy",
+    "culture"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000512": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000513": {
+   "domains": [
+    "politics",
+    "war"
+   ],
+   "status": "model_draft"
   }
  }
 }

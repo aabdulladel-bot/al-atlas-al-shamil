@@ -1,0 +1,109 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "lorimer-1908-vol2",
+    "file": "verification/era7/lorimer_gazetteer_1908_vol2.txt",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "chapter": "إمارة الكويت، ص 1075"
+  },
+  "items": [
+    {
+      "slug": "kuwait-mubarak-household",
+      "quote": "his near relations are excluded from his counsels",
+      "statement": "يذكر لوريمر أن أكثر رؤساء الدوائر عند الشيخ مبارك من الرقيق، وأن أقاربه الأدنين مبعدون عن مشورته، وأن أبناءه بلا سلطة تنفيذية",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "مصدر رسمي بريطاني له مصلحة في الكويت. ووصفه لحاكم بعينه في سنوات قليلة (نحو 1904–1907)، لا لنظام الحكم في الكويت عامة",
+      "chapter": "إمارة الكويت، ص 1075",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [
+          "الشيخ مبارك الصباح"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "kuwait-one-town",
+      "quote": "wealth and prosperity upon the one town, and the political predominance of the capital is here greater than in almost any country",
+      "statement": "يرى لوريمر أن البلاد كلها تعتمد في ثروتها على مدينة الكويت وحدها، وأن غلبة العاصمة السياسية فيها أعظم منها في أي بلد تقريباً",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "مقارنة انطباعية بلا قياس",
+      "chapter": "إمارة الكويت، ص 1075",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "qatar-pearl-livelihood",
+      "quote": "The principal and almost the exclusive source of livelihood in Qatar is",
+      "statement": "يذكر لوريمر أن الغوص على اللؤلؤ مورد الرزق الأول في قطر، ويكاد يكون الوحيد، ومعه تربية الإبل في بعض المواضع، ولا تكاد توجد زراعة",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف يخص الحضر في أول القرن العشرين، ويستثني المصدر منه البدو. والنقطة على الخريطة للدوحة، والادعاء عن قطر كلها",
+      "chapter": "قطر: المعاش والموارد والتجارة، ص 1532",
+      "mentions": {
+        "places": [
+          "الدوحة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "doha-shaikhs-pearl-trade",
+      "quote": "ceased to be profitable and all of them have now taken their departure",
+      "statement": "يذكر لوريمر أن الهنود البريطانيين القلائل في الدوحة كسد عملهم بعد أن دخل شيوخ آل ثاني أنفسهم في تجارة اللؤلؤ، فرحلوا جميعاً",
+      "type": "cause",
+      "layer": "contemporary_witness",
+      "hedge": "العدد صغير: قلة، منهم اثنان أو ثلاثة مقيمون دائماً. والمصدر البريطاني معنيّ برعايا بريطانيا، ولا يذكر أثر رحيلهم في الجباية، ولا رواية قطرية تقابله هنا",
+      "chapter": "الدوحة، ص 490",
+      "mentions": {
+        "places": [
+          "الدوحة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "qatar-turkish-authority",
+      "quote": "is merely nominal extending to little or no distance beyond the walls of their military posts",
+      "statement": "يرى لوريمر أن السلطة التركية في قطر اسمية، لا تتجاوز أسوار مواقعها العسكرية إلا قليلاً، وإن أحكم الترك رقابتهم على العلاقات الخارجية لشيخ الدوحة",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "بريطانيا كانت تنكر حق الدولة العثمانية في قطر، فالحكم هنا حكم خصم، ولا رواية عثمانية تقابله",
+      "chapter": "قطر: الوضع السياسي، ص 1534",
+      "mentions": {
+        "places": [
+          "الدوحة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "doha-divers-health",
+      "quote": "this being a form of employment which places a severe strain on the human constitution",
+      "statement": "يذكر لوريمر أن أهل الدوحة تبدو عليهم في الغالب قلة العافية، وأن ذلك يُنسب إلى مواظبتهم على الغوص على اللؤلؤ",
+      "type": "cause",
+      "layer": "contemporary_witness",
+      "hedge": "ملاحظة عامة منسوبة إلى غير مسمّى، بلا قياس طبي",
+      "chapter": "الدوحة، ص 490",
+      "mentions": {
+        "places": [
+          "الدوحة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}
