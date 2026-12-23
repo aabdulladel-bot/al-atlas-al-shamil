@@ -1,7 +1,7 @@
 # تحديث البيانات الدوري (scripts/refresh_data.py): يعيد جلب ملامح الدول وعضوياتها من ويكي بيانات ومؤشرات البنك الدولي،
 # ويعيد البناء، ويكتب «ما الذي تغيّر؟» (web/data/rr/changes.json)، ويفحص بـ check:all، ثم يفتح طلب دمج مسودة بالملخص.
 # لا يدمج شيئاً ولا ينشر: الدمج بقرار صاحب المشروع، والنشر من فرع launch بعد check:launch (pages.yml).
-# إن منعت إعدادات المستودع الإجراءات من فتح طلبات الدمج، يبقى الفرع مدفوعاً ويُفتح الطلب منه يدوياً.
+# إن منعت إعدادات المستودع الإجراءات من فتح طلبات الدمج، يبقى الفرع مدفوعاً وتُفتح قضية بالملخص ورابط الفرع. والملخص يظهر دائماً في صفحة التشغيل.
 name: تحديث البيانات
 
 on:
@@ -41,6 +41,9 @@ jobs:
         run: python3 -I scripts/refresh_data.py
       - name: الفحوص (check:all)
         run: npm run check:all
+      - name: الملخص في صفحة التشغيل
+        if: always()
+        run: if [ -f out/refresh_summary.md ]; then cat out/refresh_summary.md >> "$GITHUB_STEP_SUMMARY"; fi
       - name: طلب دمج بالتغيّرات
         env:
           GH_TOKEN: ${{ github.token }}
@@ -60,6 +63,10 @@ jobs:
           git add -A
           git commit -m "تحديث البيانات الدوري $(date -u +%F): ويكي بيانات والبنك الدولي"
           git push -u origin "$BR"
-          gh pr create --draft --base main --head "$BR" --title "تحديث البيانات الدوري $(date -u +%F)" --body-file out/refresh_summary.md || echo "تعذّر فتح طلب الدمج آلياً؛ الفرع $BR مدفوع"
+          if ! gh pr create --draft --base main --head "$BR" --title "تحديث البيانات الدوري $(date -u +%F)" --body-file out/refresh_summary.md; then
+            # إعداد المستودع يمنع الإجراءات من فتح الطلبات: قضية بالملخص ورابط الفرع، فلا يبقى الفرع بلا علم صاحب المشروع
+            { printf 'تعذّر فتح طلب الدمج آلياً. افتحه من [فرع التحديث](%s/%s/compare/main...%s?expand=1).\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$BR"; cat out/refresh_summary.md; } > out/refresh_issue.md
+            gh issue create --title "تحديث البيانات الدوري $(date -u +%F) جاهز وينتظر فتح طلب الدمج" --body-file out/refresh_issue.md || echo "::warning::تعذّر فتح الطلب والقضية؛ الفرع $BR مدفوع"
+          fi
           # طلب الدمج الذي يفتحه رمز الإجراءات لا يشغّل فحوص pull_request (قيد من GitHub)، فتُشغَّل هنا على الفرع نفسه
           gh workflow run checks.yml --ref "$BR" || echo "تعذّر تشغيل الفحوص على $BR"

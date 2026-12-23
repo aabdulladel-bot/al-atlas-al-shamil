@@ -52,6 +52,9 @@ try {
   await page.evaluate(() => document.getElementById("intro")?.remove());
   // الاختبار لترتيب النتائج لا لزمن بناء الفهرس: ينتظر اكتمال الفهرس قبل أول استعلام
   await page.evaluate(() => buildIndex());
+  // ترتيب سنوات الكيان زمني، ولا يتبع أي ملف يصل أولاً (كان «1914م، 1800م» يظهر أحياناً)
+  const unsorted = await page.evaluate(async () => (await buildIndex()).filter((it) => it.keys && it.keys.some((k, i) => i && yearOf(k) < yearOf(it.keys[i - 1]))).map((it) => it.en));
+  if (unsorted.length) { failures++; console.log(`FAIL سنوات غير مرتبة: ${unsorted.length} كياناً، منها ${unsorted.slice(0, 3).join("، ")}`); }
   for (const [q, want, banned] of CASES) {
     await page.fill("#q", "");
     await page.waitForFunction(() => document.getElementById("q-results").hidden, null, { timeout: 5000 }).catch(() => {});
@@ -69,5 +72,5 @@ try {
   await browser.close();
   server.kill();
 }
-console.log(failures ? `فشل ${failures} من ${CASES.length}` : `ناجح: ${CASES.length} من ${CASES.length}`);
+console.log(failures ? `فشل ${failures} من ${CASES.length + 1}` : `ناجح: ${CASES.length + 1} من ${CASES.length + 1}`);
 process.exit(failures ? 1 : 0);
