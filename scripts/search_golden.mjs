@@ -44,7 +44,7 @@ const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "1
 await new Promise((r) => setTimeout(r, 1500));
 
 let failures = 0;
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
+const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"] });
 try {
   const page = await browser.newPage({ viewport: { width: 1366, height: 860 } });
   await page.goto(`http://127.0.0.1:${PORT}/map.html`, { waitUntil: "load" });

@@ -44,6 +44,7 @@
 - `npm run build:licenses` بعد تعديل مدخلات النصوص المقتبسة في `sources/manifest.json`: يولّد القسم ب من `LICENSES.md`. وقرارات صاحب المشروع في `scripts/config/licence_decisions.json`.
 - `npm run test:rr` بعد أي تعديل في غرفة القراءة أو بياناتها (`web/index.html`، `web/rr.js`، `web/data/rr/`): يفتح كل ملفات الدول والعلاقات والتكتلات في أقل من دقيقة. و`npm run test:ui` يفتح `map.html` وحدها، فلا يغني عنه.
 - `npm run build:all` بعد تعديل الادعاءات أو السنن.
+- **فحوص GitHub:** `.github/workflows/checks.yml` يشغّل على كل طلب دمج إلى `main` فحوص الشواهد والتراخيص، وإعادة البناء الكامل بلا فرق، وغرفة القراءة، والبحث، والخريطة بالمقاسين. ولا يغني عن `check:all` قبل الالتزام، لأن مقابلات `private/` لا تعمل إلا في نسخة العمل المحلية.
 - `npm run analyze:seshat` لإعادة التحليل الكمي.
 - الواجهة: `python3 -m http.server` داخل `web/`.
 
