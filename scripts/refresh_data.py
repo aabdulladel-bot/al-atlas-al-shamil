@@ -3,12 +3,14 @@
 2. يعيد جلب ملامح الدول وعضوياتها من ويكي بيانات (fetch_state_profile.py) ومؤشرات البنك الدولي (fetch_wdi.py، ويتحقق من ترخيص كل مؤشر).
 3. يحدّث تجزئات الملفات المتغيرة في sources/manifest.json وتاريخ جلبها.
 4. يعيد بناء غرفة القراءة (build_reading_room.py).
-5. يقارن الجديد بالقديم: تغيّر رئيس الدولة أو الحكومة أو شكل الحكم، والانضمام إلى تكتل أو الخروج منه، وأرقام سنة جديدة من البنك الدولي،
+5. يقارن الجديد بالقديم: تغيّر رئيس الدولة أو الحكومة أو شكل الحكم (بالمعرّف لا بكتابة الاسم)، والانضمام إلى تكتل أو الخروج منه، وأرقام سنة جديدة من البنك الدولي،
    ويضيف ذلك إلى web/data/rr/changes.json (آخر 24 تحديثاً)، ويكتب ملخصاً لطلب الدمج في out/refresh_summary.md.
 الاستعمال: python3 -I scripts/refresh_data.py [--no-fetch]   (--no-fetch: يقارن ما في data/raw بالمنشور دون جلب، للتجربة)
 وتشغّله .github/workflows/refresh-data.yml شهرياً، ثم يُفتح طلب دمج لا يُدمج إلا بقرار صاحب المشروع.
 """
+import csv
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -26,6 +28,46 @@ SOURCES = {  # المصدر ← سكربت جلبه
 }
 GOV = {"head_of_state": "رئيس الدولة", "head_of_government": "رئيس الحكومة", "government": "شكل الحكم"}
 KEEP = 24
+BULK = 20  # عضوية واحدة تظهر في هذا العدد من الدول دفعة: استكمال في السجل لا حدث في كل دولة، فتُكتب سطراً واحداً
+# ملفات أسماؤها من تسميات ويكي بيانات: (عمود المعرّف، أعمدة التسمية)
+LABELS = {"data/raw/wikidata/state_profile.csv": ("val", ("valAr", "valEn")), "data/raw/wikidata/memberships.csv": ("org", ("orgAr", "orgEn"))}
+
+
+def stabilize(old, new, key, cols):
+    """المعرّف نفسه يحتفظ بتسميته السابقة. التسمية في ويكي بيانات يحررها أي زائر، وقد خُرّبت فعلاً
+    (2026-12-23: التسمية الإنجليزية لمرشد إيران صارت جملة لا اسماً)، والتحقق من الرؤساء لا يكشف ذلك لأن الاسم ما زال داخل الجملة.
+    تُملأ التسمية الفارغة، ويُكتب كل اختلاف في الملخص للمراجعة. يعيد (المحتوى، الملاحظات)."""
+    rd = lambda b: list(csv.DictReader(io.StringIO(b.decode("utf-8"), newline="")))
+    was = {}
+    for r in rd(old):
+        for c in cols:
+            if r[c]:
+                was.setdefault((r[key], c), r[c])
+    rows, notes = rd(new), {}
+    for r in rows:
+        for c in cols:
+            o = was.get((r[key], c))
+            if o and r[c] != o:
+                notes[(r[key], c)] = f"{r[key].rsplit('/', 1)[-1]}: بقي «{o}»، وفي ويكي بيانات الآن {'«' + r[c] + '»' if r[c] else 'بلا تسمية'}"
+                r[c] = o
+            elif not o and r[c] and any((r[key], k) in was for k in cols):
+                notes[(r[key], c)] = f"{r[key].rsplit('/', 1)[-1]}: مُلئت تسمية كانت فارغة: «{r[c]}»"
+    if not notes:
+        return new, []
+    buf = io.StringIO(newline="")
+    w = csv.DictWriter(buf, fieldnames=list(rows[0]), lineterminator="\r\n")
+    w.writeheader()
+    w.writerows(rows)
+    return buf.getvalue().encode("utf-8"), sorted(notes.values())
+
+
+def holders():
+    """شاغلو المناصب بمعرّفاتهم: التغيّر تغيّر الشخص، لا تغيّر كتابة اسمه."""
+    out = {}
+    with open(ROOT / "data/raw/wikidata/state_profile.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            out.setdefault((r["iso"], r["prop"]), set()).add(r["val"])
+    return out
 
 
 def snapshot():
@@ -60,7 +102,8 @@ def manifest_update(changed_sources, now):
 
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    before = snapshot()
+    before, held = snapshot(), holders()
+    label_notes = []
     problems = []  # مصادر تعذّر جلبها: تبقى ملفاتها السابقة ويُكتب ذلك في الملخص، ولا يسقط التحديث كله (ولا التحقق بعده)
     if "--no-fetch" not in sys.argv:
         man = {x["id"]: x for x in json.loads(MAN.read_text(encoding="utf-8"))["sources"]}
@@ -72,6 +115,12 @@ def main():
                 for path, b in keep.items():  # جلب انقطع في منتصفه لا يترك ملفاً نصف مكتوب
                     (ROOT / path).write_bytes(b)
                 problems.append(f"{sid}: تعذّر الجلب فبقيت ملفاته السابقة ({str(e)[:160]})")
+                continue
+            for path, (key, cols) in LABELS.items():
+                if path in keep:
+                    b, notes = stabilize(keep[path], (ROOT / path).read_bytes(), key, cols)
+                    (ROOT / path).write_bytes(b)
+                    label_notes += notes
         kept = ROOT / "out/wdi_kept.json"
         if kept.exists() and json.loads(kept.read_text(encoding="utf-8")):
             problems.append("worldbank-wdi: بقيت القيم السابقة لمؤشرات تعذّر جلبها: " + "، ".join(json.loads(kept.read_text(encoding="utf-8"))))
@@ -80,19 +129,27 @@ def main():
     changed = []
     manifest_update(changed, now)
     subprocess.run([sys.executable, "-I", str(ROOT / "scripts/build_reading_room.py")], check=True)
-    after = snapshot()
+    after, held_now = snapshot(), holders()
     names = {k: v for k, v in json.loads((ROOT / "web/data/rr/countries.json").read_text(encoding="utf-8"))["countries"].items()}
     ar = {c["id"]: c["ar"] for c in names.values()}
+    joins = {}
+    for cid, a in after.items():
+        for q in a["orgs"]:
+            if cid in before and q not in before[cid]["orgs"]:
+                joins.setdefault(q, []).append(cid)
+    bulk = {q for q, c in joins.items() if len(c) >= BULK}
     items, econ_new = [], {}
+    for q in sorted(bulk):
+        items.append({"id": None, "kind": "join", "text": f"استكمال في السجل: {after[joins[q][0]]['orgs'][q]} صارت مسجّلة لـ{len(joins[q])} دولة دفعة واحدة"})
     for cid, a in after.items():
         b = before.get(cid)
         if not b:
             continue
         for k, label in GOV.items():
             old, new = b["gov"].get(k) or [], a["gov"].get(k) or []
-            if old and new and set(old) != set(new):
+            if old and new and set(old) != set(new) and (held.get((cid, k)) is None or held.get((cid, k)) != held_now.get((cid, k))):
                 items.append({"id": cid, "kind": "gov", "text": f"{ar.get(cid, cid)}: تغيّر {label} في ويكي بيانات: {'، '.join(old)} ← {'، '.join(new)}"})
-        joined = [a["orgs"][q] for q in a["orgs"] if q not in b["orgs"]]
+        joined = [a["orgs"][q] for q in a["orgs"] if q not in b["orgs"] and q not in bulk]
         left = [b["orgs"][q] for q in b["orgs"] if q not in a["orgs"]]
         if joined:
             items.append({"id": cid, "kind": "join", "text": f"{ar.get(cid, cid)}: عضوية جديدة في السجل: {'، '.join(joined[:6])}"})
@@ -121,9 +178,12 @@ def main():
         blocs_md += "\n" + (ROOT / "out/leader_check.md").read_text(encoding="utf-8")
     except Exception as e:  # noqa: BLE001
         blocs_md += f"\n### التحقق من رؤساء الدول والحكومات\n\nتعذّر: {str(e)[:200]}\n"
+    # التحقق من الرؤساء يكتب data/verify/leaders.json بعد البناء الأول، وغرفة القراءة تعرض أختامه: يُعاد البناء ليطابق مصدره
+    subprocess.run([sys.executable, "-I", str(ROOT / "scripts/build_reading_room.py")], check=True)
     SUMMARY.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"## تحديث البيانات الدوري ({now[:10]})", "", f"المصادر التي تغيّرت ملفاتها: {'، '.join(changed) or 'لا شيء'}", "",
              *(["### مصادر تعذّر جلبها", *[f"- {x}" for x in problems], ""] if problems else []),
+             *([f"### تسميات اختلفت في ويكي بيانات ({len(label_notes)})", "", "للمراجعة: الاسم المعروض لا يتغير آلياً ما دام المعرّف نفسه.", "", *[f"- {x}" for x in label_notes[:40]], ""] if label_notes else []),
              f"### تغيّرات الدول ({len(items)})", *[f"- {i['text']}" for i in items[:80]], "" if len(items) <= 80 else f"- …و{len(items) - 80} غيرها",
              "", "### سنوات جديدة في مؤشرات البنك الدولي", *[f"- {k}: {n} دولة" for k, n in run["econ_new_year"].items()],
              "", blocs_md,

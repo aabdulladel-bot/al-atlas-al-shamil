@@ -4,7 +4,7 @@
   "description": "الأطلس الشامل: أطلس تفاعلي للتاريخ والجغرافيا والثقافة والسكان، مبني على شواهد موثّقة",
   "main": "index.js",
   "scripts": {
-    "test": "node --test pipeline/normalize.test.mjs pipeline/extract_batch.test.mjs",
+    "test": "node --test pipeline/normalize.test.mjs pipeline/extract_batch.test.mjs && python3 -I scripts/refresh_data_test.py",
     "fetch:sources": "node scripts/fetch_sources.mjs",
     "build:places": "node scripts/build_places.mjs && node scripts/build_places.mjs scripts/config/places_era2.json data/raw/pleiades-places-latest.csv.gz web/data/places_era2.geojson && node scripts/build_places.mjs scripts/config/places_era3.json data/raw/pleiades-places-latest.csv.gz web/data/places_era3.geojson && node scripts/build_places.mjs scripts/config/places_era4.json data/raw/pleiades-places-latest.csv.gz web/data/places_era4.geojson && node scripts/build_natural_places.mjs && node scripts/build_era_cities.mjs",
     "build:claims": "node scripts/build_claims.mjs",
