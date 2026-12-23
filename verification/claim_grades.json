@@ -2571,98 +2571,152 @@
    "scope": "fact",
    "info": 2,
    "why": "التوقيت متسق مع ما في المجلد نفسه من أخبار الكويت في منتصف القرن، لكن المصدر يصرّح بتضارب الروايات، ولم يُقابل بمصدر مستقل",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000501": {
    "source": "lorimer-1915-vol1-part1",
    "scope": "fact",
-   "info": 3,
-   "why": "حكم عام لمصدر واحد متأخر، بلا أرقام ولا شاهد مستقل",
-   "status": "model_draft"
+   "info": 2,
+   "why": "وصف لنمو البلدة يتسق مع ما يرويه المصدر بعده من قافلة تخرج من الكويت إلى حلب سنة 1758، ومن تحوّل جانب من تجارة البصرة إليها. لكنه مجمل بلا أرقام، ولم يُقابل بمصدر مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: ذكر قرائن في المصدر نفسه تجعل النمو مرجّحاً لا مجرد رواية ممكنة",
+    "decision": "adopt"
+   }
   },
   "cl_000000502": {
    "source": "lorimer-1915-vol1-part1",
    "scope": "fact",
    "info": 3,
    "why": "رواية مصدر واحد كُتبت بعد نحو نصف قرن، ولم تُقابل بمصدر مستقل",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000503": {
    "source": "lorimer-1915-vol1-part1",
    "scope": "fact",
    "info": 2,
    "why": "خبر إداري محدد الشهر، ويكرره آيتشيسون (1933، ص 202)، لكنه من السجلات البريطانية نفسها فلا يُعدّ مؤيداً مستقلاً",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000504": {
    "source": "lorimer-1915-vol1-part1",
-   "scope": "fact",
-   "info": 2,
-   "why": "السنة مكررة في تاريخي قطر والكويت من المجلد نفسه، ولم تُقابل بمصدر مستقل",
-   "status": "model_draft"
+   "scope": "attribution",
+   "info": 1,
+   "why": "جعل نزول الزبارة بداية لتاريخ قطر الحديث تقسيم للزمن اختاره المؤلف، ونسبته إليه ثابتة بنصه. الدرجة لصحة النسبة، لا لسنة 1766 نفسها، ولم تُقابل بمصدر مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (نسبة)",
+    "resolution": "أُخذ بالتقييم الثاني: اختيار بداية للتاريخ رأي للمؤلف، فنطاقه نسبة بقاعدة المقياس",
+    "decision": "adopt"
+   }
   },
   "cl_000000505": {
    "source": "lorimer-1908-vol2",
    "scope": "fact",
    "info": 2,
    "why": "وصف محدد لحكم معاصر من جهة لها معتمد في الكويت، ولم يُقابل بمصدر مستقل",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000506": {
    "source": "lorimer-1908-vol2",
    "scope": "attribution",
    "info": 1,
    "why": "حكم للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000507": {
    "source": "lorimer-1908-vol2",
    "scope": "fact",
    "info": 1,
-   "why": "يؤيده بالغريف قبله بأربعين سنة، وهو زائر مستقل عن سجلات حكومة الهند: معاش أهل قطر من البحر لا من البر (المجلد الثاني، 1865، ص 232)",
-   "status": "model_draft"
+   "why": "يؤيده بالغريف (ج2، ص 232)، وهو أسبق بنحو أربعين سنة، والنصان في الأطلس. ولوريمر يعدّ رحلة بالغريف من مراجعه القديمة عن قطر (ص 1505)، لكنه يبني وصف الغوص على إحصاء أحدث للمراكب والرجال، فالتأييد قائم وإن لم يكن الاستقلال تاماً",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000508": {
    "source": "lorimer-1908-vol2",
-   "scope": "fact",
-   "info": 3,
-   "why": "رواية مصدر واحد عن عدد قليل من التجار، والتعليل له وحده",
-   "status": "model_draft"
+   "scope": "attribution",
+   "info": 1,
+   "why": "جوهر الادعاء تعليل المؤلف لرحيل التجار الهنود، ونسبته إليه ثابتة بنصه. الدرجة لصحة النسبة، لا لصحة السبب: فهو قول مصدر واحد عن عدد قليل",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (نسبة)",
+    "resolution": "أُخذ بالتقييم الثاني: ادعاء عن تعليل، فنطاقه نسبة بقاعدة المقياس",
+    "decision": "adopt"
+   }
   },
   "cl_000000509": {
    "source": "lorimer-1908-vol2",
    "scope": "attribution",
    "info": 1,
    "why": "حكم للمؤلف من جهة تنازع الترك في قطر، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000510": {
    "source": "lorimer-1908-vol2",
-   "scope": "fact",
-   "info": 3,
-   "why": "ملاحظة عامة وتعليل منسوب إلى غير مسمّى، بلا قياس طبي",
-   "status": "model_draft"
+   "scope": "attribution",
+   "info": 1,
+   "why": "انطباع عن المظهر وتعليل له بالغوص، ونص لوريمر عليه صريح. والتعليل منسوب عنده إلى غير مسمّى، فالثابت أنه أورده، لا أنه صحيح طبياً",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "1 (نسبة)",
+    "resolution": "أُخذ بالتقييم الثاني: ادعاء عن انطباع وتعليل، فنطاقه نسبة بقاعدة المقياس",
+    "decision": "adopt"
+   }
   },
   "cl_000000511": {
    "source": "palgrave-1865-vol2",
    "scope": "attribution",
    "info": 2,
    "why": "قول يصلنا عبر رحّالة نقله بالإنجليزية عن حديث بالعربية",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000512": {
    "source": "aitchison-1933-vol11",
    "scope": "attribution",
    "info": 1,
    "why": "الادعاء عن مضمون نص الاتفاق، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000513": {
    "source": "aitchison-1933-vol11",
    "scope": "attribution",
    "info": 1,
    "why": "الادعاء عن مضمون نص المعاهدة، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }

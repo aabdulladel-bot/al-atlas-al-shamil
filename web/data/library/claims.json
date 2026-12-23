@@ -4671,7 +4671,7 @@
    "id": "cl_000000500",
    "link": "#c500",
    "era": 7,
-   "statement": "يذكر لوريمر أن الكويت نشأت في ما يبدو نحو أول القرن الثامن عشر، في رواية سنة 1716، وأن أول من استقرها من العتوب على الأرجح",
+   "statement": "يذكر لوريمر أن الكويت نشأت في ما يبدو نحو أول القرن الثامن عشر، وأن رواية واحدة تجعل ذلك سنة 1716، ويكاد يجزم بأن أول من استقر بها من العتوب",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
    "quote": "Kuwait seems to have come into existence about the commencement of the 18th",
    "hedge": "المصدر نفسه يصرّح بأن روايات التأسيس متضاربة، وسنة 1716 رواية واحدة منها. كُتب بعد الحدث بنحو قرنين",
@@ -4680,10 +4680,11 @@
    "source_grade": "B",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "society",
-    "politics"
+    "politics",
+    "population"
    ],
    "owner_reviewed": false
   },
@@ -4698,12 +4699,13 @@
    "chapter": "تاريخ الكويت، ص 1001",
    "source_id": "lorimer-1915-vol1-part1",
    "source_grade": "B",
-   "info_grade": 3,
+   "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
-    "society"
+    "society",
+    "trade"
    ],
    "owner_reviewed": false
   },
@@ -4711,7 +4713,7 @@
    "id": "cl_000000502",
    "link": "#c502",
    "era": 7,
-   "statement": "يذكر لوريمر أن الكويت في عهد الشيخ صباح (نحو 1859–1866) لم تكن فيها جمارك ولا ضرائب، وأن المال العام كان نحو عشرين ألف دولار في السنة يتبرع بها التجار وغيرهم، وأن التسامح الديني كان القاعدة",
+   "statement": "يذكر لوريمر أن بلدة الكويت في عهد الشيخ صباح (نحو 1859–1866) لم تكن فيها جمارك ولا ضرائب، وأن المال العام كان نحو عشرين ألف دولار في السنة يتبرع بها التجار وغيرهم، وأن التسامح الديني كان القاعدة، حتى مع اليهود",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
    "quote": "which was voluntarily contributed by merchants and others; and religious toleration, extending even to Jews, was the rule",
    "hedge": "وصف كُتب بعد نحو نصف قرن من تقارير بريطانية، و«التبرع» قد يخفي عُرفاً ملزماً. ولا يحدد المصدر هنا نوع الدولار",
@@ -4720,7 +4722,7 @@
    "source_grade": "B",
    "info_grade": 3,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
     "institutions",
@@ -4732,16 +4734,16 @@
    "id": "cl_000000503",
    "link": "#c503",
    "era": 7,
-   "statement": "يذكر لوريمر أن الشيخ مبارك أقام في مايو 1899 جمارك منتظمة في الكويت، وحصّل رسماً مزيداً قدره خمسة في المئة على الواردات كلها، ومنها الآتي من البصرة وسائر الموانئ التركية وكان يمر بلا رسم",
+   "statement": "يذكر لوريمر أن الشيخ مبارك أقام في مايو 1899 جمارك منتظمة في الكويت، وبدأ يحصّل رسماً مرفوعاً إلى خمسة في المئة على الواردات كلها، ومنها الآتي من البصرة وسائر الموانئ التركية وكان يمر بلا رسم",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
    "quote": "began to realise an enhanced duty of 5 per cent",
-   "hedge": "مصدر رسمي بريطاني، يقرأ الخطوة على أنها تحدٍّ للترك. و«الرسم المزيد» يدل على رسم أقل منه قبلها لا يذكر المصدر هنا قدره",
+   "hedge": "مصدر رسمي بريطاني، يقرأ الخطوة على أنها استعجال للمواجهة مع الترك. ولفظه «رسم مرفوع» يدل على رسم أقل منه قبلها لا يذكر المصدر هنا قدره",
    "chapter": "تاريخ الكويت، أحداث سنة 1899، ص 1024–1025",
    "source_id": "lorimer-1915-vol1-part1",
    "source_grade": "B",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
     "trade",
@@ -4756,16 +4758,17 @@
    "statement": "يجعل لوريمر أول تاريخ قطر الحديث نزول آل خليفة من العتوب الزبارة قادمين من الكويت، سنة 1766",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
    "quote": "The modern history of Qatar opens with the settlement at Zubarah",
-   "hedge": "بداية اختارها المؤلف من سجلات حكومة الهند، ويقول في الحاشية إن المصادر غيرها قليلة. ويذكر هو نفسه أن الحويلة وفويرط والدوحة كانت قائمة قبل ذلك",
+   "hedge": "بداية اختارها المؤلف. ويقول في الحاشية إن المصادر غير سجلات حكومة الهند قليلة، وإن الموجود من الكتب مجموع منها. ويذكر هو نفسه أن الحويلة وفويرط والدوحة كانت قائمة قبل ذلك",
    "chapter": "تاريخ قطر، ص 787",
    "source_id": "lorimer-1915-vol1-part1",
    "source_grade": "B",
-   "info_grade": 2,
-   "scope": "fact",
-   "grade_status": "model_draft",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "society"
+    "society",
+    "population"
    ],
    "owner_reviewed": false
   },
@@ -4782,10 +4785,11 @@
    "source_grade": "B",
    "info_grade": 2,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "institutions"
+    "institutions",
+    "society"
    ],
    "owner_reviewed": false
   },
@@ -4793,7 +4797,7 @@
    "id": "cl_000000506",
    "link": "#c506",
    "era": 7,
-   "statement": "يرى لوريمر أن البلاد كلها تعتمد في ثروتها على مدينة الكويت وحدها، وأن غلبة العاصمة السياسية فيها أعظم منها في أي بلد تقريباً",
+   "statement": "يرى لوريمر أن البلاد كلها تعتمد في ثروتها ورخائها على مدينة الكويت وحدها، وأن غلبة العاصمة السياسية فيها أعظم منها في أي بلد تقريباً",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
    "quote": "wealth and prosperity upon the one town, and the political predominance of the capital is here greater than in almost any country",
    "hedge": "مقارنة انطباعية بلا قياس",
@@ -4802,10 +4806,11 @@
    "source_grade": "B",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "economy"
+    "economy",
+    "society"
    ],
    "owner_reviewed": false
   },
@@ -4822,10 +4827,11 @@
    "source_grade": "B",
    "info_grade": 1,
    "scope": "fact",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
-    "trade"
+    "trade",
+    "agriculture"
    ],
    "owner_reviewed": false
   },
@@ -4833,19 +4839,20 @@
    "id": "cl_000000508",
    "link": "#c508",
    "era": 7,
-   "statement": "يذكر لوريمر أن الهنود البريطانيين القلائل في الدوحة كسد عملهم بعد أن دخل شيوخ آل ثاني أنفسهم في تجارة اللؤلؤ، فرحلوا جميعاً",
+   "statement": "يذكر لوريمر أن الهنود القلائل من رعايا بريطانيا في الدوحة كسد عملهم بسبب دخول شيوخ آل ثاني أنفسهم في تجارة اللؤلؤ، فرحلوا جميعاً",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
    "quote": "ceased to be profitable and all of them have now taken their departure",
-   "hedge": "العدد صغير: قلة، منهم اثنان أو ثلاثة مقيمون دائماً. والمصدر البريطاني معنيّ برعايا بريطانيا، ولا يذكر أثر رحيلهم في الجباية، ولا رواية قطرية تقابله هنا",
+   "hedge": "العدد صغير: قلة، منهم اثنان أو ثلاثة مقيمون دائماً. والتعليل للمؤلف وحده، وقد تكون لرحيلهم أسباب أخرى. والمصدر البريطاني معنيّ برعايا بريطانيا، ولا يذكر أثر رحيلهم في الجباية، ولا رواية قطرية تقابله هنا",
    "chapter": "الدوحة، ص 490",
    "source_id": "lorimer-1908-vol2",
    "source_grade": "B",
-   "info_grade": 3,
-   "scope": "fact",
-   "grade_status": "model_draft",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
    "domains": [
     "trade",
-    "economy"
+    "economy",
+    "population"
    ],
    "owner_reviewed": false
   },
@@ -4853,19 +4860,20 @@
    "id": "cl_000000509",
    "link": "#c509",
    "era": 7,
-   "statement": "يرى لوريمر أن السلطة التركية في قطر اسمية، لا تتجاوز أسوار مواقعها العسكرية إلا قليلاً، وإن أحكم الترك رقابتهم على العلاقات الخارجية لشيخ الدوحة",
+   "statement": "يرى لوريمر أن السلطة التركية في قطر اسمية، لا تتجاوز أسوار مواقعها العسكرية أو تتجاوزها بقليل، وإن أحكم الترك سيطرتهم على العلاقات الخارجية لشيخ الدوحة",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
    "quote": "is merely nominal extending to little or no distance beyond the walls of their military posts",
-   "hedge": "بريطانيا كانت تنكر حق الدولة العثمانية في قطر، فالحكم هنا حكم خصم، ولا رواية عثمانية تقابله",
+   "hedge": "بريطانيا كانت تنكر حق الدولة العثمانية في قطر، فالحكم هنا حكم خصم، ولا رواية عثمانية تقابله. ويستشهد لوريمر في الحاشية برحالة ألماني، هو بوركهارت، ولم نقابل نصه",
    "chapter": "قطر: الوضع السياسي، ص 1534",
    "source_id": "lorimer-1908-vol2",
    "source_grade": "B",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "war"
+    "war",
+    "institutions"
    ],
    "owner_reviewed": false
   },
@@ -4873,16 +4881,16 @@
    "id": "cl_000000510",
    "link": "#c510",
    "era": 7,
-   "statement": "يذكر لوريمر أن أهل الدوحة تبدو عليهم في الغالب قلة العافية، وأن ذلك يُنسب إلى مواظبتهم على الغوص على اللؤلؤ",
+   "statement": "يذكر لوريمر أن أهل الدوحة تبدو عليهم في الغالب قلة العافية، وأن ذلك يُنسب إلى مواظبتهم على الغوص على اللؤلؤ، وهو عمل يصفه بأنه شديد الوطأة على البدن",
    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
    "quote": "this being a form of employment which places a severe strain on the human constitution",
-   "hedge": "ملاحظة عامة منسوبة إلى غير مسمّى، بلا قياس طبي",
+   "hedge": "الاقتباس يثبت وصف العمل، والمظهر ونسبته في الجملة نفسها قبله. وهي ملاحظة عامة منسوبة إلى غير مسمّى، بلا قياس طبي",
    "chapter": "الدوحة، ص 490",
    "source_id": "lorimer-1908-vol2",
    "source_grade": "B",
-   "info_grade": 3,
-   "scope": "fact",
-   "grade_status": "model_draft",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
    "domains": [
     "health",
     "economy"
@@ -4893,19 +4901,20 @@
    "id": "cl_000000511",
    "link": "#c511",
    "era": 7,
-   "statement": "ينقل بالغريف عن محمد بن ثاني، شيخ البدع، قوله إن أهل قطر جميعاً، من أعلاهم إلى أدناهم، عبيد لسيد واحد هو اللؤلؤ",
+   "statement": "ينقل بالغريف عن محمد بن ثاني، شيخ البدع، قوله: كلنا، من أعلانا إلى أدنانا، عبيد لسيد واحد هو اللؤلؤ",
    "attributed_to": "بالغريف، رحلة سنة في وسط الجزيرة وشرقها، المجلد الثاني (لندن، 1865)",
    "quote": "We are all from the highest to the lowest slaves of one master, Pearl",
-   "hedge": "قول منقول بالإنجليزية عن حديث بالعربية، والناقل رحّالة ردّ معاصروه بعض أخباره. والبدع من أحياء الدوحة اليوم",
+   "hedge": "قول منقول بالإنجليزية عن حديث بالعربية، والسياق يدل على أن المقصود أهل قطر. ولوريمر يصف خبر رحلة أخرى لبالغريف، إلى الخرفة، بأنه لا يبعث على الثقة. والبدع من أحياء الدوحة اليوم",
    "chapter": "البحرين وقطر، ص 232",
    "source_id": "palgrave-1865-vol2",
    "source_grade": "C",
    "info_grade": 2,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "economy",
-    "culture"
+    "culture",
+    "society"
    ],
    "owner_reviewed": false
   },
@@ -4913,16 +4922,16 @@
    "id": "cl_000000512",
    "link": "#c512",
    "era": 7,
-   "statement": "يتعهد الشيخ مبارك في اتفاق 1899، عن نفسه وورثته وخلفائه، ألا يتنازل عن شيء من أرضه، بيعاً أو تأجيراً أو رهناً، لحكومة أخرى أو رعاياها بلا موافقة بريطانية سابقة",
+   "statement": "يتعهد الشيخ مبارك في اتفاق 1899، عن نفسه وورثته وخلفائه، ألا يتنازل عن شيء من أرضه أو يبيعه أو يؤجره أو يرهنه أو يعطيه للإشغال أو لأي غرض آخر، لحكومة أخرى أو رعاياها، بلا موافقة بريطانية سابقة",
    "attributed_to": "اتفاق 23 يناير 1899 بين الشيخ مبارك والحكومة البريطانية (ترجمة إنجليزية، في مجموعة آيتشيسون، المجلد 11، 1933)",
    "quote": "any portion of his territory to the Government or subjects of any other Power without the previous consent of Her Majesty’s Government",
-   "hedge": "النص المنشور ترجمة إنجليزية للأصل العربي. وهو يثبت مضمون التعهد، لا ظروف توقيعه ولا العمل به",
+   "hedge": "النص المنشور ترجمة إنجليزية للأصل العربي. وفي الاتفاق تعهد آخر، ألا يستقبل وكيلاً أو ممثلاً لدولة أخرى بلا إذن بريطاني. وهو يثبت مضمون التعهد، لا ظروف توقيعه ولا العمل به",
    "chapter": "الوثيقة رقم 36: اتفاق 23 يناير 1899، ص 262",
    "source_id": "aitchison-1933-vol11",
    "source_grade": "A",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
     "institutions"
@@ -4936,16 +4945,17 @@
    "statement": "تتعهد بريطانيا في معاهدة 1916 بحماية شيخ قطر ورعاياه وأرضه من كل عدوان بحري، وبمساعٍ حميدة إن هوجموا براً داخل قطر",
    "attributed_to": "معاهدة 3 نوفمبر 1916 بين الحكومة البريطانية والشيخ عبد الله بن جاسم آل ثاني (في مجموعة آيتشيسون، المجلد 11، 1933)",
    "quote": "undertake to protect me and my subjects and territory from all aggression by sea",
-   "hedge": "التعهد مشروط بألا يكون العدوان ردّاً على فعل من الشيخ أو رعاياه، ويقابله في مواد أخرى تقييد صلته بالدول الأخرى. وتذكر المجموعة نفسها أن العمل بالمواد 7 و8 و9 أُجّل",
+   "hedge": "التعهد مشروط بألا يكون العدوان ردّاً على فعل من الشيخ أو رعاياه، ويقابله في مواد أخرى تقييد صلته بالدول الأخرى. وفي المادة العاشرة أيضاً تعهد ببذل الجهد في التعويض عما يلحقهم في البحر. وتذكر المجموعة نفسها (ص 201) أن العمل بالمواد 7 و8 و9 أُجّل",
    "chapter": "الوثيقة رقم 33: معاهدة 3 نوفمبر 1916، المادتان 10 و11، ص 260",
    "source_id": "aitchison-1933-vol11",
    "source_grade": "A",
    "info_grade": 1,
    "scope": "attribution",
-   "grade_status": "model_draft",
+   "grade_status": "delegated_review",
    "domains": [
     "politics",
-    "war"
+    "war",
+    "institutions"
    ],
    "owner_reviewed": false
   }
