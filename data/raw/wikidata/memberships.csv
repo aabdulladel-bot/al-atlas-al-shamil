@@ -12,6 +12,7 @@ AFG,http://www.wikidata.org/entity/Q392739,الوكالة الدولية للط�
 AFG,http://www.wikidata.org/entity/Q47543,منظمة التعاون الإسلامي,Organisation of Islamic Cooperation
 AFG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 AFG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+AFG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AFG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AFG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AFG,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -35,7 +36,7 @@ AGO,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 AGO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 AGO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 AGO,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
-AGO,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+AGO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AGO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AGO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AGO,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -57,6 +58,7 @@ ALB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ALB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ALB,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 ALB,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+ALB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ALB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ALB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ALB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -73,6 +75,7 @@ AND,http://www.wikidata.org/entity/Q186444,معاهدة الحد من انتشا
 AND,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 AND,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من التأشيرة,Visa Waiver Program
 AND,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
+AND,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AND,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AND,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AND,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -99,7 +102,7 @@ ARE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ARE,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 ARE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ARE,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
-ARE,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+ARE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ARE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ARE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ARE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -129,10 +132,10 @@ ARG,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 ARG,http://www.wikidata.org/entity/Q392739,الوكالة الدولية للطاقة المتجددة,International Renewable Energy Agency
 ARG,http://www.wikidata.org/entity/Q4230,اتحاد دول أمريكا الجنوبية,Union of South American Nations
 ARG,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
-ARG,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 ARG,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 ARG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ARG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+ARG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ARG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ARG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ARG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -163,6 +166,7 @@ ARM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ARM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ARM,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 ARM,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+ARM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ARM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ARM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ARM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -190,6 +194,7 @@ ATG,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 ATG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ATG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ATG,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+ATG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ATG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ATG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ATG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -227,9 +232,9 @@ AUS,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 AUS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 AUS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 AUS,http://www.wikidata.org/entity/Q757276,منتدى جزر المحيط الهادئ,Pacific Islands Forum
-AUS,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
 AUS,http://www.wikidata.org/entity/Q7768229,برنامج التعاون التقني,The Technical Cooperation Program
 AUS,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+AUS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AUS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AUS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AUS,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -269,6 +274,7 @@ AUT,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 AUT,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 AUT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 AUT,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+AUT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AUT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AUT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AUT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -300,6 +306,7 @@ AZE,http://www.wikidata.org/entity/Q596850,منظمة الدول التركية,
 AZE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 AZE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 AZE,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+AZE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 AZE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 AZE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 AZE,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -326,6 +333,7 @@ BDI,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 BDI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BDI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BDI,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+BDI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BDI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BDI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BDI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -369,6 +377,7 @@ BEL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 BEL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BEL,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 BEL,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+BEL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BEL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BEL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BEL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -403,6 +412,7 @@ BEN,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 BEN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BEN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BEN,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+BEN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BEN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BEN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BEN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -430,6 +440,7 @@ BFA,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 BFA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BFA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BFA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+BFA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BFA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BFA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BFA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -453,6 +464,7 @@ BGD,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 BGD,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BGD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BGD,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BGD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BGD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BGD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BGD,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -487,6 +499,7 @@ BGR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 BGR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BGR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 BGR,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+BGR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BGR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BGR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BGR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -516,6 +529,7 @@ BHR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 BHR,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 BHR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BHR,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+BHR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BHR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BHR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BHR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -542,6 +556,7 @@ BHS,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 BHS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BHS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BHS,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BHS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BHS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BHS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BHS,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -561,6 +576,7 @@ BIH,http://www.wikidata.org/entity/Q498496,المركز الدولي لتطوي�
 BIH,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BIH,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BIH,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+BIH,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BIH,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BIH,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BIH,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -587,6 +603,7 @@ BLR,http://www.wikidata.org/entity/Q485207,منظمة شانغهاي للتعا�
 BLR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BLR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BLR,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+BLR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BLR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BLR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BLR,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -616,6 +633,7 @@ BLZ,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 BLZ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BLZ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BLZ,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BLZ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BLZ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BLZ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BLZ,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -637,6 +655,7 @@ BOL,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
 BOL,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 BOL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BOL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+BOL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BOL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BOL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BOL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -671,7 +690,6 @@ BRA,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 BRA,http://www.wikidata.org/entity/Q4230,اتحاد دول أمريكا الجنوبية,Union of South American Nations
 BRA,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
 BRA,http://www.wikidata.org/entity/Q467938,,Summits of the Americas
-BRA,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 BRA,http://www.wikidata.org/entity/Q47488,المحكمة الجنائية الدولية,International Criminal Court
 BRA,http://www.wikidata.org/entity/Q47539,,South Atlantic Peace and Cooperation Zone
 BRA,http://www.wikidata.org/entity/Q499151,البرلمان الأمريكي اللاتيني,Latin American and Caribbean Parliament
@@ -682,6 +700,7 @@ BRA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 BRA,http://www.wikidata.org/entity/Q605595,النظام الاقتصادي لأمريكا اللاتينية,Latin American and the Caribbean Economic System
 BRA,http://www.wikidata.org/entity/Q607301,رابطة أمريكا اللاتينية للتكامل,Latin American Integration Association
 BRA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+BRA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BRA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BRA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BRA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -708,6 +727,7 @@ BRB,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 BRB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BRB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BRB,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BRB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BRB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BRB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BRB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -729,6 +749,7 @@ BRN,http://www.wikidata.org/entity/Q47543,منظمة التعاون الإسلا
 BRN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BRN,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
 BRN,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BRN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BRN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BRN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BRN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -746,6 +767,7 @@ BTN,http://www.wikidata.org/entity/Q191384,البنك الدولي للإنشا�
 BTN,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 BTN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 BTN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+BTN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BTN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BTN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BTN,http://www.wikidata.org/entity/Q795985,مبادرة خليج البنغال للتعاون التقني والاقتصادي المتعدد القطاعات,Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation
@@ -767,6 +789,7 @@ BWA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 BWA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 BWA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 BWA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+BWA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 BWA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 BWA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 BWA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -797,6 +820,7 @@ CAF,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 CAF,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CAF,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CAF,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+CAF,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CAF,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CAF,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CAF,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -840,6 +864,7 @@ CAN,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Coun
 CAN,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
 CAN,http://www.wikidata.org/entity/Q7768229,برنامج التعاون التقني,The Technical Cooperation Program
 CAN,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+CAN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CAN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CAN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CAN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -878,6 +903,7 @@ CHE,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 CHE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CHE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CHE,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+CHE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CHE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CHE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CHE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -907,11 +933,11 @@ CHL,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 CHL,http://www.wikidata.org/entity/Q41550,منظمة التعاون الاقتصادي والتنمية,Organization for Economic Cooperation and Development
 CHL,http://www.wikidata.org/entity/Q4230,اتحاد دول أمريكا الجنوبية,Union of South American Nations
 CHL,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من التأشيرة,Visa Waiver Program
-CHL,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 CHL,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 CHL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CHL,http://www.wikidata.org/entity/Q60746147,,Carbon Neutrality Coalition
 CHL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+CHL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CHL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CHL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CHL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -943,6 +969,7 @@ CHN,http://www.wikidata.org/entity/Q485207,منظمة شانغهاي للتعا�
 CHN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 CHN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CHN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+CHN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CHN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CHN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CHN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -973,6 +1000,7 @@ CIV,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 CIV,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CIV,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CIV,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+CIV,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CIV,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CIV,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CIV,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1008,6 +1036,7 @@ CMR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 CMR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CMR,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 CMR,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+CMR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CMR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CMR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CMR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1035,6 +1064,7 @@ COD,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 COD,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 COD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 COD,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+COD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 COD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 COD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 COD,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1063,6 +1093,7 @@ COG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 COG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 COG,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 COG,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+COG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 COG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 COG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 COG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1090,6 +1121,7 @@ COL,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,An
 COL,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 COL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 COL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+COL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 COL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 COL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 COL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1117,8 +1149,10 @@ COM,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 COM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 COM,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 COM,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+COM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 COM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 COM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
+COM,http://www.wikidata.org/entity/Q816706,مجموعة التنمية لإفريقيا الجنوبية,Southern African Development Community
 COM,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
 COM,http://www.wikidata.org/entity/Q842490,منظمة حظر الأسلحة الكيميائية,Organisation for the Prohibition of Chemical Weapons
 COM,http://www.wikidata.org/entity/Q8475,منظمة الشرطة الجنائية الدولية,Interpol
@@ -1175,6 +1209,7 @@ CRI,http://www.wikidata.org/entity/Q41550,منظمة التعاون الاقتص
 CRI,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 CRI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 CRI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+CRI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CRI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CRI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CRI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1219,6 +1254,7 @@ CYP,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 CYP,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CYP,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 CYP,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+CYP,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CYP,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CYP,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CYP,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1258,6 +1294,7 @@ CZE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 CZE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 CZE,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 CZE,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+CZE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 CZE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 CZE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 CZE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1364,6 +1401,7 @@ DJI,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 DJI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 DJI,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 DJI,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+DJI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 DJI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 DJI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 DJI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1388,6 +1426,7 @@ DMA,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 DMA,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 DMA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 DMA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+DMA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 DMA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 DMA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 DMA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1426,6 +1465,7 @@ DNK,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 DNK,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 DNK,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 DNK,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+DNK,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 DNK,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 DNK,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 DNK,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1459,6 +1499,7 @@ DOM,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 DOM,http://www.wikidata.org/entity/Q5008818,,Caribbean Forum
 DOM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 DOM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+DOM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 DOM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 DOM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 DOM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1488,6 +1529,7 @@ DZA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 DZA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 DZA,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
 DZA,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+DZA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 DZA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 DZA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 DZA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1512,6 +1554,7 @@ ECU,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,An
 ECU,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 ECU,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ECU,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+ECU,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ECU,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ECU,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ECU,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1540,6 +1583,7 @@ EGY,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 EGY,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 EGY,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 EGY,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+EGY,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 EGY,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 EGY,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 EGY,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1559,6 +1603,7 @@ ERI,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 ERI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ERI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ERI,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+ERI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ERI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ERI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ERI,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -1597,6 +1642,7 @@ ESP,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ESP,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ESP,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 ESP,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+ESP,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ESP,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ESP,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ESP,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1635,6 +1681,7 @@ EST,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 EST,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 EST,http://www.wikidata.org/entity/Q670356,مجلس البلطيق,Baltic Assembly
 EST,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+EST,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 EST,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 EST,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 EST,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1666,6 +1713,7 @@ ETH,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ETH,http://www.wikidata.org/entity/Q60746147,,Carbon Neutrality Coalition
 ETH,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ETH,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+ETH,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ETH,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ETH,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ETH,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -1704,6 +1752,7 @@ FIN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 FIN,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 FIN,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 FIN,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+FIN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 FIN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 FIN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 FIN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1732,6 +1781,7 @@ FJI,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 FJI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 FJI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 FJI,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+FJI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 FJI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 FJI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 FJI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1778,6 +1828,7 @@ FRA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 FRA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 FRA,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 FRA,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+FRA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 FRA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 FRA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 FRA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1800,6 +1851,7 @@ FSM,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا و
 FSM,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 FSM,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 FSM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+FSM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 FSM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 FSM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 FSM,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -1831,6 +1883,7 @@ GAB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 GAB,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 GAB,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
 GAB,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+GAB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GAB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GAB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GAB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1874,6 +1927,8 @@ GBR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 GBR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 GBR,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
 GBR,http://www.wikidata.org/entity/Q7768229,برنامج التعاون التقني,The Technical Cooperation Program
+GBR,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+GBR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GBR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GBR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
 GBR,http://www.wikidata.org/entity/Q782942,مجموعة أستراليا,Australia Group
@@ -1906,6 +1961,7 @@ GEO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 GEO,http://www.wikidata.org/entity/Q61923,منظمة السياحة العالمية,United Nations World Tourism Organization
 GEO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GEO,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+GEO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GEO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GEO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GEO,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1931,6 +1987,7 @@ GHA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 GHA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GHA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 GHA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+GHA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GHA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GHA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GHA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1959,6 +2016,7 @@ GIN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 GIN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 GIN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GIN,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+GIN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GIN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GIN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GIN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -1983,6 +2041,7 @@ GMB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 GMB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GMB,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 GMB,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+GMB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GMB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GMB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GMB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2012,6 +2071,7 @@ GNB,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 GNB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 GNB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GNB,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+GNB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GNB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GNB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GNB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2039,6 +2099,7 @@ GNQ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 GNQ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GNQ,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 GNQ,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+GNQ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GNQ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GNQ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GNQ,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2071,6 +2132,7 @@ GRC,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 GRC,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GRC,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 GRC,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+GRC,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GRC,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GRC,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GRC,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2101,6 +2163,7 @@ GRD,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 GRD,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 GRD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GRD,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+GRD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GRD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GRD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GRD,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2125,6 +2188,7 @@ GTM,http://www.wikidata.org/entity/Q3369762,وكالة حظر الأسلحة ا�
 GTM,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 GTM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 GTM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+GTM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GTM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GTM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GTM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2151,6 +2215,7 @@ GUY,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 GUY,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 GUY,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 GUY,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+GUY,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 GUY,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 GUY,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 GUY,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2174,6 +2239,7 @@ HND,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 HND,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 HND,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 HND,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+HND,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 HND,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 HND,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 HND,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2201,6 +2267,7 @@ HRV,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 HRV,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 HRV,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 HRV,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+HRV,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 HRV,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 HRV,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 HRV,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2233,6 +2300,7 @@ HTI,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 HTI,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 HTI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 HTI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+HTI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 HTI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 HTI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 HTI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2265,6 +2333,7 @@ HUN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 HUN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 HUN,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 HUN,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+HUN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 HUN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 HUN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 HUN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2296,6 +2365,7 @@ IDN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 IDN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 IDN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 IDN,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+IDN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 IDN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 IDN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 IDN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2325,6 +2395,7 @@ IND,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 IND,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 IND,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 IND,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+IND,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 IND,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 IND,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 IND,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2359,6 +2430,7 @@ IRL,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 IRL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 IRL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 IRL,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+IRL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 IRL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 IRL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 IRL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2386,6 +2458,7 @@ IRN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 IRN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 IRN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 IRN,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+IRN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 IRN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 IRN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 IRN,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2408,6 +2481,7 @@ IRQ,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 IRQ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 IRQ,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
 IRQ,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+IRQ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 IRQ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 IRQ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 IRQ,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2436,6 +2510,7 @@ ISL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ISL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ISL,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 ISL,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+ISL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ISL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ISL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ISL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2463,6 +2538,7 @@ ISR,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 ISR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ISR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ISR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+ISR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ISR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ISR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
 ISR,http://www.wikidata.org/entity/Q823428,فرقة العمل المعنية بالتعاون الدولي بشأن التثقيف بشأن المحرقة وإحياء ذكراها والبحث فيها,International Holocaust Remembrance Alliance
@@ -2563,6 +2639,7 @@ JAM,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 JAM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 JAM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 JAM,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+JAM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 JAM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 JAM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 JAM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2584,6 +2661,7 @@ JOR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 JOR,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 JOR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 JOR,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+JOR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 JOR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 JOR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 JOR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2613,6 +2691,7 @@ JPN,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من ال�
 JPN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 JPN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 JPN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+JPN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 JPN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 JPN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 JPN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2645,6 +2724,7 @@ KAZ,http://www.wikidata.org/entity/Q596850,منظمة الدول التركية,
 KAZ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 KAZ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KAZ,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+KAZ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KAZ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KAZ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KAZ,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -2668,6 +2748,7 @@ KEN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 KEN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KEN,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 KEN,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+KEN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KEN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KEN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KEN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2694,6 +2775,7 @@ KGZ,http://www.wikidata.org/entity/Q596850,منظمة الدول التركية,
 KGZ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 KGZ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KGZ,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+KGZ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KGZ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KGZ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KGZ,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2714,6 +2796,7 @@ KHM,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 KHM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 KHM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KHM,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+KHM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KHM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KHM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KHM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2733,6 +2816,7 @@ KIR,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 KIR,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 KIR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KIR,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+KIR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KIR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KIR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KIR,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2754,6 +2838,7 @@ KNA,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 KNA,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 KNA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KNA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+KNA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KNA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KNA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KNA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2782,6 +2867,7 @@ KOR,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من ال�
 KOR,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 KOR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 KOR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+KOR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KOR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KOR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KOR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2812,6 +2898,7 @@ KWT,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 KWT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 KWT,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
 KWT,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+KWT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 KWT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 KWT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 KWT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2829,6 +2916,7 @@ LAO,http://www.wikidata.org/entity/Q191384,البنك الدولي للإنشا�
 LAO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 LAO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LAO,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+LAO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LAO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LAO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LAO,http://www.wikidata.org/entity/Q7886981,منتدى آسيان الإقليمي,ASEAN Regional Forum
@@ -2851,6 +2939,7 @@ LBN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 LBN,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 LBN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LBN,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+LBN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LBN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LBN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LBN,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2873,6 +2962,7 @@ LBR,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 LBR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 LBR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LBR,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+LBR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LBR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LBR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LBR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2900,6 +2990,7 @@ LBY,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 LBY,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 LBY,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
 LBY,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+LBY,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LBY,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LBY,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LBY,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -2924,6 +3015,7 @@ LCA,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 LCA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 LCA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LCA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+LCA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LCA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LCA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LCA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2946,6 +3038,7 @@ LIE,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من ال�
 LIE,http://www.wikidata.org/entity/Q47488,المحكمة الجنائية الدولية,International Criminal Court
 LIE,http://www.wikidata.org/entity/Q488981,البنك الأوروبي لإعادة البناء والتنمية,European Bank for Reconstruction and Development
 LIE,http://www.wikidata.org/entity/Q659012,لجنة الأمم المتحدة الاقتصادية لأوروبا,United Nations Economic Commission for Europe
+LIE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LIE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
 LIE,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
 LIE,http://www.wikidata.org/entity/Q842490,منظمة حظر الأسلحة الكيميائية,Organisation for the Prohibition of Chemical Weapons
@@ -2964,6 +3057,7 @@ LKA,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 LKA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 LKA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LKA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+LKA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LKA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LKA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LKA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -2989,6 +3083,7 @@ LSO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 LSO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LSO,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 LSO,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+LSO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LSO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LSO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LSO,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3017,6 +3112,7 @@ LTU,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 LTU,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 LTU,http://www.wikidata.org/entity/Q670356,مجلس البلطيق,Baltic Assembly
 LTU,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+LTU,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LTU,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LTU,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LTU,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3060,6 +3156,7 @@ LUX,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 LUX,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 LUX,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 LUX,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+LUX,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LUX,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LUX,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LUX,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3096,6 +3193,7 @@ LVA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 LVA,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 LVA,http://www.wikidata.org/entity/Q670356,مجلس البلطيق,Baltic Assembly
 LVA,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+LVA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 LVA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 LVA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 LVA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3134,6 +3232,7 @@ MAR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 MAR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 MAR,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 MAR,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+MAR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MAR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MAR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MAR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3174,6 +3273,7 @@ MDA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MDA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MDA,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 MDA,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+MDA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MDA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MDA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MDA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3200,6 +3300,7 @@ MDG,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 MDG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 MDG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MDG,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+MDG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MDG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MDG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MDG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3221,6 +3322,7 @@ MDV,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 MDV,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 MDV,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MDV,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MDV,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MDV,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MDV,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MDV,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3255,7 +3357,6 @@ MEX,http://www.wikidata.org/entity/Q3772571,بنك التنمية الكاريب
 MEX,http://www.wikidata.org/entity/Q40970,اللجنة الأولمبية الدولية,International Olympic Committee
 MEX,http://www.wikidata.org/entity/Q41550,منظمة التعاون الاقتصادي والتنمية,Organization for Economic Cooperation and Development
 MEX,http://www.wikidata.org/entity/Q41984,الوكالة الدولية للطاقة الذرية,International Atomic Energy Agency
-MEX,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
 MEX,http://www.wikidata.org/entity/Q469076,الاتفاقية الأمريكية لحقوق الإنسان,American Convention on Human Rights
 MEX,http://www.wikidata.org/entity/Q472311,منظمة الهجرة الدولية,International Organization for Migration
 MEX,http://www.wikidata.org/entity/Q47488,المحكمة الجنائية الدولية,International Criminal Court
@@ -3267,6 +3368,7 @@ MEX,http://www.wikidata.org/entity/Q607301,رابطة أمريكا اللاتي�
 MEX,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MEX,http://www.wikidata.org/entity/Q689859,الصندوق الدولي للتنمية الزراعية,International Fund for Agricultural Development
 MEX,http://www.wikidata.org/entity/Q7178,الحركة الدولية للصليب الأحمر والهلال الأحمر,International Red Cross and Red Crescent Movement
+MEX,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MEX,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MEX,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MEX,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3286,6 +3388,7 @@ MHL,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا و
 MHL,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 MHL,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 MHL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+MHL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MHL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MHL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MHL,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -3304,6 +3407,7 @@ MKD,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MKD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MKD,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 MKD,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+MKD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MKD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MKD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MKD,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3334,6 +3438,7 @@ MLI,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 MLI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 MLI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MLI,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+MLI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MLI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MLI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MLI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3359,6 +3464,7 @@ MLT,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MLT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MLT,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 MLT,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MLT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MLT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MLT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MLT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3380,6 +3486,7 @@ MMR,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 MMR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 MMR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MMR,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+MMR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MMR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MMR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MMR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3401,6 +3508,7 @@ MNE,http://www.wikidata.org/entity/Q61466832,,Montenegro–Ukraine Free Trade Ar
 MNE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MNE,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 MNE,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+MNE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MNE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MNE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MNE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3422,6 +3530,7 @@ MNG,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 MNG,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 MNG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 MNG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+MNG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MNG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MNG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MNG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3448,6 +3557,7 @@ MOZ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MOZ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MOZ,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 MOZ,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MOZ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MOZ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MOZ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MOZ,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3478,6 +3588,7 @@ MRT,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 MRT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MRT,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 MRT,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+MRT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MRT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MRT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MRT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3504,6 +3615,7 @@ MUS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MUS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MUS,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 MUS,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MUS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MUS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MUS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MUS,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3526,6 +3638,7 @@ MWI,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MWI,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MWI,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 MWI,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MWI,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MWI,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MWI,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MWI,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3551,6 +3664,7 @@ MYS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 MYS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 MYS,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
 MYS,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+MYS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 MYS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 MYS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 MYS,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3574,6 +3688,7 @@ NAM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 NAM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 NAM,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 NAM,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+NAM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NAM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NAM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NAM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3602,6 +3717,7 @@ NER,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 NER,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 NER,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 NER,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+NER,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NER,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NER,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NER,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3634,6 +3750,7 @@ NGA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 NGA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 NGA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
 NGA,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+NGA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NGA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NGA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NGA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3643,7 +3760,6 @@ NGA,http://www.wikidata.org/entity/Q8475,منظمة الشرطة الجنائي�
 NGA,http://www.wikidata.org/entity/Q899770,المركز الدولي لتسوية المنازعات الاستشارية,International Centre for Settlement of Investment Disputes
 NIC,http://www.wikidata.org/entity/Q1043527,وكالة ضمان الاستثمار متعدد الأطراف,Multilateral Investment Guarantee Agency
 NIC,http://www.wikidata.org/entity/Q1065,الأمم المتحدة,United Nations
-NIC,http://www.wikidata.org/entity/Q123759,منظمة البلدان الأمريكية,Organization of American States
 NIC,http://www.wikidata.org/entity/Q12585,أمريكا اللاتينية,Latin America
 NIC,http://www.wikidata.org/entity/Q162656,المنظمة الدولية للحماية المدنية,International Civil Defence Organisation
 NIC,http://www.wikidata.org/entity/Q170424,المنظمة العالمية للأرصاد الجوية,World Meteorological Organization
@@ -3658,6 +3774,7 @@ NIC,http://www.wikidata.org/entity/Q3369762,وكالة حظر الأسلحة ا�
 NIC,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 NIC,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 NIC,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+NIC,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NIC,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NIC,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NIC,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3777,6 +3894,7 @@ NOR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 NOR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 NOR,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 NOR,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+NOR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NOR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NOR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NOR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3803,6 +3921,7 @@ NPL,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 NPL,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 NPL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 NPL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+NPL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NPL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NPL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NPL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3820,6 +3939,7 @@ NRU,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا و
 NRU,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 NRU,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 NRU,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+NRU,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NRU,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NRU,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NRU,http://www.wikidata.org/entity/Q842490,منظمة حظر الأسلحة الكيميائية,Organisation for the Prohibition of Chemical Weapons
@@ -3850,6 +3970,7 @@ NZL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 NZL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 NZL,http://www.wikidata.org/entity/Q7768229,برنامج التعاون التقني,The Technical Cooperation Program
 NZL,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+NZL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 NZL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 NZL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 NZL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3886,6 +4007,7 @@ OMN,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 OMN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 OMN,http://www.wikidata.org/entity/Q689859,الصندوق الدولي للتنمية الزراعية,International Fund for Agricultural Development
 OMN,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+OMN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 OMN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 OMN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 OMN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3909,6 +4031,7 @@ PAK,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 PAK,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PAK,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 PAK,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+PAK,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PAK,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PAK,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PAK,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3931,6 +4054,7 @@ PAN,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 PAN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 PAN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PAN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+PAN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PAN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PAN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PAN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3955,6 +4079,7 @@ PER,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,An
 PER,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 PER,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PER,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+PER,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PER,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PER,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PER,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3976,6 +4101,7 @@ PHL,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 PHL,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PHL,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 PHL,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+PHL,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PHL,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PHL,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PHL,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -3993,6 +4119,7 @@ PLW,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا و
 PLW,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 PLW,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PLW,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+PLW,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PLW,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PLW,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PLW,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4012,6 +4139,7 @@ PNG,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 PNG,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PNG,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 PNG,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+PNG,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PNG,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PNG,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PNG,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4076,7 +4204,6 @@ PRK,http://www.wikidata.org/entity/Q182000,مؤتمر الأمم المتحدة 
 PRK,http://www.wikidata.org/entity/Q189062,دول نووية,states with nuclear weapons
 PRK,http://www.wikidata.org/entity/Q201054,المنظمة البحرية الدولية,International Maritime Organization
 PRK,http://www.wikidata.org/entity/Q233611,المنظمة الهيدروغرافية الدولية,International Hydrographic Organization
-PRK,http://www.wikidata.org/entity/Q318693,منظمة معاهدة الأمن الجماعي,Collective Security Treaty Organization
 PRK,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 PRK,http://www.wikidata.org/entity/Q386120,منظمة الأمم المتحدة للتنمية الصناعية,United Nations Industrial Development Organization
 PRK,http://www.wikidata.org/entity/Q40970,اللجنة الأولمبية الدولية,International Olympic Committee
@@ -4120,6 +4247,7 @@ PRT,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 PRT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 PRT,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 PRT,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+PRT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PRT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PRT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
 PRT,http://www.wikidata.org/entity/Q782942,مجموعة أستراليا,Australia Group
@@ -4145,10 +4273,10 @@ PRY,http://www.wikidata.org/entity/Q3369762,وكالة حظر الأسلحة ا�
 PRY,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 PRY,http://www.wikidata.org/entity/Q4230,اتحاد دول أمريكا الجنوبية,Union of South American Nations
 PRY,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
-PRY,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 PRY,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 PRY,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 PRY,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+PRY,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 PRY,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 PRY,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 PRY,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4183,6 +4311,7 @@ QAT,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 QAT,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 QAT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 QAT,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+QAT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 QAT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 QAT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 QAT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4215,6 +4344,7 @@ ROU,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ROU,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ROU,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 ROU,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+ROU,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ROU,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ROU,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ROU,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4256,6 +4386,7 @@ RUS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 RUS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 RUS,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 RUS,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+RUS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 RUS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 RUS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 RUS,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4283,6 +4414,7 @@ RWA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 RWA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 RWA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 RWA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+RWA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 RWA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 RWA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 RWA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4312,6 +4444,7 @@ SAU,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 SAU,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SAU,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
 SAU,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+SAU,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SAU,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SAU,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SAU,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4340,6 +4473,7 @@ SDN,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 SDN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SDN,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 SDN,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+SDN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SDN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SDN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SDN,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4367,6 +4501,7 @@ SEN,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 SEN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 SEN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SEN,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+SEN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SEN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SEN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SEN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4392,6 +4527,7 @@ SGP,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 SGP,http://www.wikidata.org/entity/Q734958,منظمة مدن التراث العالمي,Organization of World Heritage Cities
 SGP,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
 SGP,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+SGP,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SGP,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SGP,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SGP,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4413,6 +4549,7 @@ SLB,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 SLB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 SLB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SLB,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+SLB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SLB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SLB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SLB,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4437,6 +4574,7 @@ SLE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SLE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SLE,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 SLE,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+SLE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SLE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SLE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SLE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4460,6 +4598,7 @@ SLV,http://www.wikidata.org/entity/Q3369762,وكالة حظر الأسلحة ا�
 SLV,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 SLV,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 SLV,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+SLV,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SLV,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SLV,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SLV,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4473,6 +4612,7 @@ SMR,http://www.wikidata.org/entity/Q186444,معاهدة الحد من انتشا
 SMR,http://www.wikidata.org/entity/Q191384,البنك الدولي للإنشاء والتعمير,International Bank for Reconstruction and Development
 SMR,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 SMR,http://www.wikidata.org/entity/Q45177,برنامج الإعفاء من التأشيرة,Visa Waiver Program
+SMR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SMR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SMR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SMR,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -4487,6 +4627,7 @@ SOM,http://www.wikidata.org/entity/Q17495,الاتحاد البريدي العا
 SOM,http://www.wikidata.org/entity/Q186444,معاهدة الحد من انتشار الأسلحة النووية,Treaty on the Non-Proliferation of Nuclear Weapons
 SOM,http://www.wikidata.org/entity/Q191384,البنك الدولي للإنشاء والتعمير,International Bank for Reconstruction and Development
 SOM,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا والكاريبي والمحيط الهادئ,"Organisation of African, Caribbean and Pacific States"
+SOM,http://www.wikidata.org/entity/Q337456,مجموعة شرق إفريقيا,East African Community
 SOM,http://www.wikidata.org/entity/Q340195,بنك التنمية الإفريقي,African Development Bank
 SOM,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 SOM,http://www.wikidata.org/entity/Q47543,منظمة التعاون الإسلامي,Organisation of Islamic Cooperation
@@ -4497,6 +4638,7 @@ SOM,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Ar
 SOM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SOM,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 SOM,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+SOM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SOM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SOM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SOM,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4522,6 +4664,7 @@ SRB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SRB,http://www.wikidata.org/entity/Q653277,الشراكة من أجل السلام,Partnership for Peace
 SRB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SRB,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+SRB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SRB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SRB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SRB,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -4544,6 +4687,7 @@ SSD,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 SSD,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 SSD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SSD,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+SSD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SSD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SSD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SSD,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4568,6 +4712,7 @@ STP,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 STP,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 STP,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 STP,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+STP,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 STP,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 STP,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 STP,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4595,6 +4740,7 @@ SUR,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 SUR,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 SUR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 SUR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+SUR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SUR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SUR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SUR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4623,6 +4769,7 @@ SVK,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SVK,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SVK,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 SVK,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+SVK,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SVK,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SVK,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SVK,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4660,6 +4807,7 @@ SVN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SVN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SVN,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 SVN,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+SVN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SVN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SVN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SVN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4706,6 +4854,7 @@ SWE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدول�
 SWE,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 SWE,http://www.wikidata.org/entity/Q674182,المجلس القطبي,Arctic Council
 SWE,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+SWE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SWE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SWE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SWE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4736,6 +4885,7 @@ SWZ,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SWZ,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SWZ,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 SWZ,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+SWZ,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SWZ,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SWZ,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SWZ,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4763,6 +4913,7 @@ SYC,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SYC,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SYC,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 SYC,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+SYC,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SYC,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SYC,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SYC,http://www.wikidata.org/entity/Q816706,مجموعة التنمية لإفريقيا الجنوبية,Southern African Development Community
@@ -4785,6 +4936,7 @@ SYR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 SYR,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 SYR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 SYR,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+SYR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 SYR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 SYR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 SYR,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -4814,6 +4966,7 @@ TCD,http://www.wikidata.org/entity/Q50828855,منطقة التجارة الحر�
 TCD,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TCD,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TCD,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+TCD,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TCD,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TCD,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TCD,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4841,6 +4994,7 @@ TGO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 TGO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TGO,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 TGO,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+TGO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TGO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TGO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TGO,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4863,6 +5017,7 @@ THA,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 THA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 THA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 THA,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+THA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 THA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 THA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 THA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4889,6 +5044,7 @@ TJK,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 TJK,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TJK,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TJK,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+TJK,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TJK,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TJK,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TJK,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -4906,7 +5062,7 @@ TKM,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للات�
 TKM,http://www.wikidata.org/entity/Q47543,منظمة التعاون الإسلامي,Organisation of Islamic Cooperation
 TKM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TKM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
-TKM,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+TKM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TKM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TKM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TKM,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -4928,6 +5084,7 @@ TLS,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 TLS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TLS,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TLS,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+TLS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TLS,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TLS,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TLS,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4949,6 +5106,7 @@ TON,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 TON,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TON,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TON,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+TON,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TON,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TON,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TON,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -4974,6 +5132,7 @@ TTO,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Manage
 TTO,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 TTO,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TTO,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+TTO,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TTO,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TTO,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TTO,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5045,6 +5204,7 @@ TUR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 TUR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TUR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
 TUR,http://www.wikidata.org/entity/Q7184,حلف شمال الأطلسي,NATO
+TUR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TUR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TUR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TUR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5067,6 +5227,7 @@ TUV,http://www.wikidata.org/entity/Q294278,مجموعة دول إفريقيا و
 TUV,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 TUV,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 TUV,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+TUV,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TUV,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TUV,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TUV,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -5094,6 +5255,7 @@ TZA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 TZA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 TZA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 TZA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+TZA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 TZA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 TZA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 TZA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5119,6 +5281,7 @@ UGA,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 UGA,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 UGA,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 UGA,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+UGA,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 UGA,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 UGA,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 UGA,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5148,6 +5311,7 @@ UKR,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 UKR,http://www.wikidata.org/entity/Q61466832,,Montenegro–Ukraine Free Trade Area
 UKR,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 UKR,http://www.wikidata.org/entity/Q663492,المنظمة الأوروبية لسلامة الملاحة الجوية,Eurocontrol
+UKR,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 UKR,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 UKR,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 UKR,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5171,11 +5335,11 @@ URY,http://www.wikidata.org/entity/Q233611,المنظمة الهيدروغراف
 URY,http://www.wikidata.org/entity/Q3369762,وكالة حظر الأسلحة النووية في أمريكا اللاتينية ومنطقة البحر الكاريبي,Agency for the Prohibition of Nuclear Weapons in Latin America and the Caribbean
 URY,http://www.wikidata.org/entity/Q376150,الاتحاد الدولي للاتصالات,International Telecommunication Union
 URY,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
-URY,http://www.wikidata.org/entity/Q471690,مجموعة دول الأنديز,Andean Community
 URY,http://www.wikidata.org/entity/Q54129,منظمة العمل الدولية,International Labour Organization
 URY,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد الأرض,Group on Earth Observations
 URY,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 URY,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
+URY,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 URY,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 URY,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 URY,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5251,6 +5415,7 @@ UZB,http://www.wikidata.org/entity/Q596850,منظمة الدول التركية,
 UZB,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 UZB,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 UZB,http://www.wikidata.org/entity/Q7779,رابطة الدول المستقلة,Commonwealth of Independent States
+UZB,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 UZB,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 UZB,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 UZB,http://www.wikidata.org/entity/Q81299,منظمة الأمن والتعاون في أوروبا,Organization for Security and Co-operation in Europe
@@ -5276,6 +5441,7 @@ VCT,http://www.wikidata.org/entity/Q3772571,بنك التنمية الكاريب
 VCT,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية الصغيرة,Alliance of Small Island States
 VCT,http://www.wikidata.org/entity/Q5039374,,Caribbean Disaster Emergency Management Agency
 VCT,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+VCT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 VCT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 VCT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 VCT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5298,6 +5464,7 @@ VEN,http://www.wikidata.org/entity/Q4264,ميركوسور,Mercosur
 VEN,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 VEN,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 VEN,http://www.wikidata.org/entity/Q7795,أوبك,Organization of the Petroleum Exporting Countries
+VEN,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 VEN,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 VEN,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 VEN,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5318,6 +5485,7 @@ VNM,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 VNM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 VNM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 VNM,http://www.wikidata.org/entity/Q7768,أسيان,ASEAN
+VNM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 VNM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 VNM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 VNM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5340,6 +5508,7 @@ VUT,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 VUT,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 VUT,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 VUT,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+VUT,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 VUT,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 VUT,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 VUT,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5359,6 +5528,7 @@ WSM,http://www.wikidata.org/entity/Q496967,تحالف الدول الجزرية 
 WSM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 WSM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 WSM,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+WSM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 WSM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 WSM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 WSM,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
@@ -5367,6 +5537,7 @@ WSM,http://www.wikidata.org/entity/Q842490,منظمة حظر الأسلحة ال
 WSM,http://www.wikidata.org/entity/Q8475,منظمة الشرطة الجنائية الدولية,Interpol
 WSM,http://www.wikidata.org/entity/Q899770,المركز الدولي لتسوية المنازعات الاستشارية,International Centre for Settlement of Investment Disputes
 XKS,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
+XKS,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 YEM,http://www.wikidata.org/entity/Q1043527,وكالة ضمان الاستثمار متعدد الأطراف,Multilateral Investment Guarantee Agency
 YEM,http://www.wikidata.org/entity/Q1065,الأمم المتحدة,United Nations
 YEM,http://www.wikidata.org/entity/Q1137381,الصندوق العربي للإنماء الاقتصادي والاجتماعي,Arab Fund for Economic and Social Development
@@ -5381,6 +5552,7 @@ YEM,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 YEM,http://www.wikidata.org/entity/Q624307,صندوق النقد العربي,Arab Monetary Fund
 YEM,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 YEM,http://www.wikidata.org/entity/Q7172,جامعة الدول العربية,Arab League
+YEM,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 YEM,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 YEM,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 YEM,http://www.wikidata.org/entity/Q827525,مؤسسة التنمية الدولية,International Development Association
@@ -5409,6 +5581,7 @@ ZAF,http://www.wikidata.org/entity/Q605326,المنظمة العالمية لل�
 ZAF,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ZAF,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
 ZAF,http://www.wikidata.org/entity/Q7785,دول الكومنولث,Commonwealth of Nations
+ZAF,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ZAF,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ZAF,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
 ZAF,http://www.wikidata.org/entity/Q816706,مجموعة التنمية لإفريقيا الجنوبية,Southern African Development Community
@@ -5463,6 +5636,7 @@ ZWE,http://www.wikidata.org/entity/Q5611262,الفريق المعني برصد �
 ZWE,http://www.wikidata.org/entity/Q605326,المنظمة العالمية للجمارك,World Customs Organization
 ZWE,http://www.wikidata.org/entity/Q656801,مؤسسة التمويل الدولية,International Finance Corporation
 ZWE,http://www.wikidata.org/entity/Q7159,الاتحاد الإفريقي,African Union
+ZWE,http://www.wikidata.org/entity/Q7804,صندوق النقد الدولي,International Monetary Fund
 ZWE,http://www.wikidata.org/entity/Q7809,منظمة الامم المتحدة للتربية والعلوم والثقافة,UNESCO
 ZWE,http://www.wikidata.org/entity/Q7817,منظمة الصحة العالمية,World Health Organization
 ZWE,http://www.wikidata.org/entity/Q7825,منظمة التجارة العالمية,World Trade Organization
