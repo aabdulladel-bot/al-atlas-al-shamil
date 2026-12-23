@@ -148,9 +148,11 @@ function buildIndex() {
     const items = [];
     // الكيانات بأسمائها العربية والإنجليزية في كل سنوات ظهورها
     const ents = new Map();
-    await Promise.all(TIME_STOPS.map(async (k) => {
-      const d = await labelData(k);
-      for (const l of d?.labels ?? []) {
+    // التحميل معاً، والجمع بترتيب الزمن لا بترتيب الوصول: وإلا تغيّر ترتيب السنوات والاسم المختار من زيارة إلى أخرى
+    const stops = [...TIME_STOPS].sort((a, b) => yearOf(a) - yearOf(b));
+    const labelSets = await Promise.all(stops.map((k) => labelData(k)));
+    for (const [i, k] of stops.entries()) {
+      for (const l of labelSets[i]?.labels ?? []) {
         if (!l.en?.trim()) continue;
         const e = ents.get(l.en) ?? { type: "entity", en: l.en, shown: l.en_shown ?? l.en, ar: null, keys: [], x: l.x, y: l.y, min: l.min, a: 0 };
         e.ar ??= l.ar ?? null;
@@ -158,7 +160,7 @@ function buildIndex() {
         if ((l.a ?? 0) >= e.a) { e.a = l.a ?? 0; e.x = l.x; e.y = l.y; e.min = l.min; }
         ents.set(l.en, e);
       }
-    }));
+    }
     const peoples = new Set();
     await Promise.all(BORDER_YEARS.map(async (k) => {
       try { for (const f of (await getJson(`data/borders/peoples_${k}.geojson`)).features) peoples.add(f.properties.NAME); } catch {}
