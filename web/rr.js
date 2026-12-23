@@ -1139,7 +1139,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ${fixHtml}
       ${runs.length ? runs.map((r) => `<section class="panel ch-run"><h2>تحديث ${esc(r.date)}</h2>
         <p class="note">المصادر التي تغيّرت ملفاتها: ${r.sources.length ? r.sources.map(esc).join("، ") : "لا شيء"}${Object.keys(r.econ_new_year || {}).length ? ` · أرقام سنة جديدة: ${Object.entries(r.econ_new_year).map(([k, n]) => `${esc(ECON_AR[k] ?? k)} (${n} دولة)`).join("، ")}` : ""}</p>
-        ${r.items.length ? `<ul class="ch-list">${r.items.map((it) => `<li><span class="ch-k" style="--c:${KIND[it.kind]?.[1] ?? "var(--muted)"}">${esc(KIND[it.kind]?.[0] ?? it.kind)}</span><a href="#/c/${esc(it.id)}">${esc(it.text)}</a></li>`).join("")}</ul>` : `<p class="note">لا تغيّر في ملامح الدول ولا في عضوياتها.</p>`}</section>`).join("")
+        ${r.items.length ? `<ul class="ch-list">${r.items.map((it) => `<li><span class="ch-k" style="--c:${KIND[it.kind]?.[1] ?? "var(--muted)"}">${esc(KIND[it.kind]?.[0] ?? it.kind)}</span>${it.id ? `<a href="#/c/${esc(it.id)}">${esc(it.text)}</a>` : `<span>${esc(it.text)}</span>`}</li>`).join("")}</ul>` : `<p class="note">لا تغيّر في ملامح الدول ولا في عضوياتها.</p>`}</section>`).join("")
         : `<div class="panel"><p class="note">لا تحديث دورياً بعد. أول تحديث آلي في اليوم الثالث من الشهر القادم، ويُراجَع في طلب دمج قبل نشره.</p></div>`}
       <p class="note">التغيّر تغيّر في السجل: قد يتأخر عن الواقع أو يسبقه، والعضويات من ويكي بيانات. ولا يُنشر تحديث قبل مراجعته ونجاح فحوصه.</p>`;
   }
