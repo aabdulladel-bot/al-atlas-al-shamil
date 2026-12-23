@@ -261,7 +261,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       E.remit_in && ["التحويلات المستلمة", usd(E.remit_in[0]), `${yr("remit_in")}${E.remit_gdp ? ` · ${E.remit_gdp[0]}٪ من الناتج` : ""}`, ""],
       E.remit_out && ["التحويلات المدفوعة", usd(E.remit_out[0]), yr("remit_out"), ""],
       E.svc_x && ["صادرات الخدمات", usd(E.svc_x[0]), `${yr("svc_x")}${E.svc_m ? ` · الواردات ${usd(E.svc_m[0])}` : ""}`, ctx("svc_x")],
-      E.tourism && ["إيرادات السياحة", usd(E.tourism[0]), `${yr("tourism")} (آخر سنة قبل الجائحة)`, ctx("tourism")],
+      E.tourism && ["إيرادات السفر", usd(E.tourism[0]), `إنفاق الزوار فيها، بلا تذاكر النقل الدولي، ${yr("tourism")}`, ctx("tourism")],
       E.energy_imp && ["الطاقة", energyTxt(E.energy_imp[0]), `صافي الواردات من الاستهلاك، ${yr("energy_imp")}`, ""],
       E.fuel_x && ["الوقود من صادراتها السلعية", `${Math.round(E.fuel_x[0])}٪`, yr("fuel_x"), ""],
       (E.oil_rent || E.gas_rent) && ["ريع النفط والغاز", `${((E.oil_rent?.[0] || 0) + (E.gas_rent?.[0] || 0)).toFixed(1)}٪ من الناتج`, `${E.oil_rent ? `النفط ${E.oil_rent[0]}٪` : ""}${E.oil_rent && E.gas_rent ? " · " : ""}${E.gas_rent ? `الغاز ${E.gas_rent[0]}٪` : ""}، ${yr(E.oil_rent ? "oil_rent" : "gas_rent")}`, ""],
@@ -667,7 +667,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       x.E.energy_imp && x.E.energy_imp[0] <= PR.energyExp[0] && `مصدّرة صافية للطاقة: إنتاجها يفوق استهلاكها بـ${Math.round(-x.E.energy_imp[0])}٪ (${x.E.energy_imp[1]}).`,
       x.R.pct?.fdi_in >= PR.high[0] && `جاذبة لرأس المال: الاستثمار الأجنبي الوارد ${usd(x.E.fdi_in[0])} سنوياً، أعلى من ${Math.round(x.R.pct.fdi_in * 100)}٪ من الدول.`,
       x.R.pct?.svc_x >= PR.high[0] && `اقتصاد خدمات قوي: صادرات خدماتها ${usd(x.E.svc_x[0])}، أعلى من ${Math.round(x.R.pct.svc_x * 100)}٪ من الدول.`,
-      x.R.pct?.tourism >= PR.high[0] && `وجهة سياحية: إيراداتها ${usd(x.E.tourism[0])}، أعلى من ${Math.round(x.R.pct.tourism * 100)}٪ من الدول.`,
+      x.R.pct?.tourism >= PR.high[0] && `وجهة سفر: ينفق زوارها ${usd(x.E.tourism[0])} في السنة، أعلى من ${Math.round(x.R.pct.tourism * 100)}٪ من الدول.`,
       x.sel - o.sel >= 3 && `شبكة تكتلات انتقائية أوسع: ${x.sel} مقابل ${o.sel}.`,
     ].filter(Boolean);
     const limits = (x, o) => [
@@ -739,7 +739,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["الاستثمار الأجنبي الوارد", x.E.fdi_in ? `${usd(x.E.fdi_in[0])} سنوياً (${x.E.fdi_in[1]}–${x.E.fdi_in[2]})` : "—"],
       ["التحويلات المستلمة", x.E.remit_in ? `${usd(x.E.remit_in[0])}${x.E.remit_gdp ? ` (${x.E.remit_gdp[0]}٪ من الناتج)` : ""}` : "—"],
       ["صادرات الخدمات", x.E.svc_x ? usd(x.E.svc_x[0]) : "—"],
-      ["إيرادات السياحة", x.E.tourism ? usd(x.E.tourism[0]) : "—"],
+      ["إيرادات السفر", x.E.tourism ? usd(x.E.tourism[0]) : "—"],
       ["الطاقة", x.E.energy_imp ? `${energyTxt(x.E.energy_imp[0])} (${x.E.energy_imp[1]})` : "—"],
       ["المهاجرون المقيمون فيها", x.E.migrants ? ppl(x.E.migrants[0]) : "—"],
     ];
@@ -848,7 +848,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["Foreign direct investment in", x.E.fdi_in ? `${usdE(x.E.fdi_in[0])} a year (${x.E.fdi_in[1]}–${x.E.fdi_in[2]})` : "—"],
       ["Remittances received", x.E.remit_in ? `${usdE(x.E.remit_in[0])}${x.E.remit_gdp ? ` (${x.E.remit_gdp[0]}% of GDP)` : ""}` : "—"],
       ["Services exports", x.E.svc_x ? usdE(x.E.svc_x[0]) : "—"],
-      ["Tourism receipts", x.E.tourism ? `${usdE(x.E.tourism[0])} (${x.E.tourism[1]})` : "—"],
+      ["Travel receipts", x.E.tourism ? `${usdE(x.E.tourism[0])} (${x.E.tourism[1]})` : "—"],
       ["Energy", x.E.energy_imp ? `${energyE(x.E.energy_imp[0])} (${x.E.energy_imp[1]})` : "—"],
       ["Resident migrants", x.E.migrants ? pplE(x.E.migrants[0]) : "—"],
     ];
@@ -865,7 +865,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       x.E.energy_imp && x.E.energy_imp[0] <= PR.energyExp[0] && `Net energy exporter: production exceeds use by ${Math.round(-x.E.energy_imp[0])}% (${x.E.energy_imp[1]}).`,
       x.R.pct?.fdi_in >= PR.high[0] && `Attracts capital: foreign direct investment of ${usdE(x.E.fdi_in[0])} a year, above ${Math.round(x.R.pct.fdi_in * 100)}% of countries.`,
       x.R.pct?.svc_x >= PR.high[0] && `Strong services economy: services exports of ${usdE(x.E.svc_x[0])}, above ${Math.round(x.R.pct.svc_x * 100)}% of countries.`,
-      x.R.pct?.tourism >= PR.high[0] && `Tourist destination: receipts of ${usdE(x.E.tourism[0])}, above ${Math.round(x.R.pct.tourism * 100)}% of countries.`,
+      x.R.pct?.tourism >= PR.high[0] && `Travel destination: visitors spend ${usdE(x.E.tourism[0])} a year, above ${Math.round(x.R.pct.tourism * 100)}% of countries.`,
     ].filter(Boolean);
     const limits = (x) => [
       x.X?.ext?.some((e) => e[1] !== "m") && `Militarily involved outside its territory (UCDP/PRIO, 2016–2025): ${x.X.ext.filter((e) => e[1] !== "m").slice(0, 3).map(([id, r, y0, y1]) => `${r === "p" ? "primary party" : "supporting party"} in ${byId()[id]?.[1].en ?? id} (${y0 === y1 ? y0 : `${y0}–${y1}`})`).join(", ")}.`,
@@ -1125,7 +1125,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
   // من web/data/rr/changes.json (scripts/refresh_data.py): تغيّرات ملامح الدول وعضوياتها وسنوات المؤشرات بين تحديث وآخر
   const changesReady = () => getJson("data/rr/changes.json");
   const KIND = { gov: ["الحكم", "var(--warm)"], join: ["انضمام", "var(--accent)"], leave: ["خروج", "var(--rose)"] };
-  const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "السياحة", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون", oil_rent: "ريع النفط", gas_rent: "ريع الغاز", elec: "الحصول على الكهرباء", renew: "الطاقة المتجددة" };
+  const ECON_AR = { gdp: "الناتج المحلي", trade_gdp: "التجارة من الناتج", fdi_in: "الاستثمار الوارد", fdi_out: "الاستثمار الصادر", remit_in: "التحويلات المستلمة", remit_out: "التحويلات المدفوعة", remit_gdp: "التحويلات من الناتج", svc_x: "صادرات الخدمات", svc_m: "واردات الخدمات", tourism: "إيرادات السفر", energy_imp: "الطاقة", fuel_x: "الوقود من الصادرات", fuel_m: "الوقود من الواردات", oda: "المساعدات", migrants: "المهاجرون", oil_rent: "ريع النفط", gas_rent: "ريع الغاز", elec: "الحصول على الكهرباء", renew: "الطاقة المتجددة" };
   async function changes() {
     const [C, V] = await Promise.all([changesReady().catch(() => ({ runs: [] })), getJson("data/rr/verified.json").catch(() => ({ items: [] }))]);
     const runs = C.runs || [], fixes = V.items || [];

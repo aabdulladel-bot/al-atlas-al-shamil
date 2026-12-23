@@ -27,7 +27,7 @@ SERIES = [
     "NY.GDP.MKTP.CD", "NE.TRD.GNFS.ZS",
     "BX.KLT.DINV.CD.WD", "BM.KLT.DINV.CD.WD",
     "BX.TRF.PWKR.CD.DT", "BM.TRF.PWKR.CD.DT", "BX.TRF.PWKR.DT.GD.ZS",
-    "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "ST.INT.RCPT.CD",
+    "BX.GSR.NFSV.CD", "BM.GSR.NFSV.CD", "BX.GSR.TRVL.ZS",  # السفر نسبةً من صادرات الخدمات: منه إيرادات السفر (ST.INT.RCPT.CD توقفت عند 2020)
     "EG.IMP.CONS.ZS", "TX.VAL.FUEL.ZS.UN", "TM.VAL.FUEL.ZS.UN",
     "DT.ODA.ODAT.CD", "SM.POP.TOTL",
     # مرصد الطاقة: ريع النفط والغاز من الناتج، والحصول على الكهرباء، والمتجددة من الاستهلاك النهائي
