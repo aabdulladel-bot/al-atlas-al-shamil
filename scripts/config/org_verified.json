@@ -20,7 +20,7 @@
     ],
     "source": "https://en.wikipedia.org/wiki/OPEC",
     "quote": "The current OPEC members are Algeria, Equatorial Guinea, Gabon, Iran, Iraq, Kuwait, Libya, Nigeria, the Republic of the Congo, Saudi Arabia, and Venezuela.",
-    "note": "انسحبت الإمارات من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وأنغولا من قبل؛ وسجل ويكي بيانات لم يُحدَّث",
+    "note": "انسحبت الإمارات من أوبك وأوبك+ اعتباراً من 1 مايو 2026، وأنغولا من قبل؛ وتأخر سجل ويكي بيانات في تسجيل ذلك حتى ديسمبر 2026",
     "checked": "2026-12-12",
     "priority": 2
   },
@@ -84,9 +84,9 @@
       "COM"
     ],
     "source": "https://en.wikipedia.org/wiki/Southern_African_Development_Community",
-    "quote": "As of 2022, the SADC has a total of 16 member states",
-    "note": "جزر القمر عضو، ناقصة من سجل ويكي بيانات",
-    "checked": "2026-12-12"
+    "quote": "held in Pretoria, South Africa in 2017, bringing the total number of Member States to 16.",
+    "note": "جزر القمر عضو منذ 2017، وكانت ناقصة من سجل ويكي بيانات حتى ديسمبر 2026",
+    "checked": "2026-12-23"
   },
   "Q7785": {
     "add": [
