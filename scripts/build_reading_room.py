@@ -461,15 +461,16 @@ def sources_doc():
 
 PROFILE_DATE = (MAN["wikidata-state-profile"].get("retrieved_at") or "")[:10]  # يحدّثه refresh_data.py مع كل جلب
 
+TRAVEL = "travel:usd"  # مشتق في econ(): نسبة السفر من صادرات الخدمات (BX.GSR.TRVL.ZS) × صادرات الخدمات (BX.GSR.NFSV.CD) للسنة نفسها
+PANDEMIC = (2020, 2021)  # سنتا توقف السفر: من انتهت سلسلته عندهما تُؤخذ له آخر سنة قبلهما
 WDI_KEYS = {  # المفتاح في الملف المنشور ← رمز المؤشر في البنك الدولي (data/raw/worldbank/wdi_series_licence.json)
     "gdp": "NY.GDP.MKTP.CD", "trade_gdp": "NE.TRD.GNFS.ZS", "fdi_in": "BX.KLT.DINV.CD.WD", "fdi_out": "BM.KLT.DINV.CD.WD",
     "remit_in": "BX.TRF.PWKR.CD.DT", "remit_out": "BM.TRF.PWKR.CD.DT", "remit_gdp": "BX.TRF.PWKR.DT.GD.ZS",
-    "svc_x": "BX.GSR.NFSV.CD", "svc_m": "BM.GSR.NFSV.CD", "tourism": "ST.INT.RCPT.CD", "energy_imp": "EG.IMP.CONS.ZS",
-    "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "oda": "DT.ODA.ODAT.CD", "migrants": "SM.POP.TOTL",
+    "svc_x": "BX.GSR.NFSV.CD", "svc_m": "BM.GSR.NFSV.CD", "tourism": TRAVEL, "energy_imp": "EG.IMP.CONS.ZS",
+    "fuel_x": "TX.VAL.FUEL.ZS.UN", "fuel_m": "TM.VAL.FUEL.ZS.UN", "migrants": "SM.POP.TOTL",
     "oil_rent": "NY.GDP.PETR.RT.ZS", "gas_rent": "NY.GDP.NGAS.RT.ZS", "elec": "EG.ELC.ACCS.ZS", "renew": "EG.FEC.RNEW.ZS",
 }
 AVG5 = {"fdi_in", "fdi_out"}  # الاستثمار المباشر متقلّب: متوسط آخر خمس سنوات منشورة بدل سنة واحدة
-MAX_YEAR = {"tourism": 2019}  # سلسلة السياحة تنتهي في 2020، سنة الجائحة: تُؤخذ آخر سنة كاملة قبلها
 STALE = 10  # قيمة أقدم من آخر سنة منشورة للمؤشر (في كل الدول) بعشر سنوات أو أكثر لا تُعرض «آخرَ قيمة»: إيران 2000 ليست حاضرها
 MIG_MIN = 500  # أقل جالية تُكتب في ملف الدولة
 
@@ -493,13 +494,19 @@ def econ():
     ser = {}
     for r in raw_gz("worldbank-wdi", "data/raw/worldbank/wdi_extract.csv.gz"):
         ser.setdefault(r["iso3"], {}).setdefault(r["series"], []).append((int(r["year"]), float(r["value"])))
-    top = {k: max((y for d in ser.values() for y, _ in d.get(code, []) if y <= MAX_YEAR.get(k, 9999)), default=0)
+    for d in ser.values():
+        svc = dict(d.get("BX.GSR.NFSV.CD", []))
+        pts = sorted((y, share / 100 * svc[y]) for y, share in d.get("BX.GSR.TRVL.ZS", []) if y in svc)
+        if pts and pts[-1][0] in PANDEMIC:
+            pts = [p for p in pts if p[0] < PANDEMIC[0]]
+        d[TRAVEL] = pts
+    top = {k: max((y for d in ser.values() for y, _ in d.get(code, [])), default=0)
            for k, code in WDI_KEYS.items()}
     out = {}
     for iso, d in ser.items():
         e = {}
         for k, code in WDI_KEYS.items():
-            pts = sorted(p for p in d.get(code, []) if p[0] <= MAX_YEAR.get(k, 9999))
+            pts = sorted(d.get(code, []))
             if not pts or pts[-1][0] <= top[k] - STALE:
                 continue
             if k in AVG5:
@@ -509,6 +516,19 @@ def econ():
                 y, v = pts[-1]
                 e[k] = [round(v, 2) if abs(v) < 1000 else round(v), y]
         out[iso] = e
+    # المساعدات الإنمائية المستلمة (OECD عبر OWID) بالدولار الثابت: آخر سنة، ومعها قيمة ما قبلها بسنتين لأن المقارنة بالأسعار الثابتة جائزة
+    base = json.loads((ROOT / "data/raw/oecd/oda_meta.json").read_text(encoding="utf-8"))["base_year"]
+    oda = {}
+    for r in raw_gz("oecd-dac2a-oda", "data/raw/oecd/oda_received.csv.gz"):
+        oda.setdefault(r["iso3"], {})[int(r["year"])] = round(float(r["value"]))
+    last = max(y for d in oda.values() for y in d)
+    for iso, d in oda.items():
+        y = max(d)
+        if y <= last - STALE:
+            continue
+        e = out.setdefault(iso, {})
+        e["oda"] = [d[y], y]
+        e["oda_ctx"] = {"base": base, "prev": [d[y - 2], y - 2] if y - 2 in d else None}
     return out
 
 

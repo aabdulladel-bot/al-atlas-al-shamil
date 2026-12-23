@@ -4,7 +4,7 @@
 
 ## الطبقات
 
-- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 65.
+- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 66.
 - **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 26.
 - **C:** مرجع فقط بلا استخراج. عددها 1.
 - **بلا إسناد مسجّل في المانيفست:** 1 مصدراً: hyde-3.3. يُكمَل إسناد كل منها قبل النشر.
@@ -101,7 +101,8 @@
 | wikidata-state-profile | B | CC0 1.0 (ويكي بيانات) | لا | Wikidata (CC0): ملامح الدول (شكل الحكم P122، ورئيس الدولة P35، ورئيس الحكومة P6، واللغات الرسمية P37، والعاصمة P36، والعملة P38) وعضوياتها في المنظمات الدولية (P463 وP527)، وانتماء المنظمة إلى منظومة الأمم المتحدة (P31) وعدد أعضائها المعلن المؤرَّخ (P2124). |
 | cepii-baci-hs92-history | B | Etalab Open Licence 2.0: «Licence: Etalab 2.0» (صفحة BACI في موقع CEPII). تسمح بإعادة الاستعمال والتعديل والتوزيع، والتجاري منه، بشرط ذكر المصدر. | لا | CEPII، قاعدة BACI للتجارة الدولية على مستوى السلعة، الإصدار 202601 (HS92، 1995–2024). Gaulier, G. and Zignago, S. (2010) BACI: International Trade Database at the Product-Level. CEPII Working Paper 2010-23. |
 | undesa-ims-2024 | A | CC BY 3.0 IGO: «Copyright © 2024 by United Nations, made available under a Creative Commons license CC BY 3.0 IGO» (نص الملف نفسه، صفحة المحتويات والجداول). | لا | United Nations Department of Economic and Social Affairs, Population Division (2024). International Migrant Stock 2024. CC BY 3.0 IGO. |
-| worldbank-wdi | A | CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات التسعة عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions». | لا | World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والأمم المتحدة للسياحة، والوكالة الدولية للطاقة، ولجنة المساعدات الإنمائية، وشعبة السكان). |
+| worldbank-wdi | A | CC BY 4.0: حقل License_Type «CC BY-4.0» في البيانات الوصفية لكل مؤشر من المؤشرات الثمانية عشر (data/raw/worldbank/wdi_series_licence.json). ويُستبعد الإنفاق العسكري (MS.MIL.*) لأن ترخيصه «SIPRI terms and conditions». | لا | World Bank, World Development Indicators (CC BY 4.0). المصادر الأولى لكل مؤشر في بياناته الوصفية (صندوق النقد الدولي لميزان المدفوعات، والوكالة الدولية للطاقة، وشعبة السكان). |
+| oecd-dac2a-oda | A | شروط OECD للبيانات (OECD Terms and Conditions، القسم 3 Data، لا CC BY): «you can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose, even for commercial use»، بشرط الإسناد وتمرير شرطه لمن يعيد الاستعمال. ومعالجة Our World in Data بترخيص CC BY 4.0. | لا | OECD (2026) – with major processing by Our World in Data. “Official development assistance (ODA) by recipient – OECD – Official donors” [dataset]. OECD, “OECD Official Development Assistance (ODA) – DAC2A: Aid (ODA) disbursements to countries and regions” [original data]. |
 | wikidata-claim-places | A | CC0 1.0 (Wikidata) | لا | Wikidata (CC0) |
 | battuta-defremery-vol2 | A | ملك عام: نُشر المجلد أول مرة سنة 1854، ونسخة الأرشيف طبعة ثانية مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص. | لا | Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الثاني (1854، طبعة ثانية مؤرخة 1874 في سجل المكتبة): بلاد فارس والعراق واليمن وساحل أفريقيا الشرقي وعُمان والبحرين |
 | battuta-defremery-vol4 | A | ملك عام: نُشر المجلد أول مرة سنة 1858، ونسخة الأرشيف طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص. | لا | Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الرابع (1858، طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة): الهند والصين والعودة وبلاد السودان |

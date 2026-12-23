@@ -1,6 +1,7 @@
 """تحديث المصادر سريعة التغيّر وكتابة «ما الذي تغيّر؟»:
 1. يقرأ ملفات الدول المنشورة (web/data/rr/d/) قبل التحديث.
-2. يعيد جلب ملامح الدول وعضوياتها من ويكي بيانات (fetch_state_profile.py) ومؤشرات البنك الدولي (fetch_wdi.py، ويتحقق من ترخيص كل مؤشر).
+2. يعيد جلب ملامح الدول وعضوياتها من ويكي بيانات (fetch_state_profile.py) ومؤشرات البنك الدولي (fetch_wdi.py، ويتحقق من ترخيص كل مؤشر)
+   والمساعدات الإنمائية (fetch_oda.py، ويتوقف إن تغيّر ترخيصها أو وحدتها).
 3. يحدّث تجزئات الملفات المتغيرة في sources/manifest.json وتاريخ جلبها.
 4. يعيد بناء غرفة القراءة (build_reading_room.py).
 5. يقارن الجديد بالقديم: تغيّر رئيس الدولة أو الحكومة أو شكل الحكم (بالمعرّف لا بكتابة الاسم)، والانضمام إلى تكتل أو الخروج منه، وأرقام سنة جديدة من البنك الدولي،
@@ -25,6 +26,7 @@ MAN = ROOT / "sources/manifest.json"
 SOURCES = {  # المصدر ← سكربت جلبه
     "wikidata-state-profile": "scripts/fetch_state_profile.py",
     "worldbank-wdi": "scripts/fetch_wdi.py",
+    "oecd-dac2a-oda": "scripts/fetch_oda.py",
 }
 GOV = {"head_of_state": "رئيس الدولة", "head_of_government": "رئيس الحكومة", "government": "شكل الحكم"}
 KEEP = 24
@@ -93,6 +95,8 @@ def manifest_update(changed_sources, now):
                 f["sha256"], f["bytes"], moved = h, len(b), True
         if moved:
             s["retrieved_at"] = now
+            if s["id"] == "oecd-dac2a-oda":  # شروط OECD تطلب استشهاد السلسلة نفسه، وفيه سنة الإصدار
+                s["attribution"] = json.loads((ROOT / "data/raw/oecd/oda_meta.json").read_text(encoding="utf-8"))["citation"]
             if s["id"] == "worldbank-wdi":
                 s["license_verified_at"] = now[:10]  # fetch_wdi.py يتحقق من ترخيص كل مؤشر قبل جلبه
             touched.append(s["id"])
@@ -157,11 +161,11 @@ def main():
             items.append({"id": cid, "kind": "leave", "text": f"{ar.get(cid, cid)}: خرجت من السجل عضوية: {'، '.join(left[:6])}"})
         for k, v in a["econ"].items():
             ov = b["econ"].get(k)
-            if ov and v[-1] > ov[-1]:
+            if ov and isinstance(v, list) and v[-1] > ov[-1]:
                 econ_new.setdefault(k, set()).add(cid)
     run = {"date": now[:10], "sources": changed, "items": items, "econ_new_year": {k: len(v) for k, v in sorted(econ_new.items())}}
     log = json.loads(CHANGES.read_text(encoding="utf-8")) if CHANGES.exists() else {"_meta": {}, "runs": []}
-    log["_meta"] = {"note": "سجل التحديثات الدورية (scripts/refresh_data.py): ما تغيّر في ملامح الدول وعضوياتها (ويكي بيانات) وفي سنوات مؤشرات البنك الدولي بين تحديث وآخر. التغيّر تغيّر في السجل، وقد يتأخر عن الواقع أو يسبقه."}
+    log["_meta"] = {"note": "سجل التحديثات الدورية (scripts/refresh_data.py): ما تغيّر في ملامح الدول وعضوياتها (ويكي بيانات) وفي سنوات المؤشرات الاقتصادية بين تحديث وآخر. التغيّر تغيّر في السجل، وقد يتأخر عن الواقع أو يسبقه."}
     if changed or items:
         log["runs"] = ([run] + log["runs"])[:KEEP]
     CHANGES.write_text(json.dumps(log, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -185,7 +189,7 @@ def main():
              *(["### مصادر تعذّر جلبها", *[f"- {x}" for x in problems], ""] if problems else []),
              *([f"### تسميات اختلفت في ويكي بيانات ({len(label_notes)})", "", "للمراجعة: الاسم المعروض لا يتغير آلياً ما دام المعرّف نفسه.", "", *[f"- {x}" for x in label_notes[:40]], ""] if label_notes else []),
              f"### تغيّرات الدول ({len(items)})", *[f"- {i['text']}" for i in items[:80]], "" if len(items) <= 80 else f"- …و{len(items) - 80} غيرها",
-             "", "### سنوات جديدة في مؤشرات البنك الدولي", *[f"- {k}: {n} دولة" for k, n in run["econ_new_year"].items()],
+             "", "### سنوات جديدة في المؤشرات الاقتصادية", *[f"- {k}: {n} دولة" for k, n in run["econ_new_year"].items()],
              "", blocs_md,
              "", "فُحص بـ `npm run check:all`. لا يُدمج إلا بقرار صاحب المشروع، ولا يُنشر قبل `check:launch`.",
              "", "🤖 تحديث آلي بسكربت scripts/refresh_data.py"]
