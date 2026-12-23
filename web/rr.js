@@ -338,7 +338,11 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const orgChip = ([q, o]) => `<${o[2] >= 3 ? `a href="#/bloc/${q}"` : "span"} class="chip" title="${esc(o[1])} · ${o[2]} دولة عضواً في السجل${o[3] ? "، والعضوية الفعلية أوسع" : ""}">${esc(o[0])} <small>${o[2]}${o[3] ? "+" : ""}</small>${o[5] ? ` <small class="open-m">غير محسومة</small>` : ""}${o[6] ? ` <small class="seal-tick" title="قائمة أعضائه مطابقة لمصدر موثّق (${esc(o[6])})">✓</small>` : ""}</${o[2] >= 3 ? "a" : "span"}>`;
     const orgsHtml = orgs.length ? `${sel.length ? `<div class="dna-lab">تكتلات انتقائية (60 عضواً فأقل): الأدل على اصطفافها</div><div class="chips">${sel.map(orgChip).join("")}</div>` : ""}${wide.length ? `<details class="more"><summary>منظمات عامة (${wide.length})</summary><div class="chips">${wide.map(orgChip).join("")}</div></details>` : ""}${open.length ? `<div class="dna-lab">عضوية غير محسومة رسمياً</div><div class="chips">${open.map(orgChip).join("")}</div><p class="note">${open.map(([q, o]) => `${esc(o[5])}${f.orgs_open?.[q]?.ref ? ` (<a href="${esc(f.orgs_open[q].ref)}" target="_blank" rel="noopener">المرجع</a>${f.orgs_open[q].verified ? `، تحقّقنا منه ${esc(f.orgs_open[q].verified)}` : ""})` : ""}.`).join(" ")}</p>` : ""}<p class="note">العدد بجانب كل منظمة: أعضاؤها في سجل ويكي بيانات. وعلامة «+»: منظمة عضويتها الفعلية أوسع من سجلها (منظومة الأمم المتحدة وأمثالها)، فلا تُعدّ انتقائية.</p>` : `<p class="note">لا عضويات مسجّلة.</p>`;
     const sunan = (f.sunan || []).map(([, nm, lk, hyp, slug]) => `<li><a href="map.html#s${slug}">${esc(nm)}</a>${lk ? ` <span class="sc-chip">${esc(lk)}</span>` : ""}<p class="note">${esc(hyp)}</p></li>`).join("");
-    const claims = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`).join("");
+    const claimLi = (f.claims || []).map(([cid, st, era, by, place]) => `<li><a href="map.html#c${cid}">${esc(st)}</a><p class="note">${esc(place)} · الحقبة ${era} · ${esc(by)}</p></li>`);
+    // حتى ثمانية شواهد تظهر كلها، وما زاد فستة ظاهرة والبقية خلف سطر يذكر عددها: لا يُحجب شاهد بلا تنبيه
+    const shown = claimLi.length > 8 ? 6 : claimLi.length;
+    const claims = claimLi.slice(0, shown).join("");
+    const moreClaims = claimLi.length > shown ? `<details class="more"><summary>بقية الشواهد: ${claimLi.length - shown}</summary><ul class="lst">${claimLi.slice(shown).join("")}</ul></details>` : "";
     const circles = c.circles.map((n) => D.countries[n] ? `<a class="chip" href="#/c/${D.countries[n].id}">${esc(D.countries[n].ar)}</a>` : "").join("");
     $("#v-dossier").innerHTML = `
       <nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><a href="#/countries">الدول</a><span>›</span><b>${esc(c.ar)}</b></nav>
@@ -371,7 +375,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ${econPanel(c, f)}
       <div class="two" id="dz-sunan">
         <div class="panel"><h2>الفرضيات التي تبني عليها قراءتها</h2>${sunan ? `<ul class="lst">${sunan}</ul><p class="note">سنن ابن خلدون فرضياتٍ تُختبر لا قوانين، وتقديرها العام من شواهدها المؤيدة والمقيِّدة. اضغط سُنّة لترى شواهدها على الخريطة.</p>` : `<p class="note">لا مسار مشروط لهذه الدولة في عقل الأطلس.</p>`}</div>
-        <div class="panel"><h2>شواهد موثّقة على أرضها</h2>${claims ? `<ul class="lst">${claims}</ul><p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
+        <div class="panel"><h2>شواهد موثّقة على أرضها</h2>${claims ? `<ul class="lst">${claims}</ul>${moreClaims}<p class="note">كل شاهد مطابق لنص مصدره باقتباسه. اضغطه لتفتحه في الخريطة.</p>` : `<p class="note">لا شاهد موثّقاً بموضع على أرضها في مكتبة الأطلس بعد.</p>`}</div>
       </div>`;
     changesReady().then((C) => {
       const mine = (C.runs || []).slice(0, 3).flatMap((r) => r.items.filter((it) => it.id === c.id).map((it) => [r.date, it]));

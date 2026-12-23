@@ -1,0 +1,101 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "lorimer-1915-vol1-part1",
+    "file": "verification/era7/lorimer_gazetteer_1915_vol1_part1.txt",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الأول، القسم التاريخي (كلكتا، 1915)",
+    "chapter": "تاريخ الكويت، ص 1000"
+  },
+  "items": [
+    {
+      "slug": "kuwait-foundation",
+      "quote": "Kuwait seems to have come into existence about the commencement of the 18th",
+      "statement": "يذكر لوريمر أن الكويت نشأت في ما يبدو نحو أول القرن الثامن عشر، في رواية سنة 1716، وأن أول من استقرها من العتوب على الأرجح",
+      "type": "event",
+      "layer": "later_historian",
+      "hedge": "المصدر نفسه يصرّح بأن روايات التأسيس متضاربة، وسنة 1716 رواية واحدة منها. كُتب بعد الحدث بنحو قرنين",
+      "chapter": "تاريخ الكويت، ص 1000",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [],
+        "dates": [
+          "1716"
+        ]
+      }
+    },
+    {
+      "slug": "kuwait-early-growth",
+      "quote": "In the first fifty years after its foundation, the town of Kuwait grew rapidly in wealth and importance",
+      "statement": "يذكر لوريمر أن الكويت نمت سريعاً في الثروة والشأن خلال خمسين سنة من تأسيسها",
+      "type": "judgment",
+      "layer": "later_historian",
+      "hedge": "حكم عام كُتب بعد الوقائع بأكثر من قرن، بلا أرقام",
+      "chapter": "تاريخ الكويت، ص 1001",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "kuwait-no-taxes-subah",
+      "quote": "which was voluntarily contributed by merchants and others; and religious toleration, extending even to Jews, was the rule",
+      "statement": "يذكر لوريمر أن الكويت في عهد الشيخ صباح (نحو 1859–1866) لم تكن فيها جمارك ولا ضرائب، وأن المال العام كان نحو عشرين ألف دولار في السنة يتبرع بها التجار وغيرهم، وأن التسامح الديني كان القاعدة",
+      "type": "description",
+      "layer": "later_historian",
+      "hedge": "وصف كُتب بعد نحو نصف قرن من تقارير بريطانية، و«التبرع» قد يخفي عُرفاً ملزماً. ولا يحدد المصدر هنا نوع الدولار",
+      "chapter": "تاريخ الكويت، ص 1010–1011",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [
+          "الشيخ صباح بن جابر"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "kuwait-customs-1899",
+      "quote": "began to realise an enhanced duty of 5 per cent",
+      "statement": "يذكر لوريمر أن الشيخ مبارك أقام في مايو 1899 جمارك منتظمة في الكويت، وحصّل رسماً مزيداً قدره خمسة في المئة على الواردات كلها، ومنها الآتي من البصرة وسائر الموانئ التركية وكان يمر بلا رسم",
+      "type": "event",
+      "layer": "later_historian",
+      "hedge": "مصدر رسمي بريطاني، يقرأ الخطوة على أنها تحدٍّ للترك. و«الرسم المزيد» يدل على رسم أقل منه قبلها لا يذكر المصدر هنا قدره",
+      "chapter": "تاريخ الكويت، أحداث سنة 1899، ص 1024–1025",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [
+          "الشيخ مبارك الصباح"
+        ],
+        "dates": [
+          "1899"
+        ]
+      }
+    },
+    {
+      "slug": "qatar-zubarah-1766",
+      "quote": "The modern history of Qatar opens with the settlement at Zubarah",
+      "statement": "يجعل لوريمر أول تاريخ قطر الحديث نزول آل خليفة من العتوب الزبارة قادمين من الكويت، سنة 1766",
+      "type": "event",
+      "layer": "later_historian",
+      "hedge": "بداية اختارها المؤلف من سجلات حكومة الهند، ويقول في الحاشية إن المصادر غيرها قليلة. ويذكر هو نفسه أن الحويلة وفويرط والدوحة كانت قائمة قبل ذلك",
+      "chapter": "تاريخ قطر، ص 787",
+      "mentions": {
+        "places": [
+          "الزبارة"
+        ],
+        "persons": [],
+        "dates": [
+          "1766"
+        ]
+      }
+    }
+  ]
+}

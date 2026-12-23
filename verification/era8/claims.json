@@ -338,5 +338,45 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000513",
+    "passage_id": "aitchison-1933-vol11:qatar-treaty-1916",
+    "quote": "undertake to protect me and my subjects and territory from all aggression by sea",
+    "statement": "تتعهد بريطانيا في معاهدة 1916 بحماية شيخ قطر ورعاياه وأرضه من كل عدوان بحري، وبمساعٍ حميدة إن هوجموا براً داخل قطر",
+    "type": "rule",
+    "layer": "material",
+    "attributed_to": "معاهدة 3 نوفمبر 1916 بين الحكومة البريطانية والشيخ عبد الله بن جاسم آل ثاني (في مجموعة آيتشيسون، المجلد 11، 1933)",
+    "isnad": null,
+    "hedge": "التعهد مشروط بألا يكون العدوان ردّاً على فعل من الشيخ أو رعاياه، ويقابله في مواد أخرى تقييد صلته بالدول الأخرى. وتذكر المجموعة نفسها أن العمل بالمواد 7 و8 و9 أُجّل",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الدوحة"
+      ],
+      "persons": [
+        "الشيخ عبد الله بن جاسم آل ثاني"
+      ],
+      "dates": [
+        "1916"
+      ]
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era8"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era8"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

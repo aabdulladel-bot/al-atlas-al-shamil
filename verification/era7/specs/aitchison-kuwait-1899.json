@@ -1,0 +1,32 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "aitchison-1933-vol11",
+    "file": "verification/era7/aitchison_treaties_1933_vol11.txt",
+    "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+    "chapter": "الوثيقة رقم 36: اتفاق 23 يناير 1899، ص 262"
+  },
+  "items": [
+    {
+      "slug": "kuwait-agreement-1899",
+      "quote": "any portion of his territory to the Government or subjects of any other Power without the previous consent of Her Majesty’s Government",
+      "statement": "يتعهد الشيخ مبارك في اتفاق 1899، عن نفسه وورثته وخلفائه، ألا يتنازل عن شيء من أرضه، بيعاً أو تأجيراً أو رهناً، لحكومة أخرى أو رعاياها بلا موافقة بريطانية سابقة",
+      "type": "rule",
+      "layer": "material",
+      "hedge": "النص المنشور ترجمة إنجليزية للأصل العربي. وهو يثبت مضمون التعهد، لا ظروف توقيعه ولا العمل به",
+      "chapter": "الوثيقة رقم 36: اتفاق 23 يناير 1899، ص 262",
+      "mentions": {
+        "places": [
+          "الكويت"
+        ],
+        "persons": [
+          "الشيخ مبارك الصباح"
+        ],
+        "dates": [
+          "1899"
+        ]
+      },
+      "attributed_to": "اتفاق 23 يناير 1899 بين الشيخ مبارك والحكومة البريطانية (ترجمة إنجليزية، في مجموعة آيتشيسون، المجلد 11، 1933)"
+    }
+  ]
+}

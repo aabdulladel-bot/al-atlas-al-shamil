@@ -108,8 +108,8 @@
    "about": "أماكن ادعاءات مطابقة الاقتباس لنص مصدرها، بحجم يتبع عدد الشواهد. وفي السُّنّة المختارة تُلوَّن بدورها: مؤيد أو مقيِّد.",
    "coverage": {
     "label": "الادعاءات المعروضة",
-    "text": "231 ادعاءً في 8 حقب",
-    "count": 231
+    "text": "245 ادعاءً في 8 حقب",
+    "count": 245
    },
    "sources": [
     {
@@ -433,6 +433,34 @@
      "license": "ملك عام: نُشر المجلد أول مرة سنة 1858، ونسخة الأرشيف طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة، وكلاهما ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
      "attribution": "Defrémery وSanguinetti، Voyages d'Ibn Batoutah، المجلد الرابع (1858، طبعة ثانية (deuxième tirage) مؤرخة 1874 في سجل المكتبة): الهند والصين والعودة وبلاد السودان",
      "landing": "https://archive.org/details/ldpd_5998008_003"
+    },
+    {
+     "id": "lorimer-1915-vol1-part1",
+     "tier": "A",
+     "license": "ملك عام: نُشر في كلكتا سنة 1915، وتوفي المؤلف سنة 1914، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "J. G. Lorimer، Gazetteer of the Persian Gulf, Oman and Central Arabia، المجلد الأول، التاريخي، القسم الأول (كلكتا، 1915)",
+     "landing": "https://archive.org/details/in.ernet.dli.2015.206962"
+    },
+    {
+     "id": "lorimer-1908-vol2",
+     "tier": "A",
+     "license": "ملك عام: نُشر في كلكتا سنة 1908، وتوفي المؤلف سنة 1914، وهو ملك عام في الولايات المتحدة بحسب تاريخ النشر. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "J. G. Lorimer، Gazetteer of the Persian Gulf, Oman and Central Arabia، المجلد الثاني، الجغرافي والإحصائي (كلكتا، 1908)",
+     "landing": "https://archive.org/details/in.ernet.dli.2015.206964"
+    },
+    {
+     "id": "aitchison-1933-vol11",
+     "tier": "A",
+     "license": "ملك عام بتقديرنا لا برأي قانوني: مطبوع حكومي هندي (دلهي، 1933)، ومدة الأعمال الحكومية في قانون الهند ستون سنة من النشر، انتهت بنهاية 1993. والمقتبس نصّا وثيقتين رسميتين (1899 و1916). الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "C. U. Aitchison، A Collection of Treaties, Engagements and Sanads، المجلد 11 (دلهي، 1933)",
+     "landing": "https://archive.org/details/in.ernet.dli.2015.206813"
+    },
+    {
+     "id": "palgrave-1865-vol2",
+     "tier": "A",
+     "license": "ملك عام: نُشر في لندن سنة 1865، وتوفي المؤلف سنة 1888. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "W. G. Palgrave، Narrative of a Year's Journey through Central and Eastern Arabia، المجلد الثاني (لندن، 1865)",
+     "landing": "https://archive.org/details/in.ernet.dli.2015.83029"
     }
    ]
   },
