@@ -1968,13 +1968,13 @@
       "files": [
         {
           "file": "data/raw/wikidata/state_profile.csv",
-          "sha256": "1613e0962ef5065dc29220b44bee5cb69c9078b340201ecc2d9d67992fc88172",
-          "bytes": 137381
+          "sha256": "10f8fb35e3c29b489e4248e9d0ff2fb46a6e6124436314eadd9c86b4717b6d07",
+          "bytes": 137518
         },
         {
           "file": "data/raw/wikidata/memberships.csv",
-          "sha256": "33c6c5e182bf4826ab23e3200fc986fcd6ff019cbfafee4ca451b765dd41bed5",
-          "bytes": 686080
+          "sha256": "0f9704d7824b951aa4cd7cb5df620444a3402f806f4a5c2722a27150556cf498",
+          "bytes": 704454
         },
         {
           "file": "data/raw/wikidata/org_meta.csv",
@@ -1987,7 +1987,7 @@
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "quote": "All structured data in the main, property and lexeme namespaces is made available under the Creative Commons CC0 License"
       },
-      "retrieved_at": "2026-12-12T08:00:00Z"
+      "retrieved_at": "2026-12-23T04:22:37Z"
     },
     {
       "id": "cepii-baci-hs92-history",
@@ -2049,8 +2049,8 @@
       "files": [
         {
           "file": "data/raw/worldbank/wdi_extract.csv.gz",
-          "sha256": "cf7e0b12304ac7ab21c417c438aa8d4994f8b2bd098ec3928d277867349fc631",
-          "bytes": 1027658
+          "sha256": "063c4233cfae9790688678032f7d951c9def52266607d357e9c95e6c982af1da",
+          "bytes": 1032107
         },
         {
           "file": "data/raw/worldbank/wdi_series_licence.json",
@@ -2058,8 +2058,8 @@
           "bytes": 8084
         }
       ],
-      "retrieved_at": "2026-12-09T14:40:00Z",
-      "license_verified_at": "2026-12-18",
+      "retrieved_at": "2026-12-23T04:22:37Z",
+      "license_verified_at": "2026-12-23",
       "license_evidence": {
         "url": "https://api.worldbank.org/v2/sources/2/series/BX.KLT.DINV.CD.WD/metadata?format=json",
         "quote": "License_Type: CC BY-4.0"

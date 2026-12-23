@@ -858,7 +858,7 @@ MNE,official_language,http://www.wikidata.org/entity/Q8821,المونتنغري�
 MNG,capital,http://www.wikidata.org/entity/Q23430,أولان باتور,Ulaanbaatar
 MNG,currency,http://www.wikidata.org/entity/Q183435,توغروغ منغولي,Mongolian tögrög
 MNG,government,http://www.wikidata.org/entity/Q166747,نظام برلماني,parliamentary system
-MNG,head_of_government,http://www.wikidata.org/entity/Q110962738,,Uchral Nyam-Osor
+MNG,head_of_government,http://www.wikidata.org/entity/Q110962738,نيام أوسورين أوتشرال,Uchral Nyam-Osor
 MNG,head_of_state,http://www.wikidata.org/entity/Q27058418,أوخنانغين خورلسوخ,Khurelsukh Ukhnaa
 MNG,official_language,http://www.wikidata.org/entity/Q9246,المغولية,Mongolian
 MOZ,capital,http://www.wikidata.org/entity/Q3889,مابوتو,Maputo
@@ -929,7 +929,7 @@ NLD,government,http://www.wikidata.org/entity/Q41614,ملكية دستورية,c
 NLD,head_of_government,http://www.wikidata.org/entity/Q28860866,روب يتن,Rob Jetten
 NLD,head_of_state,http://www.wikidata.org/entity/Q154952,فيليم ألكسندر,William Alexander of the Netherlands
 NLD,official_language,http://www.wikidata.org/entity/Q7411,الهولندية,Dutch
-NOR,capital,http://www.wikidata.org/entity/Q585,أوسلو,
+NOR,capital,http://www.wikidata.org/entity/Q585,أوسلو,Oslo
 NOR,currency,http://www.wikidata.org/entity/Q132643,كرونة نروجية,Norwegian krone
 NOR,government,http://www.wikidata.org/entity/Q166747,نظام برلماني,parliamentary system
 NOR,government,http://www.wikidata.org/entity/Q179164,دولة مركزية,unitary state
@@ -1361,6 +1361,7 @@ UZB,currency,http://www.wikidata.org/entity/Q487888,سوم أوزبكستاني,
 UZB,government,http://www.wikidata.org/entity/Q49892,نظام رئاسي,presidential system
 UZB,head_of_government,http://www.wikidata.org/entity/Q57808,شوكت ميرضيايف,Shavkat Mirziyoyev
 UZB,head_of_state,http://www.wikidata.org/entity/Q57808,شوكت ميرضيايف,Shavkat Mirziyoyev
+UZB,official_language,http://www.wikidata.org/entity/Q33541,القرقلباغية,Karakalpak
 UZB,official_language,http://www.wikidata.org/entity/Q9264,الأوزبكية,Uzbek
 VAT,capital,http://www.wikidata.org/entity/Q237,الفاتيكان,Vatican City
 VAT,currency,http://www.wikidata.org/entity/Q4916,يورو,euro
