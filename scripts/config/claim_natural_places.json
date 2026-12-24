@@ -203,6 +203,33 @@
         "الزبارة"
       ],
       "wikidata_id": "Q2727469"
+    },
+    {
+      "slug": "anjouan",
+      "name_ar": "أنجوان",
+      "name_en": "Anjouan",
+      "aliases": [
+        "أنجوان"
+      ],
+      "wikidata_id": "Q231324"
+    },
+    {
+      "slug": "grande-comore",
+      "name_ar": "القمر الكبرى",
+      "name_en": "Grande Comore",
+      "aliases": [
+        "القمر الكبرى"
+      ],
+      "wikidata_id": "Q244978"
+    },
+    {
+      "slug": "moheli",
+      "name_ar": "موهيلي",
+      "name_en": "Mohéli",
+      "aliases": [
+        "موهيلي"
+      ],
+      "wikidata_id": "Q271797"
     }
   ]
 }

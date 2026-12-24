@@ -2717,6 +2717,90 @@
    "review": {
     "agree": true
    }
+  },
+  "cl_000000514": {
+   "source": "jones-hinzuan-1807",
+   "scope": "attribution",
+   "info": 2,
+   "why": "قول رجل من أهل الجزيرة يصلنا عبر جونز بالإنجليزية. الدرجة لصحة النسبة، لا لصحة وصف التجارة",
+   "status": "model_draft"
+  },
+  "cl_000000515": {
+   "source": "jones-hinzuan-1807",
+   "scope": "attribution",
+   "info": 1,
+   "why": "حكم للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
+   "status": "model_draft"
+  },
+  "cl_000000516": {
+   "source": "jones-hinzuan-1807",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر منقول بواسطتين، ويتسق مع وصف جيفري (ص 179) لمشاورة النبلاء في كل قرار مهم. ولم يثبت أن جيفري لم يقرأ جونز، فلا يُعدّ تأييداً مستقلاً",
+   "status": "model_draft"
+  },
+  "cl_000000517": {
+   "source": "jones-hinzuan-1807",
+   "scope": "attribution",
+   "info": 2,
+   "why": "تفسير يصلنا بواسطتين. الدرجة لصحة النسبة، لا لصحة الدافع",
+   "status": "model_draft"
+  },
+  "cl_000000518": {
+   "source": "jones-hinzuan-1807",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد بواسطتين. وعدد القرى يخالفه تقدير جيفري اللاحق",
+   "status": "model_draft"
+  },
+  "cl_000000519": {
+   "source": "gevrey-comores-1870",
+   "scope": "attribution",
+   "info": 1,
+   "why": "تعليل للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
+   "status": "model_draft"
+  },
+  "cl_000000520": {
+   "source": "gevrey-comores-1870",
+   "scope": "attribution",
+   "info": 1,
+   "why": "حكم للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة الحكم",
+   "status": "model_draft"
+  },
+  "cl_000000521": {
+   "source": "gevrey-comores-1870",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد له موقف من الرجل، ولم تُقابل بغيرها",
+   "status": "model_draft"
+  },
+  "cl_000000522": {
+   "source": "gevrey-comores-1870",
+   "scope": "fact",
+   "info": 3,
+   "why": "تقدير مصدر واحد بأعشار مدوّرة، لا تعداد",
+   "status": "model_draft"
+  },
+  "cl_000000523": {
+   "source": "gevrey-comores-1870",
+   "scope": "fact",
+   "info": 2,
+   "why": "يتسق مع ما نُقل لجونز سنة 1783 من أن الملك يُعدّ منتخباً وإن لم يتغير خط الوراثة (ص 309). ولم يثبت أن جيفري لم يقرأ جونز",
+   "status": "model_draft"
+  },
+  "cl_000000524": {
+   "source": "gevrey-comores-1870",
+   "scope": "fact",
+   "info": 3,
+   "why": "شهادة واحدة ينقلها جيفري عن كتاب آخر لم نرجع إليه",
+   "status": "model_draft"
+  },
+  "cl_000000525": {
+   "source": "gevrey-comores-1870",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية متأخرة نحو قرن بلا مصدر مسمّى في الموضع",
+   "status": "model_draft"
   }
  }
 }

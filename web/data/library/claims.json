@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "مكتبة الأطلس الشامل: الشواهد الموثّقة",
-  "count": 245,
+  "count": 257,
   "built_by": "scripts/build_library.mjs من verification/era*/claims.json وpassages.json والدرجات والمجالات",
   "rule": "كل اقتباس مطابق لنص مصدره بـ checkQuote. الشاهد فرضية موثّقة الأصل، لا حكم الأطلس، وتحفّظه جزء منه.",
   "grading": "source_grade بنظام الأدميرالية (A–F) وinfo_grade (1–6) بنطاقها scope (fact أو attribution)، كما في verification/GRADING.md",
@@ -4956,6 +4956,251 @@
     "politics",
     "war",
     "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000514",
+   "link": "#c514",
+   "era": 7,
+   "statement": "قال علوي، وهو من وجهاء أنجوان، إن أهلها يشترون بالمال سلاحاً وأقمشة من بومباي، فيبادلونها في مدغشقر، ويبادلون الذهب بالعاج في موزمبيق، ويتاجرون بالرقيق أيضاً، وذلك كله على سفنهم",
+   "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+   "quote": "With gold, which we receive from your ships, we can procure elephants' teeth from the natives of Mozambique",
+   "hedge": "كلام طرف له مصلحة، نقله جونز بالإنجليزية عن محادثة. ولا كميات فيه ولا أسعار",
+   "chapter": "ص 288–289",
+   "source_id": "jones-hinzuan-1807",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000515",
+   "link": "#c515",
+   "era": 7,
+   "statement": "رأى جونز أن تجارة الرقيق الدائمة الرابحة هي التي تُشعل الحرب، وأن العداوة نتيجتها لا سببها، رداً على قول علوي إن شراء الأسرى ينقذهم من القتل",
+   "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+   "quote": "a constant and gainful traffick in human creatures foments war, in which captives are always made",
+   "hedge": "حجة في جدل، لا قياس. وجونز نفسه من دولة كانت تتاجر بالرقيق آنذاك",
+   "chapter": "ص 289–290",
+   "source_id": "jones-hinzuan-1807",
+   "source_grade": "B",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "war",
+    "trade",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000516",
+   "link": "#c516",
+   "era": 7,
+   "statement": "ذُكر لجونز أن ملك أنجوان لا يملك إعلان الحرب وحده: يقررها مجلس النبلاء ويموّلها، ثم يأخذ الغنائم والأسرى",
+   "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+   "quote": "had no power of making war by his own authority",
+   "hedge": "خبر منقول بواسطتين: سيد أحمد، ثم ربّان السفينة روبرتس، ثم جونز",
+   "chapter": "ص 307–308",
+   "source_id": "jones-hinzuan-1807",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "institutions",
+    "war"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000517",
+   "link": "#c517",
+   "era": 7,
+   "statement": "بحسب ما نقله جونز، الدافع الحقيقي لحروب أنجوان على جيرانها هو الكسب أو الحاجة إلى الرقيق، وكانت تُعدّ حرباً لأنها تحتاج أيدياً للحصاد التالي",
+   "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+   "quote": "The hope of gain or the want of slaves is usually the real motive for such enterprizes",
+   "hedge": "تفسير منقول بواسطتين، ولا يُعرف هل وقعت الحرب المذكورة",
+   "chapter": "ص 308",
+   "source_id": "jones-hinzuan-1807",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "war",
+    "agriculture",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000518",
+   "link": "#c518",
+   "era": 7,
+   "statement": "ذُكر لجونز أن نفقات الحكم في أنجوان تأتي من ضريبة على مئتي قرية، وأن المدن الثلاث الكبرى معفاة منها، ولا تدفع إلا جزءاً من أربعين من أموالها المنقولة لكبير المفتين",
+   "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+   "quote": "The ordinary expenses of the government were defrayed by a tax from two hundred villages; but the three principal towns were exempt from all taxes",
+   "hedge": "خبر منقول بواسطتين. وعدد القرى لا يوافق تقدير جيفري (نحو 80 قرية في ستينيات القرن التاسع عشر)، فلا يُبنى عليه قياس",
+   "chapter": "ص 308–309",
+   "source_id": "jones-hinzuan-1807",
+   "source_grade": "B",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "economy",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000519",
+   "link": "#c519",
+   "era": 7,
+   "statement": "يرى جيفري أن حروب سلاطين القمر الكبرى فيما بينهم، وهم نحو عشر دول صغيرة، مكّنت المغيرين من مدغشقر من نهب الجزيرة كلها في القرن الثامن عشر",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "Ces guerres civiles permirent aux Malgaches de ravager impunément toute l'île pendant le siècle dernier",
+   "hedge": "حكم قاضٍ فرنسي بعد نحو قرن من الغارات، وفي عبارته ازدراء لأهل الجزيرة",
+   "chapter": "القمر الكبرى، ص 124",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "war",
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000520",
+   "link": "#c520",
+   "era": 7,
+   "statement": "يذكر جيفري أن أهل القمر الكبرى كانوا أغنياء نسبياً أيام تجارة الرقيق، ثم افتقروا بعد أن مُنعوا منها",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "les Comoriens sont devenus misérables depuis que ce commerce lucratif leur a été interdit",
+   "hedge": "انطباع بلا أرقام، ولا يفصل أثر المنع عن أثر الحروب أو غياب المرافئ. وللكاتب مصلحة: مزارع مايوت الفرنسية كانت تطلب عمالاً من الجزيرة",
+   "chapter": "القمر الكبرى، ص 138–139",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "model_draft",
+   "domains": [
+    "economy",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000521",
+   "link": "#c521",
+   "era": 7,
+   "statement": "يذكر جيفري أن سعيد محمد، زوج ملكة موهيلي، أرهق أهلها بالجباية فطردوه، ثم عاد سنة 1859 فكرر ذلك، فطُرد نهائياً بعد ستة أشهر",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "pressura tellement les Mohéliens qu'ils le chassèrent",
+   "hedge": "رواية فرنسية عن رجل من أقارب سلطان زنجبار، منافس النفوذ الفرنسي في الجزيرة",
+   "chapter": "موهيلي، ص 157",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000522",
+   "link": "#c522",
+   "era": 7,
+   "statement": "قدّر جيفري سكان أنجوان بنحو 12 ألفاً، أربعة أعشارهم من الرقيق",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "elle peut être évaluée à 12,000 habitants et répartie ainsi: deux dixièmes Arabes purs, trois dixièmes Antalotes, un dixième Malgaches, quatre dixièmes nègres esclaves",
+   "hedge": "تقدير بأعشار مدوّرة لا تعداد، وتصنيفه العرقي من لغة عصره",
+   "chapter": "أنجوان، ص 171",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "population",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000523",
+   "link": "#c523",
+   "era": 7,
+   "statement": "يذكر جيفري أن الملك في أنجوان وراثي في الأصل، لكن الوارث لا يتولى إلا بعد أن يعترف به النبلاء في مجلسهم، وأنهم يُستشارون في كل قرار مهم",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "n'est investi de l'autorité royale qu'après avoir été reconnu et proclamé par les nobles, assemblés en Kabar",
+   "hedge": "وصف زائر أقام في مايوت لا في أنجوان. ويقرب منه ما نقله جونز قبله بنحو ثمانين سنة، ولم يثبت لنا أنه لم يقرأه",
+   "chapter": "أنجوان، ص 179",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000524",
+   "link": "#c524",
+   "era": 7,
+   "statement": "يروي لو برون دو فيكسيلا عن بيع بضاعته سنة 1845 أن أحداً في أنجوان، أياً كانت رتبته، لا يشتري ولا يبيع سلعة قبل أن يحدد السلطان ثمنها، وأنه يأخذ عُشر قيمة الواردات ونصف عُشر الصادرات وخمسين قرشاً لرسو السفينة",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "ne peut acheter ni vendre un article tant que le prix n'en est pas fixé d'avance par le sultan",
+   "hedge": "شهادة لو برون دو فيكسيلا، ينقلها جيفري عن كتاب آخر لم نرجع إليه. وهي عن بيع بضاعة سفينة أجنبية، وقد لا تصف السوق اليومية",
+   "chapter": "أنجوان، ص 180–181",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "trade",
+    "economy",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000525",
+   "link": "#c525",
+   "era": 7,
+   "statement": "يذكر جيفري أن غارات السكلافا والبتسيميساراكا من مدغشقر على أنجوان استرقّت السكان أو قتلتهم، وأحرقت المحاصيل والمدن والقرى",
+   "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+   "quote": "La population est emmenée en esclavage ou massacrée, les récoltes brûlées ou enlevées, les villes et les villages incendiés",
+   "hedge": "رواية بعد نحو قرن من الأحداث، بلا مصدر مسمّى في الموضع. ويضعها النص بين نحو 1670 ونحو 1748، ثم يذكر تدمير دوموني سنة 1790",
+   "chapter": "أنجوان، ص 187",
+   "source_id": "gevrey-comores-1870",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "model_draft",
+   "domains": [
+    "war",
+    "population",
+    "agriculture"
    ],
    "owner_reviewed": false
   }

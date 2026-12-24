@@ -1,0 +1,136 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "gevrey-comores-1870",
+    "file": "verification/era7/gevrey_comores_1870_pages.txt",
+    "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+    "chapter": "بحث في جزر القمر"
+  },
+  "items": [
+    {
+      "slug": "grande-comore-civil-wars",
+      "quote": "Ces guerres civiles permirent aux Malgaches de ravager impunément toute l'île pendant le siècle dernier",
+      "statement": "يرى جيفري أن حروب سلاطين القمر الكبرى فيما بينهم، وهم نحو عشر دول صغيرة، مكّنت المغيرين من مدغشقر من نهب الجزيرة كلها في القرن الثامن عشر",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "حكم قاضٍ فرنسي بعد نحو قرن من الغارات، وفي عبارته ازدراء لأهل الجزيرة",
+      "chapter": "القمر الكبرى، ص 124",
+      "mentions": {
+        "places": [
+          "القمر الكبرى",
+          "مدغشقر"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "grande-comore-after-slave-trade",
+      "quote": "les Comoriens sont devenus misérables depuis que ce commerce lucratif leur a été interdit",
+      "statement": "يذكر جيفري أن أهل القمر الكبرى كانوا أغنياء نسبياً أيام تجارة الرقيق، ثم افتقروا بعد أن مُنعوا منها",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "انطباع بلا أرقام، ولا يفصل أثر المنع عن أثر الحروب أو غياب المرافئ. وللكاتب مصلحة: مزارع مايوت الفرنسية كانت تطلب عمالاً من الجزيرة",
+      "chapter": "القمر الكبرى، ص 138–139",
+      "mentions": {
+        "places": [
+          "القمر الكبرى"
+        ],
+        "persons": [],
+        "dates": [
+          "1868"
+        ]
+      }
+    },
+    {
+      "slug": "moheli-consort-expelled",
+      "quote": "pressura tellement les Mohéliens qu'ils le chassèrent",
+      "statement": "يذكر جيفري أن سعيد محمد، زوج ملكة موهيلي، أرهق أهلها بالجباية فطردوه، ثم عاد سنة 1859 فكرر ذلك، فطُرد نهائياً بعد ستة أشهر",
+      "type": "event",
+      "layer": "contemporary_witness",
+      "hedge": "رواية فرنسية عن رجل من أقارب سلطان زنجبار، منافس النفوذ الفرنسي في الجزيرة",
+      "chapter": "موهيلي، ص 157",
+      "mentions": {
+        "places": [
+          "موهيلي"
+        ],
+        "persons": [
+          "سعيد محمد"
+        ],
+        "dates": [
+          "1859"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-population-slaves",
+      "quote": "elle peut être évaluée à 12,000 habitants et répartie ainsi: deux dixièmes Arabes purs, trois dixièmes Antalotes, un dixième Malgaches, quatre dixièmes nègres esclaves",
+      "statement": "قدّر جيفري سكان أنجوان بنحو 12 ألفاً، أربعة أعشارهم من الرقيق",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "تقدير بأعشار مدوّرة لا تعداد، وتصنيفه العرقي من لغة عصره",
+      "chapter": "أنجوان، ص 171",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "anjouan-heir-confirmed-by-nobles",
+      "quote": "n'est investi de l'autorité royale qu'après avoir été reconnu et proclamé par les nobles, assemblés en Kabar",
+      "statement": "يذكر جيفري أن الملك في أنجوان وراثي في الأصل، لكن الوارث لا يتولى إلا بعد أن يعترف به النبلاء في مجلسهم، وأنهم يُستشارون في كل قرار مهم",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف زائر أقام في مايوت لا في أنجوان. ويقرب منه ما نقله جونز قبله بنحو ثمانين سنة، ولم يثبت لنا أنه لم يقرأه",
+      "chapter": "أنجوان، ص 179",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "anjouan-sultan-sets-prices",
+      "quote": "ne peut acheter ni vendre un article tant que le prix n'en est pas fixé d'avance par le sultan",
+      "statement": "يروي لو برون دو فيكسيلا عن بيع بضاعته سنة 1845 أن أحداً في أنجوان، أياً كانت رتبته، لا يشتري ولا يبيع سلعة قبل أن يحدد السلطان ثمنها، وأنه يأخذ عُشر قيمة الواردات ونصف عُشر الصادرات وخمسين قرشاً لرسو السفينة",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "شهادة لو برون دو فيكسيلا، ينقلها جيفري عن كتاب آخر لم نرجع إليه. وهي عن بيع بضاعة سفينة أجنبية، وقد لا تصف السوق اليومية",
+      "chapter": "أنجوان، ص 180–181",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [
+          "السلطان سالم",
+          "لو برون دو فيكسيلا"
+        ],
+        "dates": [
+          "1845"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-raids-destruction",
+      "quote": "La population est emmenée en esclavage ou massacrée, les récoltes brûlées ou enlevées, les villes et les villages incendiés",
+      "statement": "يذكر جيفري أن غارات السكلافا والبتسيميساراكا من مدغشقر على أنجوان استرقّت السكان أو قتلتهم، وأحرقت المحاصيل والمدن والقرى",
+      "type": "event",
+      "layer": "contemporary_witness",
+      "hedge": "رواية بعد نحو قرن من الأحداث، بلا مصدر مسمّى في الموضع. ويضعها النص بين نحو 1670 ونحو 1748، ثم يذكر تدمير دوموني سنة 1790",
+      "chapter": "أنجوان، ص 187",
+      "mentions": {
+        "places": [
+          "أنجوان",
+          "مدغشقر"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}
