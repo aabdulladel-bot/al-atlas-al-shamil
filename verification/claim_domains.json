@@ -3276,7 +3276,10 @@
     "trade",
     "economy"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000515": {
    "domains": [
@@ -3284,7 +3287,10 @@
     "trade",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000516": {
    "domains": [
@@ -3292,7 +3298,10 @@
     "institutions",
     "war"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000517": {
    "domains": [
@@ -3300,49 +3309,85 @@
     "agriculture",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "war",
+     "economy",
+     "agriculture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000518": {
    "domains": [
     "economy",
-    "institutions"
+    "institutions",
+    "religion"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "economy",
+     "institutions",
+     "religion"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000519": {
    "domains": [
     "war",
     "politics"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000520": {
    "domains": [
     "economy",
     "trade"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000521": {
    "domains": [
     "politics",
     "economy"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000522": {
    "domains": [
     "population",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000523": {
    "domains": [
     "politics",
     "institutions"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000524": {
    "domains": [
@@ -3350,7 +3395,10 @@
     "economy",
     "institutions"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000525": {
    "domains": [
@@ -3358,7 +3406,10 @@
     "population",
     "agriculture"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }
