@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 7,
-    "count": 36,
+    "count": 48,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -592,6 +592,204 @@
       "domains": [
         "politics",
         "institutions"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000514",
+      "statement": "قال علوي، وهو من وجهاء أنجوان، إن أهلها يشترون بالمال سلاحاً وأقمشة من بومباي، فيبادلونها في مدغشقر، ويبادلون الذهب بالعاج في موزمبيق، ويتاجرون بالرقيق أيضاً، وذلك كله على سفنهم",
+      "quote": "With gold, which we receive from your ships, we can procure elephants' teeth from the natives of Mozambique",
+      "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+      "layer": "contemporary_witness",
+      "type": "reported_belief",
+      "hedge": "كلام علوي، وهو نفسه تاجر، عن تجارة بلده، قاله وهو يشرح حاجته إلى المال. نقله جونز بالإنجليزية عن محادثة. ولا كميات فيه ولا أسعار",
+      "chapter": "ص 288–289",
+      "domains": [
+        "trade",
+        "economy"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000515",
+      "statement": "رأى جونز أن تجارة الرقيق الدائمة الرابحة تُشعل الحرب وتُبقي العداوة الدائمة، وأن هذه العداوة نتيجة للتجارة لا سبب لها، رداً على قول علوي إن شراء الأسرى ينقذهم من القتل",
+      "quote": "a constant and gainful traffick in human creatures foments war, in which captives are always made",
+      "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+      "layer": "contemporary_witness",
+      "type": "judgment",
+      "hedge": "حجة في جدل، لا قياس. وجونز نفسه من دولة كانت تتاجر بالرقيق آنذاك",
+      "chapter": "ص 289–290",
+      "domains": [
+        "war",
+        "trade",
+        "society"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000516",
+      "statement": "نقل جونز عن ربّان سفينته أن ملك أنجوان لا يملك شن الحرب وحده: فإذا قرر مجلس النبلاء الذي يدعوه الملك حرباً على جزيرة مجاورة، موّلها النبلاء بتبرعاتهم وأخذوا غنائمها وأسراها",
+      "quote": "had no power of making war by his own authority",
+      "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "خبر منقول بواسطتين: من سيد أحمد، ابن علوي الأكبر، إلى ربّان السفينة روبرتس، ثم إلى جونز",
+      "chapter": "ص 307–308",
+      "domains": [
+        "politics",
+        "institutions",
+        "war"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000517",
+      "statement": "بحسب ما أورده جونز، الدافع الحقيقي لحروب أنجوان على الجزر المجاورة هو في الغالب طلب الكسب أو الحاجة إلى الرقيق، وكان أهلها حينها يفكرون في حرب لأنهم يحتاجون أيدياً للحصاد التالي",
+      "quote": "The hope of gain or the want of slaves is usually the real motive for such enterprizes",
+      "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+      "layer": "contemporary_witness",
+      "type": "judgment",
+      "hedge": "خبر الحرب المقبلة منقول بواسطتين، ولا يُعرف هل وقعت. أما تفسير الدافع فلا يبيّن النص هل هو من كلام سيد أحمد أو روبرتس أو جونز",
+      "chapter": "ص 308",
+      "domains": [
+        "war",
+        "agriculture",
+        "society"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000518",
+      "statement": "ذُكر لربّان سفينة جونز أن النفقات المعتادة للحكم في أنجوان تأتي من ضريبة على مئتي قرية، وأن المدن الثلاث الكبرى معفاة منها، ولا تدفع إلا جزءاً من أربعين من أموالها المنقولة كل سنة لكبير المفتين، ولا يُعفى من ذلك الملك ولا النبلاء",
+      "quote": "The ordinary expenses of the government were defrayed by a tax from two hundred villages; but the three principal towns were exempt from all taxes",
+      "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "خبر منقول بواسطتين. وعدد القرى مدوّر، ويذكر جيفري نحو 80 قرية في ستينيات القرن التاسع عشر، وقد يرجع الفرق إلى اختلاف الزمن أو العدّ، فلا يُبنى عليه قياس",
+      "chapter": "ص 308–309",
+      "domains": [
+        "economy",
+        "institutions",
+        "religion"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000519",
+      "statement": "يرى جيفري أن الحروب المستمرة بين سلاطين القمر الكبرى، وهي في زمنه نحو عشر دول صغيرة، مكّنت المغيرين من مدغشقر من نهب الجزيرة كلها بلا رادع في القرن الثامن عشر",
+      "quote": "Ces guerres civiles permirent aux Malgaches de ravager impunément toute l'île pendant le siècle dernier",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "judgment",
+      "hedge": "حكم كاتب فرنسي كان قاضياً في مايوت، كتبه بعد عقود من الغارات، بلا دليل مذكور في الموضع، وفي عبارته ازدراء لأهل الجزيرة",
+      "chapter": "القمر الكبرى، ص 124",
+      "domains": [
+        "war",
+        "politics"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000520",
+      "statement": "يذكر جيفري أن أهل القمر الكبرى كانوا أغنياء نسبياً أيام تجارة الرقيق، ثم افتقروا بعد أن مُنعوا منها",
+      "quote": "les Comoriens sont devenus misérables depuis que ce commerce lucratif leur a été interdit",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "judgment",
+      "hedge": "انطباع بلا أرقام، ولا يفصل أثر المنع عن أثر الحروب أو غياب المرافئ. وكان الكاتب قاضياً في مايوت الفرنسية، ويأسف في الموضع نفسه لقلة من يعمل من أهل الجزيرة في مزارعها",
+      "chapter": "القمر الكبرى، ص 138–139",
+      "domains": [
+        "economy",
+        "trade"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000521",
+      "statement": "يذكر جيفري أن سعيد محمد، زوج ملكة موهيلي، أرهق أهلها بما كان يأخذه من أموالهم فطردوه، ثم سُمح له بالعودة سنة 1859 فكرر ذلك، فطُرد نهائياً بعد ستة أشهر",
+      "quote": "pressura tellement les Mohéliens qu'ils le chassèrent",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "event",
+      "hedge": "رواية فرنسية بلا مصدر مسمّى في الموضع، عن قريب لسلطان زنجبار، وكانت زنجبار تنافس النفوذ الفرنسي في الجزيرة",
+      "chapter": "موهيلي، ص 157",
+      "domains": [
+        "politics",
+        "economy"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000522",
+      "statement": "قدّر جيفري سكان أنجوان بنحو 12 ألفاً، أربعة أعشارهم من الرقيق",
+      "quote": "elle peut être évaluée à 12,000 habitants et répartie ainsi: deux dixièmes Arabes purs, trois dixièmes Antalotes, un dixième Malgaches, quatre dixièmes nègres esclaves",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "تقدير بأعشار مدوّرة لا تعداد، وتصنيفه العرقي من لغة عصره. ويعطي الكاتب النسبة نفسها للرقيق في موهيلي (ص 141)، وهذا يقوّي أنها نسبة تقريبية",
+      "chapter": "أنجوان، ص 171",
+      "domains": [
+        "population",
+        "society"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000523",
+      "statement": "يذكر جيفري أن الملك في أنجوان وراثي في الأصل، لكن الوارث لا يتولى إلا بعد أن يعترف به النبلاء في مجلسهم، وأنهم يُستشارون في كل قرار مهم",
+      "quote": "n'est investi de l'autorité royale qu'après avoir été reconnu et proclamé par les nobles, assemblés en Kabar",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "وصف كاتب أقام في مايوت وزار أنجوان. ونُقل لجونز سنة 1783 وصف قريب لدور النبلاء، لكنه يجعل الملك انتخابياً في الأصل. وجيفري يذكر جونز بالاسم (ص 183)، فلا يُعدّ الوصفان شاهدين مستقلين. ويروي جيفري أيضاً (ص 190) أن السلطان سالم أخذ الحكم من ابن أخيه بعد حرب",
+      "chapter": "أنجوان، ص 179",
+      "domains": [
+        "politics",
+        "institutions"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000524",
+      "statement": "يروي لو برون دو فيكسيلا عن بيع بضاعته سنة 1845 أن أحداً في أنجوان، أياً كانت رتبته، لا يشتري ولا يبيع سلعة قبل أن يحدد السلطان ثمنها في اجتماع خاص، وأنه يأخذ عُشر قيمة الواردات ونصف عُشر الصادرات وخمسين قرشاً لرسو السفينة",
+      "quote": "ne peut acheter ni vendre un article tant que le prix n'en est pas fixé d'avance par le sultan",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "شهادة لو برون دو فيكسيلا، ينقلها جيفري عن مقال لم نرجع إليه. وهي عن بيع بضاعة تاجر أجنبي، ولا تصف السوق اليومية بالضرورة: يذكر جيفري في موضع آخر دكاكين صغيرة وبيع الخضر واللحم والسمك في الطريق",
+      "chapter": "أنجوان، ص 180–181",
+      "domains": [
+        "trade",
+        "economy",
+        "institutions"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000525",
+      "statement": "يذكر جيفري أن غارات السكلافا والبتسيميساراكا من مدغشقر على أنجوان استرقّت السكان أو قتلتهم، وأحرقت المحاصيل أو نهبتها، وأحرقت المدن والقرى",
+      "quote": "La population est emmenée en esclavage ou massacrée, les récoltes brûlées ou enlevées, les villes et les villages incendiés",
+      "attributed_to": "أ. جيفري، بحث في جزر القمر (بونديشيري، 1870)",
+      "layer": "contemporary_witness",
+      "type": "event",
+      "hedge": "رواية متأخرة بعبارة عامة، بلا مصدر مسمّى في الموضع. ويضعها النص بين نحو 1670 ونحو 1748، أي قبل الكتاب بأكثر من 120 سنة، ثم يذكر تدمير دوموني سنة 1790، فزمنها غير محدد بدقة",
+      "chapter": "أنجوان، ص 187",
+      "domains": [
+        "war",
+        "population",
+        "agriculture"
       ],
       "domains_status": "delegated_review",
       "reviewed": false

@@ -108,8 +108,8 @@
    "about": "أماكن ادعاءات مطابقة الاقتباس لنص مصدرها، بحجم يتبع عدد الشواهد. وفي السُّنّة المختارة تُلوَّن بدورها: مؤيد أو مقيِّد.",
    "coverage": {
     "label": "الادعاءات المعروضة",
-    "text": "245 ادعاءً في 8 حقب",
-    "count": 245
+    "text": "257 ادعاءً في 8 حقب",
+    "count": 257
    },
    "sources": [
     {
@@ -461,6 +461,20 @@
      "license": "ملك عام: نُشر في لندن سنة 1865، وتوفي المؤلف سنة 1888. الأرشيف لا يحمل علامة ترخيص.",
      "attribution": "W. G. Palgrave، Narrative of a Year's Journey through Central and Eastern Arabia، المجلد الثاني (لندن، 1865)",
      "landing": "https://archive.org/details/in.ernet.dli.2015.83029"
+    },
+    {
+     "id": "jones-hinzuan-1807",
+     "tier": "A",
+     "license": "ملك عام: نُشر في لندن سنة 1807، وتوفي المؤلف سنة 1794. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+     "attribution": "Sir William Jones، Remarks on the Island of Hinzuan or Johanna، في The Works of Sir William Jones، المجلد الرابع (لندن: Stockdale and Walker، 1807)",
+     "landing": "https://archive.org/details/b33486967_0004"
+    },
+    {
+     "id": "gevrey-comores-1870",
+     "tier": "A",
+     "license": "ملك عام بتقديرنا لا برأي قانوني: نُشر في بونديشيري سنة 1870، قبل 156 سنة، وكان مؤلفه قاضياً حينها. لم نجد تاريخ وفاته. الأرشيف لا يحمل علامة ترخيص.",
+     "attribution": "A. Gevrey، Essai sur les Comores (بونديشيري: A. Saligny، 1870)",
+     "landing": "https://archive.org/details/essaisurlescomor00gevr"
     }
    ]
   },

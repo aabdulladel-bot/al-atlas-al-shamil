@@ -3270,6 +3270,146 @@
     "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
     "decision": "merge"
    }
+  },
+  "cl_000000514": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000515": {
+   "domains": [
+    "war",
+    "trade",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000516": {
+   "domains": [
+    "politics",
+    "institutions",
+    "war"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000517": {
+   "domains": [
+    "war",
+    "agriculture",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "war",
+     "economy",
+     "agriculture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
+  },
+  "cl_000000518": {
+   "domains": [
+    "economy",
+    "institutions",
+    "religion"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "economy",
+     "institutions",
+     "religion"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
+  },
+  "cl_000000519": {
+   "domains": [
+    "war",
+    "politics"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000520": {
+   "domains": [
+    "economy",
+    "trade"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000521": {
+   "domains": [
+    "politics",
+    "economy"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000522": {
+   "domains": [
+    "population",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000523": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000524": {
+   "domains": [
+    "trade",
+    "economy",
+    "institutions"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000525": {
+   "domains": [
+    "war",
+    "population",
+    "agriculture"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   }
  }
 }

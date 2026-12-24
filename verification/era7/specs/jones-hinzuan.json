@@ -1,0 +1,112 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "jones-hinzuan-1807",
+    "file": "verification/era7/jones_hinzuan_1807_pages.txt",
+    "attributed_to": "وليم جونز، ملاحظات على جزيرة هنزوان، عن زيارته سنة 1783 (الأعمال الكاملة، ج 4، لندن، 1807)",
+    "chapter": "ملاحظات على جزيرة هنزوان"
+  },
+  "items": [
+    {
+      "slug": "anjouan-trade-web",
+      "quote": "With gold, which we receive from your ships, we can procure elephants' teeth from the natives of Mozambique",
+      "statement": "قال علوي، وهو من وجهاء أنجوان، إن أهلها يشترون بالمال سلاحاً وأقمشة من بومباي، فيبادلونها في مدغشقر، ويبادلون الذهب بالعاج في موزمبيق، ويتاجرون بالرقيق أيضاً، وذلك كله على سفنهم",
+      "type": "reported_belief",
+      "layer": "contemporary_witness",
+      "hedge": "كلام طرف له مصلحة، نقله جونز بالإنجليزية عن محادثة. ولا كميات فيه ولا أسعار",
+      "chapter": "ص 288–289",
+      "mentions": {
+        "places": [
+          "أنجوان",
+          "بومباي",
+          "مدغشقر",
+          "موزمبيق"
+        ],
+        "persons": [
+          "علوي"
+        ],
+        "dates": [
+          "1783"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-slave-trade-war",
+      "quote": "a constant and gainful traffick in human creatures foments war, in which captives are always made",
+      "statement": "رأى جونز أن تجارة الرقيق الدائمة الرابحة هي التي تُشعل الحرب، وأن العداوة نتيجتها لا سببها، رداً على قول علوي إن شراء الأسرى ينقذهم من القتل",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "حجة في جدل، لا قياس. وجونز نفسه من دولة كانت تتاجر بالرقيق آنذاك",
+      "chapter": "ص 289–290",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [
+          "وليم جونز",
+          "علوي"
+        ],
+        "dates": [
+          "1783"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-king-no-war",
+      "quote": "had no power of making war by his own authority",
+      "statement": "ذُكر لجونز أن ملك أنجوان لا يملك إعلان الحرب وحده: يقررها مجلس النبلاء ويموّلها، ثم يأخذ الغنائم والأسرى",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "خبر منقول بواسطتين: سيد أحمد، ثم ربّان السفينة روبرتس، ثم جونز",
+      "chapter": "ص 307–308",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [
+          "سيد أحمد",
+          "روبرتس"
+        ],
+        "dates": [
+          "1783"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-war-for-hands",
+      "quote": "The hope of gain or the want of slaves is usually the real motive for such enterprizes",
+      "statement": "بحسب ما نقله جونز، الدافع الحقيقي لحروب أنجوان على جيرانها هو الكسب أو الحاجة إلى الرقيق، وكانت تُعدّ حرباً لأنها تحتاج أيدياً للحصاد التالي",
+      "type": "judgment",
+      "layer": "contemporary_witness",
+      "hedge": "تفسير منقول بواسطتين، ولا يُعرف هل وقعت الحرب المذكورة",
+      "chapter": "ص 308",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [],
+        "dates": [
+          "1783"
+        ]
+      }
+    },
+    {
+      "slug": "anjouan-tax-exempt-towns",
+      "quote": "The ordinary expenses of the government were defrayed by a tax from two hundred villages; but the three principal towns were exempt from all taxes",
+      "statement": "ذُكر لجونز أن نفقات الحكم في أنجوان تأتي من ضريبة على مئتي قرية، وأن المدن الثلاث الكبرى معفاة منها، ولا تدفع إلا جزءاً من أربعين من أموالها المنقولة لكبير المفتين",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "خبر منقول بواسطتين. وعدد القرى لا يوافق تقدير جيفري (نحو 80 قرية في ستينيات القرن التاسع عشر)، فلا يُبنى عليه قياس",
+      "chapter": "ص 308–309",
+      "mentions": {
+        "places": [
+          "أنجوان"
+        ],
+        "persons": [],
+        "dates": [
+          "1783"
+        ]
+      }
+    }
+  ]
+}

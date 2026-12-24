@@ -2104,13 +2104,13 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، من الخاصية P625.",
+      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، أنجوان (Q231324)، القمر الكبرى (Q244978)، موهيلي (Q271797)، من الخاصية P625.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/wikidata/claim_places.json",
-          "sha256": "98ee3c21b9c1b9e99157d637314b0fd4f10af4e5728cff330a0f988604b75750",
-          "bytes": 1636
+          "sha256": "d59855263ea8da8f1263f3d05d5a43f485d3ce2207894ef43316048a42dde294",
+          "bytes": 2041
         }
       ],
       "license_verified_at": "2026-12-22",
@@ -2118,7 +2118,7 @@
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "quote": "All data in Wikidata has a CC0 license."
       },
-      "retrieved_at": "2026-12-23T21:10:00Z"
+      "retrieved_at": "2026-12-24T05:10:00Z"
     },
     {
       "id": "battuta-defremery-vol2",
@@ -2251,6 +2251,50 @@
         }
       ],
       "license_verified_at": "2026-12-23"
+    },
+    {
+      "id": "jones-hinzuan-1807",
+      "file": "verification/era7/jones_hinzuan_1807_pages.txt",
+      "url": "https://archive.org/details/b33486967_0004",
+      "license": "ملك عام: نُشر في لندن سنة 1807، وتوفي المؤلف سنة 1794. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+      "tier": "A",
+      "landing": "https://archive.org/details/b33486967_0004",
+      "attribution": "Sir William Jones، Remarks on the Island of Hinzuan or Johanna، في The Works of Sir William Jones، المجلد الرابع (لندن: Stockdale and Walker، 1807)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-24 وفيها أرقام الصفحات بين قوسين معقوفين، لأن النص الآلي يقرأ حرف s الطويل f. كُتب s الطويل s عادياً، وحُذفت علامات التنصيص المكررة أول السطور، ووُصلت الكلمات المقطوعة آخر السطر. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-24 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: 76c83ad91cc3f5819521c75b1d9951845714779ac32ebc2c6318d07f87652f20.",
+      "status": "ok",
+      "retrieved_at": "2026-12-24T04:48:00.000Z",
+      "sha256": "9d828c09e6191ef78c47a60aa357826e4fbdfc125bf165216b451aa323b7ff8c",
+      "bytes": 4686,
+      "files": [
+        {
+          "file": "verification/era7/jones_hinzuan_1807_pages.txt",
+          "sha256": "9d828c09e6191ef78c47a60aa357826e4fbdfc125bf165216b451aa323b7ff8c",
+          "bytes": 4686
+        }
+      ],
+      "license_verified_at": "2026-12-24"
+    },
+    {
+      "id": "gevrey-comores-1870",
+      "file": "verification/era7/gevrey_comores_1870_pages.txt",
+      "url": "https://archive.org/details/essaisurlescomor00gevr",
+      "license": "ملك عام بتقديرنا لا برأي قانوني: نُشر في بونديشيري سنة 1870، قبل 156 سنة، وكان مؤلفه قاضياً حينها. لم نجد تاريخ وفاته. الأرشيف لا يحمل علامة ترخيص.",
+      "tier": "A",
+      "landing": "https://archive.org/details/essaisurlescomor00gevr",
+      "attribution": "A. Gevrey، Essai sur les Comores (بونديشيري: A. Saligny، 1870)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-24 وفيها أرقام الصفحات بين قوسين معقوفين، لأن النص الآلي كثير التشويش. أُبقيت علامتا الاقتباس حول كلام لو برون دو فيكسيلا (ص 180–181)، وحُذفت علامات التنصيص المكررة أول السطور، ووُصلت الكلمات المقطوعة آخر السطر. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-24 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: 545a5cb31571e6baf2162351b33dc95cebc9cb9779a7d83b982adbbedee1e3b2.",
+      "status": "ok",
+      "retrieved_at": "2026-12-24T04:48:00.000Z",
+      "sha256": "2c17e396a009c72787d78e9b771f2a21b8c24273b0a48d8127da8aa97bb4c75b",
+      "bytes": 5784,
+      "files": [
+        {
+          "file": "verification/era7/gevrey_comores_1870_pages.txt",
+          "sha256": "2c17e396a009c72787d78e9b771f2a21b8c24273b0a48d8127da8aa97bb4c75b",
+          "bytes": 5784
+        }
+      ],
+      "license_verified_at": "2026-12-24"
     }
   ]
 }
