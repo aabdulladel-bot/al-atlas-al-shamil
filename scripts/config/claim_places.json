@@ -432,6 +432,16 @@
       ],
       "pleiades_id": "157894",
       "expected_title": "Nicaea"
+    },
+    {
+      "slug": "cyrene",
+      "name_ar": "قورينا",
+      "name_en": "Cyrene",
+      "aliases": [
+        "قورينا"
+      ],
+      "pleiades_id": "373778",
+      "expected_title": "Cyrene"
     }
   ]
 }

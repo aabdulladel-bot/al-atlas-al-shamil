@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 7,
-    "count": 48,
+    "count": 54,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -792,6 +792,106 @@
         "agriculture"
       ],
       "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000534",
+      "statement": "يذكر لوريمر أن دبي لا جمارك فيها، وأن دخل الإمارة يأتي أكثره من مصائد اللؤلؤ",
+      "quote": "There are no customs at Dibai Town, but the revenues of the",
+      "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "الدخل بصيغة «يُقال» في المصدر، ولم يُنقل رقمه هنا. ويقابله في الشارقة المجاورة رسم على البضائع",
+      "chapter": "إمارة دبي، ص 454",
+      "domains": [
+        "economy",
+        "institutions",
+        "trade"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000535",
+      "statement": "يقدّر لوريمر سكان بلدة دبي بنحو عشرة آلاف أو يزيد، من بني ياس وقبائل عربية أخرى، وفرس وبلوش وأهل الأحساء والبحرين والكويت، ومعهم هنود",
+      "quote": "The population of Dibai town, in all about 10,000 souls or rather",
+      "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+      "layer": "contemporary_witness",
+      "type": "quantity",
+      "hedge": "تقدير مبني على عدّ البيوت لا على إحصاء، ونسب الأصول فيه من جهة بريطانية تعنيها رعاياها الهنود",
+      "chapter": "بلدة دبي، ص 455",
+      "domains": [
+        "population",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000536",
+      "statement": "يرى لوريمر أن تجارة دبي كبيرة وتتوسع سريعاً، وأن سبب ذلك الأول سياسة شيخها الراحل مكتوم بن حشر",
+      "quote": "consequence of the enlightened policy of the late Shaikh",
+      "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+      "layer": "contemporary_witness",
+      "type": "cause",
+      "hedge": "تعليل من مصدر واحد. والصفحتان التاليتان (456–457) ساقطتان من النسخة المصوّرة، فلا نعرف منها ما كانت تلك السياسة، وتمام اسم الشيخ من قائمة شيوخ دبي في المجلد الأول",
+      "chapter": "بلدة دبي، ص 455",
+      "domains": [
+        "trade",
+        "politics",
+        "economy"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000537",
+      "statement": "يذكر لوريمر أن الجمارك في إمارة الشارقة في بلدتي الشارقة ورأس الخيمة وحدهما، وأن الرسم نحو 1.5% على الأقمشة و2% على سائر البضائع",
+      "quote": "other articles are charged 2 per cent",
+      "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+      "layer": "contemporary_witness",
+      "type": "rule",
+      "hedge": "النص الآلي أسقط نسبة الأقمشة، فأُخذت من صورة الصفحة. والمصدر نفسه يصف إدارة الإمارة بأنها بلا كفاءة، وهو حكم جهة أجنبية",
+      "chapter": "إمارة الشارقة: الإدارة، ص 1760",
+      "domains": [
+        "institutions",
+        "trade",
+        "economy"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000538",
+      "statement": "تعرّف المعاهدة العامة بين بريطانيا وقبائل الساحل العربية (رأس الخيمة، 1820) الحرب المعترف بها بأنها ما تعلنه حكومة على حكومة، وتعدّ القتل وأخذ المال بلا إعلان نهباً وقرصنة",
+      "quote": "An acknowledged war is that which is proclaimed, avowed, and ordered by government against government",
+      "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+      "layer": "material",
+      "type": "rule",
+      "hedge": "ترجمة إنجليزية لنص وُقّع بعد حملة عسكرية بريطانية على رأس الخيمة، فالتعريف تعريف المنتصر. وهو نص ما اتُّفق عليه، لا وصف ما جرى بعده",
+      "chapter": "المعاهدة العامة 1820، المادة 2، ص 245",
+      "domains": [
+        "war",
+        "institutions",
+        "politics"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000539",
+      "statement": "يتعهد شيخ أبوظبي زايد بن خليفة لبريطانيا (6 مارس 1892) ألا يعقد اتفاقاً ولا يراسل دولة غيرها، وألا يتنازل عن شيء من أرضه أو يبيعه أو يرهنه لغيرها",
+      "quote": "occupation any part of my territory, save to the British Government",
+      "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+      "layer": "material",
+      "type": "rule",
+      "hedge": "نص إنجليزي من مجموعة رسمية بريطانية. وهو تعهد من طرف واحد في لفظه، ولا يذكر النص مقابلاً",
+      "chapter": "اتفاق أبوظبي 1892، ص 256–257",
+      "domains": [
+        "politics",
+        "institutions"
+      ],
+      "domains_status": "model_draft",
       "reviewed": false
     }
   ]

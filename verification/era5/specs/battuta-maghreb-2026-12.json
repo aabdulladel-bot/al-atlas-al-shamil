@@ -1,0 +1,91 @@
+{
+  "era": 5,
+  "source": {
+    "source_id": "battuta-defremery-vol4",
+    "file": "verification/era5/battuta_defremery_vol4.txt",
+    "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+    "chapter": "المغرب"
+  },
+  "items": [
+    {
+      "slug": "maghreb-meat-price",
+      "quote": "ce qui fait le tiers de la drachme nokrah",
+      "statement": "يذكر ابن بطوطة أن لحم الغنم يباع في مصر بدرهم نقرة لكل ثماني عشرة أوقية، وأنه في المغرب، إذا غلا، بثلث ذلك",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "مقارنة أسعار بلا تاريخ، في سياق يفضّل فيه بلاده على غيرها ويثني على سلطانها، فله ميل في اختيار الأمثلة",
+      "chapter": "أسعار المغرب ومصر والشام، ص 334",
+      "mentions": {
+        "places": [
+          "بلاد المغرب"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "marrakesh-ruined",
+      "quote": "est en grande partie ruinée, et je ne puis la comparer",
+      "statement": "يذكر ابن بطوطة أنه صعد صومعة مراكش فرأى البلد كله، وقد استولى عليه الخراب، وشبّهه في ذلك ببغداد، وإن كانت أسواق بغداد أحسن",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "مشاهدة عين من موضع مرتفع، بلا عدد ولا تفسير للخراب. وفي الموضع نفسه يصف المدينة بأنها من أجمل المدن وكثيرة الخيرات",
+      "chapter": "مراكش، ص 375",
+      "mentions": {
+        "places": [
+          "مراكش"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "sijilmasa-dates",
+      "quote": "lui ressemble sous le rapport de l’abondance des dattes",
+      "statement": "يذكر ابن بطوطة أن سجلماسة كثيرة التمر الطيب، تشبهها البصرة في كثرته، وتمر سجلماسة أطيب، ومنه صنف يسمى إيرار لا نظير له",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "حكم ذوق ومقارنة من الذاكرة، لا مقدار",
+      "chapter": "سجلماسة، ص 376",
+      "mentions": {
+        "places": [
+          "سجلماسة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "haggar-caravan-toll",
+      "quote": "arrêta la caravane, jusqu’à ce qu’on se fût engagé",
+      "statement": "يروي ابن بطوطة أن أحد كبراء هكّار حبس القافلة حتى غرموا له أثواباً وغيرها، وأنهم لا يُغيرون في رمضان ولا يعترضون القوافل فيه",
+      "type": "event",
+      "layer": "contemporary_witness",
+      "hedge": "مرّ بهم مرة واحدة سنة 754هـ، ولفظه فيهم ذمّ صريح. وامتناعهم في رمضان خبر عام عن عادتهم، بُني على عبور واحد",
+      "chapter": "بلاد هكّار، ص 446",
+      "mentions": {
+        "places": [
+          "بلاد هكّار"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "bouda-imports",
+      "quote": "Le pays de Boûda ne fournit ni grains, ni beurre",
+      "statement": "يذكر ابن بطوطة أن بودا، من أكبر قرى توات، لا زرع بها ولا سمن ولا زيت، بل يُجلب إليها ذلك من بلاد المغرب، وأن أكل أهلها التمر والجراد يختزنونه",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "أقام بها أياماً، فالوصف لموسم واحد. ونفي الزرع كله تعميم",
+      "chapter": "بودا من توات، ص 447",
+      "mentions": {
+        "places": [
+          "بودا"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

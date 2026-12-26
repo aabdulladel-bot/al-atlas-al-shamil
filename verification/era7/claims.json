@@ -1740,5 +1740,225 @@
     },
     "status": "draft",
     "version": 2
+  },
+  {
+    "id": "cl_000000534",
+    "passage_id": "lorimer-1908-vol2:dubai-no-customs",
+    "quote": "There are no customs at Dibai Town, but the revenues of the",
+    "statement": "يذكر لوريمر أن دبي لا جمارك فيها، وأن دخل الإمارة يأتي أكثره من مصائد اللؤلؤ",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "الدخل بصيغة «يُقال» في المصدر، ولم يُنقل رقمه هنا. ويقابله في الشارقة المجاورة رسم على البضائع",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "دبي"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000535",
+    "passage_id": "lorimer-1908-vol2:dubai-population-mix",
+    "quote": "The population of Dibai town, in all about 10,000 souls or rather",
+    "statement": "يقدّر لوريمر سكان بلدة دبي بنحو عشرة آلاف أو يزيد، من بني ياس وقبائل عربية أخرى، وفرس وبلوش وأهل الأحساء والبحرين والكويت، ومعهم هنود",
+    "type": "quantity",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "تقدير مبني على عدّ البيوت لا على إحصاء، ونسب الأصول فيه من جهة بريطانية تعنيها رعاياها الهنود",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "دبي"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000536",
+    "passage_id": "lorimer-1908-vol2:dubai-trade-policy",
+    "quote": "consequence of the enlightened policy of the late Shaikh",
+    "statement": "يرى لوريمر أن تجارة دبي كبيرة وتتوسع سريعاً، وأن سبب ذلك الأول سياسة شيخها الراحل مكتوم بن حشر",
+    "type": "cause",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "تعليل من مصدر واحد. والصفحتان التاليتان (456–457) ساقطتان من النسخة المصوّرة، فلا نعرف منها ما كانت تلك السياسة، وتمام اسم الشيخ من قائمة شيوخ دبي في المجلد الأول",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "دبي"
+      ],
+      "persons": [
+        "مكتوم بن حشر"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000537",
+    "passage_id": "lorimer-1908-vol2:sharjah-customs-duty",
+    "quote": "other articles are charged 2 per cent",
+    "statement": "يذكر لوريمر أن الجمارك في إمارة الشارقة في بلدتي الشارقة ورأس الخيمة وحدهما، وأن الرسم نحو 1.5% على الأقمشة و2% على سائر البضائع",
+    "type": "rule",
+    "layer": "contemporary_witness",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "isnad": null,
+    "hedge": "النص الآلي أسقط نسبة الأقمشة، فأُخذت من صورة الصفحة. والمصدر نفسه يصف إدارة الإمارة بأنها بلا كفاءة، وهو حكم جهة أجنبية",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الشارقة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000538",
+    "passage_id": "aitchison-1933-vol11:general-treaty-1820-war",
+    "quote": "An acknowledged war is that which is proclaimed, avowed, and ordered by government against government",
+    "statement": "تعرّف المعاهدة العامة بين بريطانيا وقبائل الساحل العربية (رأس الخيمة، 1820) الحرب المعترف بها بأنها ما تعلنه حكومة على حكومة، وتعدّ القتل وأخذ المال بلا إعلان نهباً وقرصنة",
+    "type": "rule",
+    "layer": "material",
+    "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+    "isnad": null,
+    "hedge": "ترجمة إنجليزية لنص وُقّع بعد حملة عسكرية بريطانية على رأس الخيمة، فالتعريف تعريف المنتصر. وهو نص ما اتُّفق عليه، لا وصف ما جرى بعده",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "رأس الخيمة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000539",
+    "passage_id": "aitchison-1933-vol11:abu-dhabi-exclusive-1892",
+    "quote": "occupation any part of my territory, save to the British Government",
+    "statement": "يتعهد شيخ أبوظبي زايد بن خليفة لبريطانيا (6 مارس 1892) ألا يعقد اتفاقاً ولا يراسل دولة غيرها، وألا يتنازل عن شيء من أرضه أو يبيعه أو يرهنه لغيرها",
+    "type": "rule",
+    "layer": "material",
+    "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+    "isnad": null,
+    "hedge": "نص إنجليزي من مجموعة رسمية بريطانية. وهو تعهد من طرف واحد في لفظه، ولا يذكر النص مقابلاً",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "أبوظبي"
+      ],
+      "persons": [
+        "زايد بن خليفة"
+      ],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

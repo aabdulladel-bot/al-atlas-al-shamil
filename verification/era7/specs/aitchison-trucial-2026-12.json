@@ -1,0 +1,45 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "aitchison-1933-vol11",
+    "file": "verification/era7/aitchison_treaties_1933_vol11.txt",
+    "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+    "chapter": "ساحل عُمان المتصالح"
+  },
+  "items": [
+    {
+      "slug": "general-treaty-1820-war",
+      "quote": "An acknowledged war is that which is proclaimed, avowed, and ordered by government against government",
+      "statement": "تعرّف المعاهدة العامة بين بريطانيا وقبائل الساحل العربية (رأس الخيمة، 1820) الحرب المعترف بها بأنها ما تعلنه حكومة على حكومة، وتعدّ القتل وأخذ المال بلا إعلان نهباً وقرصنة",
+      "type": "rule",
+      "layer": "material",
+      "hedge": "ترجمة إنجليزية لنص وُقّع بعد حملة عسكرية بريطانية على رأس الخيمة، فالتعريف تعريف المنتصر. وهو نص ما اتُّفق عليه، لا وصف ما جرى بعده",
+      "chapter": "المعاهدة العامة 1820، المادة 2، ص 245",
+      "mentions": {
+        "places": [
+          "رأس الخيمة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "abu-dhabi-exclusive-1892",
+      "quote": "occupation any part of my territory, save to the British Government",
+      "statement": "يتعهد شيخ أبوظبي زايد بن خليفة لبريطانيا (6 مارس 1892) ألا يعقد اتفاقاً ولا يراسل دولة غيرها، وألا يتنازل عن شيء من أرضه أو يبيعه أو يرهنه لغيرها",
+      "type": "rule",
+      "layer": "material",
+      "hedge": "نص إنجليزي من مجموعة رسمية بريطانية. وهو تعهد من طرف واحد في لفظه، ولا يذكر النص مقابلاً",
+      "chapter": "اتفاق أبوظبي 1892، ص 256–257",
+      "mentions": {
+        "places": [
+          "أبوظبي"
+        ],
+        "persons": [
+          "زايد بن خليفة"
+        ],
+        "dates": []
+      }
+    }
+  ]
+}

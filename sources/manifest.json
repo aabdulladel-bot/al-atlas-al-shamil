@@ -2104,13 +2104,13 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، أنجوان (Q231324)، القمر الكبرى (Q244978)، موهيلي (Q271797)، من الخاصية P625.",
+      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، أنجوان (Q231324)، القمر الكبرى (Q244978)، موهيلي (Q271797)، سجلماسة (Q1334331)، بودا (Q2704152)، الشارقة (Q289693)، رأس الخيمة (Q170024)، من الخاصية P625.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/wikidata/claim_places.json",
-          "sha256": "d59855263ea8da8f1263f3d05d5a43f485d3ce2207894ef43316048a42dde294",
-          "bytes": 2041
+          "sha256": "63047fc552c8d67ba8afd95c24a36d8bf36c2c7236bd03caec72589bbeef02d1",
+          "bytes": 2567
         }
       ],
       "license_verified_at": "2026-12-22",
@@ -2118,7 +2118,7 @@
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "quote": "All data in Wikidata has a CC0 license."
       },
-      "retrieved_at": "2026-12-24T05:10:00Z"
+      "retrieved_at": "2026-12-26T12:00:00Z"
     },
     {
       "id": "battuta-defremery-vol2",

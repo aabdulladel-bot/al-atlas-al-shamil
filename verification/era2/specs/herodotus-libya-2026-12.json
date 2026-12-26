@@ -1,0 +1,59 @@
+{
+  "era": 2,
+  "source": {
+    "source_id": "herodotus",
+    "file": "verification/era2/herodotus.txt",
+    "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+    "chapter": "الكتاب الرابع"
+  },
+  "items": [
+    {
+      "slug": "cyrene-libyan-lands",
+      "quote": "the Libyans of the neighbourhood found themselves stripped of",
+      "statement": "يروي هيرودوت أن قورينا جلبت مستوطنين من بلاد اليونان، فانتُزعت من الليبيين المجاورين مساحات واسعة من أرضهم، فاستنجدوا بأبريس ملك مصر وانضووا تحت حكمه",
+      "type": "event",
+      "layer": "later_historian",
+      "hedge": "رواية كُتبت بعد الحدث بأكثر من قرن، ومن الجانب اليوناني، ولا رواية ليبية تقابلها هنا",
+      "chapter": "الكتاب الرابع، الفقرة 159، ص 111",
+      "mentions": {
+        "places": [
+          "قورينا"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "garamantes-salt-soil",
+      "quote": "people, who cover the salt with mould, and then sow their crops",
+      "statement": "يذكر هيرودوت أن الجرمنت، في الصحراء على عشرة أيام من أوجلة، يغطون الملح بالتراب ثم يزرعون فوقه",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته",
+      "chapter": "الكتاب الرابع، الفقرة 183، ص 132",
+      "mentions": {
+        "places": [
+          "بلاد الجرمنت"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "cyrene-three-harvests",
+      "quote": "thus for eight full months. So much concerning these matters",
+      "statement": "يذكر هيرودوت أن لأرض قورينا ثلاثة مواسم حصاد متتابعة بحسب الارتفاع: الساحل، ثم التلال، ثم أعلى الأرض، فيمتد الحصاد ثمانية أشهر",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف عام بلا قياس، ومدة الأشهر الثمانية قوله وحده. ونقطة الخريطة للمدينة، والوصف لبلادها",
+      "chapter": "الكتاب الرابع، الفقرة 199، ص 146",
+      "mentions": {
+        "places": [
+          "قورينا"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

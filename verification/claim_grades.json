@@ -2852,6 +2852,104 @@
     "resolution": "أُبقي على 3: الشاهدان اللذان ذكرهما التقييم الثاني ينقلهما جيفري نفسه عن غارات أخرى متأخرة، ولم تُقابل صفحاتهما بالصور",
     "decision": "keep"
    }
+  },
+  "cl_000000526": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد متأخر عن الحدث بأكثر من قرن، ولم تُقابل بغيرها",
+   "status": "model_draft"
+  },
+  "cl_000000527": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 3,
+   "why": "خبر منقول عن أرض لم يذكر أنه زارها، وبجواره غرائب. وحاشية المترجم تذكر ملوحة تربة فزّان عن رحّالة لاحق، وهو اتساق لا تأييد للطريقة نفسها",
+   "status": "model_draft"
+  },
+  "cl_000000528": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف يتسق مع ما نقله المترجم في حاشيته عن رحّالة لاحقين رأوا تتابع النضج بحسب الارتفاع. أما مدة الأشهر الثمانية فقوله وحده",
+   "status": "model_draft"
+  },
+  "cl_000000529": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 3,
+   "why": "أسعار من مصدر واحد بلا تاريخ، وفي سياق مفاضلة يميل فيها إلى بلاده",
+   "status": "model_draft"
+  },
+  "cl_000000530": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "مشاهدة عين لموضع زاره، ولم تُقابل بمصدر مستقل",
+   "status": "model_draft"
+  },
+  "cl_000000531": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف زائر للموضع، وفيه تفضيل شخصي للطعم",
+   "status": "model_draft"
+  },
+  "cl_000000532": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة من كان في القافلة المحبوسة. أما عادة رمضان فتعميم من عبور واحد",
+   "status": "model_draft"
+  },
+  "cl_000000533": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "شهادة زائر أقام أياماً، ونفي الزرع كله تعميم",
+   "status": "model_draft"
+  },
+  "cl_000000534": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف رسمي معاصر محدد، ولم يُقابل بمصدر مستقل. ومصدر الدخل بصيغة «يُقال»",
+   "status": "model_draft"
+  },
+  "cl_000000535": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "تقدير رسمي معاصر من عدّ البيوت، لا إحصاء",
+   "status": "model_draft"
+  },
+  "cl_000000536": {
+   "source": "lorimer-1908-vol2",
+   "scope": "attribution",
+   "info": 1,
+   "why": "تعليل للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
+   "status": "model_draft"
+  },
+  "cl_000000537": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف رسمي معاصر محدد، ولم يُقابل بمصدر مستقل",
+   "status": "model_draft"
+  },
+  "cl_000000538": {
+   "source": "aitchison-1933-vol11",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن مضمون نص المعاهدة، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
+   "status": "model_draft"
+  },
+  "cl_000000539": {
+   "source": "aitchison-1933-vol11",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن مضمون نص الاتفاق، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
+   "status": "model_draft"
   }
  }
 }

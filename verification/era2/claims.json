@@ -995,5 +995,113 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000526",
+    "passage_id": "herodotus:cyrene-libyan-lands",
+    "quote": "the Libyans of the neighbourhood found themselves stripped of",
+    "statement": "يروي هيرودوت أن قورينا جلبت مستوطنين من بلاد اليونان، فانتُزعت من الليبيين المجاورين مساحات واسعة من أرضهم، فاستنجدوا بأبريس ملك مصر وانضووا تحت حكمه",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+    "isnad": null,
+    "hedge": "رواية كُتبت بعد الحدث بأكثر من قرن، ومن الجانب اليوناني، ولا رواية ليبية تقابلها هنا",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "قورينا"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era2"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era2"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000527",
+    "passage_id": "herodotus:garamantes-salt-soil",
+    "quote": "people, who cover the salt with mould, and then sow their crops",
+    "statement": "يذكر هيرودوت أن الجرمنت، في الصحراء على عشرة أيام من أوجلة، يغطون الملح بالتراب ثم يزرعون فوقه",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+    "isnad": null,
+    "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بلاد الجرمنت"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era2"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era2"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000528",
+    "passage_id": "herodotus:cyrene-three-harvests",
+    "quote": "thus for eight full months. So much concerning these matters",
+    "statement": "يذكر هيرودوت أن لأرض قورينا ثلاثة مواسم حصاد متتابعة بحسب الارتفاع: الساحل، ثم التلال، ثم أعلى الأرض، فيمتد الحصاد ثمانية أشهر",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+    "isnad": null,
+    "hedge": "وصف عام بلا قياس، ومدة الأشهر الثمانية قوله وحده. ونقطة الخريطة للمدينة، والوصف لبلادها",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "قورينا"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era2"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era2"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]
