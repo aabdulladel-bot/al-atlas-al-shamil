@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 2,
-    "count": 27,
+    "count": 30,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -430,6 +430,55 @@
       "type": "quantity",
       "hedge": "رقم مبالغ فيه لا إحصاء، وهيرودوت لم يذكر أنه زارها. ووادي كينوبس قرب لبدة الكبرى، فنقطة الخريطة موقع المدينة",
       "chapter": "الكتاب الرابع، الفقرة 198: خصب ليبيا",
+      "domains": [
+        "agriculture",
+        "environment"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000526",
+      "statement": "يروي هيرودوت أن قورينا جلبت مستوطنين من بلاد اليونان، فانتُزعت من الليبيين المجاورين مساحات واسعة من أرضهم، فاستنجدوا بأبريس ملك مصر وانضووا تحت حكمه",
+      "quote": "the Libyans of the neighbourhood found themselves stripped of",
+      "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+      "layer": "later_historian",
+      "type": "event",
+      "hedge": "رواية كُتبت بعد الحدث بأكثر من قرن، ومن الجانب اليوناني، ولا رواية ليبية تقابلها هنا",
+      "chapter": "الكتاب الرابع، الفقرة 159، ص 110–111",
+      "domains": [
+        "politics",
+        "population",
+        "war"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000527",
+      "statement": "يذكر هيرودوت أن الجرمنت، في الصحراء على عشرة أيام من أوجلة، يغطون الملح بالتراب ثم يزرعون فوقه",
+      "quote": "people, who cover the salt with mould, and then sow their crops",
+      "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته وأيّده، وفي الحاشية نفسها يرى أن مسافة الأيام العشرة من أوجلة خطأ، وأن أقل ما يلزم إلى أول فزّان ستة عشر يوماً",
+      "chapter": "الكتاب الرابع، الفقرة 183، ص 132",
+      "domains": [
+        "agriculture",
+        "environment"
+      ],
+      "domains_status": "delegated_review",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000528",
+      "statement": "يذكر هيرودوت أن لأرض قورينا ثلاثة مواسم حصاد متتابعة بحسب الارتفاع: الساحل، ثم التلال، ثم أعلى الأرض، فيمتد الحصاد ثمانية أشهر",
+      "quote": "thus for eight full months. So much concerning these matters",
+      "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "وصف عام بلا قياس، ومدة الأشهر الثمانية قوله وحده. ونقطة الخريطة للمدينة، والوصف لبلادها",
+      "chapter": "الكتاب الرابع، الفقرة 199، ص 146",
       "domains": [
         "agriculture",
         "environment"

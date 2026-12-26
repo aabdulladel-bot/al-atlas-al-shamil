@@ -2104,13 +2104,13 @@
       "tier": "A",
       "landing": "https://www.wikidata.org/wiki/Wikidata:Licensing",
       "attribution": "Wikidata (CC0)",
-      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، أنجوان (Q231324)، القمر الكبرى (Q244978)، موهيلي (Q271797)، من الخاصية P625.",
+      "note": "إحداثيات أماكن لادعاءات لا توجد في Pleiades ولا في Natural Earth 50m بموضعها المطلوب: صعدة (Q991395)، أرغين (Q651207)، كلباء (Q2204078)، خورفكان (Q764279)، ولاية نزوى (Q1915327)، محافظة القطيف (Q847660)، زيلع (Q157800)، ولاتة (Q162281)، عدن (Q131694)، تاغزة (Q966431)، الزبارة (Q2727469)، أنجوان (Q231324)، القمر الكبرى (Q244978)، موهيلي (Q271797)، سجلماسة (Q1334331)، بودا (Q2704152)، الشارقة (Q289693)، رأس الخيمة (Q170024)، معان (Q31616)، السلط (Q867586)، الكرك (Q31572)، تاجورة (Q820972)، بحيرة عسل (Q81239)، من الخاصية P625.",
       "status": "ok",
       "files": [
         {
           "file": "data/raw/wikidata/claim_places.json",
-          "sha256": "d59855263ea8da8f1263f3d05d5a43f485d3ce2207894ef43316048a42dde294",
-          "bytes": 2041
+          "sha256": "23bb548871d4f7c821a1b417a713fc14c017246d789af33be2db15d986b96cb3",
+          "bytes": 3203
         }
       ],
       "license_verified_at": "2026-12-22",
@@ -2118,7 +2118,7 @@
         "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
         "quote": "All data in Wikidata has a CC0 license."
       },
-      "retrieved_at": "2026-12-24T05:10:00Z"
+      "retrieved_at": "2026-12-26T12:00:00Z"
     },
     {
       "id": "battuta-defremery-vol2",
@@ -2295,6 +2295,72 @@
         }
       ],
       "license_verified_at": "2026-12-24"
+    },
+    {
+      "id": "burckhardt-syria-1822",
+      "file": "verification/era7/burckhardt_syria_1822_pages.txt",
+      "url": "https://archive.org/details/b22017355",
+      "license": "ملك عام: نُشر في لندن سنة 1822، وتوفي المؤلف سنة 1817. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+      "tier": "A",
+      "landing": "https://archive.org/details/b22017355",
+      "attribution": "John Lewis Burckhardt، Travels in Syria and the Holy Land (لندن: John Murray، 1822)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-26 وفيها أرقام الصفحات بين قوسين معقوفين. وُصلت الكلمات المقطوعة آخر السطر، وحُذفت أرقام الحواشي، وقوبل النسخ كلمة كلمة بالنص الآلي فلم يبق بينهما إلا أخطاء القراءة الآلية. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-26 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: 4b0630925af05175e8207822cc1df81bd2d7b9c258d0ab1dd5903d74fdff075a.",
+      "status": "ok",
+      "retrieved_at": "2026-12-26T09:32:00.000Z",
+      "sha256": "fdc7c77bf07b4e41f4545746b26f61c81d5ccc149d85125d2abfcf995d086b04",
+      "bytes": 5987,
+      "files": [
+        {
+          "file": "verification/era7/burckhardt_syria_1822_pages.txt",
+          "sha256": "fdc7c77bf07b4e41f4545746b26f61c81d5ccc149d85125d2abfcf995d086b04",
+          "bytes": 5987
+        }
+      ],
+      "license_verified_at": "2026-12-26"
+    },
+    {
+      "id": "rochet-adel-1841",
+      "file": "verification/era7/rochet_adel_1841_pages.txt",
+      "url": "https://archive.org/details/voyagesurlecte00roch",
+      "license": "ملك عام: نُشر في باريس سنة 1841، وتوفي المؤلف سنة 1854 (ويكي بيانات Q20909743). وبيانات الأرشيف تصف النسخة بأنها غير محمية (NOT_IN_COPYRIGHT).",
+      "tier": "A",
+      "landing": "https://archive.org/details/voyagesurlecte00roch",
+      "attribution": "C. E. X. Rochet d'Héricourt، Voyage sur la côte orientale de la mer Rouge, dans le pays d'Adel et le royaume de Choa (باريس: Arthus Bertrand، 1841)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-26 وفيها أرقام الصفحات بين قوسين معقوفين. وُصلت الكلمات المقطوعة آخر السطر، وحُذفت أرقام الحواشي، وقوبل النسخ كلمة كلمة بالنص الآلي فلم يبق بينهما إلا أخطاء القراءة الآلية. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-26 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: 7790bd84bb2bda960aec37c99b86f87ea3a9444e70bde71ab5c68ac2d14aa7f1.",
+      "status": "ok",
+      "retrieved_at": "2026-12-26T09:32:00.000Z",
+      "sha256": "3dcdb75864a7bf6b20a51af9573e88f1a97917b5a491be22dd54a2612f74d9c2",
+      "bytes": 3783,
+      "files": [
+        {
+          "file": "verification/era7/rochet_adel_1841_pages.txt",
+          "sha256": "3dcdb75864a7bf6b20a51af9573e88f1a97917b5a491be22dd54a2612f74d9c2",
+          "bytes": 3783
+        }
+      ],
+      "license_verified_at": "2026-12-26"
+    },
+    {
+      "id": "johnston-abyssinia-1844-vol1",
+      "file": "verification/era7/johnston_abyssinia_1844_vol1_pages.txt",
+      "url": "https://archive.org/details/b29350530_0001",
+      "license": "ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1872. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+      "tier": "A",
+      "landing": "https://archive.org/details/b29350530_0001",
+      "attribution": "Charles Johnston، Travels in Southern Abyssinia, through the Country of Adal to the Kingdom of Shoa، المجلد الأول (لندن: J. Madden، 1844)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-26 وفيها أرقام الصفحات بين قوسين معقوفين. وُصلت الكلمات المقطوعة آخر السطر، وحُذفت أرقام الحواشي، وقوبل النسخ كلمة كلمة بالنص الآلي فلم يبق بينهما إلا أخطاء القراءة الآلية. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-26 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: efbf8d071fac0ff4b5f93534861d26ddae90452518464f1848777b93072caa02.",
+      "status": "ok",
+      "retrieved_at": "2026-12-26T09:32:00.000Z",
+      "sha256": "7e572cabd847deca80f7ec7bf6771951147ac92b509ca0002c396d1844331228",
+      "bytes": 1483,
+      "files": [
+        {
+          "file": "verification/era7/johnston_abyssinia_1844_vol1_pages.txt",
+          "sha256": "7e572cabd847deca80f7ec7bf6771951147ac92b509ca0002c396d1844331228",
+          "bytes": 1483
+        }
+      ],
+      "license_verified_at": "2026-12-26"
     }
   ]
 }

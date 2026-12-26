@@ -1,0 +1,107 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "burckhardt-syria-1822",
+    "file": "verification/era7/burckhardt_syria_1822_pages.txt",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "chapter": "معان، ص 436–437"
+  },
+  "items": [
+    {
+      "slug": "maan-hajj-income",
+      "quote": "the people of Maan earn as much as keeps them the whole year",
+      "statement": "يذكر بوركهارت أن أهل معان يكسبون في أيام مرور الحجاج بهم ذهاباً وإياباً ما يكفيهم السنة كلها، وأنهم لما توقف الحج الشامي كادوا يعجزون عن شراء القمح، وهاجر بعضهم إلى الطفيلة والكرك",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "عبارة «السنة كلها» تعميم لا حساب، والتوقف ظرف شهده الكاتب في رحلة واحدة سنة 1812. وللبلدة عيون وبساتين، ولبعض أهلها عمل بين البدو",
+      "chapter": "معان، ص 436–437",
+      "mentions": {
+        "places": [
+          "معان"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "salt-bani-sakhr-tribute",
+      "quote": "small yearly tribute from the town, which is willingly paid",
+      "statement": "يذكر بوركهارت أن بني صخر يأخذون من السلط إتاوة سنوية صغيرة تُدفع عن رضا لحماية الحصاد منهم، وأن الحرب تقع بينهما كثيراً مع ذلك",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "وصف من جهة أهل البلدة، ولا رواية لبني صخر هنا. وقوله «عن رضا» حكم الكاتب",
+      "chapter": "السلط، ص 352",
+      "mentions": {
+        "places": [
+          "السلط"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "karak-barter-corn",
+      "quote": "every thing is valued in measures of corn",
+      "statement": "يذكر بوركهارت أن تجارة الكرك تكاد تكون كلها في أيدي قلة من تجار الخليل، وأن أكثرها مقايضة، وتُقوَّم السلع فيها بمكاييل من الحبوب",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "مشاهدة زائر، ونسبة الربح التي يذكرها عن سلع رآها لا عن التجارة كلها. وتعليله ربح التجار بكسل الأهالي أو جهلهم حكم منه، لا واقعة",
+      "chapter": "الكرك، ص 388",
+      "mentions": {
+        "places": [
+          "الكرك"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "salt-guest-houses",
+      "quote": "according to their respective wealth",
+      "statement": "يذكر بوركهارت أن في السلط أربعة منازل عامة يُطعم فيها الغريب ويقيم ما شاء إلى حد معقول، وأن نفقتها تُقسم على أرباب الأسر بحسب ثروتهم",
+      "type": "rule",
+      "layer": "contemporary_witness",
+      "hedge": "وصف زائر أقام أياماً. ومقدار ما تدفعه الأسرة قيل له، والمجموع حساب مبني على هذا القول",
+      "chapter": "السلط، ص 351",
+      "mentions": {
+        "places": [
+          "السلط"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "salt-sumach-export",
+      "quote": "upwards of five hundred camel loads are yearly exported",
+      "statement": "يذكر بوركهارت أن أهل السلط يجمعون ورق السمّاق من جبال البلقاء ويحملونه إلى القدس لدباغة الجلود، ويخرج منه أكثر من 500 حمل جمل في السنة",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "رقم مدوّر بلا مصدر مسمّى",
+      "chapter": "السلط، ص 351",
+      "mentions": {
+        "places": [
+          "السلط"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "maan-literacy",
+      "quote": "The greater part of them read and write",
+      "statement": "يذكر بوركهارت أن أكثر أهل معان يقرؤون ويكتبون، وأن كثيراً منهم يعمل إماماً أو كاتباً عند كبار شيوخ البدو",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "تقدير زائر لا إحصاء، ولا يفصل بين الرجال والنساء",
+      "chapter": "معان، ص 437",
+      "mentions": {
+        "places": [
+          "معان"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

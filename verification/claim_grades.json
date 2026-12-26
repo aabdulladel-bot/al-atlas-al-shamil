@@ -2852,6 +2852,294 @@
     "resolution": "أُبقي على 3: الشاهدان اللذان ذكرهما التقييم الثاني ينقلهما جيفري نفسه عن غارات أخرى متأخرة، ولم تُقابل صفحاتهما بالصور",
     "decision": "keep"
    }
+  },
+  "cl_000000526": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد متأخر عن الحدث بأكثر من قرن، ولم تُقابل بغيرها",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي على 3: رواية واحدة من الجانب اليوناني بعد الحدث بأكثر من قرن. وقد أقرّ التقييم الثاني بأنه لا مؤيد مستقل لها",
+    "decision": "keep"
+   }
+  },
+  "cl_000000527": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 3,
+   "why": "خبر منقول عن أرض لم يذكر أنه زارها، وبجواره غرائب. وحاشية المترجم تذكر ملوحة تربة فزّان عن رحّالة لاحق، وهو اتساق لا تأييد للطريقة نفسها، وتخطّئ مسافة الأيام العشرة",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000528": {
+   "source": "herodotus",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف يتسق مع ما نقله المترجم في حاشيته عن رحّالة لاحقين رأوا تتابع النضج بحسب الارتفاع. أما مدة الأشهر الثمانية فقوله وحده",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000529": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 3,
+   "why": "أسعار من مصدر واحد بلا تاريخ، وفي سياق مفاضلة يميل فيها إلى بلاده",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000530": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "مشاهدة عين لموضع زاره، ولم تُقابل بمصدر مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000531": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف زائر للموضع، وفيه تفضيل شخصي للطعم",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000532": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 3,
+   "why": "الحبس والغرم شهادة من كان في القافلة. أما ترك القوافل في رمضان فخبر عام لا مؤيد له، ويضعفه أن الحبس نفسه وقع عند دخولهم في رمضان",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "3 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: حُبست القافلة عند دخولها بلادهم، وكان ذلك في رمضان، فلا يستقيم تماماً مع قوله إنهم لا يعترضون القوافل فيه",
+    "decision": "adopt"
+   }
+  },
+  "cl_000000533": {
+   "source": "battuta-defremery-vol4",
+   "scope": "fact",
+   "info": 3,
+   "why": "شهادة زائر أقام أياماً. ونفي الزرع كله تعميم من مصدر واحد، ولا مؤيد له",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "3 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: نفي الزرع كله في واحة ذات ماء موضع شك، ولا مؤيد مستقل له",
+    "decision": "adopt"
+   }
+  },
+  "cl_000000534": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف رسمي معاصر محدد، ولم يُقابل بمصدر مستقل. ومصدر الدخل بصيغة «يُقال»",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000535": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "تقدير رسمي معاصر يتسق مع عدد البيوت المذكور بعده، ولا يبيّن المصدر كيف حُسب",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000536": {
+   "source": "lorimer-1908-vol2",
+   "scope": "attribution",
+   "info": 1,
+   "why": "تعليل للمؤلف، والاقتباس المطابق شاهده. الدرجة لصحة النسبة لا لصحة التعليل",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000537": {
+   "source": "lorimer-1908-vol2",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف رسمي معاصر محدد، ولم يُقابل بمصدر مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000538": {
+   "source": "aitchison-1933-vol11",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن مضمون نص المعاهدة، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000539": {
+   "source": "aitchison-1933-vol11",
+   "scope": "attribution",
+   "info": 1,
+   "why": "الادعاء عن مضمون نص الاتفاق، والاقتباس المطابق شاهده. الدرجة لصحة النسبة",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000540": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر متسق ومعقول عن بلدة تعيش على موسم الحج. لم يذكر الكاتب أنه دخلها، ولم يُقابل بمصدر مستقل، وعبارة «السنة كلها» تعميم",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000541": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 2,
+   "why": "خبر زائر أقام في السلط أياماً، ويتسق معه ما يرويه في الكتاب نفسه عن الحرب والصلح بين البلدة وبني صخر (ص 355 و362). ولا مؤيد مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000542": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف زائر أقام في الكرك نحو عشرين يوماً ورأى الأسعار، ولم يُقابل بمصدر مستقل",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000543": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف نظام رآه الزائر في بلدة أقام فيها أياماً. أما المقادير فقيلت له",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000544": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 3,
+   "why": "رقم مدوّر من مصدر واحد لا يسمّي من أخبره به",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000545": {
+   "source": "burckhardt-syria-1822",
+   "scope": "fact",
+   "info": 3,
+   "why": "خبر من مصدر واحد عن بلدة لم يذكر الكاتب أنه دخلها، بلا إحصاء",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000546": {
+   "source": "rochet-adel-1841",
+   "scope": "fact",
+   "info": 1,
+   "why": "يؤيده جونستون (ج1، ص 51)، ونصه في الأطلس: زار تاجورة بعده بنحو ثلاث سنوات ووصف ما رآه بنفسه. وجونستون يعرف روشيه بالاسم (في حاشية من المجلد نفسه)، ولم يثبت أنه نقل عنه. والتأييد لتجارة الرقيق ومقصدها. أما الحديدة وإهمال الزراعة وغلاء الغذاء فعن روشيه وحده",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000547": {
+   "source": "rochet-adel-1841",
+   "scope": "fact",
+   "info": 2,
+   "why": "وصف من أقام في تاجورة نحو شهرين. ويؤيد جونستون (ص 46–48) أن الوزير يخلف السلطان وأن الأمور تُبحث في مجلس، ويخالفه في من يخلف الوزير ومن يحضر",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000548": {
+   "source": "rochet-adel-1841",
+   "scope": "fact",
+   "info": 3,
+   "why": "رواية مصدر واحد عن مال رجل ساومه، وفي النص نفسه دخل ثالث لا يعدّه، هو أجر السكن والمرور",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "3 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: النص نفسه يذكر دخلاً ثالثاً، هو ما دفعه الكاتب للسلطان، فحصر الدخل في بندين ضعيف",
+    "decision": "adopt"
+   }
+  },
+  "cl_000000549": {
+   "source": "rochet-adel-1841",
+   "scope": "fact",
+   "info": 2,
+   "why": "يؤيد جونستون (ج1، ص 125) أن الملح أهم مورد لأهل البلاد، وأنه كان يُحمل إلى شوا ويُبادل بالرقيق (ص 381). لكنه يخالفه في أن الجميع يأخذونه بلا تمييز",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000550": {
+   "source": "rochet-adel-1841",
+   "scope": "fact",
+   "info": 3,
+   "why": "تعميم من مصدر واحد بلا عدد",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُبقي على 3: بنى التقييم الثاني درجته على كتاب لم يُقبل مصدراً في الأطلس، فلا يُحتجّ به هنا",
+    "decision": "keep"
+   }
+  },
+  "cl_000000551": {
+   "source": "johnston-abyssinia-1844-vol1",
+   "scope": "fact",
+   "info": 3,
+   "why": "خبر من رأس القافلة وحده، وله صلة بأطراف النزاع، ولم يُقابل بغيره. وقول روشيه إن الملح للجميع يخالف القسمة",
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000552": {
+   "source": "johnston-abyssinia-1844-vol1",
+   "scope": "fact",
+   "info": 2,
+   "why": "يؤيد روشيه (ص 39) غلبة تجارة الرقيق على أهل تاجورة. أما نفي كل عمل آخر فتعميم يخالفه جونستون نفسه (ص 381)، ولقاء تجار الهند في بربرة خبره وحده",
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": "2 (واقعة)",
+    "resolution": "أُخذ بالتقييم الثاني: تجارة الرقيق يؤيدها روشيه، لكن نفي كل عمل آخر يخالفه جونستون نفسه (ص 381)",
+    "decision": "adopt"
+   }
   }
  }
 }

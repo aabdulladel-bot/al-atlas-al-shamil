@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "مكتبة الأطلس الشامل: الشواهد الموثّقة",
-  "count": 257,
+  "count": 284,
   "built_by": "scripts/build_library.mjs من verification/era*/claims.json وpassages.json والدرجات والمجالات",
   "rule": "كل اقتباس مطابق لنص مصدره بـ checkQuote. الشاهد فرضية موثّقة الأصل، لا حكم الأطلس، وتحفّظه جزء منه.",
   "grading": "source_grade بنظام الأدميرالية (A–F) وinfo_grade (1–6) بنطاقها scope (fact أو attribution)، كما في verification/GRADING.md",
@@ -5202,6 +5202,566 @@
     "war",
     "population",
     "agriculture"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000526",
+   "link": "#c526",
+   "era": 2,
+   "statement": "يروي هيرودوت أن قورينا جلبت مستوطنين من بلاد اليونان، فانتُزعت من الليبيين المجاورين مساحات واسعة من أرضهم، فاستنجدوا بأبريس ملك مصر وانضووا تحت حكمه",
+   "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+   "quote": "the Libyans of the neighbourhood found themselves stripped of",
+   "hedge": "رواية كُتبت بعد الحدث بأكثر من قرن، ومن الجانب اليوناني، ولا رواية ليبية تقابلها هنا",
+   "chapter": "الكتاب الرابع، الفقرة 159، ص 110–111",
+   "source_id": "herodotus",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "politics",
+    "population",
+    "war"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000527",
+   "link": "#c527",
+   "era": 2,
+   "statement": "يذكر هيرودوت أن الجرمنت، في الصحراء على عشرة أيام من أوجلة، يغطون الملح بالتراب ثم يزرعون فوقه",
+   "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+   "quote": "people, who cover the salt with mould, and then sow their crops",
+   "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته وأيّده، وفي الحاشية نفسها يرى أن مسافة الأيام العشرة من أوجلة خطأ، وأن أقل ما يلزم إلى أول فزّان ستة عشر يوماً",
+   "chapter": "الكتاب الرابع، الفقرة 183، ص 132",
+   "source_id": "herodotus",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "agriculture",
+    "environment"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000528",
+   "link": "#c528",
+   "era": 2,
+   "statement": "يذكر هيرودوت أن لأرض قورينا ثلاثة مواسم حصاد متتابعة بحسب الارتفاع: الساحل، ثم التلال، ثم أعلى الأرض، فيمتد الحصاد ثمانية أشهر",
+   "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
+   "quote": "thus for eight full months. So much concerning these matters",
+   "hedge": "وصف عام بلا قياس، ومدة الأشهر الثمانية قوله وحده. ونقطة الخريطة للمدينة، والوصف لبلادها",
+   "chapter": "الكتاب الرابع، الفقرة 199، ص 146",
+   "source_id": "herodotus",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "agriculture",
+    "environment"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000529",
+   "link": "#c529",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن لحم الغنم يباع في مصر بدرهم نقرة لكل ثماني عشرة أوقية، وأنه في المغرب، إذا غلا، بثلث ذلك",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "ce qui fait le tiers de la drachme nokrah",
+   "hedge": "مقارنة أسعار بلا تاريخ، في سياق يفضّل فيه بلاده على غيرها ويثني على سلطانها، فله ميل في اختيار الأمثلة",
+   "chapter": "أسعار المغرب ومصر والشام، ص 334",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "economy",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000530",
+   "link": "#c530",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أنه صعد صومعة مراكش فرأى البلد كله، وقد استولى عليه الخراب، وشبّهه في ذلك ببغداد، وإن كانت أسواق بغداد أحسن",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "est en grande partie ruinée, et je ne puis la comparer",
+   "hedge": "مشاهدة عين من موضع مرتفع، بلا عدد ولا تفسير للخراب. وفي الموضع نفسه يصف المدينة بأنها من أجمل المدن وكثيرة الخيرات",
+   "chapter": "مراكش، ص 375",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "society",
+    "environment"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000531",
+   "link": "#c531",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن سجلماسة كثيرة التمر الطيب، تشبهها البصرة في كثرته، وتمر سجلماسة أطيب، ومنه صنف يسمى إيرار لا نظير له",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "lui ressemble sous le rapport de l’abondance des dattes",
+   "hedge": "حكم ذوق ومقارنة من الذاكرة، لا مقدار",
+   "chapter": "سجلماسة، ص 376",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "agriculture",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000532",
+   "link": "#c532",
+   "era": 5,
+   "statement": "يروي ابن بطوطة أن أحد كبراء هكّار حبس القافلة حتى غرموا له أثواباً وغيرها، وأنهم لا يُغيرون في رمضان ولا يعترضون القوافل فيه",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "arrêta la caravane, jusqu’à ce qu’on se fût engagé",
+   "hedge": "عبر بلادهم مرة واحدة سنة 754هـ في نحو شهر، ولفظه فيهم ذمّ صريح. وامتناعهم في رمضان خبر عام عن عادتهم لم يبيّن مصدره، ولا يستقيم تماماً مع قوله إن وصول القافلة إلى بلادهم، وفيه حُبست حتى غرمت، كان في رمضان",
+   "chapter": "بلاد هكّار، ص 446",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "society",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000533",
+   "link": "#c533",
+   "era": 5,
+   "statement": "يذكر ابن بطوطة أن بودا، من أكبر قرى توات، لا زرع بها ولا سمن ولا زيت، بل يُجلب إليها ذلك من بلاد المغرب، وأن أكل أهلها التمر والجراد يختزنونه",
+   "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
+   "quote": "Le pays de Boûda ne fournit ni grains, ni beurre",
+   "hedge": "أقام بها أياماً، فالوصف لموسم واحد. ونفي الزرع كله تعميم",
+   "chapter": "بودا من توات، ص 447",
+   "source_id": "battuta-defremery-vol4",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "agriculture",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000534",
+   "link": "#c534",
+   "era": 7,
+   "statement": "يذكر لوريمر أن دبي لا جمارك فيها، وأن دخل الإمارة يأتي أكثره من مصائد اللؤلؤ",
+   "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+   "quote": "There are no customs at Dibai Town, but the revenues of the",
+   "hedge": "الدخل بصيغة «يُقال» في المصدر، ولم يُنقل رقمه هنا. ونفي الجمارك عن بلدة دبي ليس مطلقاً: يذكر لوريمر في المجلد الأول (ص 743 و749) رسم تصدير على صدف اللؤلؤ في دبي كان مؤجَّراً في أول القرن العشرين. ويقابله في الشارقة المجاورة رسم على البضائع",
+   "chapter": "إمارة دبي، ص 454",
+   "source_id": "lorimer-1908-vol2",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "economy",
+    "institutions",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000535",
+   "link": "#c535",
+   "era": 7,
+   "statement": "يقدّر لوريمر سكان بلدة دبي بنحو عشرة آلاف أو يزيد، من بني ياس وقبائل عربية أخرى، وفرس وبلوش وأهل الأحساء والبحرين والكويت، ومعهم هنود",
+   "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+   "quote": "The population of Dibai town, in all about 10,000 souls or rather",
+   "hedge": "رقم تقريبي لا يبيّن المصدر كيف حُسب. وهو يوزّع الأصول بعدد البيوت لا الأشخاص، ومجموعها نحو 2030 بيتاً، فالأرجح أن التقدير بُني عليها لا على إحصاء. والهنود وحدهم معدودون بالأشخاص: 67 هندوسياً و23 خوجة",
+   "chapter": "بلدة دبي، ص 455",
+   "source_id": "lorimer-1908-vol2",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "population",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000536",
+   "link": "#c536",
+   "era": 7,
+   "statement": "يرى لوريمر أن تجارة دبي كبيرة وتتوسع سريعاً، وأن سبب ذلك الأول السياسة المستنيرة، بوصفه، لشيخها الراحل مكتوم بن حشر",
+   "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+   "quote": "consequence of the enlightened policy of the late Shaikh",
+   "hedge": "يذكر لوريمر في المجلد نفسه سبباً آخر: يجعل تقدم دبي نتيجة تراجع لنجة (ص 1440)، ويعلّل تراجعها بتشدد الجمارك الفارسية فيها (ص 1098). والصفحتان التاليتان (456–457) ساقطتان من النسخة المصوّرة، فلا نعرف منها ما كانت تلك السياسة، وتمام اسم الشيخ من قائمة شيوخ دبي في المجلد الأول",
+   "chapter": "بلدة دبي، ص 455",
+   "source_id": "lorimer-1908-vol2",
+   "source_grade": "B",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "politics",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000537",
+   "link": "#c537",
+   "era": 7,
+   "statement": "يذكر لوريمر أن الجمارك في إمارة الشارقة في بلدتي الشارقة ورأس الخيمة وحدهما، وأن الرسم نحو 1.5% على الأقمشة و2% على سائر البضائع",
+   "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+   "quote": "other articles are charged 2 per cent",
+   "hedge": "النص الآلي أسقط نسبة الأقمشة، فأُخذت من صورة الصفحة. والمصدر نفسه يصف إدارة الإمارة بأنها بلا كفاءة، وهو حكم جهة أجنبية",
+   "chapter": "إمارة الشارقة: الإدارة، ص 1760",
+   "source_id": "lorimer-1908-vol2",
+   "source_grade": "B",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "institutions",
+    "trade",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000538",
+   "link": "#c538",
+   "era": 7,
+   "statement": "تعرّف المعاهدة العامة بين بريطانيا وقبائل الساحل العربية (رأس الخيمة، 1820) الحرب المعترف بها بأنها ما تعلنه حكومة وتقرّ به وتأمر به ضد حكومة، وتعدّ قتل الناس وأخذ المال بلا إعلان وإقرار وأمر من حكومة نهباً وقرصنة",
+   "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+   "quote": "An acknowledged war is that which is proclaimed, avowed, and ordered by government against government",
+   "hedge": "ترجمة إنجليزية لنص وُقّع بعد حملة عسكرية بريطانية على رأس الخيمة، فالتعريف تعريف المنتصر. وهو نص ما اتُّفق عليه، لا وصف ما جرى بعده",
+   "chapter": "المعاهدة العامة 1820، المادة 2، ص 245",
+   "source_id": "aitchison-1933-vol11",
+   "source_grade": "A",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
+   "domains": [
+    "war",
+    "institutions",
+    "politics"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000539",
+   "link": "#c539",
+   "era": 7,
+   "statement": "يتعهد شيخ أبوظبي زايد بن خليفة لبريطانيا (6 مارس 1892) ألا يعقد اتفاقاً ولا يراسل دولة غيرها، وألا يتنازل عن شيء من أرضه أو يبيعه أو يرهنه لغيرها",
+   "attributed_to": "آيتشيسون، مجموعة المعاهدات والتعهدات والسندات، المجلد 11 (دلهي، 1933)",
+   "quote": "occupation any part of my territory, save to the British Government",
+   "hedge": "نص إنجليزي من مجموعة رسمية بريطانية. وهو تعهد من طرف واحد في لفظه، ولا يذكر النص مقابلاً",
+   "chapter": "اتفاق أبوظبي 1892، ص 256–257",
+   "source_id": "aitchison-1933-vol11",
+   "source_grade": "A",
+   "info_grade": 1,
+   "scope": "attribution",
+   "grade_status": "delegated_review",
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000540",
+   "link": "#c540",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن أهل معان يكسبون في أيام مرور الحجاج بهم ذهاباً وإياباً ما يكفيهم السنة كلها، وأنهم لما توقف الحج الشامي كادوا يعجزون عن شراء القمح، وهاجر بعضهم إلى الطفيلة والكرك",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "the people of Maan earn as much as keeps them the whole year",
+   "hedge": "لم يذكر الكاتب أنه دخل معان: رآها من نحو ست ساعات سنة 1812 (ص 435) ثم مضى إلى مصر، فأغلب الظن أنه سمع هذا. وعبارة «السنة كلها» تعميم لا حساب. وصار كثير من أهلها باعة وصنّاعاً للبدو بعد توقف الحج الشامي، وربحوا من حجاج المغرب العائدين في سنتي 1810 و1811",
+   "chapter": "معان، ص 436–437",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "economy",
+    "trade",
+    "religion"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000541",
+   "link": "#c541",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن بني صخر يأخذون من السلط إتاوة سنوية صغيرة تُدفع عن رضا لحماية الحصاد منهم، وأن الحرب تقع بينهما كثيراً مع ذلك",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "small yearly tribute from the town, which is willingly paid",
+   "hedge": "خبر زائر، ولا رواية لبني صخر هنا. وقوله «عن رضا» حكم الكاتب. ولم تمنع الإتاوة الضرر دائماً: يذكر الكاتب أن بني صخر أحرقوا زرع البقعة كله قبل صلحهم مع السلط (ص 362)، وأن الصلح عُقد يوم وصوله (ص 355)",
+   "chapter": "السلط، ص 352",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "politics",
+    "economy",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000542",
+   "link": "#c542",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن تجارة الكرك مع القدس تكاد تكون كلها في أيدي قلة من تجار الخليل لهم دكاكين في الكرك، وأن أكثر التجارة مقايضة، وتُقوَّم السلع فيها بمكاييل من الحبوب",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "every thing is valued in measures of corn",
+   "hedge": "مشاهدة زائر أقام نحو عشرين يوماً. وللأهالي بيع آخر خارج أيدي هؤلاء التجار: غلة الحقول للبدو، والمؤن لقافلة الحج. وتعليله ربح التجار بكسل الأهالي أو جهلهم حكم منه، لا واقعة",
+   "chapter": "الكرك، ص 388",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "economy",
+    "agriculture"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000543",
+   "link": "#c543",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن في السلط أربعة منازل عامة يُطعم فيها الغريب ويقيم ما شاء إلى حد معقول، وأن نفقتها تُقسم على أرباب الأسر بحسب ثروتهم",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "according to their respective wealth",
+   "hedge": "وصف زائر أقام أياماً. ومقدار ما تدفعه الأسرة قيل له، والمجموع حساب مبني على هذا القول. ويذكر الكاتب مورداً آخر لهذه المنازل: قرش عن كل حمل من رماد الصابون يُقسم عليها (ص 354)",
+   "chapter": "السلط، ص 351",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "institutions",
+    "society",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000544",
+   "link": "#c544",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن أهل السلط يجمعون ورق السمّاق من جبال البلقاء ويحملونه إلى القدس لدباغة الجلود، ويخرج منه أكثر من 500 حمل جمل في السنة",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "upwards of five hundred camel loads are yearly exported",
+   "hedge": "رقم مدوّر بلا مصدر مسمّى",
+   "chapter": "السلط، ص 351",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "industry",
+    "economy"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000545",
+   "link": "#c545",
+   "era": 7,
+   "statement": "يذكر بوركهارت أن أكثر أهل معان يقرؤون ويكتبون، وأن كثيراً منهم يعمل إماماً أو كاتباً عند كبار شيوخ البدو",
+   "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+   "quote": "The greater part of them read and write",
+   "hedge": "خبر لا إحصاء. ولم يذكر الكاتب أنه دخل معان، بل رآها من نحو ست ساعات (ص 435)، فأغلب الظن أنه سمعه. ولا يفصل بين الرجال والنساء",
+   "chapter": "معان، ص 437",
+   "source_id": "burckhardt-syria-1822",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "knowledge",
+    "society",
+    "religion"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000546",
+   "link": "#c546",
+   "era": 7,
+   "statement": "يذكر روشيه أن أهل تاجورة وسطاء تجارة صغيرة بين جنوب الحبشة والجزيرة العربية: يشترون الرقيق وأشياء قليلة القيمة من الحبشة، ويبيعون الرقيق في المخا والحديدة، ويهملون الزراعة، فيأتيهم الغذاء من الخارج غالياً",
+   "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+   "quote": "Ils sont les intermédiaires du petit commerce",
+   "hedge": "يقول الكاتب في الموضع نفسه إنه لا شغل لهم غير هذا الشراء، وهو تعميم. وله اهتمام بفتح تجارة أوروبية مع المنطقة",
+   "chapter": "تاجورة، ص 39",
+   "source_id": "rochet-adel-1841",
+   "source_grade": "C",
+   "info_grade": 1,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "economy",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000547",
+   "link": "#c547",
+   "era": 7,
+   "statement": "يذكر روشيه أن سلطة سلطان تاجورة محدودة، وأن الأمور تُبحث وتُقرر في مجلس بأغلبية الأصوات ولكل ساكن حق حضوره، وأن الوزير يخلف السلطان إذا مات، ويصير ابن السلطان الأكبر وزيراً",
+   "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+   "quote": "toutes les affaires se débattent et se décident en conseil, à la majorité des voix",
+   "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق. ويخالفه جونستون بعده بنحو ثلاث سنوات (ص 46–48): الحكم عنده يتناوبه بيتان، والمجتمعون للمشورة كبار البلدة",
+   "chapter": "تاجورة، ص 43",
+   "source_id": "rochet-adel-1841",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "institutions",
+    "politics",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000548",
+   "link": "#c548",
+   "era": 7,
+   "statement": "يذكر روشيه أن دخل سلطان تاجورة قليل: رسم نصف تالر على كل عبد يمر بها، وما يحمله إليه بعض البدو من الماشية أول السنة",
+   "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+   "quote": "qu'il prélève sur les esclaves qui passent par",
+   "hedge": "ساوم الكاتب السلطان طويلاً على أجر الإقامة ورسم المرور حتى نزل من 300 تالر إلى 8، فليس محايداً في وصف ماله، وما دفعه دخل ثالث لا يعدّه مع البندين. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل",
+   "chapter": "تاجورة، ص 44–45",
+   "source_id": "rochet-adel-1841",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "economy",
+    "institutions",
+    "trade"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000549",
+   "link": "#c549",
+   "era": 7,
+   "statement": "يذكر روشيه أن ملح البحيرة ثروة أهل بلاد عدل: يجمعه الجميع بلا تمييز، ويحملونه على الجمال إلى الحبشة، فيبادلونه بالرقيق والبن والعاج وغيرها",
+   "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+   "quote": "sel est la richesse des habitants du pays",
+   "hedge": "قوله «الجميع بلا تمييز» يقيّده جونستون: يذكر أن قبيلتين تدّعيان نصيبين متساويين من البحيرة، وأن قوافل تاجورة مُنعت من ملحها سنوات قبل 1839 (ص 381). ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
+   "chapter": "بحيرة الملح، ص 70",
+   "source_id": "rochet-adel-1841",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "economy",
+    "environment"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000550",
+   "link": "#c550",
+   "era": 7,
+   "statement": "يذكر روشيه أن أطفال تاجورة يذهبون إلى المدرسة من سن الثالثة، ويندر أن يبلغ أحدهم العاشرة وهو لا يقرأ العربية ويكتبها",
+   "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+   "quote": "ils ne sachent pas lire et écrire",
+   "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور",
+   "chapter": "تاجورة، ص 40",
+   "source_id": "rochet-adel-1841",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "knowledge",
+    "society",
+    "culture"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000551",
+   "link": "#c551",
+   "era": 7,
+   "statement": "يذكر جونستون، نقلاً عن رأس قافلته، أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما في قتال مستمر، إما فيما بينهما وإما مع العيسى الصوماليين الذين تنزل جماعات قوية منهم أحياناً فتحمل كثيراً من الملح",
+   "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+   "quote": "claim to equal portions of the salt lake",
+   "hedge": "خبر من حديث مع رأس القافلة أحمد محمد، وهو من أهل المنطقة وطرف في الأمر. ويخالفه قول روشيه قبله بنحو ثلاث سنوات إن الجميع يأخذون الملح بلا تمييز. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+   "chapter": "بحيرة الملح، ص 128–129",
+   "source_id": "johnston-abyssinia-1844-vol1",
+   "source_grade": "C",
+   "info_grade": 3,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "economy",
+    "war",
+    "society"
+   ],
+   "owner_reviewed": false
+  },
+  {
+   "id": "cl_000000552",
+   "link": "#c552",
+   "era": 7,
+   "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
+   "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+   "quote": "no other occupation than the traffic in slaves",
+   "hedge": "نفي كل عمل آخر تعميم: الكاتب نفسه يذكر أن قوافل تاجورة كانت تحمل ملح بحيرة عسل إلى شوا (ص 381). وكان يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+   "chapter": "تاجورة، ص 51",
+   "source_id": "johnston-abyssinia-1844-vol1",
+   "source_grade": "C",
+   "info_grade": 2,
+   "scope": "fact",
+   "grade_status": "delegated_review",
+   "domains": [
+    "trade",
+    "economy",
+    "society"
    ],
    "owner_reviewed": false
   }
