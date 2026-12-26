@@ -3514,6 +3514,107 @@
     "institutions"
    ],
    "status": "model_draft"
+  },
+  "cl_000000540": {
+   "domains": [
+    "economy",
+    "trade",
+    "religion"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000541": {
+   "domains": [
+    "politics",
+    "economy",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000542": {
+   "domains": [
+    "trade",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000543": {
+   "domains": [
+    "institutions",
+    "society",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000544": {
+   "domains": [
+    "trade",
+    "industry",
+    "economy"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000545": {
+   "domains": [
+    "knowledge",
+    "society",
+    "religion"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000546": {
+   "domains": [
+    "trade",
+    "economy",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000547": {
+   "domains": [
+    "institutions",
+    "politics"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000548": {
+   "domains": [
+    "economy",
+    "institutions",
+    "trade"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000549": {
+   "domains": [
+    "trade",
+    "economy",
+    "environment"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000550": {
+   "domains": [
+    "knowledge",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000551": {
+   "domains": [
+    "economy",
+    "war",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000552": {
+   "domains": [
+    "trade",
+    "economy",
+    "society"
+   ],
+   "status": "model_draft"
   }
  }
 }

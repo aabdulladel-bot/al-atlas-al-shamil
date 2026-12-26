@@ -379,6 +379,51 @@
       ],
       "wikidata_id": "Q170024",
       "note": "نقطة إمارة رأس الخيمة"
+    },
+    {
+      "slug": "maan",
+      "name_ar": "معان",
+      "name_en": "Ma'an",
+      "aliases": [
+        "معان"
+      ],
+      "wikidata_id": "Q31616"
+    },
+    {
+      "slug": "salt-jordan",
+      "name_ar": "السلط",
+      "name_en": "Salt",
+      "aliases": [
+        "السلط"
+      ],
+      "wikidata_id": "Q867586"
+    },
+    {
+      "slug": "karak",
+      "name_ar": "الكرك",
+      "name_en": "Al-Karak",
+      "aliases": [
+        "الكرك"
+      ],
+      "wikidata_id": "Q31572"
+    },
+    {
+      "slug": "tadjoura",
+      "name_ar": "تاجورة",
+      "name_en": "Tadjoura",
+      "aliases": [
+        "تاجورة"
+      ],
+      "wikidata_id": "Q820972"
+    },
+    {
+      "slug": "lake-assal",
+      "name_ar": "بحيرة عسل",
+      "name_en": "Lake Assal",
+      "aliases": [
+        "بحيرة عسل"
+      ],
+      "wikidata_id": "Q81239"
     }
   ]
 }

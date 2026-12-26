@@ -1960,5 +1960,473 @@
     },
     "status": "draft",
     "version": 1
+  },
+  {
+    "id": "cl_000000540",
+    "passage_id": "burckhardt-syria-1822:maan-hajj-income",
+    "quote": "the people of Maan earn as much as keeps them the whole year",
+    "statement": "يذكر بوركهارت أن أهل معان يكسبون في أيام مرور الحجاج بهم ذهاباً وإياباً ما يكفيهم السنة كلها، وأنهم لما توقف الحج الشامي كادوا يعجزون عن شراء القمح، وهاجر بعضهم إلى الطفيلة والكرك",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "عبارة «السنة كلها» تعميم لا حساب، والتوقف ظرف شهده الكاتب في رحلة واحدة سنة 1812. وللبلدة عيون وبساتين، ولبعض أهلها عمل بين البدو",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "معان"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000541",
+    "passage_id": "burckhardt-syria-1822:salt-bani-sakhr-tribute",
+    "quote": "small yearly tribute from the town, which is willingly paid",
+    "statement": "يذكر بوركهارت أن بني صخر يأخذون من السلط إتاوة سنوية صغيرة تُدفع عن رضا لحماية الحصاد منهم، وأن الحرب تقع بينهما كثيراً مع ذلك",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "وصف من جهة أهل البلدة، ولا رواية لبني صخر هنا. وقوله «عن رضا» حكم الكاتب",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "السلط"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000542",
+    "passage_id": "burckhardt-syria-1822:karak-barter-corn",
+    "quote": "every thing is valued in measures of corn",
+    "statement": "يذكر بوركهارت أن تجارة الكرك تكاد تكون كلها في أيدي قلة من تجار الخليل، وأن أكثرها مقايضة، وتُقوَّم السلع فيها بمكاييل من الحبوب",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "مشاهدة زائر، ونسبة الربح التي يذكرها عن سلع رآها لا عن التجارة كلها. وتعليله ربح التجار بكسل الأهالي أو جهلهم حكم منه، لا واقعة",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "الكرك"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000543",
+    "passage_id": "burckhardt-syria-1822:salt-guest-houses",
+    "quote": "according to their respective wealth",
+    "statement": "يذكر بوركهارت أن في السلط أربعة منازل عامة يُطعم فيها الغريب ويقيم ما شاء إلى حد معقول، وأن نفقتها تُقسم على أرباب الأسر بحسب ثروتهم",
+    "type": "rule",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "وصف زائر أقام أياماً. ومقدار ما تدفعه الأسرة قيل له، والمجموع حساب مبني على هذا القول",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "السلط"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000544",
+    "passage_id": "burckhardt-syria-1822:salt-sumach-export",
+    "quote": "upwards of five hundred camel loads are yearly exported",
+    "statement": "يذكر بوركهارت أن أهل السلط يجمعون ورق السمّاق من جبال البلقاء ويحملونه إلى القدس لدباغة الجلود، ويخرج منه أكثر من 500 حمل جمل في السنة",
+    "type": "quantity",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "رقم مدوّر بلا مصدر مسمّى",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "السلط"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000545",
+    "passage_id": "burckhardt-syria-1822:maan-literacy",
+    "quote": "The greater part of them read and write",
+    "statement": "يذكر بوركهارت أن أكثر أهل معان يقرؤون ويكتبون، وأن كثيراً منهم يعمل إماماً أو كاتباً عند كبار شيوخ البدو",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+    "isnad": null,
+    "hedge": "تقدير زائر لا إحصاء، ولا يفصل بين الرجال والنساء",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "معان"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000546",
+    "passage_id": "rochet-adel-1841:tadjoura-slave-brokers",
+    "quote": "Ils sont les intermédiaires du petit commerce",
+    "statement": "يذكر روشيه أن أهل تاجورة وسطاء تجارة بين جنوب الحبشة والجزيرة العربية: يشترون الرقيق من الحبشة ويبيعونه في المخا والحديدة، ويهملون الزراعة، فيأتيهم الغذاء من الخارج غالياً",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "isnad": null,
+    "hedge": "قوله إنه لا شغل لهم غير ذلك تعميم. وللكاتب اهتمام بفتح تجارة أوروبية مع المنطقة",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000547",
+    "passage_id": "rochet-adel-1841:tadjoura-council-majority",
+    "quote": "toutes les affaires se débattent et se décident en conseil, à la majorité des voix",
+    "statement": "يذكر روشيه أن سلطة سلطان تاجورة محدودة، وأن الأمور تُبحث وتُقرر في مجلس بأغلبية الأصوات ولكل ساكن حق حضوره، وأن الوزير يخلف السلطان إذا مات، ويصير ابن السلطان الأكبر وزيراً",
+    "type": "rule",
+    "layer": "contemporary_witness",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "isnad": null,
+    "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000548",
+    "passage_id": "rochet-adel-1841:tadjoura-slave-duty",
+    "quote": "qu'il prélève sur les esclaves qui passent par",
+    "statement": "يذكر روشيه أن دخل سلطان تاجورة قليل: رسم نصف تالر على كل عبد يمر بها، وما يحمله إليه بعض البدو من الماشية أول السنة",
+    "type": "quantity",
+    "layer": "contemporary_witness",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "isnad": null,
+    "hedge": "ساوم الكاتب السلطان طويلاً على رسم المرور، فليس محايداً في وصف ماله. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000549",
+    "passage_id": "rochet-adel-1841:assal-salt-wealth",
+    "quote": "sel est la richesse des habitants du pays",
+    "statement": "يذكر روشيه أن ملح البحيرة ثروة أهل بلاد عدل: يجمعه الجميع بلا تمييز، ويحملونه على الجمال إلى الحبشة، فيبادلونه بالرقيق والبن والعاج وغيرها",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "isnad": null,
+    "hedge": "قوله «الجميع بلا تمييز» يقيّده قول جونستون إن قبيلتين تتقاسمان الشاطئ وتتقاتلان. ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بحيرة عسل"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000550",
+    "passage_id": "rochet-adel-1841:tadjoura-literacy",
+    "quote": "ils ne sachent pas lire et écrire",
+    "statement": "يذكر روشيه أن أطفال تاجورة يذهبون إلى المدرسة من سن الثالثة، ويندر أن يبلغ أحدهم العاشرة وهو لا يقرأ العربية ويكتبها",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "isnad": null,
+    "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000551",
+    "passage_id": "johnston-abyssinia-1844-vol1:assal-salt-shares",
+    "quote": "claim to equal portions of the salt lake",
+    "statement": "يذكر جونستون أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما تتقاتلان باستمرار، وتنزل جماعات قوية من العيسى الصوماليين فتحمل منه كثيراً",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "خبر من حديث مع أحد مرافقيه من أهل المنطقة، وهم طرف في الأمر. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بحيرة عسل"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000552",
+    "passage_id": "johnston-abyssinia-1844-vol1:tadjoura-berbera-trade",
+    "quote": "no other occupation than the traffic in slaves",
+    "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "نفي كل عمل آخر تعميم. وكان الكاتب يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
   }
 ]

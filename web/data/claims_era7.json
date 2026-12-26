@@ -1,7 +1,7 @@
 {
   "_meta": {
     "era": 7,
-    "count": 54,
+    "count": 67,
     "status": "مسودة: تُعرض بعد مطابقة الاقتباس بالنص، وما زالت قيد المراجعة"
   },
   "claims": [
@@ -890,6 +890,224 @@
       "domains": [
         "politics",
         "institutions"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000540",
+      "statement": "يذكر بوركهارت أن أهل معان يكسبون في أيام مرور الحجاج بهم ذهاباً وإياباً ما يكفيهم السنة كلها، وأنهم لما توقف الحج الشامي كادوا يعجزون عن شراء القمح، وهاجر بعضهم إلى الطفيلة والكرك",
+      "quote": "the people of Maan earn as much as keeps them the whole year",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "عبارة «السنة كلها» تعميم لا حساب، والتوقف ظرف شهده الكاتب في رحلة واحدة سنة 1812. وللبلدة عيون وبساتين، ولبعض أهلها عمل بين البدو",
+      "chapter": "معان، ص 436–437",
+      "domains": [
+        "economy",
+        "trade",
+        "religion"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000541",
+      "statement": "يذكر بوركهارت أن بني صخر يأخذون من السلط إتاوة سنوية صغيرة تُدفع عن رضا لحماية الحصاد منهم، وأن الحرب تقع بينهما كثيراً مع ذلك",
+      "quote": "small yearly tribute from the town, which is willingly paid",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "وصف من جهة أهل البلدة، ولا رواية لبني صخر هنا. وقوله «عن رضا» حكم الكاتب",
+      "chapter": "السلط، ص 352",
+      "domains": [
+        "politics",
+        "economy",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000542",
+      "statement": "يذكر بوركهارت أن تجارة الكرك تكاد تكون كلها في أيدي قلة من تجار الخليل، وأن أكثرها مقايضة، وتُقوَّم السلع فيها بمكاييل من الحبوب",
+      "quote": "every thing is valued in measures of corn",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "مشاهدة زائر، ونسبة الربح التي يذكرها عن سلع رآها لا عن التجارة كلها. وتعليله ربح التجار بكسل الأهالي أو جهلهم حكم منه، لا واقعة",
+      "chapter": "الكرك، ص 388",
+      "domains": [
+        "trade",
+        "economy"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000543",
+      "statement": "يذكر بوركهارت أن في السلط أربعة منازل عامة يُطعم فيها الغريب ويقيم ما شاء إلى حد معقول، وأن نفقتها تُقسم على أرباب الأسر بحسب ثروتهم",
+      "quote": "according to their respective wealth",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "rule",
+      "hedge": "وصف زائر أقام أياماً. ومقدار ما تدفعه الأسرة قيل له، والمجموع حساب مبني على هذا القول",
+      "chapter": "السلط، ص 351",
+      "domains": [
+        "institutions",
+        "society",
+        "economy"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000544",
+      "statement": "يذكر بوركهارت أن أهل السلط يجمعون ورق السمّاق من جبال البلقاء ويحملونه إلى القدس لدباغة الجلود، ويخرج منه أكثر من 500 حمل جمل في السنة",
+      "quote": "upwards of five hundred camel loads are yearly exported",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "quantity",
+      "hedge": "رقم مدوّر بلا مصدر مسمّى",
+      "chapter": "السلط، ص 351",
+      "domains": [
+        "trade",
+        "industry",
+        "economy"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000545",
+      "statement": "يذكر بوركهارت أن أكثر أهل معان يقرؤون ويكتبون، وأن كثيراً منهم يعمل إماماً أو كاتباً عند كبار شيوخ البدو",
+      "quote": "The greater part of them read and write",
+      "attributed_to": "بوركهارت، رحلات في سوريا والأرض المقدسة (لندن، 1822)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "تقدير زائر لا إحصاء، ولا يفصل بين الرجال والنساء",
+      "chapter": "معان، ص 437",
+      "domains": [
+        "knowledge",
+        "society",
+        "religion"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000546",
+      "statement": "يذكر روشيه أن أهل تاجورة وسطاء تجارة بين جنوب الحبشة والجزيرة العربية: يشترون الرقيق من الحبشة ويبيعونه في المخا والحديدة، ويهملون الزراعة، فيأتيهم الغذاء من الخارج غالياً",
+      "quote": "Ils sont les intermédiaires du petit commerce",
+      "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "قوله إنه لا شغل لهم غير ذلك تعميم. وللكاتب اهتمام بفتح تجارة أوروبية مع المنطقة",
+      "chapter": "تاجورة، ص 39",
+      "domains": [
+        "trade",
+        "economy",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000547",
+      "statement": "يذكر روشيه أن سلطة سلطان تاجورة محدودة، وأن الأمور تُبحث وتُقرر في مجلس بأغلبية الأصوات ولكل ساكن حق حضوره، وأن الوزير يخلف السلطان إذا مات، ويصير ابن السلطان الأكبر وزيراً",
+      "quote": "toutes les affaires se débattent et se décident en conseil, à la majorité des voix",
+      "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+      "layer": "contemporary_witness",
+      "type": "rule",
+      "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق",
+      "chapter": "تاجورة، ص 43",
+      "domains": [
+        "institutions",
+        "politics"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000548",
+      "statement": "يذكر روشيه أن دخل سلطان تاجورة قليل: رسم نصف تالر على كل عبد يمر بها، وما يحمله إليه بعض البدو من الماشية أول السنة",
+      "quote": "qu'il prélève sur les esclaves qui passent par",
+      "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+      "layer": "contemporary_witness",
+      "type": "quantity",
+      "hedge": "ساوم الكاتب السلطان طويلاً على رسم المرور، فليس محايداً في وصف ماله. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل",
+      "chapter": "تاجورة، ص 44–45",
+      "domains": [
+        "economy",
+        "institutions",
+        "trade"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000549",
+      "statement": "يذكر روشيه أن ملح البحيرة ثروة أهل بلاد عدل: يجمعه الجميع بلا تمييز، ويحملونه على الجمال إلى الحبشة، فيبادلونه بالرقيق والبن والعاج وغيرها",
+      "quote": "sel est la richesse des habitants du pays",
+      "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "قوله «الجميع بلا تمييز» يقيّده قول جونستون إن قبيلتين تتقاسمان الشاطئ وتتقاتلان. ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
+      "chapter": "بحيرة الملح، ص 70",
+      "domains": [
+        "trade",
+        "economy",
+        "environment"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000550",
+      "statement": "يذكر روشيه أن أطفال تاجورة يذهبون إلى المدرسة من سن الثالثة، ويندر أن يبلغ أحدهم العاشرة وهو لا يقرأ العربية ويكتبها",
+      "quote": "ils ne sachent pas lire et écrire",
+      "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور",
+      "chapter": "تاجورة، ص 40",
+      "domains": [
+        "knowledge",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000551",
+      "statement": "يذكر جونستون أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما تتقاتلان باستمرار، وتنزل جماعات قوية من العيسى الصوماليين فتحمل منه كثيراً",
+      "quote": "claim to equal portions of the salt lake",
+      "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "خبر من حديث مع أحد مرافقيه من أهل المنطقة، وهم طرف في الأمر. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+      "chapter": "بحيرة الملح، ص 128–129",
+      "domains": [
+        "economy",
+        "war",
+        "society"
+      ],
+      "domains_status": "model_draft",
+      "reviewed": false
+    },
+    {
+      "id": "cl_000000552",
+      "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
+      "quote": "no other occupation than the traffic in slaves",
+      "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+      "layer": "contemporary_witness",
+      "type": "description",
+      "hedge": "نفي كل عمل آخر تعميم. وكان الكاتب يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+      "chapter": "تاجورة، ص 51",
+      "domains": [
+        "trade",
+        "economy",
+        "society"
       ],
       "domains_status": "model_draft",
       "reviewed": false

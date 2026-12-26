@@ -108,8 +108,8 @@
    "about": "أماكن ادعاءات مطابقة الاقتباس لنص مصدرها، بحجم يتبع عدد الشواهد. وفي السُّنّة المختارة تُلوَّن بدورها: مؤيد أو مقيِّد.",
    "coverage": {
     "label": "الادعاءات المعروضة",
-    "text": "271 ادعاءً في 8 حقب",
-    "count": 271
+    "text": "284 ادعاءً في 8 حقب",
+    "count": 284
    },
    "sources": [
     {
@@ -475,6 +475,27 @@
      "license": "ملك عام بتقديرنا لا برأي قانوني: نُشر في بونديشيري سنة 1870، قبل 156 سنة، وكان مؤلفه قاضياً حينها. لم نجد تاريخ وفاته. الأرشيف لا يحمل علامة ترخيص.",
      "attribution": "A. Gevrey، Essai sur les Comores (بونديشيري: A. Saligny، 1870)",
      "landing": "https://archive.org/details/essaisurlescomor00gevr"
+    },
+    {
+     "id": "burckhardt-syria-1822",
+     "tier": "A",
+     "license": "ملك عام: نُشر في لندن سنة 1822، وتوفي المؤلف سنة 1817. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+     "attribution": "John Lewis Burckhardt، Travels in Syria and the Holy Land (لندن: John Murray، 1822)",
+     "landing": "https://archive.org/details/b22017355"
+    },
+    {
+     "id": "rochet-adel-1841",
+     "tier": "A",
+     "license": "ملك عام: نُشر في باريس سنة 1841، وتوفي المؤلف سنة 1854 (ويكي بيانات Q20909743). وبيانات الأرشيف تصف النسخة بأنها غير محمية (NOT_IN_COPYRIGHT).",
+     "attribution": "C. E. X. Rochet d'Héricourt، Voyage sur la côte orientale de la mer Rouge, dans le pays d'Adel et le royaume de Choa (باريس: Arthus Bertrand، 1841)",
+     "landing": "https://archive.org/details/voyagesurlecte00roch"
+    },
+    {
+     "id": "johnston-abyssinia-1844-vol1",
+     "tier": "A",
+     "license": "ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1872. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+     "attribution": "Charles Johnston، Travels in Southern Abyssinia, through the Country of Adal to the Kingdom of Shoa، المجلد الأول (لندن: J. Madden، 1844)",
+     "landing": "https://archive.org/details/b29350530_0001"
     }
    ]
   },
