@@ -271,6 +271,167 @@
       "pleiades_id": "344448",
       "expected_title": "Neapolis/Lepcis Magna",
       "note": "النقطة موقع لبدة الكبرى، والوادي إلى شرقها"
+    },
+    {
+      "slug": "londinium",
+      "name_ar": "لندن",
+      "name_en": "Londinium",
+      "aliases": [
+        "لندينيوم"
+      ],
+      "pleiades_id": "79574",
+      "expected_title": "Londinium/Augusta"
+    },
+    {
+      "slug": "rutupiae",
+      "name_ar": "ريتشبورو",
+      "name_en": "Rutupiae",
+      "aliases": [
+        "روتوبي"
+      ],
+      "pleiades_id": "79664",
+      "expected_title": "Rutupiae"
+    },
+    {
+      "slug": "gesoriacum",
+      "name_ar": "بولوني",
+      "name_en": "Gesoriacum",
+      "aliases": [
+        "غيسوريا"
+      ],
+      "pleiades_id": "109008",
+      "expected_title": "Gesoriacum/Bononia"
+    },
+    {
+      "slug": "alesia",
+      "name_ar": "ألِيزيا",
+      "name_en": "Alesia",
+      "aliases": [
+        "ألِيزيا"
+      ],
+      "pleiades_id": "177434",
+      "expected_title": "Alesia"
+    },
+    {
+      "slug": "byblos",
+      "name_ar": "جبيل",
+      "name_en": "Byblos",
+      "aliases": [
+        "جبيل"
+      ],
+      "pleiades_id": "668216",
+      "expected_title": "Byblos"
+    },
+    {
+      "slug": "nineveh",
+      "name_ar": "نينوى",
+      "name_en": "Nineveh",
+      "aliases": [
+        "نينوى"
+      ],
+      "pleiades_id": "874621",
+      "expected_title": "Nineveh/Ninos"
+    },
+    {
+      "slug": "babylon",
+      "name_ar": "بابل",
+      "name_en": "Babylon",
+      "aliases": [
+        "بابل"
+      ],
+      "pleiades_id": "893951",
+      "expected_title": "Babylon",
+      "note": "النقطة موقع المدينة، وبعض النصوص تقصد بلاد بابل كلها"
+    },
+    {
+      "slug": "mytilene",
+      "name_ar": "ميتيلين",
+      "name_en": "Mytilene",
+      "aliases": [
+        "ميتيلين"
+      ],
+      "pleiades_id": "550763",
+      "expected_title": "Mytilene"
+    },
+    {
+      "slug": "sounion",
+      "name_ar": "رأس سونيون",
+      "name_en": "Sounion",
+      "aliases": [
+        "سونيون"
+      ],
+      "pleiades_id": "580108",
+      "expected_title": "Sounion (Attica: cape)"
+    },
+    {
+      "slug": "phaselis",
+      "name_ar": "فاسيليس",
+      "name_en": "Phaselis",
+      "aliases": [
+        "فاسيليس"
+      ],
+      "pleiades_id": "639051",
+      "expected_title": "Phaselis"
+    },
+    {
+      "slug": "abdera",
+      "name_ar": "أبديرا",
+      "name_en": "Abdera",
+      "aliases": [
+        "أبديرا"
+      ],
+      "pleiades_id": "501323",
+      "expected_title": "Abdera"
+    },
+    {
+      "slug": "gades",
+      "name_ar": "قادس",
+      "name_en": "Gades",
+      "aliases": [
+        "قادس"
+      ],
+      "pleiades_id": "256177",
+      "expected_title": "Gadeira/Gades/Col. Augusta Gaditana"
+    },
+    {
+      "slug": "piraeus",
+      "name_ar": "بيرايوس",
+      "name_en": "Piraeus",
+      "aliases": [
+        "بيرايوس"
+      ],
+      "pleiades_id": "580062",
+      "expected_title": "Peiraieus/Piraeus"
+    },
+    {
+      "slug": "acropolis-athens",
+      "name_ar": "أكروبوليس أثينا",
+      "name_en": "Acropolis of Athens",
+      "aliases": [
+        "الأكروبوليس"
+      ],
+      "pleiades_id": "638356144",
+      "expected_title": "Acropolis of Athens"
+    },
+    {
+      "slug": "tours",
+      "name_ar": "تور",
+      "name_en": "Tours (Caesarodunum)",
+      "aliases": [
+        "تور"
+      ],
+      "pleiades_id": "138255",
+      "expected_title": "Caesarodunum"
+    },
+    {
+      "slug": "nice",
+      "name_ar": "نيس",
+      "name_en": "Nice (Nicaea)",
+      "aliases": [
+        "نيس"
+      ],
+      "pleiades_id": "157894",
+      "expected_title": "Nicaea"
     }
   ]
 }

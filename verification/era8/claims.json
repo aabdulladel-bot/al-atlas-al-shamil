@@ -11,7 +11,9 @@
     "hedge": "نص قانوني لمعاهدة صلح، يقرر ما اتفق عليه المنتصرون، ولا يثبت كيف طُبّق في كل مستعمرة. الإحالة هنا إلى نص المادة، لا إلى تنفيذها",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "ألمانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -31,7 +33,7 @@
       "verified_by": "pilot-era8"
     },
     "status": "verified",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000431",
@@ -45,7 +47,9 @@
     "hedge": "هذا وصف أحادي من المنتصرين في معاهدتهم، وليس حكماً تاريخياً محايداً على المسؤولية عن الحرب، وقد جادلت فيه كتب التاريخ اللاحقة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "ألمانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -65,7 +69,7 @@
       "verified_by": "pilot-era8"
     },
     "status": "verified",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000437",

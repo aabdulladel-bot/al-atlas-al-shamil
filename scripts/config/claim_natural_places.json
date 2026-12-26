@@ -101,6 +101,87 @@
       ],
       "ne_name": "Doha",
       "ne_adm0": "Qatar"
+    },
+    {
+      "slug": "paris",
+      "name_ar": "باريس",
+      "name_en": "Paris",
+      "aliases": [
+        "باريس"
+      ],
+      "ne_name": "Paris",
+      "ne_adm0": "France"
+    },
+    {
+      "slug": "orleans",
+      "name_ar": "أورليان",
+      "name_en": "Orleans",
+      "aliases": [
+        "أورليان"
+      ],
+      "ne_name": "Orléans",
+      "ne_adm0": "France"
+    },
+    {
+      "slug": "delhi",
+      "name_ar": "دلهي",
+      "name_en": "Delhi",
+      "aliases": [
+        "دلهي"
+      ],
+      "ne_name": "Delhi",
+      "ne_adm0": "India"
+    },
+    {
+      "slug": "multan",
+      "name_ar": "مولتان",
+      "name_en": "Multan",
+      "aliases": [
+        "مولتان"
+      ],
+      "ne_name": "Multan",
+      "ne_adm0": "Pakistan"
+    },
+    {
+      "slug": "mumbai",
+      "name_ar": "بومباي",
+      "name_en": "Mumbai",
+      "aliases": [
+        "بومباي"
+      ],
+      "ne_name": "Mumbai",
+      "ne_adm0": "India"
+    },
+    {
+      "slug": "kozhikode",
+      "name_ar": "كاليكوت",
+      "name_en": "Kozhikode",
+      "aliases": [
+        "كاليكوت"
+      ],
+      "ne_name": "Kozhikode",
+      "ne_adm0": "India"
+    },
+    {
+      "slug": "quanzhou",
+      "name_ar": "تشوانتشو",
+      "name_en": "Quanzhou",
+      "aliases": [
+        "زيتون"
+      ],
+      "ne_name": "Quanzhou",
+      "ne_adm0": "China",
+      "note": "زيتون عند ابن بطوطة هي تشوانتشو، كما في حاشية ناشري النص"
+    },
+    {
+      "slug": "cusco",
+      "name_ar": "كوزكو",
+      "name_en": "Cusco",
+      "aliases": [
+        "كوزكو"
+      ],
+      "ne_name": "Cusco",
+      "ne_adm0": "Peru"
     }
   ],
   "wikidata_places": [

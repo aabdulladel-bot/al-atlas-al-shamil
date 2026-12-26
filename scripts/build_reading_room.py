@@ -20,7 +20,7 @@ from regions import CONT, region_of  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "web/data"
 OUT = W / "rr"
-DETAIL = ("gov", "gov_en", "gov_fix", "gov_seal", "events", "orgs", "claims", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
+DETAIL = ("gov", "gov_en", "gov_fix", "gov_seal", "events", "orgs", "claims", "claim_notes", "sunan", "warn", "last_collapse", "bluf", "why", "econ", "mig_out", "mig_in", "ext")
 CHECK = "--check" in sys.argv
 
 
@@ -174,7 +174,7 @@ def profiles():
 
 
 def claims_by_country():
-    """الشواهد الموثّقة بموضع داخل حدود كل دولة اليوم (بهامش خُمس درجة)، من claim_points.geojson."""
+    """الشواهد الموثّقة لكل دولة اليوم: بموضع داخل حدودها (بهامش خُمس درجة) من claim_points.geojson، ثم بإقليم أو بموضوع النص."""
     from shapely.geometry import Point
     pts = json.loads((W / "claim_points.geojson").read_text(encoding="utf-8"))["features"]
     polys = [(f["properties"]["NAME"], shape(f["geometry"])) for f in NE]
@@ -191,8 +191,31 @@ def claims_by_country():
                 if same:  # ادعاء واحد عن مكانين في الدولة نفسها يُعدّ مرة، بأسماء مكانيه
                     same[4] += f"، {f['properties']['name_ar']}"
                 else:
-                    lst.append([n, c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"]])
-    return out
+                    lst.append([n, c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"], 0])
+    # ثم ما يسمّي إقليماً لا موضعاً (1)، ثم ما لا يسمّي مكاناً وموضوعه بلد معلوم (2)، من claim_territories.json
+    ter = json.loads((ROOT / "scripts/config/claim_territories.json").read_text(encoding="utf-8"))
+    names = {x["name"]: x for x in ter["territories"]}
+    subj = {i: x for x in ter["subjects"] for i in x["claims"]}
+    iso = {v["id"]: k for k, v in RI["countries"].items()}
+    cs = [(int(p.parent.name[3:]), c) for p in sorted((ROOT / "verification").glob("era*/claims.json")) for c in json.loads(p.read_text(encoding="utf-8"))
+          if c["status"] != "rejected" and c["checks"].get("quote_match") is True]
+    notes = {}  # كيف طوبق كل إقليم أو موضوع بدولة اليوم: يُعرض مرة تحت الشواهد
+    for basis in (1, 2):
+        for era, c in cs:
+            n = int(c["id"][3:])
+            hits = [(names[m]["name"], names[m]["iso3"]) for m in c["mentions"]["places"] if m in names] if basis == 1 else [(subj[c["id"]]["label"], subj[c["id"]]["iso3"])] if c["id"] in subj else []
+            for label, codes in hits:
+                for code in codes:
+                    lst = out.setdefault(iso[code], [])
+                    same = next((x for x in lst if x[0] == n), None)
+                    if same:
+                        same[4] += f"، {label}"
+                    else:
+                        lst.append([n, c["statement"], era, c["attributed_to"], label, basis])
+                    note = names[label].get("note") if basis == 1 else subj[c["id"]]["why"]
+                    if note and [label, note] not in notes.setdefault(iso[code], []):
+                        notes[iso[code]].append([label, note])
+    return out, notes
 
 
 def sunan_for(fo):
@@ -612,7 +635,7 @@ def main():
     MO, MI = migration(m49)
     EXT = external_conflicts(RI["countries"])
     prof, orgs, mem, prof_en = profiles()
-    cl = claims_by_country()
+    cl, cl_notes = claims_by_country()
     rel_files = {}
     for f in NE:
         p = f["properties"]
@@ -644,7 +667,7 @@ def main():
             "circles": [c[0] for c in d.get("circles", [])[:5]],
             # الأقاليم التابعة التي تحمل رمز دولتها (جزر المحيط الهندي وآشمور: AUS) لا ترث ملامحها ولا عضوياتها
             "gov": (prof.get(ri["iso3"]) or None) if owns_iso(n, ri) else None, "orgs": mem.get(ri["iso3"], []) if owns_iso(n, ri) else [],
-            "claims": cl.get(n, []), "sunan": sunan_for(fo),
+            "claims": cl.get(n, []), "claim_notes": cl_notes.get(n, []), "sunan": sunan_for(fo),
             "bluf": fo.get("bluf"), "why": fo.get("why"),
             "econ": EC.get(ri["iso3"], {}) if owns_iso(n, ri) else {},
             "gov_en": (prof_en.get(ri["iso3"]) or None) if owns_iso(n, ri) else None,

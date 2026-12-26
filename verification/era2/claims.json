@@ -45,7 +45,13 @@
     "isnad": null,
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "فارس",
+        "سوسيانا",
+        "بابل",
+        "آشور",
+        "مصر"
+      ],
       "persons": [],
       "dates": []
     },
@@ -65,7 +71,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000203",
@@ -113,7 +119,13 @@
     "isnad": null,
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بابل",
+        "فارس",
+        "سوسيانا",
+        "ميديا",
+        "آشور"
+      ],
       "persons": [],
       "dates": []
     },
@@ -133,7 +145,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000205",
@@ -147,7 +159,9 @@
     "hedge": "علامة استفهام في الطبعة على \"road regulations\"، والنص مضطرب في أجزاء كثيرة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "صور"
+      ],
       "persons": [],
       "dates": []
     },
@@ -167,7 +181,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000206",
@@ -181,7 +195,9 @@
     "hedge": "النص مضطرب، والأسماء بين أقواس في الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "جبيل"
+      ],
       "persons": [],
       "dates": []
     },
@@ -201,7 +217,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000207",
@@ -215,7 +231,13 @@
     "hedge": "حولية ملكية يروي فيها الملك إنجازاته",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "سوريا",
+        "صور",
+        "جبيل",
+        "غزة",
+        "يهوذا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -235,7 +257,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000208",
@@ -249,7 +271,9 @@
     "hedge": "عبارة great beams وغرضها غير مذكور صراحة في الفقرة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "سوريا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -269,7 +293,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000209",
@@ -283,7 +307,10 @@
     "hedge": "الهدايا وصفت بـ rich (heavy) وهو وصف مترجم",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "نينوى",
+        "أدومو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -303,7 +330,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000210",
@@ -317,7 +344,9 @@
     "hedge": "ملخص تحريري في طبعة 1611 وليس نص الآية؛ ومسار أسطول سليمان إلى أوفير موضع خلاف تاريخي",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "أوفير"
+      ],
       "persons": [],
       "dates": []
     },
@@ -337,7 +366,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000211",
@@ -453,7 +482,9 @@
     "hedge": "الرواية في هيرودوت، وقد لا تكون موثقة بالكامل",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "مصر"
+      ],
       "persons": [],
       "dates": []
     },
@@ -473,7 +504,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000215",
@@ -487,7 +518,9 @@
     "hedge": "رواية هيرودوت، وقد لا تكون موثقة بالكامل",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "مصر"
+      ],
       "persons": [],
       "dates": []
     },
@@ -507,7 +540,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000216",
@@ -898,7 +931,10 @@
     "hedge": "النقش يجمع ما جاء من ثلاثة ملوك في جملة واحدة، فلا يُعرف نصيب السبئي منه. و«الجزية» وصف النقش الملكي، وقد تكون هدية أو تجارة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "سبأ",
+        "مصر"
+      ],
       "persons": [
         "سرجون الثاني",
         "يثع أمر",
@@ -922,7 +958,7 @@
       "verified_by": "pilot-era2"
     },
     "status": "draft",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000469",
