@@ -5,7 +5,7 @@
     "status": "pleiades-verified",
     "source": "Pleiades (pleiades.stoa.org)، ملف places-latest، ترخيص CC BY 3.0، يتطلب الإسناد",
     "raw_sha256": "aa521b916561a45560249f0bf1b9e5cd53696c5646101906b2ce431d4dd6af82",
-    "matched": "26 من 26",
+    "matched": "42 من 42",
     "generated_by": "scripts/build_places.mjs",
     "note": "الإحداثيات الممثّلة في Pleiades نقاط تمثيلية لا مواقع مساحية."
   },
@@ -527,6 +527,326 @@
         "coord_status": "pleiades-representative",
         "pleiades_id": "344448",
         "pleiades_title": "Neapolis/Lepcis Magna",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "londinium",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.0889,
+          51.5133
+        ]
+      },
+      "properties": {
+        "name_ar": "لندن",
+        "name_en": "Londinium",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "79574",
+        "pleiades_title": "Londinium/Augusta",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rutupiae",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.3323,
+          51.2935
+        ]
+      },
+      "properties": {
+        "name_ar": "ريتشبورو",
+        "name_en": "Rutupiae",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "79664",
+        "pleiades_title": "Rutupiae",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gesoriacum",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.6148,
+          50.7257
+        ]
+      },
+      "properties": {
+        "name_ar": "بولوني",
+        "name_en": "Gesoriacum",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "109008",
+        "pleiades_title": "Gesoriacum/Bononia",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "alesia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          4.5039,
+          47.5366
+        ]
+      },
+      "properties": {
+        "name_ar": "ألِيزيا",
+        "name_en": "Alesia",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "177434",
+        "pleiades_title": "Alesia",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "byblos",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.6461,
+          34.1192
+        ]
+      },
+      "properties": {
+        "name_ar": "جبيل",
+        "name_en": "Byblos",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "668216",
+        "pleiades_title": "Byblos",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nineveh",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43.1599,
+          36.3608
+        ]
+      },
+      "properties": {
+        "name_ar": "نينوى",
+        "name_en": "Nineveh",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "874621",
+        "pleiades_title": "Nineveh/Ninos",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "babylon",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          44.425,
+          32.5373
+        ]
+      },
+      "properties": {
+        "name_ar": "بابل",
+        "name_en": "Babylon",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "893951",
+        "pleiades_title": "Babylon",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mytilene",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          26.547,
+          39.1105
+        ]
+      },
+      "properties": {
+        "name_ar": "ميتيلين",
+        "name_en": "Mytilene",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "550763",
+        "pleiades_title": "Mytilene",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sounion",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.0263,
+          37.6501
+        ]
+      },
+      "properties": {
+        "name_ar": "رأس سونيون",
+        "name_en": "Sounion",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "580108",
+        "pleiades_title": "Sounion (Attica: cape)",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "phaselis",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          30.5522,
+          36.5235
+        ]
+      },
+      "properties": {
+        "name_ar": "فاسيليس",
+        "name_en": "Phaselis",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "639051",
+        "pleiades_title": "Phaselis",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "abdera",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          24.9743,
+          40.9328
+        ]
+      },
+      "properties": {
+        "name_ar": "أبديرا",
+        "name_en": "Abdera",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "501323",
+        "pleiades_title": "Abdera",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gades",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.2931,
+          36.5293
+        ]
+      },
+      "properties": {
+        "name_ar": "قادس",
+        "name_en": "Gades",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "256177",
+        "pleiades_title": "Gadeira/Gades/Col. Augusta Gaditana",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "piraeus",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.6446,
+          37.9372
+        ]
+      },
+      "properties": {
+        "name_ar": "بيرايوس",
+        "name_en": "Piraeus",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "580062",
+        "pleiades_title": "Peiraieus/Piraeus",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "acropolis-athens",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23.7264,
+          37.9716
+        ]
+      },
+      "properties": {
+        "name_ar": "أكروبوليس أثينا",
+        "name_en": "Acropolis of Athens",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "638356144",
+        "pleiades_title": "Acropolis of Athens",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tours",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.6915,
+          47.3925
+        ]
+      },
+      "properties": {
+        "name_ar": "تور",
+        "name_en": "Tours (Caesarodunum)",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "138255",
+        "pleiades_title": "Caesarodunum",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "nice",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          7.2662,
+          43.7034
+        ]
+      },
+      "properties": {
+        "name_ar": "نيس",
+        "name_en": "Nice (Nicaea)",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "157894",
+        "pleiades_title": "Nicaea",
         "pleiades_location_precision": "precise"
       }
     }

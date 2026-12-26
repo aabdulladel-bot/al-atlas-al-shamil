@@ -149,7 +149,9 @@
     "hedge": "حكم عام على الشعوب الديمقراطية مستمد من ملاحظة أمريكا، و'tenn- cious' خطأ OCR لكلمة tenacious",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "الولايات المتحدة"
+      ],
       "persons": [],
       "dates": []
     },
@@ -169,7 +171,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "verified",
-    "version": 3
+    "version": 4
   },
   {
     "id": "cl_000000412",
@@ -489,7 +491,9 @@
     "hedge": "شهادة مشاهد من أعضاء البعثة المصرية في باريس، يكتب بعد الحدث بسنين ويصف ما بلغه ورآه. السنة (1830) ليست في المقطع وإنما يُعرف الحدث من تاريخه. النص يذكر «الأوامر» دون أن يسمّي فاعل الإغلاق، والكتاب لا يقدم إحصاءً لعدد ما أُغلق. النص من OCR فراجِعه بالصورة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باريس"
+      ],
       "persons": [],
       "dates": []
     },
@@ -509,7 +513,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "verified",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000427",
@@ -523,7 +527,9 @@
     "hedge": "وصف لمشهد من أيام الاضطراب، من شاهد عيان من البعثة المصرية يكتب بعد الحدث. الصيغة العامة (الرعية) لا تحدد الفئات، والنص من OCR فراجِعه بالصورة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باريس"
+      ],
       "persons": [],
       "dates": []
     },
@@ -543,7 +549,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "verified",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000428",

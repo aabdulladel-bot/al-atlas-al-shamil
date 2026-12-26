@@ -159,7 +159,9 @@
     const onlyA = [...oa].filter((q) => !ob.has(q) && isSel(q)).sort(byWeight), onlyB = [...ob].filter((q) => !oa.has(q) && isSel(q)).sort(byWeight);
     const SN = Object.fromEntries([...(XA?.sunan ?? []), ...(XB?.sunan ?? [])].map(([sid, ...x]) => [sid, x]));
     const pairSunan = Object.keys(SN);
-    const pairClaims = [...(XA?.claims ?? []).map((x) => [...x, la]), ...(XB?.claims ?? []).map((x) => [...x, lb])].slice(0, 6);
+    // ستة شواهد، ثلاثة من كل دولة، فإن قلّت شواهد إحداهما أخذت الأخرى مكانها: لا تطغى دولة كثيرة الشواهد على شريكتها
+    const cA = (XA?.claims ?? []).map((x) => [...x, la]), cB = (XB?.claims ?? []).filter((x) => !cA.some((y) => y[0] === x[0])).map((x) => [...x, lb]);
+    const nA = Math.min(cA.length, Math.max(3, 6 - cB.length)), pairClaims = [...cA.slice(0, nA), ...cB.slice(0, 6 - nA)];
     // اتجاه العلاقة عبر ثلاثين سنة: مجموع الاتجاهين في أول خمس سنوات وآخر خمس
     const hs = (A.hist && B.hist) ? (A.hist.x[cb.id] ?? []).map((v, i) => v + ((B.hist.x[ca.id] ?? [])[i] ?? 0)) : [];
     const avg5 = (arr) => (arr.length ? arr.reduce((x, v) => x + v, 0) / arr.length : 0);
@@ -258,7 +260,7 @@
           <div class="rl-kvs">${pa ? kv(`${la}: العمر الوسيط`, `${Math.round(pa.now)} ← ${Math.round(pa.y2050)}`, "2024 ← 2050") : ""}${pb ? kv(`${lb}: العمر الوسيط`, `${Math.round(pb.now)} ← ${Math.round(pb.y2050)}`, "2024 ← 2050") : ""}</div></section>
       </div>
       ${pairSunan.length || pairClaims.length ? `<div class="rl-grid"><section class="rl-sec"><h3>الفرضيات التي تبني عليها القراءة</h3>${pairSunan.length ? `<ul class="fs-list">${pairSunan.map((x) => `<li><a href="map.html#s${SN[x][3]}">${esc(SN[x][0])}</a>${SN[x][1] ? ` <small>(${esc(SN[x][1])})</small>` : ""}</li>`).join("")}</ul>` : ""}<p class="sub">سنن ابن خلدون فرضيات تُختبر لا قوانين.</p></section>
-        <section class="rl-sec"><h3>شواهد موثّقة على أرضيهما</h3>${pairClaims.length ? `<ul class="fs-list">${pairClaims.map(([cid, st, era, by, place, who]) => `<li><a href="map.html#c${cid}">${esc(st)}</a> <small>(${esc(who)} · ${esc(place)})</small></li>`).join("")}</ul>` : `<p class="sub">لا شاهد موثّقاً بموضع على أرضيهما بعد.</p>`}</section></div>` : ""}
+        <section class="rl-sec"><h3>شواهد موثّقة على أرضيهما</h3>${pairClaims.length ? `<ul class="fs-list">${pairClaims.map(([cid, st, era, by, place, , who]) => `<li><a href="map.html#c${cid}">${esc(st)}</a> <small>(${esc(who)} · ${esc(place)})</small></li>`).join("")}</ul>` : `<p class="sub">لا شاهد موثّقاً عن أرضيهما بعد.</p>`}</section></div>` : ""}
       <details class="dp-about rl-about"><summary>المنهج والمصادر</summary><ul>${M.assumptions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><ul>${src}</ul></details>`;
   }
 

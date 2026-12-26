@@ -11,7 +11,10 @@
     "hedge": "هذا من مقدمة شافان لا من نص سيما تشيان؛ فصل الفرغانة (123) لم يُستخرج بعد",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "لوولان",
+        "كوتشه"
+      ],
       "persons": [],
       "dates": []
     },
@@ -31,7 +34,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000302",
@@ -45,7 +48,9 @@
     "hedge": "هذا من مقدمة شافان لا من نص سيما تشيان؛ فصل الفرغانة (123) لم يُستخرج بعد",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -65,7 +70,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000303",
@@ -113,7 +118,9 @@
     "hedge": "هذا من مقدمة شافان لا من نص سيما تشيان؛ فصل الفرغانة (123) لم يُستخرج بعد",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -133,7 +140,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000305",
@@ -147,7 +154,10 @@
     "hedge": "هذا من مقدمة شافان لا من نص سيما تشيان؛ فصل الفرغانة (123) لم يُستخرج بعد",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان",
+        "تركستان الشرقية"
+      ],
       "persons": [],
       "dates": []
     },
@@ -167,7 +177,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000306",
@@ -181,7 +191,9 @@
     "hedge": "الـ«لي» وحدة طول صينية، والرقم تقريبي كما ورد (可萬里)",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -201,7 +213,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000307",
@@ -215,7 +227,9 @@
     "hedge": "数十万 تقدير عام لا إحصاء دقيق",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -235,7 +249,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000308",
@@ -249,7 +263,9 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -269,7 +285,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000309",
@@ -283,7 +299,9 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -303,7 +321,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000310",
@@ -317,7 +335,10 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان",
+        "كانجو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -337,7 +358,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000311",
@@ -351,7 +372,12 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان",
+        "يوتشي",
+        "باكتريا",
+        "كانجو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -371,7 +397,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000312",
@@ -385,7 +411,9 @@
     "hedge": "\"数千里\" تقدير عام، والـ«لي» وحدة طول صينية",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "أنسي"
+      ],
       "persons": [],
       "dates": []
     },
@@ -405,7 +433,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000313",
@@ -419,7 +447,10 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باكتريا",
+        "الهند"
+      ],
       "persons": [],
       "dates": []
     },
@@ -439,7 +470,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000314",
@@ -453,7 +484,10 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باكتريا",
+        "شو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -473,7 +507,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000315",
@@ -487,7 +521,9 @@
     "hedge": "هذا رأي تشانغ تشيان ومقترحه، وليس وصفاً للطريق نفسه",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "شو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -507,7 +543,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000316",
@@ -521,7 +557,10 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "جيوانتشيوان",
+        "باب اليشم"
+      ],
       "persons": [],
       "dates": []
     },
@@ -541,7 +580,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000317",
@@ -555,7 +594,9 @@
     "hedge": "رواية المؤرخ الرسمي للهان عن بلاد بعيدة اعتماداً على تقارير المبعوثين؛ نص ويكي مصدر غير مؤكد الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "جيوانتشيوان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -575,7 +616,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000318",
@@ -589,7 +630,9 @@
     "hedge": "هذا ادعاء بيثياس كما نقله بوليبيوس، وبوليبيوس نفسه يرفضه",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "قادس"
+      ],
       "persons": [],
       "dates": []
     },
@@ -609,7 +652,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000319",
@@ -657,7 +700,9 @@
     "hedge": "ادعاء بيثياس كما نقله بوليبيوس، ويرفضه بوليبيوس",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بريطانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -677,7 +722,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000321",
@@ -691,7 +736,9 @@
     "hedge": "الستاديون وحدة طول إغريقية، والرقم رواية بيثياس كما نقلها بوليبيوس",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بريطانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -711,7 +758,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000322",
@@ -725,7 +772,10 @@
     "hedge": "يذكر ثوكيديديس أنهم ثاروا قبل الموعد المقرر",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "ميتيلين",
+        "أثينا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -745,7 +795,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000323",
@@ -759,7 +809,9 @@
     "hedge": "رواية ثوكيديديس لقرار عسكري، والغاية المذكورة تعليله هو",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "سونيون"
+      ],
       "persons": [],
       "dates": []
     },
@@ -779,7 +831,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000324",
@@ -793,7 +845,10 @@
     "hedge": "إجراء عسكري أثيني يذكره ثوكيديديس، وليس وصفاً مباشراً للطريق",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "فاسيليس",
+        "فينيقيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -813,7 +868,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000325",
@@ -827,7 +882,10 @@
     "hedge": "رواية ثوكيديديس؛ يصفها بأنها بدأت قبل أن يردّ الآخرون بالمثل",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "البيلوبونيز",
+        "أثينا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -847,7 +905,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000326",
@@ -861,7 +919,9 @@
     "hedge": "تقدير ملاحي على ساحل الإمبراطورية الأوديسية؛ عليه ريح خلفية دائمة، فهو تقدير لظروف مثالية",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "أبديرا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -881,7 +941,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000327",
@@ -963,7 +1023,9 @@
     "hedge": "الوصف يسبق أحداث الثورة في الكتاب 14، وما بعده لا يرد في هذه الفقرة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "لندينيوم"
+      ],
       "persons": [],
       "dates": []
     },
@@ -983,7 +1045,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000330",
@@ -997,7 +1059,9 @@
     "hedge": "الحادثة في الكتاب 12 تقريباً؛ الكليتاي قبيلة جبلية تهاجم الساحل",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "كيليكيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1017,7 +1081,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000331",
@@ -1133,7 +1197,10 @@
     "hedge": "الخيل السماوية والعنب من تقرير الرحلات الغربية، وهذه الجملة في خاتمة الفصل (الحكم التاريخي)",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "دايوان",
+        "أنسي"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1153,7 +1220,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000335",
@@ -1167,7 +1234,9 @@
     "hedge": "عبارة خاتمة تلخيصية، وليست تفصيل حدث بعينه",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باب اليشم"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1187,7 +1256,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000336",
@@ -1201,7 +1270,9 @@
     "hedge": "النص يذكر النية (欲开)، ولا يذكر تنفيذ الطريق في هذه الفقرة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باب اليشم"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1221,7 +1292,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000337",
@@ -1235,7 +1306,10 @@
     "hedge": "اللي وحدة صينية، والأرقام كما وردت في النص",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "الوسون",
+        "كانجو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1255,7 +1329,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000338",
@@ -1405,7 +1479,11 @@
     "hedge": "الطريق يتصل بلائحة مدن بعينها في النص، والمسافات غير مذكورة فيه",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باب اليشم",
+        "شاتشيو",
+        "أنسي"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1425,7 +1503,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000343",
@@ -1439,7 +1517,11 @@
     "hedge": "أسماء الأماكن كما وردت، وبعضها غير محدد بالخريطة الحديثة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "شوليه",
+        "دايوان",
+        "كانجو"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1459,7 +1541,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000344",
@@ -1473,7 +1555,9 @@
     "hedge": "اللي وحدة صينية، و\"三百餘里\" تعني أكثر من ثلاثمئة، فالرقم حد أدنى",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باب اليشم"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1493,7 +1577,7 @@
       "verified_by": "pilot-era3"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000383",

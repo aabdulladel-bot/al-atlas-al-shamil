@@ -45,7 +45,9 @@
     "hedge": "المسافة المذكورة 700 يوجانا تقدير، والمدة هي الموثوق منها",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "سيلان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -65,7 +67,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000347",
@@ -115,177 +117,9 @@
     "hedge": "اللي وحدة صينية، والرقم تقريبي كما ترجمه بيل",
     "author_preference": null,
     "mentions": {
-      "places": [],
-      "persons": [],
-      "dates": []
-    },
-    "links": {},
-    "checks": {
-      "quote_match": true,
-      "meaning": {
-        "status": "self_reviewed",
-        "reviewer": "pilot-era4"
-      },
-      "pass_agreement": {
-        "status": "not_run",
-        "classification_agree": false,
-        "runs": 1,
-        "rule": "content-first-v1"
-      },
-      "verified_by": "pilot-era4"
-    },
-    "status": "draft",
-    "version": 1
-  },
-  {
-    "id": "cl_000000349",
-    "passage_id": "gregory:brehaut1916:leudast-traders",
-    "quote": "examined their costly wares",
-    "statement": "يصف غريغوريوس ليودست يتجول بين بيوت التجار في الساحة، يفحص بضائعهم الثمينة، ويختبر وزن الأدوات الفضية",
-    "type": "event",
-    "layer": "later_historian",
-    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
-    "isnad": null,
-    "hedge": "سرد غريغوريوس لحادثة بعينها، وليس وصفاً عاماً للتجارة",
-    "author_preference": null,
-    "mentions": {
-      "places": [],
-      "persons": [],
-      "dates": []
-    },
-    "links": {},
-    "checks": {
-      "quote_match": true,
-      "meaning": {
-        "status": "self_reviewed",
-        "reviewer": "pilot-era4"
-      },
-      "pass_agreement": {
-        "status": "not_run",
-        "classification_agree": false,
-        "runs": 1,
-        "rule": "content-first-v1"
-      },
-      "verified_by": "pilot-era4"
-    },
-    "status": "draft",
-    "version": 1
-  },
-  {
-    "id": "cl_000000350",
-    "passage_id": "gregory:brehaut1916:famine-traders",
-    "quote": "the traders plundered the people greatly",
-    "statement": "يذكر غريغوريوس أن التجار نهبوا الناس نهباً شديداً أثناء المجاعة",
-    "type": "event",
-    "layer": "later_historian",
-    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
-    "isnad": null,
-    "hedge": "الفقرة نفسها تذكر أسعار الحبوب والخمر، وهي خارج الاقتباس المعتمد",
-    "author_preference": null,
-    "mentions": {
-      "places": [],
-      "persons": [],
-      "dates": []
-    },
-    "links": {},
-    "checks": {
-      "quote_match": true,
-      "meaning": {
-        "status": "independently_reviewed",
-        "reviewer": "عبدالله (اعتمد قراءة النموذج بعد التعديل)"
-      },
-      "pass_agreement": {
-        "status": "not_run",
-        "classification_agree": false,
-        "runs": 1,
-        "rule": "content-first-v1"
-      },
-      "verified_by": "pilot-era4"
-    },
-    "status": "verified",
-    "version": 4
-  },
-  {
-    "id": "cl_000000351",
-    "passage_id": "gregory:brehaut1916:hermit-herbs-traders",
-    "quote": "which were brought to him by traders",
-    "statement": "يذكر غريغوريوس أن الأعشاب المصرية التي كان يأكلها ناسك في الصوم كان التجار يحملونها إليه",
-    "type": "event",
-    "layer": "later_historian",
-    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
-    "isnad": null,
-    "hedge": "تفصيل في سيرة ناسك، وليس وصفاً تجارياً مباشراً",
-    "author_preference": null,
-    "mentions": {
-      "places": [],
-      "persons": [],
-      "dates": []
-    },
-    "links": {},
-    "checks": {
-      "quote_match": true,
-      "meaning": {
-        "status": "self_reviewed",
-        "reviewer": "pilot-era4"
-      },
-      "pass_agreement": {
-        "status": "not_run",
-        "classification_agree": false,
-        "runs": 1,
-        "rule": "content-first-v1"
-      },
-      "verified_by": "pilot-era4"
-    },
-    "status": "draft",
-    "version": 1
-  },
-  {
-    "id": "cl_000000352",
-    "passage_id": "gregory:brehaut1916:italian-syrian-wine",
-    "quote": "Italian wine, of course, and Syrian wine",
-    "statement": "يذكر غريغوريوس أن أتباع كلوديوس أحضروا خمراً إيطالياً وسورياً ليسكروا إيبرولف في الكنيسة",
-    "type": "event",
-    "layer": "later_historian",
-    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
-    "isnad": null,
-    "hedge": "مكيدة سياسية في الرواية، وليست وصفاً لتجارة الخمر",
-    "author_preference": null,
-    "mentions": {
-      "places": [],
-      "persons": [],
-      "dates": []
-    },
-    "links": {},
-    "checks": {
-      "quote_match": true,
-      "meaning": {
-        "status": "self_reviewed",
-        "reviewer": "pilot-era4"
-      },
-      "pass_agreement": {
-        "status": "not_run",
-        "classification_agree": false,
-        "runs": 1,
-        "rule": "content-first-v1"
-      },
-      "verified_by": "pilot-era4"
-    },
-    "status": "draft",
-    "version": 1
-  },
-  {
-    "id": "cl_000000353",
-    "passage_id": "bede:latin-PL95:1:1-rutupiae",
-    "quote": "Rutubi portus",
-    "statement": "يذكر بيدا أن المدينة التي يعبر منها المسافرون من بريطانيا إلى أقرب سواحل الغال البلجيكي تسمى ميناء روتوبي (Rutubi portus)، ويسميها الإنجليز ريبتاكاستير",
-    "type": "description",
-    "layer": "later_historian",
-    "attributed_to": "بيدا (النص اللاتيني من ويكي مصدر، Patrologia Latina XCV؛ CC BY-SA)",
-    "isnad": null,
-    "hedge": "روتوبي في بريطانيا لا في الغال: هي ريتشبورو في كنت اليوم، والنص يجعلها المدينة التي «تفتح» للعابرين أقرب ساحل من الغال. والاسم الإنجليزي لدى بيدا Reptacastir. صُحّح البيان في 2026-11-24 بعد المراجعة، وكان يضعها على الساحل الغالي خطأً",
-    "author_preference": null,
-    "mentions": {
-      "places": [],
+      "places": [
+        "فرغانة"
+      ],
       "persons": [],
       "dates": []
     },
@@ -308,18 +142,20 @@
     "version": 2
   },
   {
-    "id": "cl_000000354",
-    "passage_id": "bede:latin-PL95:1:1-crossing",
-    "quote": "interposito mari a Gessoriaco Morynorum gentis litore proximo, traiectu milium L",
-    "statement": "يذكر بيدا أن البحر بين غيسوريا (ساحل المورينيين) وبريطانيا عرضه خمسون ميلاً، وقال بعض الكتّاب إنه 450 ستاديون",
-    "type": "quantity",
+    "id": "cl_000000349",
+    "passage_id": "gregory:brehaut1916:leudast-traders",
+    "quote": "examined their costly wares",
+    "statement": "يصف غريغوريوس ليودست يتجول بين بيوت التجار في الساحة، يفحص بضائعهم الثمينة، ويختبر وزن الأدوات الفضية",
+    "type": "event",
     "layer": "later_historian",
-    "attributed_to": "بيدا (النص اللاتيني من ويكي مصدر، Patrologia Latina XCV؛ CC BY-SA)",
+    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
     "isnad": null,
-    "hedge": "الأرقام كما وردت عند بيدا، والوحدات رومانية (ميل) وإغريقية (ستاديون)",
+    "hedge": "سرد غريغوريوس لحادثة بعينها، وليس وصفاً عاماً للتجارة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "باريس"
+      ],
       "persons": [],
       "dates": []
     },
@@ -339,7 +175,189 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
+  },
+  {
+    "id": "cl_000000350",
+    "passage_id": "gregory:brehaut1916:famine-traders",
+    "quote": "the traders plundered the people greatly",
+    "statement": "يذكر غريغوريوس أن التجار نهبوا الناس نهباً شديداً أثناء المجاعة",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
+    "isnad": null,
+    "hedge": "الفقرة نفسها تذكر أسعار الحبوب والخمر، وهي خارج الاقتباس المعتمد",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بلاد الغال"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "independently_reviewed",
+        "reviewer": "عبدالله (اعتمد قراءة النموذج بعد التعديل)"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "verified",
+    "version": 5
+  },
+  {
+    "id": "cl_000000351",
+    "passage_id": "gregory:brehaut1916:hermit-herbs-traders",
+    "quote": "which were brought to him by traders",
+    "statement": "يذكر غريغوريوس أن الأعشاب المصرية التي كان يأكلها ناسك في الصوم كان التجار يحملونها إليه",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
+    "isnad": null,
+    "hedge": "تفصيل في سيرة ناسك، وليس وصفاً تجارياً مباشراً",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "نيس"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000352",
+    "passage_id": "gregory:brehaut1916:italian-syrian-wine",
+    "quote": "Italian wine, of course, and Syrian wine",
+    "statement": "يذكر غريغوريوس أن أتباع كلوديوس أحضروا خمراً إيطالياً وسورياً ليسكروا إيبرولف في الكنيسة",
+    "type": "event",
+    "layer": "later_historian",
+    "attributed_to": "غريغوريوس أسقف تور (ترجمة Brehaut، 1916)",
+    "isnad": null,
+    "hedge": "مكيدة سياسية في الرواية، وليست وصفاً لتجارة الخمر",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تور"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000353",
+    "passage_id": "bede:latin-PL95:1:1-rutupiae",
+    "quote": "Rutubi portus",
+    "statement": "يذكر بيدا أن المدينة التي يعبر منها المسافرون من بريطانيا إلى أقرب سواحل الغال البلجيكي تسمى ميناء روتوبي (Rutubi portus)، ويسميها الإنجليز ريبتاكاستير",
+    "type": "description",
+    "layer": "later_historian",
+    "attributed_to": "بيدا (النص اللاتيني من ويكي مصدر، Patrologia Latina XCV؛ CC BY-SA)",
+    "isnad": null,
+    "hedge": "روتوبي في بريطانيا لا في الغال: هي ريتشبورو في كنت اليوم، والنص يجعلها المدينة التي «تفتح» للعابرين أقرب ساحل من الغال. والاسم الإنجليزي لدى بيدا Reptacastir. صُحّح البيان في 2026-11-24 بعد المراجعة، وكان يضعها على الساحل الغالي خطأً",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "روتوبي",
+        "بريطانيا"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 3
+  },
+  {
+    "id": "cl_000000354",
+    "passage_id": "bede:latin-PL95:1:1-crossing",
+    "quote": "interposito mari a Gessoriaco Morynorum gentis litore proximo, traiectu milium L",
+    "statement": "يذكر بيدا أن البحر بين غيسوريا (ساحل المورينيين) وبريطانيا عرضه خمسون ميلاً، وقال بعض الكتّاب إنه 450 ستاديون",
+    "type": "quantity",
+    "layer": "later_historian",
+    "attributed_to": "بيدا (النص اللاتيني من ويكي مصدر، Patrologia Latina XCV؛ CC BY-SA)",
+    "isnad": null,
+    "hedge": "الأرقام كما وردت عند بيدا، والوحدات رومانية (ميل) وإغريقية (ستاديون)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "غيسوريا",
+        "بريطانيا"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era4"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era4"
+    },
+    "status": "draft",
+    "version": 2
   },
   {
     "id": "cl_000000355",
@@ -353,7 +371,9 @@
     "hedge": "رواية بيدا عن قيصر، ينقلها من كتاب آخر، وليست تقريراً مباشراً من بيدا",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بريطانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -373,7 +393,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000356",
@@ -423,7 +443,10 @@
     "hedge": "رواية بيدا، وترقيم الفصل تقريبي في هذه الطبعة",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "كوينتافيك",
+        "بريطانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -443,7 +466,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000358",
@@ -890,7 +913,9 @@
     "hedge": "وصف راهب لحال الجزيرة في القرن الثامن، من داخل الكنيسة. والعدد خمسة مربوط عنده بعدد الأسفار التي كُتبت بها الشريعة، فهو بلاغي جزئياً. ويقدّم اللاتينية لغةً لدراسة الكتاب، لا لغةَ كلام الناس اليومي.",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بريطانيا"
+      ],
       "persons": [],
       "dates": []
     },
@@ -910,7 +935,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000465",
@@ -924,7 +949,9 @@
     "hedge": "رواية أسقف معاصر لملوك الفرنجة، والترجمة إنجليزية مختصرة (Brehaut). والملك غونترام بحسب سياق الكتاب، ويهاجم غريغوريوس بعدها اليهود ويجعل مدائحهم ذات غرض. والنص يصف لغات الاحتفال، لا لغات المدينة كلها.",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "أورليان"
+      ],
       "persons": [],
       "dates": []
     },
@@ -944,7 +971,7 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000470",
@@ -994,7 +1021,9 @@
     "hedge": "تعليل مؤرخ من الطرف البيزنطي في الحرب مع الفرس، ولا يسمّي الموانئ. ولم يُقابل بمصدر فارسي أو هندي",
     "author_preference": null,
     "mentions": {
-      "places": [],
+      "places": [
+        "بلاد الأحباش"
+      ],
       "persons": [],
       "dates": []
     },
@@ -1014,6 +1043,6 @@
       "verified_by": "pilot-era4"
     },
     "status": "draft",
-    "version": 2
+    "version": 3
   }
 ]
