@@ -445,13 +445,13 @@
       "layer": "later_historian",
       "type": "event",
       "hedge": "رواية كُتبت بعد الحدث بأكثر من قرن، ومن الجانب اليوناني، ولا رواية ليبية تقابلها هنا",
-      "chapter": "الكتاب الرابع، الفقرة 159، ص 111",
+      "chapter": "الكتاب الرابع، الفقرة 159، ص 110–111",
       "domains": [
         "politics",
         "population",
         "war"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -461,13 +461,13 @@
       "attributed_to": "هيرودوت، التواريخ (ترجمة Rawlinson، 1858–1861)",
       "layer": "contemporary_witness",
       "type": "description",
-      "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته",
+      "hedge": "لم يذكر أنه زار بلادهم، وفي الفقرة نفسها أخبار غريبة مثل بقر يرعى متراجعاً إلى الخلف. ومطابقة بلادهم بفزّان رأي نقله المترجم في حاشيته وأيّده، وفي الحاشية نفسها يرى أن مسافة الأيام العشرة من أوجلة خطأ، وأن أقل ما يلزم إلى أول فزّان ستة عشر يوماً",
       "chapter": "الكتاب الرابع، الفقرة 183، ص 132",
       "domains": [
         "agriculture",
         "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -483,7 +483,7 @@
         "agriculture",
         "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]

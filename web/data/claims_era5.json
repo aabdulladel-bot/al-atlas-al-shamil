@@ -716,7 +716,7 @@
         "economy",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -732,7 +732,7 @@
         "society",
         "environment"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -748,7 +748,7 @@
         "agriculture",
         "trade"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -758,14 +758,14 @@
       "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، المجلد الرابع، 1858)",
       "layer": "contemporary_witness",
       "type": "event",
-      "hedge": "مرّ بهم مرة واحدة سنة 754هـ، ولفظه فيهم ذمّ صريح. وامتناعهم في رمضان خبر عام عن عادتهم، بُني على عبور واحد",
+      "hedge": "عبر بلادهم مرة واحدة سنة 754هـ في نحو شهر، ولفظه فيهم ذمّ صريح. وامتناعهم في رمضان خبر عام عن عادتهم لم يبيّن مصدره، ولا يستقيم تماماً مع قوله إن وصول القافلة إلى بلادهم، وفيه حُبست حتى غرمت، كان في رمضان",
       "chapter": "بلاد هكّار، ص 446",
       "domains": [
         "trade",
         "society",
         "institutions"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     },
     {
@@ -779,9 +779,10 @@
       "chapter": "بودا من توات، ص 447",
       "domains": [
         "trade",
-        "agriculture"
+        "agriculture",
+        "society"
       ],
-      "domains_status": "model_draft",
+      "domains_status": "delegated_review",
       "reviewed": false
     }
   ]
