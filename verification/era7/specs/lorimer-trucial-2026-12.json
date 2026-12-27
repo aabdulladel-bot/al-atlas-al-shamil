@@ -1,0 +1,77 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "lorimer-1908-vol2",
+    "file": "verification/era7/lorimer_gazetteer_1908_vol2.txt",
+    "attributed_to": "لوريمر، دليل الخليج وعُمان ووسط الجزيرة، المجلد الثاني، القسم الجغرافي والإحصائي (كلكتا، 1908)",
+    "chapter": "إمارة دبي، ص 454"
+  },
+  "items": [
+    {
+      "slug": "dubai-no-customs",
+      "quote": "There are no customs at Dibai Town, but the revenues of the",
+      "statement": "يذكر لوريمر أن دبي لا جمارك فيها، وأن دخل الإمارة يأتي أكثره من مصائد اللؤلؤ",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "الدخل بصيغة «يُقال» في المصدر، ولم يُنقل رقمه هنا. ويقابله في الشارقة المجاورة رسم على البضائع",
+      "chapter": "إمارة دبي، ص 454",
+      "mentions": {
+        "places": [
+          "دبي"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "dubai-population-mix",
+      "quote": "The population of Dibai town, in all about 10,000 souls or rather",
+      "statement": "يقدّر لوريمر سكان بلدة دبي بنحو عشرة آلاف أو يزيد، من بني ياس وقبائل عربية أخرى، وفرس وبلوش وأهل الأحساء والبحرين والكويت، ومعهم هنود",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "تقدير مبني على عدّ البيوت لا على إحصاء، ونسب الأصول فيه من جهة بريطانية تعنيها رعاياها الهنود",
+      "chapter": "بلدة دبي، ص 455",
+      "mentions": {
+        "places": [
+          "دبي"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "dubai-trade-policy",
+      "quote": "consequence of the enlightened policy of the late Shaikh",
+      "statement": "يرى لوريمر أن تجارة دبي كبيرة وتتوسع سريعاً، وأن سبب ذلك الأول سياسة شيخها الراحل مكتوم بن حشر",
+      "type": "cause",
+      "layer": "contemporary_witness",
+      "hedge": "تعليل من مصدر واحد. والصفحتان التاليتان (456–457) ساقطتان من النسخة المصوّرة، فلا نعرف منها ما كانت تلك السياسة، وتمام اسم الشيخ من قائمة شيوخ دبي في المجلد الأول",
+      "chapter": "بلدة دبي، ص 455",
+      "mentions": {
+        "places": [
+          "دبي"
+        ],
+        "persons": [
+          "مكتوم بن حشر"
+        ],
+        "dates": []
+      }
+    },
+    {
+      "slug": "sharjah-customs-duty",
+      "quote": "other articles are charged 2 per cent",
+      "statement": "يذكر لوريمر أن الجمارك في إمارة الشارقة في بلدتي الشارقة ورأس الخيمة وحدهما، وأن الرسم نحو 1.5% على الأقمشة و2% على سائر البضائع",
+      "type": "rule",
+      "layer": "contemporary_witness",
+      "hedge": "النص الآلي أسقط نسبة الأقمشة، فأُخذت من صورة الصفحة. والمصدر نفسه يصف إدارة الإمارة بأنها بلا كفاءة، وهو حكم جهة أجنبية",
+      "chapter": "إمارة الشارقة: الإدارة، ص 1760",
+      "mentions": {
+        "places": [
+          "الشارقة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

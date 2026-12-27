@@ -1,0 +1,91 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "rochet-adel-1841",
+    "file": "verification/era7/rochet_adel_1841_pages.txt",
+    "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
+    "chapter": "تاجورة، ص 39"
+  },
+  "items": [
+    {
+      "slug": "tadjoura-slave-brokers",
+      "quote": "Ils sont les intermédiaires du petit commerce",
+      "statement": "يذكر روشيه أن أهل تاجورة وسطاء تجارة بين جنوب الحبشة والجزيرة العربية: يشترون الرقيق من الحبشة ويبيعونه في المخا والحديدة، ويهملون الزراعة، فيأتيهم الغذاء من الخارج غالياً",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "قوله إنه لا شغل لهم غير ذلك تعميم. وللكاتب اهتمام بفتح تجارة أوروبية مع المنطقة",
+      "chapter": "تاجورة، ص 39",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-council-majority",
+      "quote": "toutes les affaires se débattent et se décident en conseil, à la majorité des voix",
+      "statement": "يذكر روشيه أن سلطة سلطان تاجورة محدودة، وأن الأمور تُبحث وتُقرر في مجلس بأغلبية الأصوات ولكل ساكن حق حضوره، وأن الوزير يخلف السلطان إذا مات، ويصير ابن السلطان الأكبر وزيراً",
+      "type": "rule",
+      "layer": "contemporary_witness",
+      "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق",
+      "chapter": "تاجورة، ص 43",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-slave-duty",
+      "quote": "qu'il prélève sur les esclaves qui passent par",
+      "statement": "يذكر روشيه أن دخل سلطان تاجورة قليل: رسم نصف تالر على كل عبد يمر بها، وما يحمله إليه بعض البدو من الماشية أول السنة",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "ساوم الكاتب السلطان طويلاً على رسم المرور، فليس محايداً في وصف ماله. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل",
+      "chapter": "تاجورة، ص 44–45",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "assal-salt-wealth",
+      "quote": "sel est la richesse des habitants du pays",
+      "statement": "يذكر روشيه أن ملح البحيرة ثروة أهل بلاد عدل: يجمعه الجميع بلا تمييز، ويحملونه على الجمال إلى الحبشة، فيبادلونه بالرقيق والبن والعاج وغيرها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "قوله «الجميع بلا تمييز» يقيّده قول جونستون إن قبيلتين تتقاسمان الشاطئ وتتقاتلان. ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
+      "chapter": "بحيرة الملح، ص 70",
+      "mentions": {
+        "places": [
+          "بحيرة عسل"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-literacy",
+      "quote": "ils ne sachent pas lire et écrire",
+      "statement": "يذكر روشيه أن أطفال تاجورة يذهبون إلى المدرسة من سن الثالثة، ويندر أن يبلغ أحدهم العاشرة وهو لا يقرأ العربية ويكتبها",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور",
+      "chapter": "تاجورة، ص 40",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}

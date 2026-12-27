@@ -5,7 +5,7 @@
     "status": "pleiades-verified",
     "source": "Pleiades (pleiades.stoa.org)، ملف places-latest، ترخيص CC BY 3.0، يتطلب الإسناد",
     "raw_sha256": "aa521b916561a45560249f0bf1b9e5cd53696c5646101906b2ce431d4dd6af82",
-    "matched": "42 من 42",
+    "matched": "43 من 43",
     "generated_by": "scripts/build_places.mjs",
     "note": "الإحداثيات الممثّلة في Pleiades نقاط تمثيلية لا مواقع مساحية."
   },
@@ -847,6 +847,26 @@
         "coord_status": "pleiades-representative",
         "pleiades_id": "157894",
         "pleiades_title": "Nicaea",
+        "pleiades_location_precision": "precise"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cyrene",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.8565,
+          32.82
+        ]
+      },
+      "properties": {
+        "name_ar": "قورينا",
+        "name_en": "Cyrene",
+        "era": 0,
+        "coord_status": "pleiades-representative",
+        "pleiades_id": "373778",
+        "pleiades_title": "Cyrene",
         "pleiades_location_precision": "precise"
       }
     }

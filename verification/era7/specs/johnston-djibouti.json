@@ -1,0 +1,43 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "johnston-abyssinia-1844-vol1",
+    "file": "verification/era7/johnston_abyssinia_1844_vol1_pages.txt",
+    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "chapter": "بحيرة الملح، ص 128–129"
+  },
+  "items": [
+    {
+      "slug": "assal-salt-shares",
+      "quote": "claim to equal portions of the salt lake",
+      "statement": "يذكر جونستون أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما تتقاتلان باستمرار، وتنزل جماعات قوية من العيسى الصوماليين فتحمل منه كثيراً",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "خبر من حديث مع أحد مرافقيه من أهل المنطقة، وهم طرف في الأمر. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+      "chapter": "بحيرة الملح، ص 128–129",
+      "mentions": {
+        "places": [
+          "بحيرة عسل"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-berbera-trade",
+      "quote": "no other occupation than the traffic in slaves",
+      "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "نفي كل عمل آخر تعميم. وكان الكاتب يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+      "chapter": "تاجورة، ص 51",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}
