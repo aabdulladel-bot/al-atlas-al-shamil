@@ -124,13 +124,26 @@ def unga():
 def treaties():
     rows = list(csv.DictReader(io.StringIO(raw("wikidata-treaties", "data/raw/wikidata/treaties.csv").decode("utf-8"))))
     T, by = {}, defaultdict(set)
+    # «دولة المعاهدة» (P17) كثيراً ما تكون مكان التوقيع أو جهة الإيداع لا طرفاً (الولايات المتحدة في معاهدة حظر الأسلحة النووية)،
+    # فلا تُعدّ طرفاً إن سجّل العنصر دولتين فأكثر موقّعتين أو مشاركتين؛ إلا روسيا حيث الطرف المسجّل الاتحاد السوفييتي
+    named, sov = defaultdict(set), set()
+    for r in rows:
+        if r["role"] != "country":
+            named[r["t"]].add(BY_ISO.get(r["iso"]))
+            if r["iso"] == "SUN":
+                sov.add(r["t"])
+    dropped = 0
     for r in rows:
         q = r["t"].rsplit("/", 1)[-1]
         n = BY_ISO.get(r["iso"])
+        if r["role"] == "country" and n and n not in named[r["t"]] and len(named[r["t"]] - {None}) >= 2 and not (r["iso"] == "RUS" and r["t"] in sov):
+            dropped += 1
+            continue
         t = T.setdefault(q, {"en": r["tEn"] or q, "ar": r["tAr"] or None, "y": int(r["date"][:4]) if r["date"][:4].lstrip("-").isdigit() else None, "parties": set()})
         if n:
             t["parties"].add(n)
             by[n].add(q)
+    print(f"معاهدات: استُبعدت {dropped} صلة «دولة المعاهدة» لا سند لكونها طرفاً")
     return T, by
 
 

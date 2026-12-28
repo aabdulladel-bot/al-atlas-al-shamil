@@ -463,13 +463,13 @@
   {
     "id": "cl_000000451",
     "passage_id": "battuta-defremery:plague-cairo-damascus",
-    "quote": "tandis qu’au Caire et à Misr (Fosthâth)",
-    "statement": "يذكر ابن بطوطة أن عدد الموتى في اليوم الواحد في الطاعون الأعظم بلغ في القاهرة ومصر (الفسطاط) أضعاف ما بلغه في دمشق",
+    "quote": "des morts n’a pas atteint à Damas deux mille , tandis qu’au Caire et à Misr (Fosthâth), il a quatre mille dans un seul jour",
+    "statement": "يذكر ابن بطوطة أن موتى اليوم الواحد في الطاعون الأعظم لم يبلغوا ألفين في دمشق، وأنهم كانوا في القاهرة ومصر (الفسطاط) آلافاً، أكثر من دمشق",
     "type": "quantity",
     "layer": "contemporary_witness",
     "attributed_to": "ابن بطوطة (ترجمة Defrémery وSanguinetti، باريس، المجلد الأول، 1853)",
     "isnad": null,
-    "hedge": "الأرقام في هذه النسخة مشوهة بالمسح الضوئي فلا يُعتمد عليها، والمعتمد المقارنة بين المدينتين. وابن بطوطة كان في دمشق، أما القاهرة فرواية سمعها",
+    "hedge": "النص هنا من المسح الضوئي للترجمة الفرنسية، وقد سقطت منه كلمات قبل «quatre mille»، فلا يُعتمد عدد القاهرة، والمعتمد المقارنة بين المدينتين. وابن بطوطة كان في دمشق، أما القاهرة فرواية سمعها",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -499,7 +499,7 @@
       "verified_by": "pilot-era5"
     },
     "status": "draft",
-    "version": 1
+    "version": 2
   },
   {
     "id": "cl_000000452",

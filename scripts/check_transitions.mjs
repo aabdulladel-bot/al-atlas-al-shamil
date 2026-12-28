@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "web/data/transitions");
-const KEYS = ["-4000", "-1000", "-1", "700", "1200", "1600", "1800", "1914", "1945", "2010", "modern"];
+const KEYS = ["-4000", "-1000", "-1", "700", "800", "900", "1000", "1200", "1279", "1600", "1800", "1914", "1945", "2010", "modern"];
 const FATES = new Set(["kept", "name_moved", "succeeded", "split", "absorbed", "reduced", "dispersed", "vanished"]);
 const ORIGINS = new Set(["kept", "name_moved", "successor", "merged", "carved", "expanded", "assembled", "new_land"]);
 const errors = [];

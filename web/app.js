@@ -930,6 +930,16 @@ function gapsHtml(gaps) {
 }
 const entityTitle = (p) => p.NAME_AR || labelInfo.get(p.NAME)?.ar || entityDefs?.collective?.[p.NAME]?.ar || p.NAME || "أرض بلا كيان مسمّى";
 let lastEntityCard = null;
+// اسم في غير زمنه: مصدر الحدود يكتب أحياناً اسماً لاحقاً أو سابقاً على مضلع سنة أخرى («الإمارات» في 1945، و«زائير» في 2010).
+// يُقال ذلك بجانب الاسم من تواريخ سجله، ولا يُبدَّل الاسم بالتخمين
+function nameNote(info, key) {
+  const y = Number(key);
+  if (!info || !Number.isFinite(y)) return "";
+  if (info.st === "verified" && info.from != null && info.from > y) return `تنبيه: هذا اسم مصدر الخريطة، وسجل هذا الكيان في ويكي بيانات يبدأ سنة ${yearLabel(info.from)}، أي بعد هذه الخريطة. فقد تكون الأرض يومها تابعة لغيره أو باسم آخر.`;
+  if (info.st === "verified" && info.to != null && info.to < y) return `تنبيه: هذا اسم مصدر الخريطة، وسجل هذا الكيان في ويكي بيانات ينتهي سنة ${yearLabel(info.to)}، أي قبل هذه الخريطة. فقد يكون للأرض يومها اسم آخر.`;
+  if (info.st === "ne_name" && y < 1990) return "تنبيه: هذا اسم الدولة اليوم، ولا سجل لدينا لوضعها في سنة هذه الخريطة: قد تكون مستقلة أو تابعة لغيرها.";
+  return "";
+}
 function openEntityCard(f, kind) {
   const p = f.properties;
   const key = time.key;
@@ -956,6 +966,8 @@ function openEntityCard(f, kind) {
   if (info?.st === "arabized") chips.push(chip("تعريب تقديري", "tier-r"));
   else if (!p.NAME_AR && !info?.ar) chips.push(chip("لا اسم عربي موثّق", "tier-u"));
   const notes = [];
+  const late = modern || people ? "" : nameNote(info, key);
+  if (late) notes.push(escapeHtml(late));
   if (people) notes.push("مجموعة بشرية لا دولة، وحدودها تقريبية في المصدر، ولا تُعدّ في إحصاء الدول.");
   if (p.PARTOF && p.PARTOF !== p.NAME) notes.push(`ضمن: <bdi>${escapeHtml(labelInfo.get(p.PARTOF)?.ar ?? p.PARTOF)}</bdi>`);
   const span = info?.st === "verified" && (info.from != null || info.to != null)
@@ -1091,7 +1103,8 @@ function claimToolsHtml(c) {
 }
 function claimCitation(c) {
   const g = typeof gradeOf === "function" ? gradeOf(c.id) : null;
-  return [`«${c.statement}»`, `— ${c.attributed_to}`, `الاقتباس: “${c.quote}”`, c.hedge ? `تحفّظ: ${c.hedge}` : "",
+  // علامتا التنصيص لنص المصدر وحده: صياغة الأطلس تلخيص، لا قول صاحب المصدر
+  return [`${c.statement} (بصياغة الأطلس)`, `المصدر: ${c.attributed_to}${c.chapter ? `، ${c.chapter}` : ""}`, `نص المصدر: “${c.quote}”`, c.hedge ? `تحفّظ: ${c.hedge}` : "",
     g ? `التقييم: ${g.src}${g.info}، ${gradeLabel(g)}` : "", `الأطلس الشامل، الشاهد ${c.id}: ${claimLink(c.id)}`].filter(Boolean).join("\n");
 }
 document.addEventListener("click", (e) => {
@@ -1103,12 +1116,26 @@ document.addEventListener("click", (e) => {
   if (b.dataset.clink != null) copyText(b, claimLink(id), "نُسخ رابط الشاهد", "انسخ رابط الشاهد");
   else copyText(b, claimCitation(c), "نُسخ الاستشهاد مع إسناده", "انسخ الاستشهاد");
 });
+// سياق الاقتباس: المقطع المحفوظ من المصدر والاقتباس مميّز فيه، فيحكم القارئ بنفسه هل يسند الاقتباسُ البيان
+const contextHtml = (c) => `<details class="ev-ctx" data-ctx="${escapeHtml(c.id)}" data-q="${escapeHtml(c.quote)}"><summary>الاقتباس في سياقه</summary><p dir="auto" class="sub">جارٍ التحميل…</p></details>`;
+document.addEventListener("toggle", async (e) => {
+  const d = e.target;
+  if (!d.matches?.("details.ev-ctx") || !d.open || d.dataset.done) return;
+  const out = d.querySelector("p");
+  try {
+    const t = (await getJson("data/claims_context.json"))[d.dataset.ctx], q = d.dataset.q;
+    d.dataset.done = "1";
+    if (!t) { out.textContent = "المقطع غير معروض: طبعته حديثة، فلا يُنشر منها إلا الاقتباس."; return; }
+    const i = t.indexOf(q);
+    out.innerHTML = i < 0 ? escapeHtml(t) : `… ${escapeHtml(t.slice(0, i))}<mark>${escapeHtml(q)}</mark>${escapeHtml(t.slice(i + q.length))} …`;
+  } catch { out.textContent = "تعذّر تحميل المقطع. أعد المحاولة بعد قليل."; }
+}, true);
 function claimRowHtml(c) {
   const era = ERAS.find((x) => x.id === Number(c.era));
   const roles = (claimRoles.get(c.id) ?? []).map((r) => chip(`${r.role === "limit" ? "يقيّد" : "يؤيد"}: ${r.name}`, r.role));
-  return `<article class="ev-card"><div class="ev-st">${escapeHtml(c.statement)}</div>` +
+  return `<article class="ev-card" data-claim="${escapeHtml(c.id)}"><div class="ev-st">${escapeHtml(c.statement)}</div>` +
     `<blockquote class="ev-q" dir="auto">“${escapeHtml(c.quote)}”</blockquote>` +
-    `<div class="ev-by">— <bdi>${escapeHtml(c.attributed_to)}</bdi></div>` +
+    contextHtml(c) + `<div class="ev-by">— <bdi>${escapeHtml(c.attributed_to)}</bdi></div>` +
     (c.hedge ? `<div class="ev-hedge">تحفّظ: ${escapeHtml(c.hedge)}</div>` : "") +
     gradeDetails(c.id) + domainChips(c.id) + claimToolsHtml(c) +
     `<div class="chips">${era ? chip(`الحقبة ${era.id}: ${era.label}${era.id === eraOf(time.key).id ? " (الحقبة المعروضة)" : ""}`, era.id === eraOf(time.key).id ? "now-era" : "", `data-time="${era.border}" title="انقل الخريطة إلى زمنه"`) : ""}${roles.join("")}</div></article>`;
@@ -1513,6 +1540,7 @@ async function loadBorders(key) {
     for (const id of LAYER_GROUPS.borders) setVis(id, true);
   }
   bordersShown = data;
+  window.knotsOnTime?.();
   const names = new Set(namedFeats.map((f) => f.properties.NAME)).size;
   setLayerCount("borders", `الكيانات: ${fmtInt(names)}`);
   await loadPeoples(key);
@@ -1900,7 +1928,7 @@ function claimHtml(c, extra = "") {
   return `<div class="ev ${extra}">${escapeHtml(c.statement)}${domainChips(c.id)}${gradeChip(c.id)}` +
     `<div class="sub">${escapeHtml(c.attributed_to)}</div>` +
     `<details class="research-only"><summary class="sub">الاقتباس والتحفّظ والتقييم</summary>` +
-    `<div class="src-quote">“${escapeHtml(c.quote)}”</div><div class="sub">تحفّظ: ${escapeHtml(c.hedge)}</div>${gradeDetails(c.id)}${claimToolsHtml(c)}</details></div>`;
+    `<div class="src-quote">“${escapeHtml(c.quote)}”</div>${contextHtml(c)}<div class="sub">تحفّظ: ${escapeHtml(c.hedge)}</div>${gradeDetails(c.id)}${claimToolsHtml(c)}</details></div>`;
 }
 // تصفّح المجالات: ادعاءات مجال واحد في كل الحقب
 const claimsDomainsEl = document.getElementById("claims-domains");

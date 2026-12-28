@@ -74,6 +74,15 @@ async function goPlace(it) {
   const f = placesData?.features.find((x) => x.properties.name_ar === it.ar && x.geometry.coordinates[0] === it.coords[0]);
   if (f) { cardAlso = []; showHit({ c: CLICKABLE.find((c) => c.layer === "places"), f }); }
 }
+// المكان قد يحمل شواهد كثيرة: يُمرَّر إلى الشاهد المطلوب نفسه ويُميَّز، لا إلى أول شاهد في البطاقة
+function focusClaim(cid) {
+  requestAnimationFrame(() => {
+    const el = document.querySelector(`.ev-card[data-claim="${CSS.escape(cid)}"]`);
+    if (!el) return;
+    el.classList.add("ev-hit");
+    el.scrollIntoView({ block: "center" });
+  });
+}
 async function goClaimPlace(it) {
   const era = ERAS.find((e) => e.id === it.era);
   if (era) await loadBorders(era.border);
@@ -83,6 +92,7 @@ async function goClaimPlace(it) {
   arriveAfterMove(it.coords);
   const f = claimPoints?.features.find((x) => x.properties.slug === it.slug);
   if (f) { cardAlso = []; showHit({ c: CLICKABLE.find((c) => c.layer === "claim-points"), f }); }
+  if (f && it.cid) focusClaim(it.cid);
 }
 // شاهد بلا مكان: يُعرض نصاً في بطاقته، وتنتقل الخريطة إلى حقبته
 async function goClaimText(it) {
@@ -338,12 +348,12 @@ function lensTypeOf(cid, lensFile) {
   const L = typeof LENSES !== "undefined" ? LENSES.find((x) => x.file === lensFile) : null;
   return L?.data?.entries?.find((x) => x.claim === cid)?.type ?? null;
 }
-async function meaningHits(q, items, exact) {
+async function meaningHits(q, items, exact, whole = false) {
   const C = await ensureConcepts();
   if (!C) return [];
   const qn = norm(q);
   const toks = qn.split(" ").filter(Boolean);
-  const hit = C.concepts.filter((c) => c.words.some((w) => { const k = norm(w); return k.length >= 3 && (qn.includes(k) || toks.includes(k)); }));
+  const hit = C.concepts.filter((c) => c.words.some((w) => { const k = norm(w); return k.length >= 3 && (whole ? k === qn || k === qn.replace(/^ال/, "") : qn.includes(k) || toks.includes(k)); }));
   if (!hit.length) return [];
   const exactSet = new Set(exact.map(([, it]) => it));
   const best = new Map();
@@ -358,7 +368,7 @@ async function meaningHits(q, items, exact) {
       const lensOK = lensFile != null && it.cid != null && lensTypeOf(it.cid, lensFile) === wantType;
       if (!s0 && !lensOK) continue;
       // ما يحوي لفظ البحث نفسه في نصه («الحرير» في شاهد بروكوبيوس) يتقدّم على ما يطابق المفهوم وحده
-      const own = toks.some((t) => t.length >= 3 && it.n[0].includes(t));
+      const own = whole ? it.n[0].includes(qn) : toks.some((t) => t.length >= 3 && it.n[0].includes(t));
       const s = s0 * 0.6 + (lensOK ? 2.2 : 0) + (own ? 2.5 : 0);
       const prev = best.get(it);
       if (!prev || s > prev.s) best.set(it, { s, c });
@@ -412,17 +422,20 @@ async function search(q) {
   if (cmdHits.length) byType.set("cmd", cmdHits);
   // ما يطابق المعنى يُضاف بعد ما يطابق الكلمة، بحدّ أعلى، فلا يحل محله.
   // إن كانت الكلمة نفسها اسم مفهوم («المال») يتقدّم المعنى كله، لأن التشابه اللفظي («مالي»، «المالديف») لا يعني المفهوم.
-  const meaning = await meaningHits(q, items, scored);
-  const C = conceptsData;
+  const C = await ensureConcepts();
   // المعنى يتقدّم إن كان البحث كله ألفاظ مفاهيم («المال»، «الترف»)، لا إن كان فيه لفظ محدد («طريق الحرير»: الحرير ليس مفهوماً)
   const isConcept = (t) => C.concepts.some((c) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t)));
-  const isConceptWord = C && toks.every(isConcept);
+  // والمفهوم قد يكون لفظين («الموت الأسود»): عبارة القاموس كاملة مفهوم، فلا يسبقها «الجبل الأسود»
+  const phrase = (c) => c.words.some((w) => { const k = norm(w); return k.includes(" ") && (k === norm(q) || k === norm(q).replace(/^ال/, "")); });
+  const isPhrase = !!C && C.concepts.some(phrase);
+  const meaning = await meaningHits(q, items, isPhrase ? [] : scored, isPhrase);
+  const isConceptWord = C && (isPhrase || toks.every(isConcept));
   // ما عنوانه يطابق البحث مطابقة قوية (سُنّة «العصبية والملك» لـ«العصبية») يبقى قبل المعنى
   const strong = scored.filter(([sc, it]) => sc >= 3.5 && (it.type === "sunna" || it.type === "journey")).map(([, it]) => it);
   if (isConceptWord && meaning.length) {
     // الشواهد التي فيها لفظ البحث كلمةً كاملة («الطريق» لـ«طريق»، لا «المالديف» لـ«المال») أولاً، ثم ما يطابق المفهوم وحده
     const bare = (w) => w.replace(/^(وال|بال|فال|كال|لل|ال|و)(?=...)/, "");
-    const wordHit = (it) => { const ws = it.n[0].split(" ").map(bare); return toks.some((t) => bare(t).length >= 3 && ws.includes(bare(t))); };
+    const wordHit = (it) => { const ws = it.n[0].split(" ").map(bare); return isPhrase ? it.n[0].includes(norm(q)) : toks.some((t) => bare(t).length >= 3 && ws.includes(bare(t))); };
     const direct = scored.map(([, it]) => it).filter((it) => (it.type === "claim" || it.type === "place") && wordHit(it));
     const seen = new Set();
     const top = [...direct, ...meaning.map(([, it]) => it)].filter((it) => { const k = `${it.type}|${it.cid ?? it.title}`; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
@@ -431,7 +444,7 @@ async function search(q) {
     // ما عنوانه يطابق البحث مطابقة قوية (سُنّة أو رحلة) يبقى قبل المعنى، مجموعتُه كاملة لا مكررة
     // وإن لم يطابق عنوانٌ لفظَ البحث نفسه، فالسُّنّة المربوطة بالمفهوم في القاموس (sunna) تتقدّم: «الطاعون» ← «الوباء والموتان».
     // الربط صريح في البيانات، لا استنتاج من تشابه الألفاظ («الحرير» لفظ في مفهوم المعرفة، لكنه ليس موضوع سُنّة الصنائع)
-    const linked = new Set(C.concepts.filter((c) => c.sunna && toks.some((t) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t)))).map((c) => c.sunna));
+    const linked = new Set(C.concepts.filter((c) => c.sunna && (phrase(c) || !isPhrase && toks.some((t) => c.words.some((w) => norm(w) === t || stem(norm(w)) === stem(t))))).map((c) => c.sunna));
     const viaConcept = strong.length ? [] : items.filter((it) => it.type === "sunna" && linked.has(it.id));
     const headType = strong[0]?.type ?? (viaConcept.length ? "sunna" : undefined);
     const rest = order.filter((t) => byType.has(t) && t !== headType).map((t) => [t, byType.get(t).filter((it) => !topKeys.has(key(it)))]).filter(([, l]) => l.length);
@@ -595,6 +608,9 @@ function pick(i) {
   goItem(it);
 }
 let qTimer = 0;
+// map.html?q=الطاعون: بحث محوَّل من الصفحة الأولى، يُكتب في الحقل وتُعرض نتائجه
+const askedQ = new URLSearchParams(location.search).get("q")?.trim().slice(0, 120);
+if (askedQ) window.addEventListener("load", () => { qEl.value = askedQ; qEl.focus(); runSearch(); });
 qEl.addEventListener("focus", () => { buildIndex(); });
 qEl.addEventListener("input", () => { qPendingEnter = null; clearTimeout(qTimer); qTimer = setTimeout(runSearch, 120); });
 qEl.addEventListener("keydown", (e) => {
@@ -994,7 +1010,7 @@ async function openClaimById(id) {
       if (!c) continue;
       if (await ensureClaimPoints()) {
         const f = claimPoints.features.find((f) => JSON.parse(f.properties.claims).some((y) => y.id === id));
-        if (f) return goClaimPlace({ era: x.era, coords: f.geometry.coordinates, slug: f.properties.slug });
+        if (f) return goClaimPlace({ era: x.era, coords: f.geometry.coordinates, slug: f.properties.slug, cid: id });
       }
       return goClaimText({ era: x.era, claim: c });
     }

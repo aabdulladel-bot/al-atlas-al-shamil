@@ -669,7 +669,7 @@ def main():
             "dna": [d["dominant"].get(y) for y in DEP["_meta"]["years"]],
             "dna_pop": [(d.get("pop") or {}).get("dominant", {}).get(y) for y in DEP["_meta"]["years"]] if d.get("pop") else None,
             "layers": d["distinct"], "states": d["states"],
-            "pop": pop and [pop["pop"], pop["annual_recent"], pop["annual_projected"], round(pop["median_age"], 1), round(pop["median_age_2050"], 1), pop["pop_2050"]],
+            "pop": pop and [pop["pop"], pop["annual_recent"], pop["annual_projected"], round(pop["median_age"], 2), round(pop["median_age_2050"], 2), pop["pop_2050"]],
             "gdppc": g and [g["value"], g["annual"], g["from"], g["to"]],
             "trade": tot, "partners": partners,
             "unga": ri["unga"][1] if ri["unga"] and ri["unga"][0] else None, "unsc": ri["unsc"], "treaties": ri["treaties"],

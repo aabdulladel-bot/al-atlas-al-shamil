@@ -27,7 +27,11 @@ BORDERS = ROOT / "web/data/borders"
 CLAIM_POINTS = ROOT / "web/data/claim_points.geojson"
 OUT = ROOT / "web/data/lineage.json"
 # ترتيب الخرائط الزمني، كما في BORDER_YEARS ثم الحاضر
-ORDER = ["-4000", "-1000", "-1", "700", "1200", "1600", "1800", "1914", "1945", "2010", "modern"]
+ORDER = ["-4000", "-1000", "-1", "700", "800", "900", "1000", "1200", "1279", "1600", "1800", "1914", "1945", "2010", "modern"]
+# خريطة أُضيفت إلى الواجهة ولم تُضف هنا تجعل بطاقات كياناتها تقول «لا سلف ولا خلف»، فيُوقف البناء
+_maps = {p.stem.removeprefix("borders_") for p in BORDERS.glob("borders_*.geojson")} | {"modern"}
+if set(ORDER) != _maps:
+    raise SystemExit(f"خرائط بلا سلسلة أو سلسلة بلا خريطة: {sorted(set(ORDER) ^ _maps)}")
 TOP = 12  # حدّ معقول لكل خطوة، والباقي يُحسب في الواجهة بعدده
 
 _polys_cache = {}
