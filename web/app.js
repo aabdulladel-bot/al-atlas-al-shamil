@@ -2297,7 +2297,7 @@ function lineageChain(key, name, dirn, mode, rootLabel) {
   const levels = [];
   let frontier = [{ key: String(key), name, label: rootLabel }];
   const seen = new Set([`${key}|${name}`]);
-  for (let depth = 0; depth < 12 && frontier.length; depth++) {
+  for (let depth = 0; depth < BORDER_YEARS.length && frontier.length; depth++) {
     const cands = [];
     for (const cur of frontier) {
       const ent = lineageData?.lineage[cur.key]?.[cur.name];
