@@ -3788,7 +3788,10 @@
     "economy",
     "agriculture"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000554": {
    "domains": [
@@ -3796,7 +3799,10 @@
     "trade",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000555": {
    "domains": [
@@ -3804,14 +3810,20 @@
     "institutions",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000556": {
    "domains": [
     "politics",
     "institutions"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
   },
   "cl_000000557": {
    "domains": [
@@ -3819,7 +3831,16 @@
     "politics",
     "institutions"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "economy",
+     "politics"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000558": {
    "domains": [
@@ -3827,7 +3848,17 @@
     "society",
     "religion"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "knowledge",
+     "religion",
+     "culture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   },
   "cl_000000559": {
    "domains": [
@@ -3835,7 +3866,17 @@
     "economy",
     "society"
    ],
-   "status": "model_draft"
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "politics",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   }
  }
 }
