@@ -304,6 +304,12 @@ ul.lst li .note { margin: 2px 0 0; }
 .chip.grade b { font-family: ui-monospace, Menlo, monospace; margin-inline-end: 4px; }
 .chip.grade-1, .chip.grade-2 { border-color: color-mix(in srgb, var(--sky) 55%, transparent); }
 .chip.grade-4, .chip.grade-5, .chip.grade-6 { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+/* درجة الشاهد وسبب ضعفها (window.claimGradeHtml في relations.js): منسوخة في map.html */
+.cg { margin: 4px 0 0; }
+.cg .chip.grade { min-height: 0; padding: 2px 9px; font-size: 11.5px; }
+.cg .chip.grade-4, .cg .chip.grade-5, .cg .chip.grade-6 { color: #ff9aa8; }
+.cg-w { margin: 5px 0 0; border-inline-start: 3px solid #ff9aa8; padding: 3px 10px; font-size: 13px; line-height: 1.7; }
+@media print { .cg-w { color: #111; border-color: #111; } }
 .sub { color: var(--muted); font-size: 12px; }
 .chip { background: rgba(168, 183, 212, 0.13); }
 .chip.tier-v::before, .chip.tier-r::before, .chip.tier-x::before, .chip.tier-u::before, .chip.support::before, .chip.limit::before { content: ""; flex: none; width: 7px; height: 7px; background: currentColor; }

@@ -20,6 +20,7 @@ await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
 const URL0 = `http://127.0.0.1:${srv.address().port}/index.html`;
 const J = async (p) => JSON.parse(await readFile(join(ROOT, "data/rr", p), "utf8"));
 const RR = await J("countries.json"), cs = Object.values(RR.countries), ev = Object.keys((await J("events.json")).pairs), bl = Object.keys((await J("blocs.json")).blocs);
+const claimsOf = Object.fromEntries(await Promise.all(cs.map(async (c) => [c.id, (await J(`d/${c.id}.json`)).claims.length])));
 const post = cs.filter((c) => c.post).map((c) => c.id);
 const fixed = ["#/", "#/countries", "#/orbit/SAU", "#/wall", "#/blocs", "#/energy", "#/method", "#/changes", "#/compare/SAU/EGY,TUR,IDN"];
 const plan = {
@@ -54,11 +55,15 @@ async function crawl(tag, { vp, list }) {
     const r = await p.evaluate(([kind, id]) => {
       const v = document.querySelector("#rel:not([hidden])") || document.querySelector(".view:not([hidden])"), t = v.innerText;
       return { junk: t.match(/.{0,25}(undefined|NaN|\[object|Infinity).{0,25}/g), fail: /تعذّر تحميل/.test(t), over: document.documentElement.scrollWidth - innerWidth,
-        ev: !!v.querySelector("#dz-events, .rl-ev"), warn: t.includes("تنبيه زمني") };
+        ev: !!v.querySelector("#dz-events, .rl-ev"), warn: t.includes("تنبيه زمني"),
+        li: v.querySelectorAll('.lst a[href^="map.html#c"], .fs-list a[href^="map.html#c"]').length, gr: v.querySelectorAll(".cg .chip.grade").length,
+        weak: v.querySelectorAll(".cg .grade-4, .cg .grade-5, .cg .grade-6").length, why: v.querySelectorAll(".cg-w").length };
     }, [kind, id]);
     if (r.junk) bad.push(`${tag} ${h}: ${r.junk[0]}`);
     if (r.fail) bad.push(`${tag} ${h}: تعذّر تحميل بياناتها`);
     if (r.over > 1) bad.push(`${tag} ${h}: تمرير أفقي ${r.over} بكسل`);
+    if ((kind === "c" || kind === "rel") && (r.li !== r.gr || r.weak !== r.why)) bad.push(`${tag} ${h}: ${r.li} شاهداً و${r.gr} درجة، و${r.weak} ضعيفاً و${r.why} سبباً`);
+    if (kind === "c" && r.li !== claimsOf[id]) bad.push(`${tag} ${h}: ${r.li} شاهداً في الصفحة و${claimsOf[id]} في بياناتها`);
     if (kind === "rel" && !r.ev) bad.push(`${tag} ${h}: أحداث الزوج لا تظهر`);
     if (kind === "c" && post.includes(id) && !(r.ev && r.warn)) bad.push(`${tag} ${h}: التنبيه الزمني أو الأحداث لا تظهر`);
   }

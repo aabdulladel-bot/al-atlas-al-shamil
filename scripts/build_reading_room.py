@@ -173,6 +173,13 @@ def profiles():
     return prof, orgs, mem, prof_en
 
 
+def claim_grade(cid):
+    """درجة الشاهد كما في verification/GRADING.md: [الرمز («C4»)، النطاق (واقعة أو نسبة)، وسبب الدرجة إن كانت 4 فأضعف].
+    الشاهد الضعيف يظهر سبب ضعفه بجانبه في الصفحة، فلا يحتاج القارئ إلى فتحه ليعرفه."""
+    g = GRADES[cid]  # ادعاء معروض بلا درجة خطأ يوقف البناء
+    return [f"{SOURCE_GRADES[g['source']]['grade']}{g['info']}", g["scope"], *([g["why"]] if g["info"] >= WEAK_FROM else [])]
+
+
 def claims_by_country():
     """الشواهد الموثّقة لكل دولة اليوم: بموضع داخل حدودها (بهامش خُمس درجة) من claim_points.geojson، ثم بإقليم أو بموضوع النص."""
     from shapely.geometry import Point
@@ -191,7 +198,7 @@ def claims_by_country():
                 if same:  # ادعاء واحد عن مكانين في الدولة نفسها يُعدّ مرة، بأسماء مكانيه
                     same[4] += f"، {f['properties']['name_ar']}"
                 else:
-                    lst.append([n, c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"], 0])
+                    lst.append([n, c["statement"], c["era"], c["attributed_to"], f["properties"]["name_ar"], 0, claim_grade(c["id"])])
     # ثم ما يسمّي إقليماً لا موضعاً (1)، ثم ما لا يسمّي مكاناً وموضوعه بلد معلوم (2)، من claim_territories.json
     ter = json.loads((ROOT / "scripts/config/claim_territories.json").read_text(encoding="utf-8"))
     names = {x["name"]: x for x in ter["territories"]}
@@ -211,7 +218,7 @@ def claims_by_country():
                     if same:
                         same[4] += f"، {label}"
                     else:
-                        lst.append([n, c["statement"], era, c["attributed_to"], label, basis])
+                        lst.append([n, c["statement"], era, c["attributed_to"], label, basis, claim_grade(c["id"])])
                     note = names[label].get("note") if basis == 1 else subj[c["id"]]["why"]
                     if note and [label, note] not in notes.setdefault(iso[code], []):
                         notes[iso[code]].append([label, note])
@@ -234,6 +241,10 @@ REG = {r["id"]: r["ar"] for r in jl("base/regions.json")["regions"]}
 NE = json.loads((ROOT / "data/raw/naturalearth/ne_50m_admin_0_countries.geojson").read_text(encoding="utf-8"))["features"]
 TOP = 6
 MIN_POP = 1_000_000
+WEAK_FROM = 4  # من «مشكوك فيها» فأضعف: يظهر سبب الدرجة مع الشاهد
+GRADES = json.loads((ROOT / "verification/claim_grades.json").read_text(encoding="utf-8"))["claims"]
+SOURCE_GRADES = json.loads((ROOT / "verification/source_grades.json").read_text(encoding="utf-8"))["sources"]
+GRADE_SCALE = json.loads((ROOT / "scripts/config/admiralty.json").read_text(encoding="utf-8"))
 
 
 def shape_path(geom):
@@ -754,6 +765,7 @@ def main():
                       "years": DEP["_meta"]["years"], "regions": REG, "scenarios": FOR["_meta"]["scenarios"], "scenario_counts": counts,
                       "experimental": FOR["_meta"].get("experimental"), "split": FOR["_meta"]["split"], "insights": insights, "entities": ents,
                       "trade_year": RI["_meta"]["trade_years"][1], "profile_date": PROFILE_DATE, "conflict_end": end, "featured_blocs": FEATURED_BLOCS,
+                      "grade_scale": {k: GRADE_SCALE[k] for k in ("source", "info", "scope_note")},
                       "knots_en": {k["id"]: k["en"] for k in json.loads((ROOT / "scripts/config/knots.json").read_text(encoding="utf-8"))["knots"]},
                       "detail": "تفاصيل كل دولة في d/<ID>.json: " + "، ".join(DETAIL)},
             "countries": countries},
