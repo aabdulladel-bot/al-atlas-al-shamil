@@ -23,6 +23,10 @@ const RR = await J("countries.json"), cs = Object.values(RR.countries), ev = Obj
 const claimsOf = Object.fromEntries(await Promise.all(cs.map(async (c) => [c.id, (await J(`d/${c.id}.json`)).claims.length])));
 const post = cs.filter((c) => c.post).map((c) => c.id);
 const fixed = ["#/", "#/countries", "#/orbit/SAU", "#/wall", "#/blocs", "#/energy", "#/method", "#/changes", "#/compare/SAU/EGY,TUR,IDN"];
+// زوجان لهما إرث جزئي في موضع العمران: لا يجوز أن تقول الصفحة «لا إرث سياسي مشترك» (السعودية وتركيا والعثمانيون)
+const ent = RR._meta.entities, byIso = Object.fromEntries(cs.map((c) => [c.id, c]));
+const heirs = (id) => { const [a, b] = id.split("-").map((x) => byIso[x]); return !!a?.dna && !!b?.dna && a.dna.some((_, i) => [a.dna[i], a.dna_pop?.[i]].some((k) => k && ent[k]?.pol && [b.dna[i], b.dna_pop?.[i]].includes(k))); };
+if (!ev.includes("SAU-TUR")) fixed.push("#/paper/SAU-TUR", "#/paper-en/SAU-TUR");
 const plan = {
   desktop: { vp: { width: 1280, height: 900 }, list: [...fixed, ...cs.map((c) => `#/c/${c.id}`), ...ev.flatMap((e) => [`#/rel/${e}`, `#/paper/${e}`, `#/paper-en/${e}`]), ...bl.map((q) => `#/bloc/${q}`)] },
   mobile: { vp: { width: 390, height: 844 }, list: [...fixed, ...cs.filter((c, i) => i % 6 === 0 || c.post).map((c) => `#/c/${c.id}`), ...ev.flatMap((e) => [`#/rel/${e}`, `#/paper/${e}`])] },
@@ -55,11 +59,17 @@ async function crawl(tag, { vp, list }) {
     const r = await p.evaluate(([kind, id]) => {
       const v = document.querySelector("#rel:not([hidden])") || document.querySelector(".view:not([hidden])"), t = v.innerText;
       return { junk: t.match(/.{0,25}(undefined|NaN|\[object|Infinity).{0,25}/g), fail: /تعذّر تحميل/.test(t), over: document.documentElement.scrollWidth - innerWidth,
-        ev: !!v.querySelector("#dz-events, .rl-ev"), warn: t.includes("تنبيه زمني"),
+        old: /لم يمتلئ فراغه|not refilled by/.test(t), none: /لا إرث سياسي مشترك في|No shared political heritage/.test(t), neg: /فائض -|تستورد -/.test(t),
+        ev: !!v.querySelector(".rl-ev"), noev: /لم نسجّل أحداثاً لهذه الدولة/.test(t), logi: /شراكة لوجستية/.test(t), first: /القتال أولاً/.test(t), warn: t.includes("تنبيه زمني"),
         li: v.querySelectorAll('.lst a[href^="map.html#c"], .fs-list a[href^="map.html#c"]').length, gr: v.querySelectorAll(".cg .chip.grade").length,
         weak: v.querySelectorAll(".cg .grade-4, .cg .grade-5, .cg .grade-6").length, why: v.querySelectorAll(".cg-w").length };
     }, [kind, id]);
     if (r.junk) bad.push(`${tag} ${h}: ${r.junk[0]}`);
+    if (r.old) bad.push(`${tag} ${h}: عبارة «لم يمتلئ فراغه» عادت، وهي تُقرأ كأن الدولة غير قائمة`);
+    if (/^(rel|paper|paper-en)$/.test(kind) && r.none && heirs(id)) bad.push(`${tag} ${h}: «لا إرث مشترك» وفي البيانات كيان جمع موضع عمرانهما`);
+    if (kind === "c" && !r.ev && !r.noev) bad.push(`${tag} ${h}: لا أحداث ولا تنبيه إلى غيابها`);
+    if (r.first && r.logi) bad.push(`${tag} ${h}: زاوية شراكة لوجستية بين متقاتلين`);
+    if (r.neg) bad.push(`${tag} ${h}: قائمة الطاقة فيها دولة من الجهة الأخرى`);
     if (r.fail) bad.push(`${tag} ${h}: تعذّر تحميل بياناتها`);
     if (r.over > 1) bad.push(`${tag} ${h}: تمرير أفقي ${r.over} بكسل`);
     if ((kind === "c" || kind === "rel") && (r.li !== r.gr || r.weak !== r.why)) bad.push(`${tag} ${h}: ${r.li} شاهداً و${r.gr} درجة، و${r.weak} ضعيفاً و${r.why} سبباً`);
@@ -67,6 +77,9 @@ async function crawl(tag, { vp, list }) {
     if (kind === "rel" && !r.ev) bad.push(`${tag} ${h}: أحداث الزوج لا تظهر`);
     if (kind === "c" && post.includes(id) && !(r.ev && r.warn)) bad.push(`${tag} ${h}: التنبيه الزمني أو الأحداث لا تظهر`);
   }
+  // البحث: الاسم المكتوب كاملاً يفتح دولته لا دولة تحويه («الهند» لا «إقليم المحيط الهندي البريطاني»)
+  const miss = await p.evaluate((names) => { const q = document.querySelector("#q"), out = []; for (const n of names) { q.value = n; q.dispatchEvent(new Event("input", { bubbles: true })); const b = document.querySelector("#qres button"); if (b?.firstChild?.textContent !== n) out.push(`${n} ← ${b?.firstChild?.textContent ?? "لا نتيجة"}`); } q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true })); return out; }, cs.map((c) => c.ar));
+  if (miss.length) bad.push(`${tag} البحث: ${miss.length} اسماً لا يفتح دولته: ${miss.slice(0, 5).join("، ")}`);
   await p.close();
   return list.length;
 }

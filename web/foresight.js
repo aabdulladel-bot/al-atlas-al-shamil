@@ -43,7 +43,7 @@
     const circles = cx.circles.length ? `دوائر إرثه المشترك: ${cx.circles.map((o) => `<button type="button" class="chip dp-partner" data-country="${esc(o)}">${esc(F.countries[o]?.ar ?? o)}</button>`).join(" ")}` : "";
     const knots = cx.knots.length ? `يحوز اليوم من العُقد: ${cx.knots.map(([id, ar]) => `<button type="button" class="chip" data-knot="${esc(id)}">${esc(ar)}</button>`).join(" ")}` : "";
     const lc = cx.last_collapse;
-    const coll = cx.collapses ? `انهار ${cx.collapses} من الكيانات الكبرى التي حكمت أرضه، آخرها ${esc(lc.ar || lc.name)} (${esc(lc.from)}←${esc(lc.to)})${lc.refill ? "" : "، ولم يمتلئ فراغه حتى 2010"}.` : "";
+    const coll = cx.collapses ? `انهار ${cx.collapses} من الكيانات الكبرى التي حكمت أرضه، آخرها ${esc(lc.ar || lc.name)} (${esc(lc.from)}←${esc(lc.to)})${lc.refill ? "" : "، ولم يجمع كيانٌ واحد نصف أرضه في خريطة لاحقة"}.` : "";
     // ما يُراقَب: إشارات الطريق إلى القطب المقابل على كل محور، أي ما ينقل البلد إلى سيناريو آخر (من ورشة السيناريوهات)
     const sc = F._meta.scenarios.find((x) => x.id === c.scenario);
     const watch = sc ? F._meta.signposts.filter((sg) => sg.pole !== sc.poles[sg.uncertainty]).map((sg) => `<li>${esc(sg.observable)}${c.edge.includes(sg.uncertainty) ? " <small>(البلد قريب من الحد على هذا المحور)</small>" : ""}</li>`).join("") : "";
@@ -73,7 +73,7 @@
     const ht = cx.heritage_top ?? [];
     if (ht.length) out.push(cell("أعمق طبقات الإرث", esc(ht[0].ar), ht[1] ? `ثم ${esc(ht[1].ar)}` : `${ht[0].maps} من خرائط الأطلس`, `data-ctab="depth"`));
     const lc = cx.last_collapse;
-    if (lc) out.push(cell("آخر انهيار على أرضه", esc(lc.ar || lc.name), `${esc(lc.from)}←${esc(lc.to)}${lc.refill ? "" : " · لم يمتلئ فراغه"}`, `data-ctab="depth"`));
+    if (lc) out.push(cell("آخر انهيار على أرضه", esc(lc.ar || lc.name), `${esc(lc.from)}←${esc(lc.to)}${lc.refill ? "" : " · لم يجمع أحد نصف أرضه"}`, `data-ctab="depth"`));
     if (cx.knots.length) out.push(cell("العُقد التي يحوزها", esc(cx.knots[0][1]), cx.knots.length > 1 ? `و${cx.knots.length - 1} غيرها` : "", `data-knot="${esc(cx.knots[0][0])}"`));
     const w = c.warnings.find((x) => x.distinct) ?? c.warnings[0];
     if (w) out.push(cell("إشارة إنذار", `${DIRN[w.dir]} ${esc(nodeAr(w.node))}`, w.distinct ? "مميّزة إحصائياً" : "عينة لا تكفي", `data-ctab="foresight"`));

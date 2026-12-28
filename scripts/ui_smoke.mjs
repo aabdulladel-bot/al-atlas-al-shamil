@@ -633,7 +633,9 @@ try {
       await mp.evaluate(() => document.querySelector('#card-body [data-lmode="all"]').click());
       await mp.waitForFunction(() => document.querySelectorAll("#card-body .lin-btn").length > 1, null, { timeout: T(60000) });
       const all = await mp.$$eval("#card-body .lin-btn", (b) => b.length);
-      if (!(strong >= 1 && all > strong && all <= 80)) problems.push(`[${name}] سلسلة الكيان: أقوى صلة ${strong} وكل الصلات ${all}`);
+      // الحد: ثماني صلات لكل خطوة، والخطوات بعدد الخرائط التاريخية (وخريطة اليوم أول السلسلة أو آخرها)
+      const linMax = await mp.evaluate(() => 8 * BORDER_YEARS.length);
+      if (!(strong >= 1 && all > strong && all <= linMax)) problems.push(`[${name}] سلسلة الكيان: أقوى صلة ${strong} وكل الصلات ${all}`);
       await mp.evaluate(() => document.querySelector('#card-body [data-lmode="strong"]').click());
       await mp.waitForFunction((n) => document.querySelectorAll("#card-body .lin-btn").length === n, strong, { timeout: T(60000) });
       // ما لا نعرفه يظهر بعد وصول الشواهد والسلسلة معاً، في تبويب الشواهد

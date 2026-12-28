@@ -761,6 +761,9 @@ async function exportStepImage() {
   document.body.appendChild(a);
   a.click();
   a.remove();
+  // أثر ظاهر بعد الضغط: التنزيل على الجوال لا يُرى
+  const btn = document.querySelector('.cine-btn[data-act="export"]');
+  if (btn) { btn.textContent = "نُزّلت الصورة ✓"; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = "صورة"; }, 2600); }
 }
 // يقسم النص إلى أسطر على عرض محدد دون رسم، ليُقاس الارتفاع قبل الرسم
 function linesOf(ctx, text, maxW) {

@@ -18,12 +18,17 @@ const gradeOf = (c, sid) => {
   return g && sourceGrades[sid] ? { source: sid, info: g.info, scope: g.scope, why: g.why, status: g.status, ...(g.review ? { review: g.review } : {}) } : null;
 };
 const index = [];
+// سياق الاقتباس: المقطع المحفوظ الذي طوبق به، يُحمَّل عند فتحه في البطاقة. وتُستثنى النشرات الحديثة المقبولة على أساس المتن وحده،
+// فلا يُنشر منها إلا الاقتباس (قرارا صاحب المشروع 2026-11-09)
+const QUOTE_ONLY = new Set(["turath-4129-tibr-masbuk", "turath-30026-sayrafi", "tabari-turath-9783", "tahtawi-takhlis-archive"]);
+const context = {};
 const grades = {};
 for (const era of claimEras(ROOT)) {
   const dir = path.join(ROOT, "verification", `era${era}`);
   const claims = JSON.parse(fs.readFileSync(path.join(dir, "claims.json"), "utf8"));
   const passages = new Map(JSON.parse(fs.readFileSync(path.join(dir, "passages.json"), "utf8")).map((p) => [p.id, p]));
   for (const c of claims) if (c.checks.quote_match === true && c.status !== "rejected") grades[c.id] = gradeOf(c, passages.get(c.passage_id)?.source_id);
+  for (const c of claims) { const p = passages.get(c.passage_id); if (p && c.checks.quote_match === true && c.status !== "rejected" && !QUOTE_ONLY.has(p.source_id)) context[c.id] = p.text; }
   const shown = claims
     .filter((c) => c.checks.quote_match === true && c.status !== "rejected")
     .map((c) => ({
@@ -51,6 +56,8 @@ for (const era of claimEras(ROOT)) {
   console.log(`حقبة ${era}: ${shown.length} ادعاء`);
   index.push({ era, count: shown.length });
 }
+fs.writeFileSync(path.join(OUT, "claims_context.json"), JSON.stringify(context) + "\n");
+console.log(`سياق الاقتباسات: ${Object.keys(context).length}`);
 fs.writeFileSync(path.join(OUT, "claims_index.json"), JSON.stringify(index) + "\n");
 // المجالات للواجهة: التصنيف، ومجال كل ادعاء معروض، وعدد ادعاءات كل مجال
 const taxonomy = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/config/domains.json"), "utf8")).domains;
@@ -58,7 +65,7 @@ const shownIds = new Set();
 for (const era of claimEras(ROOT)) for (const c of JSON.parse(fs.readFileSync(path.join(OUT, `claims_era${era}.json`), "utf8")).claims) shownIds.add(c.id);
 const domClaims = Object.fromEntries(Object.entries(domainsOf).filter(([id]) => shownIds.has(id)).map(([id, v]) => [id, v.domains]));
 const counts = Object.fromEntries(taxonomy.map((d) => [d.id, Object.values(domClaims).filter((ds) => ds.includes(d.id)).length]));
-fs.writeFileSync(path.join(OUT, "domains.json"), JSON.stringify({ _meta: { source: "scripts/config/domains.json وverification/claim_domains.json", status: "تصنيف بمراجعة مفوَّضة إلى النموذج بتكليف صاحب المشروع: تصنيفان مستقلان والحسم بقاعدة مكتوبة (verification/REVIEW_2026-11-24.md)" }, domains: taxonomy, counts, claims: domClaims }) + "\n");
+fs.writeFileSync(path.join(OUT, "domains.json"), JSON.stringify({ _meta: { source: "scripts/config/domains.json وverification/claim_domains.json", status: "تصنيف بمراجعة مفوَّضة إلى نموذج ذكاء اصطناعي بتكليف صاحب المشروع: تصنيفان مستقلان والحسم بقاعدة مكتوبة (verification/REVIEW_2026-11-24.md)" }, domains: taxonomy, counts, claims: domClaims }) + "\n");
 console.log(`المجالات: ${Object.keys(domClaims).length} ادعاء مصنّف`);
 // مقياس التقييم للواجهة (scripts/config/admiralty.json)
 // ودرجة كل ادعاء معروض بمعرّفه، فتجدها كل بطاقة أياً كان طريق الادعاء إليها (الحقب، والمواضع، والسنن، والروابط المكانية)

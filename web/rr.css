@@ -668,3 +668,4 @@ body.rel-open { overflow: hidden; }
 #v-method a { overflow-wrap: anywhere; }
 
 .ev-note { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
+.pp-s li { overflow-wrap: anywhere; }

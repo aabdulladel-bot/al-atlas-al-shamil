@@ -2,7 +2,7 @@
 // يُحمَّل deck.gl وبيانات web/data/stack (من scripts/build_stack.py) عند أول تشغيل فقط.
 // يعتمد على ما يعرّفه app.js: map وescapeHtml وgetJson وterrainState وapplyTerrain وsetVis وwanted وuserOff وLAYER_GROUPS.
 
-const CUBE_KEYS = ["-4000", "-1000", "-1", "700", "1200", "1600", "1800", "1914", "1945", "2010", "modern"];
+const CUBE_KEYS = ["-4000", "-1000", "-1", "700", "800", "900", "1000", "1200", "1279", "1600", "1800", "1914", "1945", "2010", "modern"];
 const CUBE_NOW = new Date().getFullYear();
 const cubeYearOf = (k) => (k === "modern" ? CUBE_NOW : Number(k));
 const cubeLabel = (k) => (k === "modern" ? "الدول اليوم" : Number(k) < 0 ? `${-Number(k)} ق.م` : `${k}م`);
@@ -93,7 +93,7 @@ function cubeRender() {
     for (const d of g.polys) if (show(k, d.e)) polys.push(d);
     for (const d of g.rings) if (show(k, d.e)) rings.push(d);
   }
-  // في الوضع المتقدم إحدى عشرة طبقة متراكبة بتعبئة خفيفة، وفي غيره كيانات قليلة فتُرسم واضحة
+  // في الوضع المتقدم خمس عشرة طبقة متراكبة بتعبئة خفيفة، وفي غيره كيانات قليلة فتُرسم واضحة
   const fillAlpha = (d) => (all ? (cubePrecise(d.key, d.e) ? 45 : 25) : cubePrecise(d.key, d.e) ? 140 : 105);
   const edgeAlpha = (d) => (all ? (cubePrecise(d.key, d.e) ? 170 : 100) : 255);
   // الأسطح شفافة لا تحجب بعضها، والكرة تحجب ما خلفها

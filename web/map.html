@@ -334,6 +334,10 @@
     details.cube-adv > summary { cursor: pointer; font-size: 13px; }
     .ev-card { padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--muted) 35%, transparent); font-size: 13.5px; line-height: 1.7; }
     .ev-card:last-child { border-bottom: 0; }
+    .ev-card.ev-hit { background: color-mix(in srgb, var(--evidence) 10%, transparent); box-shadow: inset 0 0 0 1px var(--evidence); border-radius: 8px; padding-inline: 8px; }
+    .ev-ctx > summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+    .ev-ctx > p { margin: 6px 0; font-size: 13px; line-height: 1.8; max-height: 40vh; overflow: auto; overflow-wrap: anywhere; white-space: pre-line; }
+    .ev-ctx mark { background: color-mix(in srgb, var(--evidence) 30%, transparent); color: inherit; }
     .ev-st { font-weight: 600; }
     .ev-q { margin: 6px 0; padding: 4px 10px; border-inline-start: 3px solid var(--evidence); font-family: "Amiri", Georgia, serif; font-size: 14px; color: var(--ink); background: color-mix(in srgb, var(--evidence) 6%, transparent); border-radius: 0 6px 6px 0; }
     .ev-by { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
@@ -1469,7 +1473,7 @@
 
     <details class="section credits-box" data-drawer="sources">
       <summary>المصادر والتراخيص</summary>
-      <p class="credits">المصادر: Pleiades (CC BY 3.0)، Gapminder وHYDE عبر OWID (CC BY 4.0)، Natural Earth (ملك عام)، حدود الحقب التاريخية من Historical Basemaps (GPL-3، تقريبية وغير مؤكدة)، نص المقدمة من ويكي مصدر (CC BY-SA)، الاختبارات الكمية من بيانات Seshat (CC BY-NC-SA، استعمال غير تجاري)، أضواء الليل من NASA Black Marble 2016 (ملك عام). حالة تقييم كل شاهد وتقدير كل سُنّة في بطاقته: تقديرات السنن راجعها صاحب المشروع، وأغلب الشواهد بمراجعة مفوَّضة إلى النموذج بتقييمين مستقلين. الأطلس غير تجاري، وكوده وبياناته المشتقة بترخيص GPL-3، والمصدر الكامل في <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil" target="_blank" rel="noopener">المستودع العام</a>. الخطوط: IBM Plex Sans Arabic وNoto Kufi Arabic (SIL OFL 1.1).</p>
+      <p class="credits">المصادر: Pleiades (CC BY 3.0)، Gapminder وHYDE عبر OWID (CC BY 4.0)، Natural Earth (ملك عام)، حدود الحقب التاريخية من Historical Basemaps (GPL-3، تقريبية وغير مؤكدة)، نص المقدمة من ويكي مصدر (CC BY-SA)، الاختبارات الكمية من بيانات Seshat (CC BY-NC-SA، استعمال غير تجاري)، أضواء الليل من NASA Black Marble 2016 (ملك عام). حالة تقييم كل شاهد وتقدير كل سُنّة في بطاقته: تقديرات السنن راجعها صاحب المشروع، وأغلب الشواهد بمراجعة مفوَّضة إلى نموذج ذكاء اصطناعي بتقييمين مستقلين. الأطلس غير تجاري، وكوده وبياناته المشتقة بترخيص GPL-3، والمصدر الكامل في <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil" target="_blank" rel="noopener">المستودع العام</a>. الخطوط: IBM Plex Sans Arabic وNoto Kufi Arabic (SIL OFL 1.1).</p>
       <details class="credits sub">
         <summary>إسناد صور الأقمار الصناعية وبيانات التضاريس</summary>
         <p class="credits" dir="ltr">Satellite imagery: NASA Blue Marble: Shaded Relief and Bathymetry (based on Blue Marble: Next Generation), Reto Stöckli, NASA Earth Observatory (public domain). We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).</p>
