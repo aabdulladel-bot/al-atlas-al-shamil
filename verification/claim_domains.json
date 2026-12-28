@@ -3781,6 +3781,102 @@
     "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
     "decision": "merge"
    }
+  },
+  "cl_000000553": {
+   "domains": [
+    "trade",
+    "economy",
+    "agriculture"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000554": {
+   "domains": [
+    "economy",
+    "trade",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000555": {
+   "domains": [
+    "politics",
+    "institutions",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000556": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": true
+   }
+  },
+  "cl_000000557": {
+   "domains": [
+    "economy",
+    "politics",
+    "institutions"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "economy",
+     "politics"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
+  },
+  "cl_000000558": {
+   "domains": [
+    "knowledge",
+    "society",
+    "religion"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "knowledge",
+     "religion",
+     "culture"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
+  },
+  "cl_000000559": {
+   "domains": [
+    "trade",
+    "economy",
+    "society"
+   ],
+   "status": "delegated_review",
+   "review": {
+    "agree": false,
+    "second": [
+     "trade",
+     "politics",
+     "environment"
+    ],
+    "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
+    "decision": "merge"
+   }
   }
  }
 }

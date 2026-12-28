@@ -108,8 +108,8 @@
    "about": "أماكن ادعاءات مطابقة الاقتباس لنص مصدرها، بحجم يتبع عدد الشواهد. وفي السُّنّة المختارة تُلوَّن بدورها: مؤيد أو مقيِّد.",
    "coverage": {
     "label": "الادعاءات المعروضة",
-    "text": "284 ادعاءً في 8 حقب",
-    "count": 284
+    "text": "291 ادعاءً في 8 حقب",
+    "count": 291
    },
    "sources": [
     {
@@ -496,6 +496,13 @@
      "license": "ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1872. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
      "attribution": "Charles Johnston، Travels in Southern Abyssinia, through the Country of Adal to the Kingdom of Shoa، المجلد الأول (لندن: J. Madden، 1844)",
      "landing": "https://archive.org/details/b29350530_0001"
+    },
+    {
+     "id": "harris-aethiopia-1844-vol1",
+     "tier": "A",
+     "license": "ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1848. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+     "attribution": "William Cornwallis Harris، The Highlands of Æthiopia، المجلد الأول (لندن: Longman, Brown, Green, and Longmans، 1844)",
+     "landing": "https://archive.org/details/b29338839_0001"
     }
    ]
   },

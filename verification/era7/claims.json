@@ -2222,7 +2222,7 @@
     "layer": "contemporary_witness",
     "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
     "isnad": null,
-    "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق. ويخالفه جونستون بعده بنحو ثلاث سنوات (ص 46–48): الحكم عنده يتناوبه بيتان، والمجتمعون للمشورة كبار البلدة",
+    "hedge": "يصف الكاتب المكان بسخرية، ولم يذكر هل شمل الحضور النساء والرقيق. ويخالفه جونستون بعده بنحو ثلاث سنوات (ص 46–48): الحكم عنده يتناوبه بيتان، والمجتمعون للمشورة كبار البلدة. وهاريس بعده بنحو سنتين (ص 50 و66) يذكر أن الوزير الجديد يُنتخب من أسرة السلطان المتوفى، وأن القرار لأغلبية الرؤساء",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -2247,7 +2247,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "draft",
-    "version": 2
+    "version": 3
   },
   {
     "id": "cl_000000548",
@@ -2258,7 +2258,7 @@
     "layer": "contemporary_witness",
     "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
     "isnad": null,
-    "hedge": "ساوم الكاتب السلطان طويلاً على أجر الإقامة ورسم المرور حتى نزل من 300 تالر إلى 8، فليس محايداً في وصف ماله، وما دفعه دخل ثالث لا يعدّه مع البندين. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل",
+    "hedge": "ساوم الكاتب السلطان طويلاً على أجر الإقامة ورسم المرور حتى نزل من 300 تالر إلى 8، فليس محايداً في وصف ماله، وما دفعه دخل ثالث لا يعدّه مع البندين. والنص لا يذكر عدد العبيد، فلا يُحسب منه الدخل. ويحصر هاريس (ص 65) الدخل في مئتي رأس من الماشية كل سنة، ثم يذكر في موضع آخر (ص 184) رسم عبور يأخذه السلطان على الصادرات، ولا يسمّي الرقيق فيها",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -2283,7 +2283,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "draft",
-    "version": 2
+    "version": 4
   },
   {
     "id": "cl_000000549",
@@ -2294,7 +2294,7 @@
     "layer": "contemporary_witness",
     "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
     "isnad": null,
-    "hedge": "قوله «الجميع بلا تمييز» يقيّده جونستون: يذكر أن قبيلتين تدّعيان نصيبين متساويين من البحيرة، وأن قوافل تاجورة مُنعت من ملحها سنوات قبل 1839 (ص 381). ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
+    "hedge": "قوله «الجميع بلا تمييز» يقيّده غيره: جونستون يذكر أن قبيلتين تدّعيان نصيبين متساويين من البحيرة، وأن قوافل تاجورة مُنعت من ملحها سنوات قبل 1839 (ص 381)، وهاريس يذكر أن الدناكل يعدّون ارتيادها حقاً لهم وحدهم، وأن المديتو يفضّلون غيرها (ص 119). ولا يسمّي روشيه البحيرة هنا، وعرفناها من مواضع نزوله قبلها وبعدها",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -2319,7 +2319,7 @@
       "verified_by": "pilot-era7"
     },
     "status": "draft",
-    "version": 2
+    "version": 4
   },
   {
     "id": "cl_000000550",
@@ -2330,7 +2330,115 @@
     "layer": "contemporary_witness",
     "attributed_to": "روشيه ديريكور، رحلة إلى الساحل الشرقي للبحر الأحمر، في بلاد عدل ومملكة شوا (باريس، 1841)",
     "isnad": null,
-    "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور",
+    "hedge": "تعميم من إقامة نحو شهرين، وسياقه عن أبناء يلحقون بآبائهم في القوافل والبحر، فأغلب الظن أنه عن الذكور. ويوافقه هاريس بعده بنحو سنتين (ص 59–60) في انتشار التعليم، لكنه يجعله إلى حد تهجّي القرآن ويصف القدرة على الكتابة بالضعف",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000551",
+    "passage_id": "johnston-abyssinia-1844-vol1:assal-salt-shares",
+    "quote": "claim to equal portions of the salt lake",
+    "statement": "يذكر جونستون، نقلاً عن رأس قافلته، أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما في قتال مستمر، إما فيما بينهما وإما مع العيسى الصوماليين الذين تنزل جماعات قوية منهم أحياناً فتحمل كثيراً من الملح",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "خبر من حديث مع رأس القافلة أحمد محمد، وهو من أهل المنطقة وطرف في الأمر. ويخالفه قول روشيه قبله بنحو ثلاث سنوات إن الجميع يأخذون الملح بلا تمييز، وقول هاريس (ص 119) إن الدناكل احتكروه وإن المديتو يفضّلون بحيرة أخرى. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بحيرة عسل"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 3
+  },
+  {
+    "id": "cl_000000552",
+    "passage_id": "johnston-abyssinia-1844-vol1:tadjoura-berbera-trade",
+    "quote": "no other occupation than the traffic in slaves",
+    "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "نفي كل عمل آخر تعميم: الكاتب نفسه يذكر أن قوافل تاجورة كانت تحمل ملح بحيرة عسل إلى شوا (ص 381)، وهاريس يذكر معها الملح والحبوب والعاج (ص 62). وكان يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 3
+  },
+  {
+    "id": "cl_000000553",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-merchants-salt-slaves",
+    "quote": "salt and human beings forming, however, the chief articles of barter",
+    "statement": "يذكر هاريس أن تاجورة لا زراعة فيها، وأن كل رجل فيها تاجر، وأن أهلها كلهم تقريباً يتاجرون مع أوسا والحبشة في وقت من السنة: يبادلون بضائع الهند والجزيرة العربية والمعادن والخرز والملح بالرقيق والحبوب والعاج، وأهم ما يُبادل الملح والرقيق",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "«كل رجل تاجر» تعميم. والكاتب رئيس بعثة تأخر سفرها في تاجورة سنة 1841، وفي لغته ازدراء لأهلها",
     "author_preference": null,
     "mentions": {
       "places": [
@@ -2358,19 +2466,55 @@
     "version": 1
   },
   {
-    "id": "cl_000000551",
-    "passage_id": "johnston-abyssinia-1844-vol1:assal-salt-shares",
-    "quote": "claim to equal portions of the salt lake",
-    "statement": "يذكر جونستون، نقلاً عن رأس قافلته، أن قبيلتي المديتو والأسوبا تدّعيان نصيبين متساويين من بحيرة الملح، ولكل منهما أخذ الملح من شاطئها، وأنهما في قتال مستمر، إما فيما بينهما وإما مع العيسى الصوماليين الذين تنزل جماعات قوية منهم أحياناً فتحمل كثيراً من الملح",
-    "type": "description",
+    "id": "cl_000000554",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-slave-profits",
+    "quote": "annual profits accruing from the sale of three thousand human beings",
+    "statement": "يقدّر هاريس الربح السنوي لأهل تاجورة من بيع ثلاثة آلاف إنسان مخطوفين من الداخل بثلاثين ألف تالر ألماني يتقاسمونها",
+    "type": "quantity",
     "layer": "contemporary_witness",
-    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
     "isnad": null,
-    "hedge": "خبر من حديث مع رأس القافلة أحمد محمد، وهو من أهل المنطقة وطرف في الأمر. ويخالفه قول روشيه قبله بنحو ثلاث سنوات إن الجميع يأخذون الملح بلا تمييز. وتعريب اسمي القبيلتين من الرسم الإنجليزي (Muditu وAssobah)",
+    "hedge": "رقمان مدوّران لا يذكر الكاتب مصدرهما ولا كيف حُسبا. وقوله إن هذا الربح يكفي كل واحد من أهلها حكم منه",
     "author_preference": null,
     "mentions": {
       "places": [
-        "بحيرة عسل"
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 1
+  },
+  {
+    "id": "cl_000000555",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-vizier-elected",
+    "quote": "elected by suffrage from the family of the Sultán deceased",
+    "statement": "يذكر هاريس أن السيادة الاسمية على قبائل الدناكل المتحدة، ومقرها تاجورة، تتناوبها جماعتان، الأدالي والأبلي: يخلف السلطانَ وزيرُه، وهو دائماً من الجماعة الأخرى، ثم يُنتخب وزير جديد من أسرة السلطان المتوفى",
+    "type": "rule",
+    "layer": "contemporary_witness",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "لا يذكر الكاتب من يحق له التصويت. ويؤيده جونستون بعده بنحو سنة (ص 46–47) في تناوب بيتين وخلافة الوزير للسلطان، ولا يذكر انتخاباً. ويخالفه روشيه قبله بنحو سنتين (ص 43) في اختيار الوزير، إذ يجعل الوزارة لابن السلطان الأكبر. وتعريب اسمي الجماعتين من الرسم الإنجليزي (Adáli وAbli)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
       ],
       "persons": [],
       "dates": []
@@ -2394,19 +2538,127 @@
     "version": 2
   },
   {
-    "id": "cl_000000552",
-    "passage_id": "johnston-abyssinia-1844-vol1:tadjoura-berbera-trade",
-    "quote": "no other occupation than the traffic in slaves",
-    "statement": "يذكر جونستون أن رجال تاجورة لا عمل لهم إلا تجارة الرقيق، يبادلونه ببضائع الهند والجزيرة العربية، وأكثرها بضائع الهند التي يلقون تجارها في سوق بربرة",
-    "type": "description",
+    "id": "cl_000000556",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-sultan-consent",
+    "quote": "precluded from acting in the most trivial matter without the consent in full conclave, of the majority of the chiefs",
+    "statement": "يذكر هاريس أن شيئاً لا يُبرم في تاجورة دون موافقة سلطانها، لكنه لا يملك معاقبة من يعصيه، ولا يتصرف في أصغر أمر دون رضا أغلبية الرؤساء مجتمعين",
+    "type": "rule",
     "layer": "contemporary_witness",
-    "attributed_to": "جونستون، رحلات في جنوب الحبشة، المجلد الأول (لندن، 1844)",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
     "isnad": null,
-    "hedge": "نفي كل عمل آخر تعميم: الكاتب نفسه يذكر أن قوافل تاجورة كانت تحمل ملح بحيرة عسل إلى شوا (ص 381). وكان يحمل رسائل ومؤناً للبعثة البريطانية إلى شوا",
+    "hedge": "لغة الكاتب ساخطة على السلطان لتأخر سفر البعثة، ويصفه في الموضع نفسه بأوصاف مهينة. ويجعل القرار للرؤساء، وروشيه (ص 43) يجعل المجلس مفتوحاً لكل ساكن. وفي كلامه هنا عبارة تكاد تطابق عبارة لروشيه (ص 44)، وكتاب روشيه أسبق، فلا يُعدّ اتفاقهما شهادتين مستقلتين",
     "author_preference": null,
     "mentions": {
       "places": [
         "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000557",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-sultan-livestock-revenue",
+    "quote": "restricted to two hundred head of oxen, camels, sheep, and goats, paid annually by",
+    "statement": "يذكر هاريس أن دخل سلطان تاجورة محصور في مئتي رأس من البقر والجمال والضأن والمعز، تدفعها كل سنة قبائل الدناكل المجاورة",
+    "type": "quantity",
+    "layer": "contemporary_witness",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "رقم مدوّر لا يسمّي الكاتب من أخبره به، ويقول في الموضع نفسه إن ما سمعه عن مدى سلطة السلطان متضارب. ويناقض الحصرَ قولُه في موضع آخر (ص 184) إن السلطان يأخذ رسم عبور: خمسين في المئة على صادرات المديتو، وعشرة في المئة على قبائل الدناكل. ويزيد روشيه (ص 44–45) رسماً على كل عبد يمر بتاجورة، ويقول جونستون (ص 7) إن الدخل كله، في ما رآه، هدايا يسيرة من التجار والغرباء",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000558",
+    "passage_id": "harris-aethiopia-1844-vol1:tadjoura-koran-literacy",
+    "quote": "the lore of the most learned being however restricted to a smattering of the holy book",
+    "statement": "يذكر هاريس أن التعليم في تاجورة عام إلى حد تهجّي القرآن، وأن الجميع يتكلمون العربية مع لغة الدناكل، لكن علم أعلمهم لا يجاوز معرفة يسيرة بالقرآن وفهماً مشوشاً جداً للأرقام وقدرة ضعيفة على كتابة رسالة عربية",
+    "type": "description",
+    "layer": "contemporary_witness",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "حكم زائر أقام نحو أسبوعين، وفي عبارته سخرية. ولا يفصل بين الرجال والنساء. وغيره أحسن رأياً: روشيه (ص 40) يذكر أنه يندر أن يبلغ الطفل العاشرة وهو لا يقرأ العربية ويكتبها، وجونستون (ص 442) يذكر كثيراً من بدو الدناكل يقرؤونها ويكتبونها",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "تاجورة"
+      ],
+      "persons": [],
+      "dates": []
+    },
+    "links": {},
+    "checks": {
+      "quote_match": true,
+      "meaning": {
+        "status": "self_reviewed",
+        "reviewer": "pilot-era7"
+      },
+      "pass_agreement": {
+        "status": "not_run",
+        "classification_agree": false,
+        "runs": 1,
+        "rule": "content-first-v1"
+      },
+      "verified_by": "pilot-era7"
+    },
+    "status": "draft",
+    "version": 2
+  },
+  {
+    "id": "cl_000000559",
+    "passage_id": "harris-aethiopia-1844-vol1:assal-danakil-monopoly",
+    "quote": "asserted as an exclusive privilege by the Danákil, who for centuries have actually held the monopoly undisputed",
+    "statement": "يذكر هاريس أن الدناكل يعدّون ارتياد بحيرة عسل حقاً لهم وحدهم، وأنهم احتكروها قروناً بلا منازع، وأن قبائل المديتو تفضّل ملح بحيرة أخرى إلى الشمال",
+    "type": "state",
+    "layer": "contemporary_witness",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "isnad": null,
+    "hedge": "«قروناً بلا منازع» خبر بلا مصدر مذكور، ويخالفه جونستون: قبيلتان تدّعيان نصيبين متساويين وقتال مستمر (ص 128–129)، ومنع قوافل تاجورة من الملح سنوات قبل 1839 (ص 381). ويفصل هاريس هنا بين الدناكل والمديتو، أما روشيه فيعدّ المديتو من الدناكل (ص 111) ويقول إن أهل بلاد عدل جميعاً يأخذون الملح بلا تمييز (ص 70)",
+    "author_preference": null,
+    "mentions": {
+      "places": [
+        "بحيرة عسل"
       ],
       "persons": [],
       "dates": []

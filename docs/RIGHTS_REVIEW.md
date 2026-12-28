@@ -4,7 +4,7 @@
 
 ## الطبقات
 
-- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 75.
+- **A:** ملك عام أو ترخيص مفتوح يسمح بالنشر مع الإسناد. عددها 76.
 - **B:** مرخّص أو بإذن موثّق، يُراجع شرطه قبل النشر. عددها 26.
 - **C:** مرجع فقط بلا استخراج. عددها 1.
 - **بلا إسناد مسجّل في المانيفست:** 1 مصدراً: hyde-3.3. يُكمَل إسناد كل منها قبل النشر.
@@ -115,6 +115,7 @@
 | burckhardt-syria-1822 | A | ملك عام: نُشر في لندن سنة 1822، وتوفي المؤلف سنة 1817. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark). | لا | John Lewis Burckhardt، Travels in Syria and the Holy Land (لندن: John Murray، 1822) |
 | rochet-adel-1841 | A | ملك عام: نُشر في باريس سنة 1841، وتوفي المؤلف سنة 1854 (ويكي بيانات Q20909743). وبيانات الأرشيف تصف النسخة بأنها غير محمية (NOT_IN_COPYRIGHT). | لا | C. E. X. Rochet d'Héricourt، Voyage sur la côte orientale de la mer Rouge, dans le pays d'Adel et le royaume de Choa (باريس: Arthus Bertrand، 1841) |
 | johnston-abyssinia-1844-vol1 | A | ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1872. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark). | لا | Charles Johnston، Travels in Southern Abyssinia, through the Country of Adal to the Kingdom of Shoa، المجلد الأول (لندن: J. Madden، 1844) |
+| harris-aethiopia-1844-vol1 | A | ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1848. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark). | لا | William Cornwallis Harris، The Highlands of Æthiopia، المجلد الأول (لندن: Longman, Brown, Green, and Longmans، 1844) |
 
 ## التزامات قبل النشر (أسئلة لصاحب المشروع، لا قرارات)
 

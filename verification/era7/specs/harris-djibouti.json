@@ -1,0 +1,123 @@
+{
+  "era": 7,
+  "source": {
+    "source_id": "harris-aethiopia-1844-vol1",
+    "file": "verification/era7/harris_aethiopia_1844_vol1_pages.txt",
+    "attributed_to": "وليم كورنواليس هاريس، مرتفعات إثيوبيا، المجلد الأول (لندن، 1844)",
+    "chapter": "تاجورة، ص 61–62"
+  },
+  "items": [
+    {
+      "slug": "tadjoura-merchants-salt-slaves",
+      "quote": "salt and human beings forming, however, the chief articles of barter",
+      "statement": "يذكر هاريس أن تاجورة لا زراعة فيها، وأن كل رجل فيها تاجر، وأن أهلها كلهم تقريباً يتاجرون مع أوسا والحبشة في وقت من السنة: يبادلون بضائع الهند والجزيرة العربية والمعادن والخرز والملح بالرقيق والحبوب والعاج، وأهم ما يُبادل الملح والرقيق",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "«كل رجل تاجر» تعميم. والكاتب رئيس بعثة تأخر سفرها في تاجورة سنة 1841، وفي لغته ازدراء لأهلها",
+      "chapter": "تاجورة، ص 61–62",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-slave-profits",
+      "quote": "annual profits accruing from the sale of three thousand human beings",
+      "statement": "يقدّر هاريس الربح السنوي لأهل تاجورة من بيع ثلاثة آلاف إنسان مخطوفين من الداخل بثلاثين ألف تالر ألماني يتقاسمونها",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "رقمان مدوّران لا يذكر الكاتب مصدرهما ولا كيف حُسبا. وقوله إن هذا الربح يكفي كل واحد من أهلها حكم منه",
+      "chapter": "تاجورة، ص 64",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-vizier-elected",
+      "quote": "elected by suffrage from the family of the Sultán deceased",
+      "statement": "يذكر هاريس أن سلطنة تاجورة تتناوبها جماعتان، الأدالي والأبلي: يخلف السلطانَ وزيرُه، وهو دائماً من الجماعة الأخرى، ثم يُنتخب وزير جديد من أسرة السلطان المتوفى",
+      "type": "rule",
+      "layer": "contemporary_witness",
+      "hedge": "لا يذكر الكاتب من يحق له التصويت. ويخالفه روشيه قبله بنحو سنتين (ص 43)، إذ يجعل الوزارة لابن السلطان الأكبر. وتعريب اسمي الجماعتين من الرسم الإنجليزي (Adáli وAbli)",
+      "chapter": "تاجورة، ص 49–50",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-sultan-consent",
+      "quote": "precluded from acting in the most trivial matter without the consent in full conclave, of the majority of the chiefs",
+      "statement": "يذكر هاريس أن شيئاً لا يُبرم في تاجورة دون موافقة سلطانها، لكنه لا يملك معاقبة من يعصيه، ولا يتصرف في أصغر أمر دون رضا أغلبية الرؤساء مجتمعين",
+      "type": "rule",
+      "layer": "contemporary_witness",
+      "hedge": "كتبه وهو ساخط على السلطان لتأخر سفر البعثة، ويصفه في الموضع نفسه بأوصاف مهينة. ويجعل القرار للرؤساء، وروشيه (ص 43) يجعل المجلس مفتوحاً لكل ساكن",
+      "chapter": "تاجورة، ص 66",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-sultan-livestock-revenue",
+      "quote": "restricted to two hundred head of oxen, camels, sheep, and goats, paid annually by",
+      "statement": "يذكر هاريس أن دخل سلطان تاجورة محصور في مئتي رأس من البقر والجمال والضأن والمعز، تدفعها كل سنة قبائل الدناكل المجاورة",
+      "type": "quantity",
+      "layer": "contemporary_witness",
+      "hedge": "رقم مدوّر لا يسمّي الكاتب من أخبره به، ويقول في الموضع نفسه إن ما سمعه عن مدى سلطة السلطان متضارب. ويزيد روشيه (ص 44–45) رسماً على كل عبد يمر بتاجورة",
+      "chapter": "تاجورة، ص 65–66",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "tadjoura-koran-literacy",
+      "quote": "the lore of the most learned being however restricted to a smattering of the holy book",
+      "statement": "يذكر هاريس أن التعليم في تاجورة عام إلى حد تهجّي القرآن، وأن الجميع يتكلمون العربية مع لغة الدناكل، لكن علم أعلمهم لا يجاوز معرفة يسيرة بالقرآن والأرقام وقدرة ضعيفة على كتابة رسالة عربية",
+      "type": "description",
+      "layer": "contemporary_witness",
+      "hedge": "حكم زائر أقام نحو أسبوعين، وفي عبارته سخرية. ولا يفصل بين الرجال والنساء",
+      "chapter": "تاجورة، ص 59–60",
+      "mentions": {
+        "places": [
+          "تاجورة"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    },
+    {
+      "slug": "assal-danakil-monopoly",
+      "quote": "asserted as an exclusive privilege by the Danákil, who for centuries have actually held the monopoly undisputed",
+      "statement": "يذكر هاريس أن الدناكل يعدّون ارتياد بحيرة عسل حقاً لهم وحدهم، وأنهم احتكروها قروناً بلا منازع، وأن قبائل المديتو تفضّل ملح بحيرة أخرى إلى الشمال",
+      "type": "state",
+      "layer": "contemporary_witness",
+      "hedge": "«قروناً بلا منازع» خبر بلا مصدر مذكور، ويخالفه جونستون: قبيلتان تدّعيان نصيبين متساويين وقتال مستمر (ص 128–129)، ومنع قوافل تاجورة من الملح سنوات قبل 1839 (ص 381). ويخالفه روشيه بأن الجميع يأخذونه بلا تمييز (ص 70)",
+      "chapter": "بحيرة عسل، ص 119",
+      "mentions": {
+        "places": [
+          "بحيرة عسل"
+        ],
+        "persons": [],
+        "dates": []
+      }
+    }
+  ]
+}
