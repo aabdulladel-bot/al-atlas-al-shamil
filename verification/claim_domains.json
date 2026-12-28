@@ -3781,6 +3781,61 @@
     "resolution": "اتفق التصنيفان على مجال واحد على الأقل، فجُمعا: الأول أولاً ثم ما أضافه الثاني، بثلاثة مجالات حداً أعلى",
     "decision": "merge"
    }
+  },
+  "cl_000000553": {
+   "domains": [
+    "trade",
+    "economy",
+    "agriculture"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000554": {
+   "domains": [
+    "economy",
+    "trade",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000555": {
+   "domains": [
+    "politics",
+    "institutions",
+    "society"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000556": {
+   "domains": [
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000557": {
+   "domains": [
+    "economy",
+    "politics",
+    "institutions"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000558": {
+   "domains": [
+    "knowledge",
+    "society",
+    "religion"
+   ],
+   "status": "model_draft"
+  },
+  "cl_000000559": {
+   "domains": [
+    "trade",
+    "economy",
+    "society"
+   ],
+   "status": "model_draft"
   }
  }
 }

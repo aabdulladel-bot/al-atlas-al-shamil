@@ -2361,6 +2361,28 @@
         }
       ],
       "license_verified_at": "2026-12-26"
+    },
+    {
+      "id": "harris-aethiopia-1844-vol1",
+      "file": "verification/era7/harris_aethiopia_1844_vol1_pages.txt",
+      "url": "https://archive.org/details/b29338839_0001",
+      "license": "ملك عام: نُشر في لندن سنة 1844، وتوفي المؤلف سنة 1848. وصفحة الأرشيف تحمل علامة الملك العام (Public Domain Mark).",
+      "tier": "A",
+      "landing": "https://archive.org/details/b29338839_0001",
+      "attribution": "William Cornwallis Harris، The Highlands of Æthiopia، المجلد الأول (لندن: Longman, Brown, Green, and Longmans، 1844)",
+      "note": "الملف ليس نص الكتاب كاملاً، بل فقراته المستشهد بها، منسوخة من صور الصفحات في 2026-12-28 وفيها أرقام الصفحات بين قوسين معقوفين. وُصلت الكلمات المقطوعة آخر السطر، وقوبل النسخ كلمة كلمة بالنص الآلي فلم يبق بينهما إلا أخطاء القراءة الآلية. والاقتباسات تُطابق بهذه النسخة. قَبِله صاحب المشروع في 2026-12-28 بعد تقييم في المجلد المؤقت. بصمة النص الآلي الكامل وقت التقييم: 28b73d2c0b3a4355aa10ab49b27e1f968dddb6e5bfe1eab5f4ae8dbf08722468.",
+      "status": "ok",
+      "retrieved_at": "2026-12-26T09:32:00.000Z",
+      "sha256": "01093dd0ebe9ea4288c56563d9027512fa18b2d6deac35d6199ebc4a23e2f070",
+      "bytes": 4070,
+      "files": [
+        {
+          "file": "verification/era7/harris_aethiopia_1844_vol1_pages.txt",
+          "sha256": "01093dd0ebe9ea4288c56563d9027512fa18b2d6deac35d6199ebc4a23e2f070",
+          "bytes": 4070
+        }
+      ],
+      "license_verified_at": "2026-12-28"
     }
   ]
 }
