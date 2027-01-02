@@ -31,7 +31,7 @@
     const tip = `${yearText(y)}: ${k ? (e?.ar ?? k) : "لا كيان يبلغ الربع"}`;
     return `<${tagName} class="${cls}" style="--h:${k ? hue(k) : 0}" title="${esc(tip)}" data-tip="${esc(tip)}"${link ? ` href="map.html#t${String(y) === "modern" ? "now" : String(y).startsWith("-") ? `b${-y}` : y}"` : ""}></${tagName}>`;
   }).join("");
-  const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}${c.post ? ` <small title="بيانات النزاع في المصفوفة حتى ${D._meta.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}">· بيانات ${D._meta.conflict_end}، قبل حرب ${c.post}</small>` : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
+  const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}${c.post ? ` <small title="بيانات النزاع في المصفوفة حتى ${D._meta.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}">· بيانات ${D._meta.conflict_end}، قبل قتال ${c.post}</small>` : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
   const shared = (a, b) => a.dna.reduce((n, k, i) => n + (k && k === b.dna[i] && ent(k)?.pol ? 1 : 0), 0);
   const tip = $("#tip");
   const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = `${x}px`; tip.style.top = `${e.clientY + 14}px`; };
@@ -172,7 +172,7 @@
       <div class="mx-wrap"><div class="mx" id="mx"></div>
         <div><label class="sr" for="mx-q">ابحث عن دولة في المصفوفة</label><input id="mx-q" class="mx-q" type="search" placeholder="أين تقع…؟ اكتب دولة" autocomplete="off"><div class="legend" id="mx-legend">${regions.map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="true"><i style="background:${rc(id)}"></i>${esc(ar)}</button>`).join("")}</div>
         <p class="note">${M.scenarios.map((s) => `${esc(s.name)}: ${cnt[s.id] ?? 0}`).join(" · ")}</p>
-        ${posts.length ? `<p class="note mx-post"><i></i>الحلقة البرتقالية: ${posts.length} دولة وصلت أعمال قتالية إلى أرضها أو أجوائها بعد ${M.conflict_end}، آخر سنة في بيانات النزاع. موقعها هنا يسبق الحرب: ${posts.map((c) => `<a href="#/c/${c.id}">${esc(c.ar)}</a>`).join("، ")}.</p>` : ""}</div></div>
+        ${posts.length ? `<p class="note mx-post"><i></i>الحلقة البرتقالية: ${posts.length} دولة وصلت أعمال قتالية إلى أرضها أو أجوائها بعد ${M.conflict_end}، آخر سنة في بيانات النزاع. موقعها هنا يسبق ذلك القتال: ${posts.map((c) => `<a href="#/c/${c.id}">${esc(c.ar)}</a>`).join("، ")}.</p>` : ""}</div></div>
       <h2 class="sec">الموجز</h2>
       <p class="lead">قوائم مرتّبة من بيانات الأطلس نفسها، بين الدول التي يبلغ سكانها مليوناً فأكثر. كل اسم يفتح ملفه.</p>
       <div class="cards">${M.insights.map(card).join("")}</div>
@@ -228,7 +228,7 @@
       <text class="axl" x="${W - 8}" y="${H / 2 - 8}" text-anchor="start" direction="rtl">تبادل متفكك</text><text class="axl" x="8" y="${H / 2 - 8}" text-anchor="end" direction="rtl">تبادل متصل</text>
       ${dots}${labels}</svg>`;
     const svg = $("#mx svg");
-    svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.d"); if (!t) return hideTip(); const [n, c] = byId()[t.dataset.id]; showTip(e, `<b>${esc(c.ar)}</b><small>${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}${c.post ? `<br>الموقع ببيانات ${D._meta.conflict_end}: لا يرى حرب ${c.post}` : ""}</small>`); });
+    svg.addEventListener("mousemove", (e) => { const t = e.target.closest("circle.d"); if (!t) return hideTip(); const [n, c] = byId()[t.dataset.id]; showTip(e, `<b>${esc(c.ar)}</b><small>${esc(scOf(c.sc)?.name ?? "")} · الأمن ${c.ax[0].toFixed(2)} · التبادل ${c.ax[1].toFixed(2)}${c.post ? `<br>الموقع ببيانات ${D._meta.conflict_end}: لا يرى قتال ${c.post}` : ""}</small>`); });
     svg.addEventListener("mouseleave", hideTip);
     svg.addEventListener("click", (e) => {
       const t = e.target.closest("circle.d"); if (!t) return;
@@ -308,11 +308,11 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       [`التجارة السلعية ${M.trade_year}`, money(c.trade), `صادرات وواردات (BACI)`, "trade"],
       c.unga != null && [`موقعها في الجمعية العامة ${help("unga")}`, `<bdi dir="ltr">${c.unga.toFixed(2)}</bdi>`, `الأعلى أقرب إلى مواقف الغرب`, "unga"],
     ].filter(Boolean).map(([k, v, s2, key]) => `<div class="num"><span>${k}</span><b>${v}</b><small>${s2}</small>${ctx(key)}</div>`).join("");
-    // أحداثها المفصلية مع كل الدول، الأحدث أولاً (من scripts/config/pair_events.json باقتباس مطابق)
-    const KIND = { war: "قتال", truce: "هدنة أو اتفاق", diplomacy: "علاقات", economy: "اقتصاد" };
-    const evLi = ([d, withs, ar, src, kind, , more, note]) => `<li><b>${esc(d)}</b> <span class="ev-k ${esc(kind)}">${esc(KIND[kind] ?? "")}</span> ${esc(ar)} <small>${withs.map((o) => byId()[o] ? `<a href="#/rel/${c.id}-${o}">علاقتها ب${esc(arOf(o))}</a>` : "").filter(Boolean).join(" · ")} · ${window.relationsHelpers.evRefs(src, more, note)}</small></li>`;
+    // أحداثها المفصلية مع كل الدول وفي داخلها، الأحدث أولاً (من scripts/config/pair_events.json باقتباس مطابق)
+    const KIND = { war: "قتال", truce: "هدنة أو اتفاق", diplomacy: "علاقات", economy: "اقتصاد", politics: "سياسة", humanitarian: "أزمة إنسانية" };
+    const evLi = ([d, withs, ar, src, kind, , more, note]) => `<li><b>${esc(d)}</b> <span class="ev-k ${esc(kind)}">${esc(KIND[kind] ?? "")}</span> ${esc(ar)} <small>${withs.map((o) => byId()[o] ? `<a href="#/rel/${c.id}-${o}">علاقتها ب${esc(arOf(o))}</a>` : "").filter(Boolean).map((x) => `${x} · `).join("")}${window.relationsHelpers.evRefs(src, more, note)}</small></li>`;
     const evs = f.events ?? [];
-    // دولة فيها نزاع مسجّل بالأرقام وبلا أحداث مسجّلة (السودان): يُقال ما تقوله البيانات بدل الصمت
+    // دولة فيها نزاع مسجّل بالأرقام وبلا أحداث مسجّلة: يُقال ما تقوله البيانات بدل الصمت
     const armedLine = (f) => {
       const p = f.why?.u_state?.find((x) => x.id === "armed"), facts = (p?.facts ?? []).filter(([, v]) => v);
       return p && p.score != null && p.score < 0.5 && facts.length ? ` وبيانات النزاع (UCDP) تسجّل على أرضها: ${facts.map(([k, v]) => `${esc(k)}: ${Number(v).toLocaleString("en-US")}`).join("، ")}.` : "";
@@ -597,7 +597,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         migIn: s.migBA?.[1] ?? null, migOut: s.migAB?.[1] ?? null, fdi: s.XB?.econ?.fdi_in?.[0] ?? null, part: new Set(s.shP.map(([y]) => y).filter((y) => !s.sh.some(([z]) => z === y))).size, gdp: s.XB?.econ?.gdp?.[0] ?? null, world: c.trade || null, conc: c.partners?.[0]?.[1] ?? null };
     });
     const dims = [
-      ["حجم التجارة", `التجارة السلعية مع ${hn} في ${D._meta.trade_year} (BACI)، الاتجاهان معاً`, "trade", (r) => H.money(r.trade), 1],
+      ["حجم التجارة", `التجارة السلعية مع ${hn} في ${D._meta.trade_year} (BACI)، الاتجاهان معاً`, "trade", (r) => (r.s.gap ? `بلا رقم، و${H.money(r.s.gap.v * 1000)} في ${r.s.gap.y}` : H.money(r.trade)), 1],
       [`وزنها في تجارة ${hn}`, `نصيبها من مجموع تجارة ${hn} السلعية، وترتيبها بين شركائها`, "shA", (r) => `${H.pct(r.shA)}${r.rA ? ` · رقم ${r.rA}` : ""}`, 1],
       [`وزن ${hn} في تجارتها`, `نصيب ${hn} من مجموع تجارتها: كلما علا كانت ${hn} أهمّ لها`, "shB", (r) => H.pct(r.shB), 1],
       ["اتجاه ثلاثين سنة", "متوسط التبادل في آخر خمس سنوات مقسوماً على متوسط 1995–1999", "trend", (r) => (r.trend == null ? "—" : `${r.trend.toFixed(1)} مرة`), 1],
@@ -719,12 +719,12 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     // الثغرات والامتيازات في العلاقة نفسها
     const x1 = ab[1], x2 = ab[3], top = (lst, tot) => (lst?.[0] && tot ? lst[0][1] / tot : 0);
     const gaps = [
-      S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && `تجارة دون الوزن: اقتصادان تجاريان كبيران، والتبادل ${H.pct(S.shA)} من تجارة ${la} و${H.pct(S.shB)} من تجارة ${lb}.`,
-      !S.tot && `لا تجارة سلعية مسجّلة بينهما في ${S.Y[1]}.`,
+      !S.gap && S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && `تجارة دون الوزن: اقتصادان تجاريان كبيران، والتبادل ${H.pct(S.shA)} من تجارة ${la} و${H.pct(S.shB)} من تجارة ${lb}.`,
+      !S.tot && (S.gap ? `لا رقم لتجارتهما السلعية في ${S.Y[1]}، وغيابه لا يعني غياب التجارة: ${H.money(S.gap.v * 1000)} في ${S.gap.y}، آخر سنة مسجّلة.` : `لا تجارة سلعية مسجّلة بينهما في ${S.Y[1]}.`),
       x1 && x2 && Math.max(x1, x2) / Math.min(x1, x2) >= PR.imbalance[0] && `الميزان مختل: من ${la} إلى ${lb} ${H.money(x1)}، والعكس ${H.money(x2)}.`,
       top(ab[4], x1) >= PR.basket[0] && `سلة ${la} إلى ${lb} ضيقة: ${H.chAr(ab[4][0][0])} وحده ${H.pct(top(ab[4], x1))} منها.`,
       top(ab[5], x2) >= PR.basket[0] && `سلة ${lb} إلى ${la} ضيقة: ${H.chAr(ab[5][0][0])} وحده ${H.pct(top(ab[5], x2))} منها.`,
-      S.tot0 && S.tot < S.tot0 * 0.9 && `التجارة تراجعت ${H.chg(S.tot0, S.tot)} بين ${S.Y[0]} و${S.Y[1]}.`,
+      S.tot0 && S.tot && S.tot < S.tot0 * 0.9 && `التجارة تراجعت ${H.chg(S.tot0, S.tot)} بين ${S.Y[0]} و${S.Y[1]}.`,
       S.early > 0 && S.late > 0 && S.late < S.early && `التبادل اليوم أقل مما كان في أواخر التسعينيات (${Math.round((S.late / S.early) * 100)}٪ منه).`,
       !S.bilat.length && `لا معاهدة ثنائية بينهما في سجل ويكي بيانات (السجل جزئي: الغياب منه لا يعني الغياب في الواقع).`,
       XA && XB && !S.selShared.length && `لا تكتّل انتقائياً يجمعهما.`,
@@ -749,7 +749,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       S.stale && `تنبيه زمني: في ${S.stale} أعمال قتالية تمسّ هذه العلاقة، وهي أحدث من أرقام هذه الورقة: التجارة لسنة ${S.Y[1]}، والتصويت لدورة ${S.lA?.[0] ?? "—"}.`,
       !S.stale && S.posts.length && H.postTxt(S),
       S.tot ? `التجارة السلعية ${S.Y[1]}: ${H.money(S.tot)} (${H.chg(S.tot0, S.tot)} عن ${S.Y[0]}). ${lb} الشريك رقم ${S.rA} ${H.li(la)}، و${la} رقم ${S.rB} ${H.li(lb)}.` : "",
-      S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (آخر خمس سنوات).` : "",
+      S.early > 0 && S.late > 0 ? `على ثلاثين سنة: من متوسط ${Math.round(S.early)} مليون دولار سنوياً (1995–1999) إلى ${Math.round(S.late)} مليون (${S.gap ? `خمس سنوات تنتهي في ${S.gap.y}` : "آخر خمس سنوات"}).` : "",
       S.dist != null ? `التصويت: المسافة ${S.dist.toFixed(2)} (${H.distWord(S.dist)}) في ${S.lA[0]}${S.d0 != null && S.d1 != null ? `، بعد ${S.d0.toFixed(2)} في التسعينيات (${S.d1 < S.d0 ? "تقارب" : "تباعد"})` : ""}.` : "",
       `مجلس الأمن: ${la} ${H.count(S.A.unsc.length, H.RES)}، و${lb} ${H.count(S.B.unsc.length, H.RES)}${S.jointSC.length ? `، ومعاً ${H.count(S.jointSC.length, H.RES)}` : ""}. والمعاهدات المشتركة في السجل: ${H.count(S.both.length, H.TRT)}.`,
     ].filter(Boolean);
@@ -844,7 +844,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const usdE = (v2) => (v2 == null ? "—" : `${v2 < 0 ? "−" : ""}$${bigE(Math.abs(v2))}`);
     const moneyE = (k) => usdE(k * 1000);
     const pctE = (x) => (x >= 0.1 ? `${Math.round(x * 100)}%` : x >= 0.01 ? `${(x * 100).toFixed(1)}%` : x > 0 ? "under 1%" : "0%");
-    const chgE = (x0, x1) => (x0 > 0 ? (x1 / x0 >= 4 ? `×${Math.round(x1 / x0)}` : `${x1 >= x0 ? "+" : ""}${Math.round(((x1 - x0) / x0) * 100)}%`) : "—");
+    const chgE = (x0, x1) => (x0 > 0 && x1 > 0 ? (x1 / x0 >= 4 ? `×${Math.round(x1 / x0)}` : `${x1 >= x0 ? "+" : ""}${Math.max(-99, Math.round(((x1 - x0) / x0) * 100))}%`) : "—");
     const pplE = (n) => (n >= 1e6 ? `${nf(n / 1e6)} million` : nf(Math.round(n / 1e3) * 1e3, 0));
     const sgnE = (x) => `${x > 0 ? "+" : ""}${x.toFixed(1)}%`;
     const chE = (ch) => { if (M.chapter_en?.[ch]) return M.chapter_en[ch]; const n = Number(ch), i = M.sections.findIndex(([x, y]) => n >= x && n <= y); return i >= 0 ? M.sections_en[i] : `HS chapter ${ch}`; };
@@ -863,8 +863,8 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     // 1. Bottom line up front
     const bluf = [
       postE,
-      S.tot ? `Goods trade between ${la} and ${lb} in ${S.Y[1]} was about ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}): ${moneyE(ab[1])} from ${la} to ${lb} and ${moneyE(ab[3])} from ${lb} to ${la}. ${lb} is ${la}'s no. ${S.rA} trading partner (${pctE(S.shA)} of its trade); ${la} is ${lb}'s no. ${S.rB} (${pctE(S.shB)}).` : `No goods trade between ${la} and ${lb} is recorded in BACI for ${S.Y[1]}.`,
-      S.early > 0 && S.late > 0 ? `Over thirty years, their average annual trade ${S.late >= S.early ? `grew ${(S.late / S.early).toFixed(1)}-fold` : `fell to ${Math.round((S.late / S.early) * 100)}% of its level`} between the late 1990s ($${nf(Math.round(S.early), 0)} million) and the last five years ($${nf(Math.round(S.late), 0)} million).` : "",
+      S.tot ? `Goods trade between ${la} and ${lb} in ${S.Y[1]} was about ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}): ${moneyE(ab[1])} from ${la} to ${lb} and ${moneyE(ab[3])} from ${lb} to ${la}. ${lb} is ${la}'s no. ${S.rA} trading partner (${pctE(S.shA)} of its trade); ${la} is ${lb}'s no. ${S.rB} (${pctE(S.shB)}).` : S.gap ? `No figure for goods trade between ${la} and ${lb} in BACI for ${S.Y[1]}, which does not mean no trade: BACI is built from countries’ reports to the UN, and reports for the year may not have arrived. Last recorded year, ${S.gap.y}: about ${moneyE(S.gap.v * 1000)}.` : `No goods trade between ${la} and ${lb} is recorded in BACI for ${S.Y[1]}.`,
+      S.early > 0 && S.late > 0 ? `Over thirty years, their average annual trade ${S.late >= S.early ? `grew ${(S.late / S.early).toFixed(1)}-fold` : `fell to ${Math.round((S.late / S.early) * 100)}% of its level`} between the late 1990s ($${nf(Math.round(S.early), 0)} million) and the ${S.gap ? `five years to ${S.gap.y}` : "last five years"} ($${nf(Math.round(S.late), 0)} million).` : "",
       XA && XB ? (S.migAB || S.migBA ? `People: ${S.migAB ? `${pplE(S.migAB[1])} people born in ${la} live in ${lb}${S.migAB[0] ? ` (${pplE(S.migAB[0])} in 2010)` : ""}` : `no community of ${la}-born people above 500 is recorded in ${lb}`}; ${S.migBA ? `${pplE(S.migBA[1])} born in ${lb} live in ${la}` : `no community of ${lb}-born people above 500 is recorded in ${la}`} (UN, 2024).` : "People: no community above 500 is recorded in either direction (UN International Migrant Stock 2024).") : "",
       S.dist != null ? `In the UN General Assembly (${S.lA[0]}), the distance between their ideal points is ${S.dist.toFixed(2)}; ${Math.round(S.closer * 100)}% of states vote closer to ${la} than ${lb} does${S.d0 != null && S.d1 != null ? `, and they have ${S.d1 < S.d0 ? "converged" : "diverged"} since the 1990s (from ${S.d0.toFixed(2)} to ${S.d1.toFixed(2)})` : ""}.` : "",
       `Treaty record (Wikidata, partial): ${S.both.length ? `${S.both.length} shared ${S.both.length === 1 ? "treaty" : "treaties"}${S.bilat.length ? `, ${S.bilat.length} bilateral` : S.both.length === 1 ? ", multilateral" : ", all multilateral"}${S.newPact ? `, the latest small-party one being “${S.newPact.en}” (${S.newPact.y}, ${S.newPact.n} parties)` : ""}` : "no shared treaty recorded"}. UN Security Council resolutions concerning ${la}: ${S.A.unsc.length}; ${lb}: ${S.B.unsc.length}${S.jointSC.length ? `; both: ${S.jointSC.length}` : ""}.`,
@@ -930,19 +930,19 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ...(S.ev ?? []).filter((e) => e.en).slice(0, 3).map((e) => `${e.date}: ${e.en}`),
       S.stale && `Timing: hostilities affecting this relationship in ${S.stale} are more recent than the figures in this paper (trade ${S.Y[1]}, voting ${S.lA?.[0] ?? "—"}).`,
       S.tot ? `Goods trade ${S.Y[1]}: ${moneyE(S.tot)} (${chgE(S.tot0, S.tot)} on ${S.Y[0]}). ${lb} is ${la}'s no. ${S.rA} partner; ${la} is ${lb}'s no. ${S.rB}.` : "",
-      S.early > 0 && S.late > 0 ? `Over thirty years: from an average of $${nf(Math.round(S.early), 0)} million a year (1995–1999) to $${nf(Math.round(S.late), 0)} million (last five years).` : "",
+      S.early > 0 && S.late > 0 ? `Over thirty years: from an average of $${nf(Math.round(S.early), 0)} million a year (1995–1999) to $${nf(Math.round(S.late), 0)} million (${S.gap ? `five years to ${S.gap.y}` : "last five years"}).` : "",
       S.dist != null ? `Voting: distance ${S.dist.toFixed(2)} (${window.relationsHelpers.distWord(S.dist, true)}) in ${S.lA[0]}${S.d0 != null && S.d1 != null ? `, after ${S.d0.toFixed(2)} in the 1990s (${S.d1 < S.d0 ? "convergence" : "divergence"})` : ""}.` : "",
       `Security Council: ${S.A.unsc.length} resolutions concern ${la} and ${S.B.unsc.length} concern ${lb}${S.jointSC.length ? `; ${S.jointSC.length} concern both` : ""}. Shared treaties in the record: ${S.both.length}.`,
     ].filter(Boolean);
     // 7. Gaps, 8. leverage
     const x1 = ab[1], x2 = ab[3], top = (lst, t) => (lst?.[0] && t ? lst[0][1] / t : 0);
     const gaps = [
-      S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && `Trade below weight: two large trading economies, with mutual trade at ${pctE(S.shA)} of ${la}'s trade and ${pctE(S.shB)} of ${lb}'s.`,
-      !S.tot && `No goods trade recorded between them in ${S.Y[1]}.`,
+      !S.gap && S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && `Trade below weight: two large trading economies, with mutual trade at ${pctE(S.shA)} of ${la}'s trade and ${pctE(S.shB)} of ${lb}'s.`,
+      !S.tot && (S.gap ? `No figure for their goods trade in ${S.Y[1]}, which does not mean no trade: ${moneyE(S.gap.v * 1000)} in ${S.gap.y}, the last recorded year.` : `No goods trade recorded between them in ${S.Y[1]}.`),
       x1 && x2 && Math.max(x1, x2) / Math.min(x1, x2) >= PR.imbalance[0] && `Imbalanced: ${moneyE(x1)} from ${la} to ${lb} against ${moneyE(x2)} the other way.`,
       top(ab[4], x1) >= PR.basket[0] && `Narrow basket from ${la} to ${lb}: ${chE(ab[4][0][0])} alone is ${pctE(top(ab[4], x1))} of it.`,
       top(ab[5], x2) >= PR.basket[0] && `Narrow basket from ${lb} to ${la}: ${chE(ab[5][0][0])} alone is ${pctE(top(ab[5], x2))} of it.`,
-      S.tot0 && S.tot < S.tot0 * 0.9 && `Trade fell ${chgE(S.tot0, S.tot)} between ${S.Y[0]} and ${S.Y[1]}.`,
+      S.tot0 && S.tot && S.tot < S.tot0 * 0.9 && `Trade fell ${chgE(S.tot0, S.tot)} between ${S.Y[0]} and ${S.Y[1]}.`,
       S.early > 0 && S.late > 0 && S.late < S.early && `Trade today is below its late-1990s level (${Math.round((S.late / S.early) * 100)}% of it).`,
       !S.bilat.length && "No bilateral treaty between them in the Wikidata record (the record is partial: absence there is not absence in fact).",
       XA && XB && !S.selShared.length && "No selective bloc brings them together.",
@@ -964,7 +964,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
     const pa = P[0].pop && { y: P[0].pop[4] }, pb = P[1].pop && { y: P[1].pop[4] };
     const angles = [
       pa && pb && Math.abs(pa.y - pb.y) >= G.age_gap && ["Demographic complement", `Median age in 2050: ${la} ${Math.round(pa.y)}, ${lb} ${Math.round(pb.y)}. ${pa.y < pb.y ? la : lb} is much younger: room for skills, education and labour mobility.`],
-      S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && ["Trade below weight", `Both trade more than ${moneyE(G.big_trader_kusd)}, yet mutual trade is ${pctE(S.shA)} of ${la}'s and ${pctE(S.shB)} of ${lb}'s.`],
+      !S.gap && S.totA > G.big_trader_kusd && S.totB > G.big_trader_kusd && S.shA < G.low_share && S.shB < G.low_share && ["Trade below weight", `Both trade more than ${moneyE(G.big_trader_kusd)}, yet mutual trade is ${pctE(S.shA)} of ${la}'s and ${pctE(S.shB)} of ${lb}'s.`],
       P[0].knots.length && P[1].knots.length ? ["Corridor keepers", `${la} holds ${and(P[0].knots)}, and ${lb} holds ${and(P[1].knots)}: room for ports, logistics and marine insurance.`] : (P[0].knots.length || P[1].knots.length) && ["A corridor in the equation", `${P[0].knots.length ? la : lb} holds ${and(P[0].knots.length ? P[0].knots : P[1].knots)}: a geographic card in any logistics partnership.`],
       S.dist != null && S.dist <= G.close_unga && ["Convergence in forums", `Voting distance ${S.dist.toFixed(2)}: similar patterns allow coordination in multilateral forums.`],
       S.dist != null && S.dist >= G.far_unga && ["Divergence in forums", `Voting distance ${S.dist.toFixed(2)}: multilateral coordination is harder; bilateral and economic entry points work better.`],

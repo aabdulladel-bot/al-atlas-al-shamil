@@ -664,6 +664,7 @@ body.rel-open { overflow: hidden; }
 .ev-k { font-size: 11.5px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); margin-inline-end: 4px; }
 .ev-k.war { color: var(--rose); border-color: var(--rose); }
 .ev-k.truce { color: var(--accent); border-color: var(--accent); }
+.ev-k.humanitarian { color: var(--warm); border-color: var(--warm); }
 /* روابط طويلة في صفحة المنهج كانت توسّع الصفحة في الجوال */
 #v-method a { overflow-wrap: anywhere; }
 
