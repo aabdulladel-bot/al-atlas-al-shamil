@@ -20,7 +20,8 @@ await new Promise((ok) => srv.listen(0, "127.0.0.1", ok));
 const URL0 = `http://127.0.0.1:${srv.address().port}/index.html`;
 const J = async (p) => JSON.parse(await readFile(join(ROOT, "data/rr", p), "utf8"));
 const RR = await J("countries.json"), cs = Object.values(RR.countries), ev = Object.keys((await J("events.json")).pairs), bl = Object.keys((await J("blocs.json")).blocs);
-const claimsOf = Object.fromEntries(await Promise.all(cs.map(async (c) => [c.id, (await J(`d/${c.id}.json`)).claims.length])));
+const claimsOf = {}, eventsOf = {};
+await Promise.all(cs.map(async (c) => { const d = await J(`d/${c.id}.json`); claimsOf[c.id] = d.claims.length; eventsOf[c.id] = (d.events ?? []).length; }));
 const post = cs.filter((c) => c.post).map((c) => c.id);
 const fixed = ["#/", "#/countries", "#/orbit/SAU", "#/wall", "#/blocs", "#/energy", "#/method", "#/changes", "#/compare/SAU/EGY,TUR,IDN"];
 // زوجان لهما إرث جزئي في موضع العمران: لا يجوز أن تقول الصفحة «لا إرث سياسي مشترك» (السعودية وتركيا والعثمانيون)
@@ -59,8 +60,8 @@ async function crawl(tag, { vp, list }) {
     const r = await p.evaluate(([kind, id]) => {
       const v = document.querySelector("#rel:not([hidden])") || document.querySelector(".view:not([hidden])"), t = v.innerText;
       return { junk: t.match(/.{0,25}(undefined|NaN|\[object|Infinity).{0,25}/g), fail: /تعذّر تحميل/.test(t), over: document.documentElement.scrollWidth - innerWidth,
-        old: /لم يمتلئ فراغه|not refilled by/.test(t), none: /لا إرث سياسي مشترك في|No shared political heritage/.test(t), neg: /فائض -|تستورد -/.test(t),
-        ev: !!v.querySelector(".rl-ev"), noev: /لم نسجّل أحداثاً لهذه الدولة/.test(t), logi: /شراكة لوجستية/.test(t), first: /القتال أولاً/.test(t), warn: t.includes("تنبيه زمني"),
+        old: /لم يمتلئ فراغه|not refilled by/.test(t), none: /لا إرث سياسي مشترك في|No shared political heritage/.test(t), cut: /-100[٪%]/.test(t), neg: /فائض -|تستورد -/.test(t),
+        ev: !!v.querySelector(".rl-ev"), evn: v.querySelectorAll("#dz-events .rl-ev > li").length, noev: /لم نسجّل أحداثاً لهذه الدولة/.test(t), logi: /شراكة لوجستية/.test(t), first: /القتال أولاً/.test(t), warn: t.includes("تنبيه زمني"),
         li: v.querySelectorAll('.lst a[href^="map.html#c"], .fs-list a[href^="map.html#c"]').length, gr: v.querySelectorAll(".cg .chip.grade").length,
         weak: v.querySelectorAll(".cg .grade-4, .cg .grade-5, .cg .grade-6").length, why: v.querySelectorAll(".cg-w").length };
     }, [kind, id]);
@@ -69,11 +70,13 @@ async function crawl(tag, { vp, list }) {
     if (/^(rel|paper|paper-en)$/.test(kind) && r.none && heirs(id)) bad.push(`${tag} ${h}: «لا إرث مشترك» وفي البيانات كيان جمع موضع عمرانهما`);
     if (kind === "c" && !r.ev && !r.noev) bad.push(`${tag} ${h}: لا أحداث ولا تنبيه إلى غيابها`);
     if (r.first && r.logi) bad.push(`${tag} ${h}: زاوية شراكة لوجستية بين متقاتلين`);
+    if (r.cut) bad.push(`${tag} ${h}: «-100٪» وهي غياب رقم لا انقطاع تجارة`);
     if (r.neg) bad.push(`${tag} ${h}: قائمة الطاقة فيها دولة من الجهة الأخرى`);
     if (r.fail) bad.push(`${tag} ${h}: تعذّر تحميل بياناتها`);
     if (r.over > 1) bad.push(`${tag} ${h}: تمرير أفقي ${r.over} بكسل`);
     if ((kind === "c" || kind === "rel") && (r.li !== r.gr || r.weak !== r.why)) bad.push(`${tag} ${h}: ${r.li} شاهداً و${r.gr} درجة، و${r.weak} ضعيفاً و${r.why} سبباً`);
     if (kind === "c" && r.li !== claimsOf[id]) bad.push(`${tag} ${h}: ${r.li} شاهداً في الصفحة و${claimsOf[id]} في بياناتها`);
+    if (kind === "c" && r.evn !== eventsOf[id]) bad.push(`${tag} ${h}: ${r.evn} حدثاً في الصفحة و${eventsOf[id]} في بياناتها`);
     if (kind === "rel" && !r.ev) bad.push(`${tag} ${h}: أحداث الزوج لا تظهر`);
     if (kind === "c" && post.includes(id) && !(r.ev && r.warn)) bad.push(`${tag} ${h}: التنبيه الزمني أو الأحداث لا تظهر`);
   }

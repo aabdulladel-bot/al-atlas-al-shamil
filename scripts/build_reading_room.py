@@ -359,7 +359,8 @@ def check_second(refs, what):
 
 
 def pair_events():
-    """أحداث مفصلية بين أزواج الدول (scripts/config/pair_events.json) بمصادرها واقتباساتها المطابقة، لمختبر العلاقة وورقة المبادرة."""
+    """أحداث مفصلية بين أزواج الدول (scripts/config/pair_events.json) بمصادرها واقتباساتها المطابقة، لمختبر العلاقة وورقة المبادرة.
+    ومفتاح من دولة واحدة حدثٌ داخلها (حرب أهلية): يظهر في ملفها وحده، ولا يدخل أحداث الأزواج."""
     cfg = json.loads((ROOT / "scripts/config/pair_events.json").read_text(encoding="utf-8"))
     out, by = {}, {}
     for key, evs in cfg.items():
@@ -382,7 +383,8 @@ def pair_events():
             for iso in key.split("-"):  # أحداث كل دولة: الواقعة الواحدة مع أكثر من دولة سطر واحد
                 x = by.setdefault(iso, {}).setdefault(e["ar"], {"when": when, "date": e["date"], "with": [], "ar": e["ar"], "source": e["source"], "kind": e["kind"], "on": iso in e.get("on", []), "more": e["more"], "note": e.get("note")})
                 x["with"] += [o for o in key.split("-") if o != iso and o not in x["with"]]
-        out["-".join(sorted(key.split("-")))] = [x for _, x in sorted(keyed, key=lambda t: t[0], reverse=True)]
+        if "-" in key:
+            out["-".join(sorted(key.split("-")))] = [x for _, x in sorted(keyed, key=lambda t: t[0], reverse=True)]
     by = {iso: sorted(xs.values(), key=lambda x: x["when"], reverse=True) for iso, xs in by.items()}
     return {"_meta": {"note": cfg["_meta"]["note"]}, "pairs": out}, by
 
@@ -402,14 +404,14 @@ def time_warnings(countries, by):
     end, ty = conflict_end(), RI["_meta"]["trade_years"][1]
     for c in countries.values():
         evs = by.get(c["id"], [])
-        c["events"] = [[x["date"], x["with"], x["ar"], x["source"], x["kind"], 1 if x["on"] else 0, x["more"], x["note"]] for x in evs[:10]] or None
+        c["events"] = [[x["date"], x["with"], x["ar"], x["source"], x["kind"], 1 if x["on"] else 0, x["more"], x["note"]] for x in evs] or None
         late = sorted({x["date"][:4] for x in evs if x["on"] and x["kind"] == "war" and int(x["date"][:4]) > end})
         lines = []
         if late:
             c["post"] = int(late[-1])
             uy = next((ri["unga"][0] for ri in RI["countries"].values() if ri["id"] == c["id"] and ri["unga"] and ri["unga"][0]), None)
             lines.append(f"تنبيه زمني: وصلت أعمال قتالية إلى أرضها أو أجوائها في {' و'.join(late)}، وأرقام هذا الملف أقدم منها: النزاع حتى {end}، والتجارة السلعية {ty}"
-                         f"{f'، والتصويت {uy}' if uy else ''}. فموقعها على المصفوفة لا يرى هذه الحرب بعد.")
+                         f"{f'، والتصويت {uy}' if uy else ''}. فموقعها على المصفوفة لا يرى قتال {' و'.join(late)}.")
         if evs:
             lines.append(f"آخر حدث مفصلي موثّق ({evs[0]['date']}): {evs[0]['ar']}.")
         if lines and c.get("bluf"):

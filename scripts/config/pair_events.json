@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "note": "أحداث مفصلية في علاقات أزواج الدول: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً. الحدث واقعة موثّقة لا حكم عليها. kind: نوع الواقعة (war أعمال قتالية، truce هدنة أو اتفاق لإنهائها، diplomacy علاقات، economy اقتصاد). on: الدول التي ضُربت أرضها أو أجواؤها في الواقعة بنص المصدر، فيُنبَّه في ملفها إلى أن بيانات النزاع والتجارة أقدم من ذلك. second: مصدر ثانٍ مستقل عن الأول (خبر صحفي أو وثيقة أممية)، إحالةً بلا استخراج: الرابط وتاريخ المطابقة وبصمة الاقتباس quote_sha256، والاقتباس ونسخة الصفحة في private/references/events2/ يُطابَقان عند البناء إن وُجدا. note: تحفظ يُعرض مع الواقعة (نفي، أو اختلاف في التاريخ أو الحصيلة). وواقعة مصدرها الأول خبر صحفي تحمل quote_sha256 بدل quote.",
+  "note": "أحداث مفصلية في علاقات أزواج الدول، وداخل الدولة الواحدة: سياق لا تقوله الأرقام (اتفاق، قطيعة، عودة علاقات، حرب). لكل حدث تاريخه ونصه العربي ومصدره واقتباس مطابق من المصدر، ونسخة المصدر في private/references/ يُطابَق فيها الاقتباس عند البناء إن وُجدت. المفتاح رمزا الدولتين مرتبين أبجدياً، أو رمز دولة واحدة لحدث داخلها (حرب أهلية) فيظهر في ملفها وحده. والهجوم الذي يُختلف في منطلقه يُسجَّل تحت الدولة التي وقع فيها، لا قتالاً بين دولتين. الحدث واقعة موثّقة لا حكم عليها. kind: نوع الواقعة (war أعمال قتالية، truce هدنة أو اتفاق لإنهائها، diplomacy علاقات، economy اقتصاد، politics سياسة أو قرار أو موقف، humanitarian أزمة إنسانية). on: الدول التي ضُربت أرضها أو أجواؤها في الواقعة بنص المصدر، فيُنبَّه في ملفها إلى أن بيانات النزاع والتجارة أقدم من ذلك. second: مصدر ثانٍ مستقل عن الأول (خبر صحفي أو وثيقة أممية)، إحالةً بلا استخراج: الرابط وتاريخ المطابقة وبصمة الاقتباس quote_sha256، والاقتباس ونسخة الصفحة في private/references/events2/ يُطابَقان عند البناء إن وُجدا. note: تحفظ يُعرض مع الواقعة (نفي، أو اختلاف في التاريخ أو الحصيلة). وواقعة مصدرها الأول خبر صحفي تحمل quote_sha256 بدل quote.",
   "checked": "2026-12-22"
  },
  "SAU-YEM": [
@@ -974,6 +974,184 @@
      "quote_sha256": "b7302d9d4c5c30189aed90fbdfae08395b612ca8ec4f832c2afcaf85d6377422"
     }
    ]
+  }
+ ],
+ "SDN": [
+  {
+   "date": "2023-04-15",
+   "kind": "war",
+   "on": [
+    "SDN"
+   ],
+   "ar": "اندلع القتال بين الجيش السوداني وقوات الدعم السريع في الخرطوم ومدن أخرى",
+   "en": "Fighting broke out between the Sudanese army and the Rapid Support Forces in Khartoum and other cities.",
+   "source": "https://en.wikipedia.org/wiki/Sudanese_civil_war_(2023–present)",
+   "snapshot": "private/references/events/Sudanese_civil_war_(2023–present).wikitext",
+   "quote": "Fighting began on 15 April 2023 following a power struggle within the transitional administration established after the",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2023/4/15/army-and-rival-forces-clash-as-power-struggle-rocks-sudan",
+     "checked": "2026-12-31",
+     "quote_sha256": "b8a771d2003c98485073045dd86a6e50419bfc6cc0201fe9ef105c3fcc62403a"
+    }
+   ],
+   "note": "يتبادل الطرفان الاتهام ببدء القتال"
+  },
+  {
+   "date": "2023-05-12",
+   "kind": "truce",
+   "ar": "وقّع الجيش وقوات الدعم السريع في جدة إعلاناً لحماية المدنيين بوساطة سعودية وأمريكية، بلا اتفاق على وقف إطلاق النار",
+   "en": "The army and the Rapid Support Forces signed a declaration in Jeddah on protecting civilians, mediated by Saudi Arabia and the United States, without a ceasefire.",
+   "source": "https://www.aljazeera.com/news/2023/5/12/rival-factions-in-sudan-agree-to-protect-civilians-us-official",
+   "quote_sha256": "334150c6f7a809c6e1b7dda92e2843526a498fcc31cb35c30ebe925440e1fafb",
+   "note": "تؤرّخ ويكيبيديا اتفاق جدة بـ20 مايو، وهو تاريخ هدنة الأسبوع التي وُقّعت بعد الإعلان"
+  },
+  {
+   "date": "2024-06-13",
+   "kind": "politics",
+   "ar": "طالب مجلس الأمن قوات الدعم السريع بوقف حصار الفاشر، بأغلبية 14 صوتاً وامتناع روسيا (القرار 2736)",
+   "en": "The Security Council demanded that the Rapid Support Forces halt the siege of El Fasher, by 14 votes with Russia abstaining (resolution 2736).",
+   "source": "https://www.aljazeera.com/news/2024/6/13/un-security-council-demands-end-to-siege-of-el-fasher-in-sudans-darfur",
+   "quote_sha256": "49606b7f18d973a6df09ce7ce22010dbb5b2491315fad873d5749862941e367f"
+  },
+  {
+   "date": "2024-08-01",
+   "kind": "humanitarian",
+   "ar": "أكدت لجنة مراجعة المجاعة وقوع المجاعة في مخيم زمزم للنازحين قرب الفاشر",
+   "en": "The Famine Review Committee determined that famine was under way in the Zamzam displacement camp near El Fasher.",
+   "source": "https://en.wikipedia.org/wiki/Famine_in_Sudan_(2024–present)",
+   "snapshot": "private/references/events/Famine_in_Sudan_(2024–present).wikitext",
+   "quote": "On 1 August 2024, the Global Famine Review Committee officially determined that there were [[Integrated Food Security Phase Classification|IPC Phase 5]] famine conditions",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2024/8/1/global-hunger-monitor-declares-famine-in-camp-in-sudans-north-darfur",
+     "checked": "2026-12-31",
+     "quote_sha256": "e774a077ac4a37170805a7034aa4e680c94700de0b7cafa22e8bb8d203dad2b1"
+    }
+   ],
+   "note": "رفضت الحكومة السودانية نتائج لاحقة للجهة نفسها في ديسمبر 2024"
+  },
+  {
+   "date": "2025-01-07",
+   "kind": "politics",
+   "ar": "أعلنت الولايات المتحدة أنها خلصت إلى أن قوات الدعم السريع وميليشيات متحالفة معها ارتكبت إبادة جماعية، وفرضت عقوبات على قائدها",
+   "en": "The United States said it had determined that the Rapid Support Forces and allied militias committed genocide, and sanctioned the group’s leader.",
+   "source": "https://en.wikipedia.org/wiki/Sudanese_civil_war_(2023–present)",
+   "snapshot": "private/references/events/Sudanese_civil_war_(2023–present).wikitext",
+   "quote": "On 7 January 2025, the U.S. said it had determined that the RSF and allied militias committed genocide in Sudan",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/1/7/us-says-sudans-rsf-committed-genocide-announces-sanctions-on-leaders",
+     "checked": "2026-12-31",
+     "quote_sha256": "2521d46d94fd1b2b8768ff41f7de89b5c8d269ebd91762472ed90f48d4c2e9d4"
+    }
+   ],
+   "note": "هذا توصيف الإدارة الأمريكية لا حكم محكمة، وترفضه قوات الدعم السريع"
+  },
+  {
+   "date": "2025-03-26",
+   "kind": "war",
+   "on": [
+    "SDN"
+   ],
+   "ar": "أعلن قائد الجيش عبد الفتاح البرهان استعادة الخرطوم من قوات الدعم السريع",
+   "en": "Army chief Abdel Fattah al-Burhan declared Khartoum retaken from the Rapid Support Forces.",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Khartoum_(2023–2025)",
+   "snapshot": "private/references/events/Battle_of_Khartoum_(2023–2025).wikitext",
+   "quote": "announced at the presidential palace that the SAF had taken control of the city",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/3/26/sudan-armed-forces-retakes-khartoum-airport-from-rsf",
+     "checked": "2026-12-31",
+     "quote_sha256": "fd8ac2cf007bd9ac3503af7718436e1ea547b0fc8a9be4631ce75b0b07b826b6"
+    }
+   ],
+   "note": "بقيت جيوب لقوات الدعم السريع بعد الإعلان، وتؤرّخ ويكيبيديا نهاية القتال في ولاية الخرطوم بـ20 مايو 2025"
+  },
+  {
+   "date": "2025-04-15",
+   "kind": "politics",
+   "ar": "أعلنت قوات الدعم السريع قيام حكومة موازية في مناطق سيطرتها باسم «حكومة السلام والوحدة»",
+   "en": "The Rapid Support Forces declared a rival “Government of Peace and Unity” in areas under their control.",
+   "source": "https://www.aljazeera.com/news/2025/4/15/sudan-paramilitary-declares-rival-government-two-years-into-civil-war",
+   "quote_sha256": "485884a86ed16dd81af4f48b631ed91e3c8e2f06316eb9fea1934dc8c6808249",
+   "note": "سبق الإعلانَ ميثاقٌ وُقّع في نيروبي في فبراير 2025"
+  },
+  {
+   "date": "2025-10-26",
+   "kind": "war",
+   "on": [
+    "SDN"
+   ],
+   "ar": "سقطت الفاشر، آخر معقل كبير للجيش في دارفور، بيد قوات الدعم السريع بعد حصار بدأ في أبريل 2024",
+   "en": "El Fasher, the army’s last major stronghold in Darfur, fell to the Rapid Support Forces after a siege that began in April 2024.",
+   "source": "https://en.wikipedia.org/wiki/Sudanese_civil_war_(2023–present)",
+   "snapshot": "private/references/events/Sudanese_civil_war_(2023–present).wikitext",
+   "quote": "On 26 October 2025, the city fell to the RSF",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2025/10/28/sudan-army-announces-withdrawal-from-el-fasher-un-warns-of-rsf-atrocities",
+     "checked": "2026-12-31",
+     "quote_sha256": "8e6d46c8f5364fef91c49d5570d55611455825932b11fa9eecc22a893048ae7a"
+    }
+   ],
+   "note": "أعلن الجيش انسحابه في 27 أكتوبر. ورافقت السقوطَ تقارير عن قتل جماعي للمدنيين، وتتباين تقديرات الضحايا تبايناً واسعاً فلا نذكر حصيلة"
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "war",
+   "on": [
+    "SDN"
+   ],
+   "ar": "أعلن الجيش السوداني صد هجوم لقوات الدعم السريع في ولاية القضارف قال إنه جاء عبر الحدود الإثيوبية، وأُغلق معبر القلابات",
+   "en": "The Sudanese army said it repelled a Rapid Support Forces attack in Gedaref State that it said came across the Ethiopian border; the Gallabat crossing was closed.",
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_the_Sudanese_civil_war_(2026)",
+   "snapshot": "private/references/events/Timeline_of_the_Sudanese_civil_war_(2026).wikitext",
+   "quote": "The SAF reported repelling a [[2026 Al-Qadarif border conflict|cross-border RSF assault]] from Ethiopia in [[Gedaref (state)|Gedaref State]]",
+   "second": [
+    {
+     "name": "الجزيرة",
+     "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia",
+     "checked": "2026-12-31",
+     "quote_sha256": "f5c5f890b520f5075baaa87c15c935e3c1ec9e14fc69069935dc6984a0a35120"
+    }
+   ],
+   "note": "تنفي إثيوبيا انطلاق الهجوم من أرضها، وأعلنت قوات الدعم السريع سيطرتها على القلابات خلافاً لرواية الجيش"
+  }
+ ],
+ "ARE-SDN": [
+  {
+   "date": "2025-05-06",
+   "kind": "diplomacy",
+   "ar": "أعلنت السلطات السودانية الموالية للجيش قطع علاقاتها بالإمارات، واتهمتها بالوقوف وراء هجمات على بورتسودان",
+   "en": "Sudan’s army-backed authorities announced the severing of ties with the United Arab Emirates, accusing it of being behind attacks on Port Sudan.",
+   "source": "https://www.aljazeera.com/features/2025/5/13/drones-gold-and-threats-sudans-war-raises-regional-tension",
+   "quote_sha256": "d540e9899a535873b18e9ae467fb95aaac22039260dbbfc928e4001bea6f24d0",
+   "note": "تنفي الإمارات تسليح قوات الدعم السريع، وقالت إن البيان لن يمسّ علاقتها بالسودان"
+  },
+  {
+   "date": "2026-12-02",
+   "kind": "diplomacy",
+   "ar": "انسحبت الإمارات من الرباعية المعنية بإنهاء حرب السودان (مع الولايات المتحدة والسعودية ومصر)",
+   "en": "The United Arab Emirates withdrew from the Quad on ending Sudan’s war (with the United States, Saudi Arabia and Egypt).",
+   "source": "https://www.aljazeera.com/news/2026/12/2/uae-withdraws-from-quad-group-set-up-to-end-war-in-sudan",
+   "quote_sha256": "44322368285e217a7d2baf67871b261657986f2dfff530989d772ab94b5393d2"
+  }
+ ],
+ "ETH-SDN": [
+  {
+   "date": "2026-12-27",
+   "kind": "diplomacy",
+   "ar": "أعلن مجلس الأمن والدفاع السوداني إثيوبيا «دولة معتدية» بعد هجوم لقوات الدعم السريع في القضارف قال إنه انطلق من أرضها",
+   "en": "Sudan’s Security and Defence Council declared Ethiopia an “aggressor state” after a Rapid Support Forces attack in Gedaref that it said was launched from Ethiopian territory.",
+   "source": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+   "quote_sha256": "545869a405bd69ceb2f720a1efc8c27b0da12f39a6abb68e3ee22c9d8b90564b",
+   "note": "تنفي إثيوبيا انطلاق الهجوم من أرضها. وتؤرّخ الجزيرة الإعلان في تقرير لاحق بالسبت 26 ديسمبر"
   }
  ]
 }
