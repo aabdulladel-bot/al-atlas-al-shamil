@@ -47,7 +47,7 @@
     // ما يُراقَب: إشارات الطريق إلى القطب المقابل على كل محور، أي ما ينقل البلد إلى سيناريو آخر (من ورشة السيناريوهات)
     const sc = F._meta.scenarios.find((x) => x.id === c.scenario);
     const watch = sc ? F._meta.signposts.filter((sg) => sg.pole !== sc.poles[sg.uncertainty]).map((sg) => `<li>${esc(sg.observable)}${c.edge.includes(sg.uncertainty) ? " <small>(البلد قريب من الحد على هذا المحور)</small>" : ""}</li>`).join("") : "";
-    const exp = F._meta.experimental?.on ? `<p class="fs-exp"><span class="chip fs-tag weak">تجريبية</span> ${esc(F._meta.experimental.why)}</p>` : "";
+    const exp = F._meta.experimental?.on ? `<p class="fs-exp"><span class="chip fs-tag weak">تجريبية</span> ${esc(F._meta.experimental.why)}</p>${F._meta.experimental.backtest ? `<p class="fs-exp"><b>اختبارها على الماضي:</b> ${esc(F._meta.experimental.backtest)} <a href="index.html#/method">صفحة المنهج</a></p>` : ""}` : "";
     return `${exp}<div class="rd-bluf" role="note"><span class="rd-k">الخلاصة أولاً</span>${c.bluf.map((l) => `<p>${esc(l)}</p>`).join("")}</div>
       ${matrix(c)}
       ${why ? `<h4 class="dp-h">لماذا هذا الموقع</h4>${why}` : ""}
@@ -93,7 +93,7 @@
     const list = (sid) => Object.entries(F.countries).filter(([, c]) => c.scenario === sid)
       .sort((a, b) => Math.min(Math.abs(b[1].axes.u_state - F._meta.split), Math.abs(b[1].axes.u_exchange - F._meta.split)) - Math.min(Math.abs(a[1].axes.u_state - F._meta.split), Math.abs(a[1].axes.u_exchange - F._meta.split)));
     const chips = (sid) => list(sid).map(([n, c]) => `<button type="button" class="chip dp-partner" data-country="${esc(n)}"${c.edge.length ? ` title="قريب من الحد"` : ""}>${esc(c.ar)}${c.edge.length ? " ·" : ""}</button>`).join(" ");
-    const exp = F._meta.experimental?.on ? `<p class="fs-exp"><span class="chip fs-tag weak">تجريبية</span> ${esc(F._meta.experimental.why)}</p>` : "";
+    const exp = F._meta.experimental?.on ? `<p class="fs-exp"><span class="chip fs-tag weak">تجريبية</span> ${esc(F._meta.experimental.why)}</p>${F._meta.experimental.backtest ? `<p class="fs-exp"><b>اختبارها على الماضي:</b> ${esc(F._meta.experimental.backtest)} <a href="index.html#/method">صفحة المنهج</a></p>` : ""}` : "";
     const secs = (id === "all" ? S : S.filter((s) => s.id === id)).map((s) => `<section class="card-sec"><h3>${esc(s.name)} <small>(${list(s.id).length} دولة)</small></h3><p class="sub">${esc(s.narrative)}</p><div class="chips">${chips(s.id)}</div></section>`).join("");
     const one = S.find((s) => s.id === id);
     openCard(`<header class="card-head"><h2>${one ? `سيناريو «${esc(one.name)}»` : "مصفوفة السيناريوهات الأربعة"}</h2><div class="chips"><span class="chip">عدسة الاستشراف</span><span class="chip">${F._meta.counts.placed} دولة على المصفوفة</span></div></header>${exp}${secs}

@@ -57,6 +57,7 @@ async function crawl(tag, { vp, list }) {
       return true;
     }, [kind, id, h], { timeout: 10000 }).then(() => true, () => false);
     if (!ok) { bad.push(`${tag} ${h}: لم تكتمل الصفحة`); continue; }
+    if (["#/", "#/method"].includes(h) && !(await p.evaluate((t) => document.querySelector(".view:not([hidden])").textContent.includes(t), RR._meta.backtest.head))) bad.push(`${tag} ${h}: نتيجة الاختبار على الماضي غائبة`);
     const r = await p.evaluate(([kind, id]) => {
       const v = document.querySelector("#rel:not([hidden])") || document.querySelector(".view:not([hidden])"), t = v.innerText;
       return { junk: t.match(/.{0,25}(undefined|NaN|\[object|Infinity).{0,25}/g), fail: /تعذّر تحميل/.test(t), over: document.documentElement.scrollWidth - innerWidth,

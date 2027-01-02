@@ -532,6 +532,15 @@ body.rel-open { overflow: hidden; }
 }
 /* المنهج والمصادر */
 .mt-list { line-height: 1.9; padding-inline-start: 22px; max-width: 900px; }
+.bt-note { margin: 8px 0 0; }
+.bt-wrap { overflow-x: auto; max-width: 760px; }
+.bt-t { width: 100%; border-collapse: collapse; font-size: 14px; }
+.bt-t caption { text-align: start; font-size: 13px; color: var(--muted); padding-bottom: 8px; line-height: 1.7; }
+.bt-t th, .bt-t td { text-align: start; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.bt-t thead th { font-size: 12px; color: var(--muted); }
+.bt-t tbody th { font-weight: 600; }
+.bt-t td small { display: block; font-size: 11px; color: var(--muted); }
+.bt-t tr.on th, .bt-t tr.on td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .mt-tools { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
 .mt-tools p { font-size: 14px; line-height: 1.8; color: var(--ink); }
 .mt-tier { font: 800 16px var(--font-d); margin: 18px 0 6px; color: var(--warm); }

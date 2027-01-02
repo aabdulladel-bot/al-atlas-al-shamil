@@ -31,6 +31,8 @@
     const tip = `${yearText(y)}: ${k ? (e?.ar ?? k) : "لا كيان يبلغ الربع"}`;
     return `<${tagName} class="${cls}" style="--h:${k ? hue(k) : 0}" title="${esc(tip)}" data-tip="${esc(tip)}"${link ? ` href="map.html#t${String(y) === "modern" ? "now" : String(y).startsWith("-") ? `b${-y}` : y}"` : ""}></${tagName}>`;
   }).join("");
+  // نتيجة الاختبار على الماضي (analysis/backtest/summary.json): تظهر بجانب المصفوفة أينما عُرضت
+  const btNote = () => D._meta.backtest ? `<p class="note bt-note"><b>هل تتنبأ؟</b> ${esc(D._meta.backtest.head)} <a href="#/method">نتيجة اختبارها على الماضي</a></p>` : "";
   const scChip = (c) => { const s = scOf(c.sc); return s ? `<span class="sc-chip"><i style="background:${SC_COLOR[s.id]}"></i>${esc(s.name)}${c.edge?.length ? " · على الحد" : ""}${c.post ? ` <small title="بيانات النزاع في المصفوفة حتى ${D._meta.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}">· بيانات ${D._meta.conflict_end}، قبل قتال ${c.post}</small>` : ""}</span>` : `<span class="sc-chip">بلا موقع على المصفوفة</span>`; };
   const shared = (a, b) => a.dna.reduce((n, k, i) => n + (k && k === b.dna[i] && ent(k)?.pol ? 1 : 0), 0);
   const tip = $("#tip");
@@ -169,6 +171,7 @@
       </div>
       <h2 class="sec">مصفوفة العالم</h2>
       <p class="lead"><span class="tag-exp">تجريبية</span>كل نقطة دولة من دول اليوم على سؤالين: هل تحفظ الدولة الأمن ${help("security")}، وهل التبادل متصل ${help("exchange")}. الحجم بالسكان، واللون بالإقليم. ${help("scenario")} اضغط دولة لتفتح ملفها.</p>
+      ${btNote()}
       <div class="mx-wrap"><div class="mx" id="mx"></div>
         <div><label class="sr" for="mx-q">ابحث عن دولة في المصفوفة</label><input id="mx-q" class="mx-q" type="search" placeholder="أين تقع…؟ اكتب دولة" autocomplete="off"><div class="legend" id="mx-legend">${regions.map(([id, ar]) => `<button type="button" data-r="${id}" aria-pressed="true"><i style="background:${rc(id)}"></i>${esc(ar)}</button>`).join("")}</div>
         <p class="note">${M.scenarios.map((s) => `${esc(s.name)}: ${cnt[s.id] ?? 0}`).join(" · ")}</p>
@@ -384,7 +387,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         <div class="ent-list">${entsUsed.map((k) => `<span><i style="--h:${hue(k)}"></i>${esc(ent(k)?.ar ?? k)}</span>`).join("")}</div>
         ${circles ? `<div class="dna-lab">دوائر إرثها المشترك: دول حكم أرضها الكيان نفسه</div><div class="chips">${circles}</div>` : ""}</div>
       <div class="two">
-        <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${c.post ? `<div class="flag r">موقعها هنا ببيانات نزاع تنتهي في ${M.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}. فلا يُقرأ وصفاً لحالها اليوم.</div>` : ""}${mini}${why}</div>
+        <div class="panel" id="dz-pos"><h2>الموقع: مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2>${c.post ? `<div class="flag r">موقعها هنا ببيانات نزاع تنتهي في ${M.conflict_end}، ووصلت أعمال قتالية إلى أرضها أو أجوائها في ${c.post}. فلا يُقرأ وصفاً لحالها اليوم.</div>` : ""}${mini}${why}${btNote()}</div>
         <div class="panel" id="dz-watch"><h2>ما يُراقَب</h2><div class="flags">${flags || `<p class="note">لا إشارة لافتة في بيانات الأطلس.</p>`}</div></div>
         <div class="panel" id="dz-part"><h2>تجارتها منذ 1995</h2><div id="dz-hist"><p class="note">جارٍ التحميل…</p></div><h2 style="margin-top:12px">أكبر شركائها تجارةً (${M.trade_year})</h2><div class="bars">${partners || `<p class="note">لا تجارة مسجّلة.</p>`}</div><p class="note">النسبة من مجموع تجارتها السلعية. اضغط شريكاً لتفتح العلاقة.</p></div>
         <div class="panel" id="dz-vote"><h2>أقرب الدول ذات الوزن إليها في تصويت الجمعية العامة ${help("unga")}</h2><div class="chips">${near || `<span class="note">لا تقديرات تصويت.</span>`}</div>
@@ -638,7 +641,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
         return `<div class="cmp-row${lead ? " lead" : ""}"><span>${esc(r.name)}</span><div><i style="width:${v0 == null ? 0 : Math.max(2, (Math.abs(v0) / mx) * 100).toFixed(0)}%"></i></div><b>${esc(fmt(r))}${lead ? `<span class="sr"> (الأفضل)</span>` : ""}</b></div>`;
       }).join("")}</div>`;
     };
-    const scCard = `<div class="panel cmp-dim"><h2>الموقع على مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2><p class="note">صورة الدولة نفسها لا العلاقة: هل تحفظ الأمن؟ وهل تبادلها متصل؟</p>${R.map((r) => `<div class="cmp-row cat"><span>${esc(r.name)}</span>${scChip(r.c)}</div>`).join("")}</div>`;
+    const scCard = `<div class="panel cmp-dim"><h2>الموقع على مصفوفة السيناريوهات <span class="tag-exp">تجريبية</span> ${help("scenario")}</h2><p class="note">صورة الدولة نفسها لا العلاقة: هل تحفظ الأمن؟ وهل تبادلها متصل؟</p>${R.map((r) => `<div class="cmp-row cat"><span>${esc(r.name)}</span>${scChip(r.c)}</div>`).join("")}${btNote()}</div>`;
     const knCard = `<div class="panel cmp-dim"><h2>الممرات التي تحوزها</h2><p class="note">عُقد الملاحة والتجارة التي تحوزها اليوم (سجل العُقد)</p>${R.map((r) => `<div class="cmp-row cat"><span>${esc(r.name)}</span><small>${r.knots.length ? esc(r.knots.join("، ")) : "لا شيء"}</small></div>`).join("")}</div>`;
     const tops = `<div class="panel cmp-dim"><h2>ما يتبادلانه</h2><p class="note">أكبر قسم سلعي في كل اتجاه (${D._meta.trade_year})</p>${R.map((r) => { const x = r.s.ab[4]?.[0], m = r.s.ab[5]?.[0]; return `<div class="cmp-row cat"><span>${esc(r.name)}</span><small>${x ? `${esc(hn)} تبيعه: ${esc(H.chAr(x[0]))}` : "لا صادرات مسجّلة"}<br>${m ? `يبيع ${esc(H.li(hn))}: ${esc(H.chAr(m[0]))}` : "لا واردات مسجّلة"}</small></div>`; }).join("")}</div>`;
     body.innerHTML = `
@@ -1143,7 +1146,7 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       ["ورقة المبادرة", "وثيقة مطبوعة عن علاقة: القوة والقيود والثغرات والامتيازات قواعد بعتبات تُطبع في قسم المنهج من الورقة نفسها."],
       ["التكتلات", "العضوية من ويكي بيانات، والوزن والتجارة البينية والتماسك في التصويت والإرث محسوبة من ملفات الأطلس."],
       ["المدار وجدار الذاكرة", "المدار يرسم علاقات دولة واحدة بالتصويت والتجارة والإرث؛ والجدار يرسم من حكم أرض كل دولة في أربع عشرة خريطة من 4000 ق.م إلى اليوم."],
-      ["مصفوفة السيناريوهات (تجريبية)", "موقع كل دولة رتبةٌ بين دول اليوم على محورين: هل تحفظ الدولة الأمن؟ وهل التبادل متصل؟ ليست حكماً مطلقاً ولا تنبؤاً."],
+      ["مصفوفة السيناريوهات (تجريبية)", "موقع كل دولة رتبةٌ بين دول اليوم على محورين: هل تحفظ الدولة الأمن؟ وهل التبادل متصل؟ ليست حكماً مطلقاً ولا تنبؤاً، ونتيجة اختبارها على الماضي في قسم «هل يتنبأ الأطلس؟»."],
       ["السنن والشواهد (في الخريطة)", "سنن ابن خلدون فرضيات تُختبر لا قوانين، ولكل منها نصها العربي المطابق للمقدمة وشواهد مؤيدة ومقيِّدة؛ وكل شاهد مطابق لنص مصدره باقتباسه."],
     ];
     const rules = ["لا ادعاء بلا اقتباس مطابق لنص مصدره، ولا رقم مكتوب يدوياً: كل رقم من ملف مسجّل بتجزئته وسكربت معلن.",
@@ -1153,9 +1156,18 @@ const cnt = (n, f) => window.relationsHelpers.count(n, f);
       "الجاليات عدد المقيمين المولودين في بلد آخر (الأمم المتحدة)، لا الجنسية ولا العمالة المؤقتة وحدها، وتقديرات بعض الدول منمذجة.", "سجل المعاهدات من ويكي بيانات جزئي: غياب معاهدة منه لا يعني غيابها؛ ومجموعة معاهدات الأمم المتحدة لا تُستعمل لأن شروطها تمنع إعادة التوزيع.",
       "العضويات من ويكي بيانات قد تتأخر أو تخطئ.", "التصويت بُعد واحد مقدَّر: التقارب فيه تقارب نمط لا تحالف.", "المصفوفة تجريبية، ومواقع الدول فيها رتب نسبية.", "الخرائط التاريخية تبسيط لحدود متحركة، وأسماء بعض كياناتها تعريب تقديري معلن."];
     const byT = {}; for (const s of SRC.sources) (byT[s.tier] ??= []).push(s);
+    const BT = D._meta.backtest, hu = (v, c) => `${v}<small>${c[0] === c[1] ? "" : `${c[0]}–${c[1]}`}</small>`;
+    const bt = BT ? `<h2 class="sec" id="mt-backtest">هل يتنبأ الأطلس؟ اختبار على الماضي</h2>
+      <p class="lead"><b>${esc(BT.head)}</b></p>
+      <ul class="mt-list">${BT.lines.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <div class="bt-wrap"><table class="bt-t"><caption>كم مرة من كل 100 مقارنة نالت الدولة التي شهدت نزاعاً في ${esc(BT.span)} خطراً أعلى؟ الأصغر تحته فاصل الثقة 95٪.</caption>
+        <thead><tr><th>طريقة التوقع</th><th>أي نزاع</th><th>نزاع جديد</th><th>خطأ الاحتمال</th></tr></thead>
+        <tbody>${BT.rows.map((r) => `<tr${r.id === "lens" ? ' class="on"' : ""}><th>${esc(r.ar)}</th><td>${hu(r.all, r.all_ci)}</td><td>${hu(r.new, r.new_ci)}</td><td>${r.brier.toFixed(3)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">خطأ الاحتمال (Brier) لأي نزاع: الأقل أفضل. سُجّلت قاعدة الحكم في ${esc(BT.registered)} قبل رؤية النتائج، والصفان الأخيران استكشافيان أُضيفا بعدها. والبيانات منقّحة لاحقاً والمنهج صُمّم بعد الأحداث، فالاختبار أسهل من الواقع. <a href="https://github.com/aabdulladel-bot/al-atlas-al-shamil/blob/main/analysis/backtest/REPORT.md" rel="noopener" target="_blank">التقرير الكامل وكل النوافذ</a>.</p>` : "";
     $("#v-method").innerHTML = `<nav class="crumbs" aria-label="المسار"><a href="#/">الموجز</a><span>›</span><b>المنهج والمصادر</b></nav>
       <h1 class="sec">المنهج والمصادر</h1><p class="lead">كيف يُبنى كل ما في الأطلس، وما حدوده، ومن أين يأتي كل رقم.</p>
       <h2 class="sec">قواعد لا تُكسر</h2><ul class="mt-list">${rules.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${bt}
       <h2 class="sec">كيف تعمل الأدوات</h2><div class="cards mt-tools">${tools.map(([t, d]) => `<div class="card"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("")}</div>
       <h2 class="sec">حدود معروفة</h2><ul class="mt-list">${limits.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
       <h2 class="sec">المصادر (${SRC.sources.length})</h2>

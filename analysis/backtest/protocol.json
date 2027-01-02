@@ -1,0 +1,47 @@
+{
+  "title_ar": "الاختبار على الماضي: هل في بيانات الأطلس قدرة تنبؤية بالنزاع المسلح؟",
+  "registered": "2027-01-02",
+  "seed": 7,
+  "bootstrap": 5000,
+  "ridge": 1.0,
+  "min_population": 250000,
+  "window_years": 10,
+  "first_training_cutoff": 1995,
+  "step": 5,
+  "horizons": [
+    {"id": "h10", "years": 10, "cutoffs": [2005, 2010, 2015], "primary": 2015},
+    {"id": "h5", "years": 5, "cutoffs": [2005, 2010, 2015, 2020], "primary": 2020}
+  ],
+  "primary_horizon": "h10",
+  "outcomes": [
+    {"id": "conflict", "ar": "نزاع مسلح على أرض الدولة (سنة واحدة على الأقل، 25 قتيلاً في السنة فأكثر)", "min_intensity": 1},
+    {"id": "war", "ar": "حرب على أرض الدولة (سنة واحدة على الأقل، 1000 قتيل في السنة فأكثر)", "min_intensity": 2}
+  ],
+  "primary_outcome": "conflict",
+  "models": [
+    {"id": "base", "ar": "النسبة العامة: احتمال واحد لكل الدول", "features": []},
+    {"id": "persist", "ar": "يستمر الوضع كما هو: سنوات النزاع في العشر السابقة وحدها", "features": ["conflict_years"]},
+    {"id": "lens", "ar": "عدسة الاستشراف في الموقع: محورا الأمن والتبادل", "features": ["u_state", "u_exchange"]},
+    {"id": "full", "ar": "العدسة + سجل النزاع + السكان + وفيات الرضع + نزاعات الجوار", "features": ["conflict_years", "since_last", "u_state", "u_exchange", "log_pop", "imr", "neighbours"]}
+  ],
+  "exploratory": {
+    "_why": "أُضيفت بعد رؤية النتيجة الأولى، لتفكيك مصدر تفوّق النموذج الموسّع. لا تدخل قاعدة الحكم.",
+    "models": [
+      {"id": "memory", "ar": "ذاكرة النزاع: سنوات النزاع في العشر السابقة + المدة منذ آخر نزاع منذ 1946", "features": ["conflict_years", "since_last"]},
+      {"id": "nolens", "ar": "الموسّع بلا محوري العدسة", "features": ["conflict_years", "since_last", "log_pop", "imr", "neighbours"]}
+    ],
+    "contrasts": [["full", "memory"], ["full", "nolens"], ["nolens", "memory"]]
+  },
+  "aliases_historic": {
+    "Serbia (Yugoslavia)": "Serbia",
+    "Bosnia-Herzegovina": "Bosnia and Herz.",
+    "Zimbabwe (Rhodesia)": "Zimbabwe",
+    "Madagascar (Malagasy)": "Madagascar",
+    "Vietnam (North Vietnam)": "Vietnam",
+    "South Vietnam": "Vietnam",
+    "South Yemen": "Yemen",
+    "Hyderabad": "India",
+    "Dominican Republic": "Dominican Rep."
+  },
+  "iso_aliases": {"SSD": "SDS", "SCG": "SRB"}
+}
