@@ -302,7 +302,7 @@ def main():
             "uncertainties": [{"id": u["id"], "name": u["name"], "poles": u["poles"]} for u in SC["uncertainties"]],
             "signposts": SC["signposts"], "axes": CFG["axes"], "split": CFG["split"], "edge_band": CFG["edge_band"],
             "assumptions": CFG["assumptions"], "not_prophecy": True,
-            "experimental": CFG["experimental"], "warn": CFG["warn"],
+            "experimental": {**CFG["experimental"], "backtest": json.loads((ROOT / "analysis/backtest/summary.json").read_text(encoding="utf-8"))["note"]}, "warn": CFG["warn"],
             "plausibility": {"why": CFG["plausibility"]["why"], "items": CFG["plausibility"]["items"], "passed": anchors},
             "counts": {"countries": len(countries), "placed": placed, **by},
         },

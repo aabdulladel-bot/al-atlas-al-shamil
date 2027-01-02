@@ -24,6 +24,14 @@
     {"id": "lens", "ar": "عدسة الاستشراف في الموقع: محورا الأمن والتبادل", "features": ["u_state", "u_exchange"]},
     {"id": "full", "ar": "العدسة + سجل النزاع + السكان + وفيات الرضع + نزاعات الجوار", "features": ["conflict_years", "since_last", "u_state", "u_exchange", "log_pop", "imr", "neighbours"]}
   ],
+  "exploratory": {
+    "_why": "أُضيفت بعد رؤية النتيجة الأولى، لتفكيك مصدر تفوّق النموذج الموسّع. لا تدخل قاعدة الحكم.",
+    "models": [
+      {"id": "memory", "ar": "ذاكرة النزاع: سنوات النزاع في العشر السابقة + المدة منذ آخر نزاع منذ 1946", "features": ["conflict_years", "since_last"]},
+      {"id": "nolens", "ar": "الموسّع بلا محوري العدسة", "features": ["conflict_years", "since_last", "log_pop", "imr", "neighbours"]}
+    ],
+    "contrasts": [["full", "memory"], ["full", "nolens"], ["nolens", "memory"]]
+  },
   "aliases_historic": {
     "Serbia (Yugoslavia)": "Serbia",
     "Bosnia-Herzegovina": "Bosnia and Herz.",

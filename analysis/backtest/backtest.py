@@ -243,6 +243,16 @@ def ci(v):
     return [r3(np.percentile(v, 2.5)), r3(np.percentile(v, 97.5))] if len(v) else [None, None]
 
 
+def boot_aucs(p, y, counts):
+    """AUC لكل عيّنة معاد سحبها، من عدد مرات سحب كل دولة: مساوٍ تماماً لحسابها عيّنةً عيّنة، وأسرع."""
+    pos, neg = y == 1, y == 0
+    d = p[pos][:, None] - p[neg][None, :]
+    W = (d > 1e-12) + 0.5 * (np.abs(d) <= 1e-12)
+    a, b = counts[:, pos], counts[:, neg]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return ((a @ W) * b).sum(1) / (a.sum(1) * b.sum(1))
+
+
 def evaluate(t, h, level, quiet_only):
     def take(c):
         rows = [r for r in frame(c)[0] if r["quiet"] or not quiet_only]
@@ -251,33 +261,32 @@ def evaluate(t, h, level, quiet_only):
     tr = [take(c) for c in cuts]
     tr_rows, tr_y = [r for a, _ in tr for r in a], np.concatenate([b for _, b in tr])
     rows, y = take(t)
-    preds = {m["id"]: predict(m["features"], tr_rows, tr_y, rows) for m in P["models"]}
+    preds = {m["id"]: predict(m["features"], tr_rows, tr_y, rows) for m in P["models"] + P["exploratory"]["models"]}
     ref = "base" if quiet_only else "persist"
-    rng = np.random.default_rng(P["seed"])
-    idx = rng.integers(0, len(y), (P["bootstrap"], len(y)))
-    bs = {k: ((p - y) ** 2) for k, p in preds.items()}
-    boot_auc = {k: np.array([auc(p[i], y[i]) for i in idx]) for k, p in preds.items() if k != "base"}
-    boot_auc["base"] = np.full(len(idx), 0.5)
-    res = {}
-    for k, p in preds.items():
-        a = 0.5 if k == "base" else auc(p, y)
-        res[k] = {"auc": r3(a), "auc_ci": [0.5, 0.5] if k == "base" else ci(boot_auc[k]), "brier": r3(bs[k].mean()),
-                  "mean_p": r3(p.mean())}
-        if k != ref:
-            a_ref = 0.5 if ref == "base" else auc(preds[ref], y)
-            res[k]["d_auc"], res[k]["d_auc_ci"] = r3(a - a_ref), ci(boot_auc[k] - boot_auc[ref])
-            d = bs[k] - bs[ref]
-            res[k]["d_brier"], res[k]["d_brier_ci"] = r3(d.mean()), ci(d[idx].mean(1))
+    idx = np.random.default_rng(P["seed"]).integers(0, len(y), (P["bootstrap"], len(y)))
+    counts = np.stack([np.bincount(i, minlength=len(y)) for i in idx]).astype(float)
+    bs = {k: (p - y) ** 2 for k, p in preds.items()}
+    point = {k: 0.5 if k == "base" else auc(p, y) for k, p in preds.items()}
+    boot = {k: np.full(len(idx), 0.5) if k == "base" else boot_aucs(p, y, counts) for k, p in preds.items()}
+
+    def diff(k, other):
+        d = bs[k] - bs[other]
+        return {"d_auc": r3(point[k] - point[other]), "d_auc_ci": ci(boot[k] - boot[other]),
+                "d_brier": r3(d.mean()), "d_brier_ci": ci(counts @ d / len(y))}
+    res = {k: {"auc": r3(point[k]), "auc_ci": ci(boot[k]), "brier": r3(bs[k].mean()), "mean_p": r3(p.mean()),
+               **(diff(k, ref) if k != ref else {})} for k, p in preds.items()}
     return {"cutoff": t, "from": t + 1, "to": t + h, "train_cutoffs": cuts, "n_train": len(tr_y), "events_train": int(tr_y.sum()),
-            "n": len(y), "events": int(y.sum()), "ref": ref, "models": res}, rows, y, preds
+            "n": len(y), "events": int(y.sum()), "ref": ref, "models": res,
+            "contrasts": {f"{a}-{b}": diff(a, b) for a, b in P["exploratory"]["contrasts"]}}, rows, y, preds
 
 
-def verdict(wins, model, primary):
-    """قاعدة الحكم المسجّلة: الفاصلان في النافذة الأساسية، واتفاق الاتجاه في البقية."""
+def verdict(wins, model, primary, quiet_only):
+    """قاعدة الحكم المسجّلة. البند 1 (كل الدول): الفاصلان في النافذة الأساسية واتفاق الاتجاه في البقية.
+    والبند 2 (النزاع الجديد): الفاصلان في النافذة الأساسية وحدها، ويُسجَّل اتفاق الاتجاه للقارئ."""
     main = next(w for w in wins if w["cutoff"] == primary)["models"][model]
     ok = main["d_auc_ci"][0] is not None and main["d_auc_ci"][0] > 0 and main["d_brier_ci"][1] < 0
     same = all(w["models"][model]["d_auc"] > 0 and w["models"][model]["d_brier"] < 0 for w in wins if w["cutoff"] != primary)
-    return {"primary_ci": ok, "same_direction": same, "proven": ok and same}
+    return {"primary_ci": ok, "same_direction": same, "rule_met": ok and (quiet_only or same)}
 
 
 def lists(rows, y, preds, model, k=20):
@@ -330,9 +339,9 @@ def build():
                     w, rows, y, preds = evaluate(t, hz["years"], oc["min_intensity"], sub == "quiet")
                     wins.append(w)
                     if t == hz["primary"] and oc["id"] == P["primary_outcome"]:
-                        res["lists"][key] = {m: lists(rows, y, preds, m) for m in preds if m != "base" and not (sub == "quiet" and m == "persist")}
+                        res["lists"][key] = {m: lists(rows, y, preds, m) for m in ("persist", "lens", "full") if not (sub == "quiet" and m == "persist")}
                 res["runs"][key] = wins
-                res["verdicts"][key] = {m: verdict(wins, m, hz["primary"]) for m in ("lens", "full")}
+                res["verdicts"][key] = {m: verdict(wins, m, hz["primary"], sub == "quiet") for m in ("lens", "full")}
         res["quadrants"][hz["id"]] = {str(t): quadrants(t, hz["years"]) for t in hz["cutoffs"]}
     return res
 

@@ -1,0 +1,6343 @@
+{
+ "_meta": {
+  "protocol": "analysis/backtest/protocol.json",
+  "registered": "2027-01-02",
+  "seed": 7,
+  "bootstrap": 5000,
+  "exclusions": [
+   "13692:United Kingdom",
+   "13692:United States of America",
+   "16099:United Kingdom",
+   "16099:United States of America",
+   "16470:Israel",
+   "274:China",
+   "302:Israel",
+   "368:United States of America",
+   "405:Nigeria",
+   "418:United States of America",
+   "420:Australia",
+   "420:United Kingdom",
+   "420:United States of America",
+   "435:Eritrea"
+  ]
+ },
+ "runs": {
+  "h10.conflict.all": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2015,
+    "train_cutoffs": [
+     1995
+    ],
+    "n_train": 160,
+    "events_train": 48,
+    "n": 170,
+    "events": 50,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.208,
+      "mean_p": 0.3,
+      "d_auc": -0.341,
+      "d_auc_ci": [
+       -0.407,
+       -0.27
+      ],
+      "d_brier": 0.086,
+      "d_brier_ci": [
+       0.057,
+       0.116
+      ]
+     },
+     "persist": {
+      "auc": 0.841,
+      "auc_ci": [
+       0.77,
+       0.907
+      ],
+      "brier": 0.122,
+      "mean_p": 0.257
+     },
+     "lens": {
+      "auc": 0.763,
+      "auc_ci": [
+       0.687,
+       0.833
+      ],
+      "brier": 0.18,
+      "mean_p": 0.314,
+      "d_auc": -0.078,
+      "d_auc_ci": [
+       -0.145,
+       -0.012
+      ],
+      "d_brier": 0.058,
+      "d_brier_ci": [
+       0.029,
+       0.086
+      ]
+     },
+     "full": {
+      "auc": 0.899,
+      "auc_ci": [
+       0.848,
+       0.945
+      ],
+      "brier": 0.115,
+      "mean_p": 0.252,
+      "d_auc": 0.058,
+      "d_auc_ci": [
+       0.017,
+       0.104
+      ],
+      "d_brier": -0.007,
+      "d_brier_ci": [
+       -0.026,
+       0.011
+      ]
+     },
+     "memory": {
+      "auc": 0.905,
+      "auc_ci": [
+       0.854,
+       0.95
+      ],
+      "brier": 0.112,
+      "mean_p": 0.255,
+      "d_auc": 0.065,
+      "d_auc_ci": [
+       0.028,
+       0.106
+      ],
+      "d_brier": -0.01,
+      "d_brier_ci": [
+       -0.019,
+       -0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.908,
+      "auc_ci": [
+       0.86,
+       0.951
+      ],
+      "brier": 0.113,
+      "mean_p": 0.242,
+      "d_auc": 0.068,
+      "d_auc_ci": [
+       0.024,
+       0.116
+      ],
+      "d_brier": -0.009,
+      "d_brier_ci": [
+       -0.027,
+       0.008
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": -0.006,
+      "d_auc_ci": [
+       -0.036,
+       0.023
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.014,
+       0.019
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.009,
+      "d_auc_ci": [
+       -0.019,
+       -0.002
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.001,
+       0.005
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.003,
+      "d_auc_ci": [
+       -0.025,
+       0.032
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.015,
+       0.016
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 320,
+    "events_train": 91,
+    "n": 171,
+    "events": 49,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.204,
+      "mean_p": 0.284,
+      "d_auc": -0.329,
+      "d_auc_ci": [
+       -0.397,
+       -0.256
+      ],
+      "d_brier": 0.086,
+      "d_brier_ci": [
+       0.054,
+       0.116
+      ]
+     },
+     "persist": {
+      "auc": 0.829,
+      "auc_ci": [
+       0.756,
+       0.897
+      ],
+      "brier": 0.118,
+      "mean_p": 0.23
+     },
+     "lens": {
+      "auc": 0.765,
+      "auc_ci": [
+       0.685,
+       0.836
+      ],
+      "brier": 0.175,
+      "mean_p": 0.285,
+      "d_auc": -0.064,
+      "d_auc_ci": [
+       -0.133,
+       0.004
+      ],
+      "d_brier": 0.056,
+      "d_brier_ci": [
+       0.027,
+       0.086
+      ]
+     },
+     "full": {
+      "auc": 0.922,
+      "auc_ci": [
+       0.874,
+       0.963
+      ],
+      "brier": 0.099,
+      "mean_p": 0.22,
+      "d_auc": 0.093,
+      "d_auc_ci": [
+       0.047,
+       0.143
+      ],
+      "d_brier": -0.019,
+      "d_brier_ci": [
+       -0.035,
+       -0.003
+      ]
+     },
+     "memory": {
+      "auc": 0.896,
+      "auc_ci": [
+       0.838,
+       0.943
+      ],
+      "brier": 0.113,
+      "mean_p": 0.231,
+      "d_auc": 0.066,
+      "d_auc_ci": [
+       0.028,
+       0.11
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.016,
+       0.006
+      ]
+     },
+     "nolens": {
+      "auc": 0.925,
+      "auc_ci": [
+       0.879,
+       0.964
+      ],
+      "brier": 0.1,
+      "mean_p": 0.215,
+      "d_auc": 0.096,
+      "d_auc_ci": [
+       0.049,
+       0.146
+      ],
+      "d_brier": -0.018,
+      "d_brier_ci": [
+       -0.034,
+       -0.003
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.027,
+      "d_auc_ci": [
+       -0.001,
+       0.058
+      ],
+      "d_brier": -0.014,
+      "d_brier_ci": [
+       -0.028,
+       -0.0
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.003,
+      "d_auc_ci": [
+       -0.008,
+       0.0
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.002,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.03,
+      "d_auc_ci": [
+       0.004,
+       0.06
+      ],
+      "d_brier": -0.013,
+      "d_brier_ci": [
+       -0.027,
+       0.0
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 490,
+    "events_train": 141,
+    "n": 172,
+    "events": 50,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.206,
+      "mean_p": 0.288,
+      "d_auc": -0.385,
+      "d_auc_ci": [
+       -0.442,
+       -0.319
+      ],
+      "d_brier": 0.113,
+      "d_brier_ci": [
+       0.084,
+       0.141
+      ]
+     },
+     "persist": {
+      "auc": 0.885,
+      "auc_ci": [
+       0.819,
+       0.942
+      ],
+      "brier": 0.093,
+      "mean_p": 0.251
+     },
+     "lens": {
+      "auc": 0.828,
+      "auc_ci": [
+       0.763,
+       0.883
+      ],
+      "brier": 0.151,
+      "mean_p": 0.283,
+      "d_auc": -0.057,
+      "d_auc_ci": [
+       -0.133,
+       0.017
+      ],
+      "d_brier": 0.058,
+      "d_brier_ci": [
+       0.029,
+       0.088
+      ]
+     },
+     "full": {
+      "auc": 0.966,
+      "auc_ci": [
+       0.938,
+       0.988
+      ],
+      "brier": 0.064,
+      "mean_p": 0.26,
+      "d_auc": 0.082,
+      "d_auc_ci": [
+       0.04,
+       0.133
+      ],
+      "d_brier": -0.029,
+      "d_brier_ci": [
+       -0.047,
+       -0.012
+      ]
+     },
+     "memory": {
+      "auc": 0.929,
+      "auc_ci": [
+       0.873,
+       0.973
+      ],
+      "brier": 0.075,
+      "mean_p": 0.256,
+      "d_auc": 0.044,
+      "d_auc_ci": [
+       0.008,
+       0.088
+      ],
+      "d_brier": -0.018,
+      "d_brier_ci": [
+       -0.031,
+       -0.006
+      ]
+     },
+     "nolens": {
+      "auc": 0.966,
+      "auc_ci": [
+       0.936,
+       0.988
+      ],
+      "brier": 0.066,
+      "mean_p": 0.246,
+      "d_auc": 0.081,
+      "d_auc_ci": [
+       0.039,
+       0.132
+      ],
+      "d_brier": -0.026,
+      "d_brier_ci": [
+       -0.043,
+       -0.011
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.038,
+      "d_auc_ci": [
+       0.009,
+       0.075
+      ],
+      "d_brier": -0.011,
+      "d_brier_ci": [
+       -0.023,
+       0.001
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.001,
+      "d_auc_ci": [
+       -0.003,
+       0.005
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.006,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.037,
+      "d_auc_ci": [
+       0.009,
+       0.073
+      ],
+      "d_brier": -0.008,
+      "d_brier_ci": [
+       -0.02,
+       0.002
+      ]
+     }
+    }
+   }
+  ],
+  "h10.conflict.quiet": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2015,
+    "train_cutoffs": [
+     1995
+    ],
+    "n_train": 96,
+    "events_train": 11,
+    "n": 116,
+    "events": 12,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.093,
+      "mean_p": 0.115
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.093,
+      "mean_p": 0.115,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.686,
+      "auc_ci": [
+       0.547,
+       0.823
+      ],
+      "brier": 0.102,
+      "mean_p": 0.118,
+      "d_auc": 0.186,
+      "d_auc_ci": [
+       0.047,
+       0.323
+      ],
+      "d_brier": 0.009,
+      "d_brier_ci": [
+       -0.012,
+       0.03
+      ]
+     },
+     "full": {
+      "auc": 0.764,
+      "auc_ci": [
+       0.65,
+       0.868
+      ],
+      "brier": 0.094,
+      "mean_p": 0.083,
+      "d_auc": 0.264,
+      "d_auc_ci": [
+       0.15,
+       0.368
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.018,
+       0.019
+      ]
+     },
+     "memory": {
+      "auc": 0.792,
+      "auc_ci": [
+       0.665,
+       0.895
+      ],
+      "brier": 0.086,
+      "mean_p": 0.117,
+      "d_auc": 0.292,
+      "d_auc_ci": [
+       0.165,
+       0.395
+      ],
+      "d_brier": -0.007,
+      "d_brier_ci": [
+       -0.014,
+       -0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.768,
+      "auc_ci": [
+       0.655,
+       0.874
+      ],
+      "brier": 0.089,
+      "mean_p": 0.065,
+      "d_auc": 0.268,
+      "d_auc_ci": [
+       0.155,
+       0.374
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.016,
+       0.008
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": -0.028,
+      "d_auc_ci": [
+       -0.159,
+       0.11
+      ],
+      "d_brier": 0.008,
+      "d_brier_ci": [
+       -0.008,
+       0.026
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.005,
+      "d_auc_ci": [
+       -0.029,
+       0.019
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.004,
+       0.013
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": -0.023,
+      "d_auc_ci": [
+       -0.153,
+       0.112
+      ],
+      "d_brier": 0.004,
+      "d_brier_ci": [
+       -0.008,
+       0.015
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 201,
+    "events_train": 17,
+    "n": 123,
+    "events": 14,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.102,
+      "mean_p": 0.085
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.102,
+      "mean_p": 0.085,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.0,
+       -0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.701,
+      "auc_ci": [
+       0.574,
+       0.821
+      ],
+      "brier": 0.099,
+      "mean_p": 0.088,
+      "d_auc": 0.201,
+      "d_auc_ci": [
+       0.074,
+       0.321
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.015,
+       0.007
+      ]
+     },
+     "full": {
+      "auc": 0.851,
+      "auc_ci": [
+       0.757,
+       0.93
+      ],
+      "brier": 0.089,
+      "mean_p": 0.048,
+      "d_auc": 0.351,
+      "d_auc_ci": [
+       0.257,
+       0.43
+      ],
+      "d_brier": -0.013,
+      "d_brier_ci": [
+       -0.026,
+       -0.001
+      ]
+     },
+     "memory": {
+      "auc": 0.76,
+      "auc_ci": [
+       0.643,
+       0.86
+      ],
+      "brier": 0.097,
+      "mean_p": 0.08,
+      "d_auc": 0.26,
+      "d_auc_ci": [
+       0.143,
+       0.36
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.009,
+       -0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.839,
+      "auc_ci": [
+       0.742,
+       0.922
+      ],
+      "brier": 0.091,
+      "mean_p": 0.045,
+      "d_auc": 0.339,
+      "d_auc_ci": [
+       0.242,
+       0.422
+      ],
+      "d_brier": -0.011,
+      "d_brier_ci": [
+       -0.023,
+       -0.001
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.091,
+      "d_auc_ci": [
+       -0.017,
+       0.207
+      ],
+      "d_brier": -0.008,
+      "d_brier_ci": [
+       -0.02,
+       0.002
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.012,
+      "d_auc_ci": [
+       0.0,
+       0.027
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.004,
+       -0.0
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.079,
+      "d_auc_ci": [
+       -0.032,
+       0.197
+      ],
+      "d_brier": -0.006,
+      "d_brier_ci": [
+       -0.017,
+       0.003
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 317,
+    "events_train": 29,
+    "n": 122,
+    "events": 10,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.075,
+      "mean_p": 0.091
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.075,
+      "mean_p": 0.091,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.838,
+      "auc_ci": [
+       0.734,
+       0.924
+      ],
+      "brier": 0.067,
+      "mean_p": 0.095,
+      "d_auc": 0.338,
+      "d_auc_ci": [
+       0.234,
+       0.424
+      ],
+      "d_brier": -0.009,
+      "d_brier_ci": [
+       -0.02,
+       0.002
+      ]
+     },
+     "full": {
+      "auc": 0.913,
+      "auc_ci": [
+       0.836,
+       0.975
+      ],
+      "brier": 0.057,
+      "mean_p": 0.064,
+      "d_auc": 0.413,
+      "d_auc_ci": [
+       0.336,
+       0.475
+      ],
+      "d_brier": -0.019,
+      "d_brier_ci": [
+       -0.037,
+       -0.005
+      ]
+     },
+     "memory": {
+      "auc": 0.72,
+      "auc_ci": [
+       0.526,
+       0.896
+      ],
+      "brier": 0.069,
+      "mean_p": 0.077,
+      "d_auc": 0.22,
+      "d_auc_ci": [
+       0.026,
+       0.396
+      ],
+      "d_brier": -0.006,
+      "d_brier_ci": [
+       -0.016,
+       0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.905,
+      "auc_ci": [
+       0.818,
+       0.977
+      ],
+      "brier": 0.058,
+      "mean_p": 0.059,
+      "d_auc": 0.405,
+      "d_auc_ci": [
+       0.318,
+       0.477
+      ],
+      "d_brier": -0.017,
+      "d_brier_ci": [
+       -0.032,
+       -0.005
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.194,
+      "d_auc_ci": [
+       0.028,
+       0.369
+      ],
+      "d_brier": -0.012,
+      "d_brier_ci": [
+       -0.029,
+       0.001
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.008,
+      "d_auc_ci": [
+       -0.011,
+       0.032
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.186,
+      "d_auc_ci": [
+       0.029,
+       0.358
+      ],
+      "d_brier": -0.011,
+      "d_brier_ci": [
+       -0.025,
+       0.0
+      ]
+     }
+    }
+   }
+  ],
+  "h10.war.all": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2015,
+    "train_cutoffs": [
+     1995
+    ],
+    "n_train": 160,
+    "events_train": 21,
+    "n": 170,
+    "events": 15,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.082,
+      "mean_p": 0.131,
+      "d_auc": -0.263,
+      "d_auc_ci": [
+       -0.39,
+       -0.122
+      ],
+      "d_brier": 0.008,
+      "d_brier_ci": [
+       -0.011,
+       0.028
+      ]
+     },
+     "persist": {
+      "auc": 0.763,
+      "auc_ci": [
+       0.622,
+       0.89
+      ],
+      "brier": 0.074,
+      "mean_p": 0.111
+     },
+     "lens": {
+      "auc": 0.732,
+      "auc_ci": [
+       0.595,
+       0.858
+      ],
+      "brier": 0.087,
+      "mean_p": 0.144,
+      "d_auc": -0.031,
+      "d_auc_ci": [
+       -0.102,
+       0.038
+      ],
+      "d_brier": 0.013,
+      "d_brier_ci": [
+       -0.001,
+       0.028
+      ]
+     },
+     "full": {
+      "auc": 0.802,
+      "auc_ci": [
+       0.676,
+       0.914
+      ],
+      "brier": 0.076,
+      "mean_p": 0.116,
+      "d_auc": 0.039,
+      "d_auc_ci": [
+       -0.014,
+       0.091
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.012,
+       0.015
+      ]
+     },
+     "memory": {
+      "auc": 0.805,
+      "auc_ci": [
+       0.674,
+       0.912
+      ],
+      "brier": 0.074,
+      "mean_p": 0.108,
+      "d_auc": 0.042,
+      "d_auc_ci": [
+       -0.016,
+       0.11
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.005,
+       0.004
+      ]
+     },
+     "nolens": {
+      "auc": 0.813,
+      "auc_ci": [
+       0.689,
+       0.92
+      ],
+      "brier": 0.072,
+      "mean_p": 0.1,
+      "d_auc": 0.05,
+      "d_auc_ci": [
+       -0.012,
+       0.121
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.013,
+       0.009
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": -0.003,
+      "d_auc_ci": [
+       -0.07,
+       0.068
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.01,
+       0.015
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.011,
+      "d_auc_ci": [
+       -0.052,
+       0.026
+      ],
+      "d_brier": 0.004,
+      "d_brier_ci": [
+       -0.002,
+       0.01
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.008,
+      "d_auc_ci": [
+       -0.04,
+       0.054
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.012,
+       0.01
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 320,
+    "events_train": 36,
+    "n": 171,
+    "events": 16,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.085,
+      "mean_p": 0.113,
+      "d_auc": -0.338,
+      "d_auc_ci": [
+       -0.445,
+       -0.208
+      ],
+      "d_brier": 0.019,
+      "d_brier_ci": [
+       -0.001,
+       0.042
+      ]
+     },
+     "persist": {
+      "auc": 0.838,
+      "auc_ci": [
+       0.708,
+       0.945
+      ],
+      "brier": 0.066,
+      "mean_p": 0.088
+     },
+     "lens": {
+      "auc": 0.731,
+      "auc_ci": [
+       0.598,
+       0.849
+      ],
+      "brier": 0.084,
+      "mean_p": 0.114,
+      "d_auc": -0.107,
+      "d_auc_ci": [
+       -0.2,
+       -0.026
+      ],
+      "d_brier": 0.018,
+      "d_brier_ci": [
+       0.004,
+       0.034
+      ]
+     },
+     "full": {
+      "auc": 0.849,
+      "auc_ci": [
+       0.726,
+       0.95
+      ],
+      "brier": 0.062,
+      "mean_p": 0.089,
+      "d_auc": 0.011,
+      "d_auc_ci": [
+       -0.022,
+       0.043
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.013,
+       0.006
+      ]
+     },
+     "memory": {
+      "auc": 0.85,
+      "auc_ci": [
+       0.723,
+       0.95
+      ],
+      "brier": 0.064,
+      "mean_p": 0.089,
+      "d_auc": 0.012,
+      "d_auc_ci": [
+       -0.032,
+       0.055
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.006,
+       0.002
+      ]
+     },
+     "nolens": {
+      "auc": 0.852,
+      "auc_ci": [
+       0.726,
+       0.954
+      ],
+      "brier": 0.061,
+      "mean_p": 0.08,
+      "d_auc": 0.014,
+      "d_auc_ci": [
+       -0.014,
+       0.043
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.013,
+       0.005
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": -0.001,
+      "d_auc_ci": [
+       -0.054,
+       0.056
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.011,
+       0.008
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.003,
+      "d_auc_ci": [
+       -0.025,
+       0.02
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.004,
+       0.006
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.002,
+      "d_auc_ci": [
+       -0.037,
+       0.043
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.01,
+       0.005
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 490,
+    "events_train": 51,
+    "n": 172,
+    "events": 22,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.112,
+      "mean_p": 0.104,
+      "d_auc": -0.415,
+      "d_auc_ci": [
+       -0.477,
+       -0.334
+      ],
+      "d_brier": 0.045,
+      "d_brier_ci": [
+       0.024,
+       0.067
+      ]
+     },
+     "persist": {
+      "auc": 0.915,
+      "auc_ci": [
+       0.834,
+       0.977
+      ],
+      "brier": 0.067,
+      "mean_p": 0.09
+     },
+     "lens": {
+      "auc": 0.852,
+      "auc_ci": [
+       0.775,
+       0.922
+      ],
+      "brier": 0.091,
+      "mean_p": 0.102,
+      "d_auc": -0.064,
+      "d_auc_ci": [
+       -0.161,
+       0.043
+      ],
+      "d_brier": 0.023,
+      "d_brier_ci": [
+       0.008,
+       0.04
+      ]
+     },
+     "full": {
+      "auc": 0.945,
+      "auc_ci": [
+       0.907,
+       0.976
+      ],
+      "brier": 0.07,
+      "mean_p": 0.092,
+      "d_auc": 0.029,
+      "d_auc_ci": [
+       -0.019,
+       0.091
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.007,
+       0.012
+      ]
+     },
+     "memory": {
+      "auc": 0.939,
+      "auc_ci": [
+       0.888,
+       0.977
+      ],
+      "brier": 0.066,
+      "mean_p": 0.095,
+      "d_auc": 0.023,
+      "d_auc_ci": [
+       -0.006,
+       0.07
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.008,
+       0.005
+      ]
+     },
+     "nolens": {
+      "auc": 0.944,
+      "auc_ci": [
+       0.905,
+       0.976
+      ],
+      "brier": 0.073,
+      "mean_p": 0.079,
+      "d_auc": 0.028,
+      "d_auc_ci": [
+       -0.017,
+       0.086
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.003,
+       0.015
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.006,
+      "d_auc_ci": [
+       -0.02,
+       0.035
+      ],
+      "d_brier": 0.003,
+      "d_brier_ci": [
+       -0.005,
+       0.013
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.001,
+      "d_auc_ci": [
+       -0.007,
+       0.009
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.008,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.005,
+      "d_auc_ci": [
+       -0.018,
+       0.031
+      ],
+      "d_brier": 0.007,
+      "d_brier_ci": [
+       -0.001,
+       0.016
+      ]
+     }
+    }
+   }
+  ],
+  "h5.conflict.all": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2010,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 320,
+    "events_train": 77,
+    "n": 170,
+    "events": 37,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.171,
+      "mean_p": 0.241,
+      "d_auc": -0.409,
+      "d_auc_ci": [
+       -0.464,
+       -0.343
+      ],
+      "d_brier": 0.089,
+      "d_brier_ci": [
+       0.06,
+       0.121
+      ]
+     },
+     "persist": {
+      "auc": 0.909,
+      "auc_ci": [
+       0.843,
+       0.964
+      ],
+      "brier": 0.082,
+      "mean_p": 0.208
+     },
+     "lens": {
+      "auc": 0.801,
+      "auc_ci": [
+       0.725,
+       0.87
+      ],
+      "brier": 0.142,
+      "mean_p": 0.248,
+      "d_auc": -0.108,
+      "d_auc_ci": [
+       -0.174,
+       -0.042
+      ],
+      "d_brier": 0.06,
+      "d_brier_ci": [
+       0.035,
+       0.085
+      ]
+     },
+     "full": {
+      "auc": 0.952,
+      "auc_ci": [
+       0.92,
+       0.977
+      ],
+      "brier": 0.075,
+      "mean_p": 0.211,
+      "d_auc": 0.043,
+      "d_auc_ci": [
+       0.003,
+       0.091
+      ],
+      "d_brier": -0.007,
+      "d_brier_ci": [
+       -0.024,
+       0.009
+      ]
+     },
+     "memory": {
+      "auc": 0.95,
+      "auc_ci": [
+       0.911,
+       0.98
+      ],
+      "brier": 0.069,
+      "mean_p": 0.207,
+      "d_auc": 0.041,
+      "d_auc_ci": [
+       0.011,
+       0.079
+      ],
+      "d_brier": -0.012,
+      "d_brier_ci": [
+       -0.025,
+       -0.0
+      ]
+     },
+     "nolens": {
+      "auc": 0.957,
+      "auc_ci": [
+       0.927,
+       0.98
+      ],
+      "brier": 0.073,
+      "mean_p": 0.206,
+      "d_auc": 0.048,
+      "d_auc_ci": [
+       0.006,
+       0.099
+      ],
+      "d_brier": -0.008,
+      "d_brier_ci": [
+       -0.025,
+       0.008
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.002,
+      "d_auc_ci": [
+       -0.017,
+       0.022
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.006,
+       0.017
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.005,
+      "d_auc_ci": [
+       -0.012,
+       -0.0
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.001,
+       0.004
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.007,
+      "d_auc_ci": [
+       -0.011,
+       0.028
+      ],
+      "d_brier": 0.004,
+      "d_brier_ci": [
+       -0.007,
+       0.015
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2015,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 490,
+    "events_train": 114,
+    "n": 171,
+    "events": 41,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.182,
+      "mean_p": 0.233,
+      "d_auc": -0.333,
+      "d_auc_ci": [
+       -0.407,
+       -0.251
+      ],
+      "d_brier": 0.078,
+      "d_brier_ci": [
+       0.045,
+       0.111
+      ]
+     },
+     "persist": {
+      "auc": 0.833,
+      "auc_ci": [
+       0.751,
+       0.907
+      ],
+      "brier": 0.104,
+      "mean_p": 0.193
+     },
+     "lens": {
+      "auc": 0.744,
+      "auc_ci": [
+       0.659,
+       0.822
+      ],
+      "brier": 0.164,
+      "mean_p": 0.23,
+      "d_auc": -0.089,
+      "d_auc_ci": [
+       -0.155,
+       -0.021
+      ],
+      "d_brier": 0.059,
+      "d_brier_ci": [
+       0.035,
+       0.084
+      ]
+     },
+     "full": {
+      "auc": 0.923,
+      "auc_ci": [
+       0.873,
+       0.963
+      ],
+      "brier": 0.093,
+      "mean_p": 0.198,
+      "d_auc": 0.09,
+      "d_auc_ci": [
+       0.043,
+       0.142
+      ],
+      "d_brier": -0.012,
+      "d_brier_ci": [
+       -0.028,
+       0.004
+      ]
+     },
+     "memory": {
+      "auc": 0.902,
+      "auc_ci": [
+       0.839,
+       0.952
+      ],
+      "brier": 0.096,
+      "mean_p": 0.196,
+      "d_auc": 0.069,
+      "d_auc_ci": [
+       0.027,
+       0.116
+      ],
+      "d_brier": -0.008,
+      "d_brier_ci": [
+       -0.022,
+       0.005
+      ]
+     },
+     "nolens": {
+      "auc": 0.922,
+      "auc_ci": [
+       0.872,
+       0.963
+      ],
+      "brier": 0.092,
+      "mean_p": 0.192,
+      "d_auc": 0.089,
+      "d_auc_ci": [
+       0.043,
+       0.141
+      ],
+      "d_brier": -0.012,
+      "d_brier_ci": [
+       -0.028,
+       0.003
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.021,
+      "d_auc_ci": [
+       0.001,
+       0.045
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.014,
+       0.007
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.001,
+      "d_auc_ci": [
+       -0.003,
+       0.005
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.002,
+       0.002
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.02,
+      "d_auc_ci": [
+       0.001,
+       0.044
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.014,
+       0.006
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010
+    ],
+    "n_train": 661,
+    "events_train": 155,
+    "n": 172,
+    "events": 45,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.194,
+      "mean_p": 0.234,
+      "d_auc": -0.421,
+      "d_auc_ci": [
+       -0.471,
+       -0.36
+      ],
+      "d_brier": 0.117,
+      "d_brier_ci": [
+       0.087,
+       0.146
+      ]
+     },
+     "persist": {
+      "auc": 0.921,
+      "auc_ci": [
+       0.86,
+       0.971
+      ],
+      "brier": 0.077,
+      "mean_p": 0.21
+     },
+     "lens": {
+      "auc": 0.829,
+      "auc_ci": [
+       0.763,
+       0.886
+      ],
+      "brier": 0.145,
+      "mean_p": 0.23,
+      "d_auc": -0.092,
+      "d_auc_ci": [
+       -0.161,
+       -0.025
+      ],
+      "d_brier": 0.067,
+      "d_brier_ci": [
+       0.042,
+       0.093
+      ]
+     },
+     "full": {
+      "auc": 0.981,
+      "auc_ci": [
+       0.959,
+       0.995
+      ],
+      "brier": 0.049,
+      "mean_p": 0.225,
+      "d_auc": 0.06,
+      "d_auc_ci": [
+       0.021,
+       0.109
+      ],
+      "d_brier": -0.028,
+      "d_brier_ci": [
+       -0.046,
+       -0.012
+      ]
+     },
+     "memory": {
+      "auc": 0.964,
+      "auc_ci": [
+       0.927,
+       0.99
+      ],
+      "brier": 0.057,
+      "mean_p": 0.22,
+      "d_auc": 0.043,
+      "d_auc_ci": [
+       0.012,
+       0.082
+      ],
+      "d_brier": -0.02,
+      "d_brier_ci": [
+       -0.035,
+       -0.007
+      ]
+     },
+     "nolens": {
+      "auc": 0.981,
+      "auc_ci": [
+       0.959,
+       0.995
+      ],
+      "brier": 0.051,
+      "mean_p": 0.217,
+      "d_auc": 0.06,
+      "d_auc_ci": [
+       0.021,
+       0.108
+      ],
+      "d_brier": -0.026,
+      "d_brier_ci": [
+       -0.044,
+       -0.011
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.017,
+      "d_auc_ci": [
+       0.002,
+       0.039
+      ],
+      "d_brier": -0.008,
+      "d_brier_ci": [
+       -0.018,
+       0.001
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       -0.002,
+       0.003
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.004,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.017,
+      "d_auc_ci": [
+       0.002,
+       0.038
+      ],
+      "d_brier": -0.006,
+      "d_brier_ci": [
+       -0.015,
+       0.002
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2020,
+    "from": 2021,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010,
+     2015
+    ],
+    "n_train": 833,
+    "events_train": 200,
+    "n": 171,
+    "events": 41,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.182,
+      "mean_p": 0.24,
+      "d_auc": -0.436,
+      "d_auc_ci": [
+       -0.482,
+       -0.382
+      ],
+      "d_brier": 0.129,
+      "d_brier_ci": [
+       0.095,
+       0.165
+      ]
+     },
+     "persist": {
+      "auc": 0.936,
+      "auc_ci": [
+       0.882,
+       0.982
+      ],
+      "brier": 0.053,
+      "mean_p": 0.242
+     },
+     "lens": {
+      "auc": 0.863,
+      "auc_ci": [
+       0.802,
+       0.915
+      ],
+      "brier": 0.126,
+      "mean_p": 0.237,
+      "d_auc": -0.074,
+      "d_auc_ci": [
+       -0.142,
+       -0.006
+      ],
+      "d_brier": 0.073,
+      "d_brier_ci": [
+       0.045,
+       0.101
+      ]
+     },
+     "full": {
+      "auc": 0.961,
+      "auc_ci": [
+       0.928,
+       0.986
+      ],
+      "brier": 0.058,
+      "mean_p": 0.252,
+      "d_auc": 0.025,
+      "d_auc_ci": [
+       -0.004,
+       0.06
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.007,
+       0.019
+      ]
+     },
+     "memory": {
+      "auc": 0.939,
+      "auc_ci": [
+       0.875,
+       0.986
+      ],
+      "brier": 0.052,
+      "mean_p": 0.241,
+      "d_auc": 0.002,
+      "d_auc_ci": [
+       -0.023,
+       0.03
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.009,
+       0.008
+      ]
+     },
+     "nolens": {
+      "auc": 0.959,
+      "auc_ci": [
+       0.923,
+       0.986
+      ],
+      "brier": 0.058,
+      "mean_p": 0.243,
+      "d_auc": 0.023,
+      "d_auc_ci": [
+       -0.005,
+       0.056
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.006,
+       0.018
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.023,
+      "d_auc_ci": [
+       -0.007,
+       0.063
+      ],
+      "d_brier": 0.006,
+      "d_brier_ci": [
+       -0.001,
+       0.015
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.002,
+      "d_auc_ci": [
+       -0.003,
+       0.009
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.003,
+       0.003
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.02,
+      "d_auc_ci": [
+       -0.006,
+       0.058
+      ],
+      "d_brier": 0.006,
+      "d_brier_ci": [
+       -0.0,
+       0.014
+      ]
+     }
+    }
+   }
+  ],
+  "h5.conflict.quiet": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2010,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 201,
+    "events_train": 12,
+    "n": 116,
+    "events": 4,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.034,
+      "mean_p": 0.06
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.034,
+      "mean_p": 0.06,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.0,
+       0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.759,
+      "auc_ci": [
+       0.454,
+       0.965
+      ],
+      "brier": 0.034,
+      "mean_p": 0.063,
+      "d_auc": 0.259,
+      "d_auc_ci": [
+       -0.046,
+       0.465
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.007,
+       0.006
+      ]
+     },
+     "full": {
+      "auc": 0.868,
+      "auc_ci": [
+       0.741,
+       0.991
+      ],
+      "brier": 0.032,
+      "mean_p": 0.044,
+      "d_auc": 0.368,
+      "d_auc_ci": [
+       0.241,
+       0.491
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.01,
+       0.004
+      ]
+     },
+     "memory": {
+      "auc": 0.862,
+      "auc_ci": [
+       0.7,
+       0.982
+      ],
+      "brier": 0.032,
+      "mean_p": 0.06,
+      "d_auc": 0.362,
+      "d_auc_ci": [
+       0.2,
+       0.482
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.004,
+       0.0
+      ]
+     },
+     "nolens": {
+      "auc": 0.879,
+      "auc_ci": [
+       0.74,
+       0.991
+      ],
+      "brier": 0.031,
+      "mean_p": 0.039,
+      "d_auc": 0.379,
+      "d_auc_ci": [
+       0.24,
+       0.491
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.009,
+       0.002
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.007,
+      "d_auc_ci": [
+       -0.195,
+       0.193
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.007,
+       0.005
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.011,
+      "d_auc_ci": [
+       -0.048,
+       0.012
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.001,
+       0.003
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.018,
+      "d_auc_ci": [
+       -0.195,
+       0.208
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.006,
+       0.003
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2015,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 317,
+    "events_train": 16,
+    "n": 123,
+    "events": 11,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.083,
+      "mean_p": 0.05
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.083,
+      "mean_p": 0.05,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.675,
+      "auc_ci": [
+       0.535,
+       0.802
+      ],
+      "brier": 0.083,
+      "mean_p": 0.051,
+      "d_auc": 0.175,
+      "d_auc_ci": [
+       0.035,
+       0.302
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.005,
+       0.004
+      ]
+     },
+     "full": {
+      "auc": 0.83,
+      "auc_ci": [
+       0.716,
+       0.927
+      ],
+      "brier": 0.077,
+      "mean_p": 0.029,
+      "d_auc": 0.33,
+      "d_auc_ci": [
+       0.216,
+       0.427
+      ],
+      "d_brier": -0.006,
+      "d_brier_ci": [
+       -0.014,
+       0.001
+      ]
+     },
+     "memory": {
+      "auc": 0.776,
+      "auc_ci": [
+       0.636,
+       0.891
+      ],
+      "brier": 0.079,
+      "mean_p": 0.047,
+      "d_auc": 0.276,
+      "d_auc_ci": [
+       0.136,
+       0.391
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.007,
+       -0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.813,
+      "auc_ci": [
+       0.697,
+       0.914
+      ],
+      "brier": 0.078,
+      "mean_p": 0.028,
+      "d_auc": 0.313,
+      "d_auc_ci": [
+       0.197,
+       0.414
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.013,
+       0.001
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.053,
+      "d_auc_ci": [
+       -0.059,
+       0.167
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.009,
+       0.003
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.016,
+      "d_auc_ci": [
+       0.002,
+       0.033
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.002,
+       0.0
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.037,
+      "d_auc_ci": [
+       -0.076,
+       0.151
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.008,
+       0.004
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010
+    ],
+    "n_train": 440,
+    "events_train": 27,
+    "n": 122,
+    "events": 6,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.047,
+      "mean_p": 0.061
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.047,
+      "mean_p": 0.061,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.0,
+       0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.805,
+      "auc_ci": [
+       0.657,
+       0.917
+      ],
+      "brier": 0.045,
+      "mean_p": 0.063,
+      "d_auc": 0.305,
+      "d_auc_ci": [
+       0.157,
+       0.417
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.008,
+       0.003
+      ]
+     },
+     "full": {
+      "auc": 0.954,
+      "auc_ci": [
+       0.884,
+       0.998
+      ],
+      "brier": 0.033,
+      "mean_p": 0.047,
+      "d_auc": 0.454,
+      "d_auc_ci": [
+       0.384,
+       0.498
+      ],
+      "d_brier": -0.014,
+      "d_brier_ci": [
+       -0.029,
+       -0.002
+      ]
+     },
+     "memory": {
+      "auc": 0.825,
+      "auc_ci": [
+       0.663,
+       0.985
+      ],
+      "brier": 0.043,
+      "mean_p": 0.053,
+      "d_auc": 0.325,
+      "d_auc_ci": [
+       0.163,
+       0.485
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.01,
+       0.001
+      ]
+     },
+     "nolens": {
+      "auc": 0.963,
+      "auc_ci": [
+       0.891,
+       1.0
+      ],
+      "brier": 0.034,
+      "mean_p": 0.043,
+      "d_auc": 0.463,
+      "d_auc_ci": [
+       0.391,
+       0.5
+      ],
+      "d_brier": -0.013,
+      "d_brier_ci": [
+       -0.025,
+       -0.003
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.129,
+      "d_auc_ci": [
+       -0.011,
+       0.273
+      ],
+      "d_brier": -0.01,
+      "d_brier_ci": [
+       -0.022,
+       -0.0
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.009,
+      "d_auc_ci": [
+       -0.029,
+       0.007
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.004,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.137,
+      "d_auc_ci": [
+       0.0,
+       0.279
+      ],
+      "d_brier": -0.009,
+      "d_brier_ci": [
+       -0.019,
+       -0.001
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2020,
+    "from": 2021,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010,
+     2015
+    ],
+    "n_train": 562,
+    "events_train": 33,
+    "n": 122,
+    "events": 4,
+    "ref": "base",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.032,
+      "mean_p": 0.059
+     },
+     "persist": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.032,
+      "mean_p": 0.059,
+      "d_auc": 0.0,
+      "d_auc_ci": [
+       0.0,
+       0.0
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.0,
+       -0.0
+      ]
+     },
+     "lens": {
+      "auc": 0.888,
+      "auc_ci": [
+       0.818,
+       0.946
+      ],
+      "brier": 0.03,
+      "mean_p": 0.058,
+      "d_auc": 0.388,
+      "d_auc_ci": [
+       0.318,
+       0.446
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.007,
+       0.002
+      ]
+     },
+     "full": {
+      "auc": 0.847,
+      "auc_ci": [
+       0.7,
+       0.97
+      ],
+      "brier": 0.033,
+      "mean_p": 0.042,
+      "d_auc": 0.347,
+      "d_auc_ci": [
+       0.2,
+       0.47
+      ],
+      "d_brier": 0.0,
+      "d_brier_ci": [
+       -0.008,
+       0.008
+      ]
+     },
+     "memory": {
+      "auc": 0.522,
+      "auc_ci": [
+       0.221,
+       0.921
+      ],
+      "brier": 0.033,
+      "mean_p": 0.047,
+      "d_auc": 0.022,
+      "d_auc_ci": [
+       -0.279,
+       0.421
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.002,
+       0.004
+      ]
+     },
+     "nolens": {
+      "auc": 0.824,
+      "auc_ci": [
+       0.635,
+       0.967
+      ],
+      "brier": 0.032,
+      "mean_p": 0.036,
+      "d_auc": 0.324,
+      "d_auc_ci": [
+       0.135,
+       0.467
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.007,
+       0.005
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.325,
+      "d_auc_ci": [
+       -0.116,
+       0.715
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.011,
+       0.007
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.023,
+      "d_auc_ci": [
+       -0.013,
+       0.076
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.001,
+       0.004
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.302,
+      "d_auc_ci": [
+       -0.107,
+       0.715
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.01,
+       0.004
+      ]
+     }
+    }
+   }
+  ],
+  "h5.war.all": [
+   {
+    "cutoff": 2005,
+    "from": 2006,
+    "to": 2010,
+    "train_cutoffs": [
+     1995,
+     2000
+    ],
+    "n_train": 320,
+    "events_train": 31,
+    "n": 170,
+    "events": 10,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.057,
+      "mean_p": 0.097,
+      "d_auc": -0.369,
+      "d_auc_ci": [
+       -0.457,
+       -0.234
+      ],
+      "d_brier": 0.008,
+      "d_brier_ci": [
+       -0.009,
+       0.027
+      ]
+     },
+     "persist": {
+      "auc": 0.869,
+      "auc_ci": [
+       0.734,
+       0.957
+      ],
+      "brier": 0.048,
+      "mean_p": 0.082
+     },
+     "lens": {
+      "auc": 0.81,
+      "auc_ci": [
+       0.659,
+       0.93
+      ],
+      "brier": 0.058,
+      "mean_p": 0.102,
+      "d_auc": -0.059,
+      "d_auc_ci": [
+       -0.141,
+       0.018
+      ],
+      "d_brier": 0.009,
+      "d_brier_ci": [
+       -0.004,
+       0.023
+      ]
+     },
+     "full": {
+      "auc": 0.877,
+      "auc_ci": [
+       0.77,
+       0.954
+      ],
+      "brier": 0.056,
+      "mean_p": 0.086,
+      "d_auc": 0.008,
+      "d_auc_ci": [
+       -0.04,
+       0.056
+      ],
+      "d_brier": 0.008,
+      "d_brier_ci": [
+       -0.002,
+       0.019
+      ]
+     },
+     "memory": {
+      "auc": 0.902,
+      "auc_ci": [
+       0.831,
+       0.956
+      ],
+      "brier": 0.05,
+      "mean_p": 0.08,
+      "d_auc": 0.033,
+      "d_auc_ci": [
+       -0.01,
+       0.11
+      ],
+      "d_brier": 0.001,
+      "d_brier_ci": [
+       -0.003,
+       0.006
+      ]
+     },
+     "nolens": {
+      "auc": 0.902,
+      "auc_ci": [
+       0.839,
+       0.954
+      ],
+      "brier": 0.051,
+      "mean_p": 0.075,
+      "d_auc": 0.033,
+      "d_auc_ci": [
+       -0.031,
+       0.125
+      ],
+      "d_brier": 0.003,
+      "d_brier_ci": [
+       -0.004,
+       0.011
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": -0.025,
+      "d_auc_ci": [
+       -0.079,
+       0.02
+      ],
+      "d_brier": 0.007,
+      "d_brier_ci": [
+       -0.002,
+       0.016
+      ]
+     },
+     "full-nolens": {
+      "d_auc": -0.026,
+      "d_auc_ci": [
+       -0.082,
+       0.013
+      ],
+      "d_brier": 0.005,
+      "d_brier_ci": [
+       -0.001,
+       0.011
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.001,
+      "d_auc_ci": [
+       -0.032,
+       0.029
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.009
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2010,
+    "from": 2011,
+    "to": 2015,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005
+    ],
+    "n_train": 490,
+    "events_train": 41,
+    "n": 171,
+    "events": 12,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.065,
+      "mean_p": 0.084,
+      "d_auc": -0.287,
+      "d_auc_ci": [
+       -0.427,
+       -0.13
+      ],
+      "d_brier": 0.006,
+      "d_brier_ci": [
+       -0.009,
+       0.023
+      ]
+     },
+     "persist": {
+      "auc": 0.787,
+      "auc_ci": [
+       0.63,
+       0.927
+      ],
+      "brier": 0.059,
+      "mean_p": 0.069
+     },
+     "lens": {
+      "auc": 0.746,
+      "auc_ci": [
+       0.576,
+       0.892
+      ],
+      "brier": 0.062,
+      "mean_p": 0.083,
+      "d_auc": -0.041,
+      "d_auc_ci": [
+       -0.116,
+       0.024
+      ],
+      "d_brier": 0.003,
+      "d_brier_ci": [
+       -0.006,
+       0.013
+      ]
+     },
+     "full": {
+      "auc": 0.812,
+      "auc_ci": [
+       0.638,
+       0.961
+      ],
+      "brier": 0.052,
+      "mean_p": 0.064,
+      "d_auc": 0.025,
+      "d_auc_ci": [
+       -0.013,
+       0.058
+      ],
+      "d_brier": -0.007,
+      "d_brier_ci": [
+       -0.014,
+       0.0
+      ]
+     },
+     "memory": {
+      "auc": 0.803,
+      "auc_ci": [
+       0.639,
+       0.933
+      ],
+      "brier": 0.058,
+      "mean_p": 0.07,
+      "d_auc": 0.016,
+      "d_auc_ci": [
+       -0.041,
+       0.072
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.002
+      ]
+     },
+     "nolens": {
+      "auc": 0.794,
+      "auc_ci": [
+       0.618,
+       0.945
+      ],
+      "brier": 0.054,
+      "mean_p": 0.06,
+      "d_auc": 0.007,
+      "d_auc_ci": [
+       -0.035,
+       0.044
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.013,
+       0.002
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.009,
+      "d_auc_ci": [
+       -0.064,
+       0.077
+      ],
+      "d_brier": -0.005,
+      "d_brier_ci": [
+       -0.012,
+       0.001
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.018,
+      "d_auc_ci": [
+       -0.014,
+       0.053
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.002
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": -0.009,
+      "d_auc_ci": [
+       -0.063,
+       0.037
+      ],
+      "d_brier": -0.004,
+      "d_brier_ci": [
+       -0.009,
+       0.003
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2015,
+    "from": 2016,
+    "to": 2020,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010
+    ],
+    "n_train": 661,
+    "events_train": 53,
+    "n": 172,
+    "events": 13,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.07,
+      "mean_p": 0.08,
+      "d_auc": -0.45,
+      "d_auc_ci": [
+       -0.478,
+       -0.414
+      ],
+      "d_brier": 0.024,
+      "d_brier_ci": [
+       0.007,
+       0.042
+      ]
+     },
+     "persist": {
+      "auc": 0.95,
+      "auc_ci": [
+       0.914,
+       0.978
+      ],
+      "brier": 0.046,
+      "mean_p": 0.072
+     },
+     "lens": {
+      "auc": 0.891,
+      "auc_ci": [
+       0.801,
+       0.962
+      ],
+      "brier": 0.057,
+      "mean_p": 0.078,
+      "d_auc": -0.059,
+      "d_auc_ci": [
+       -0.141,
+       0.011
+      ],
+      "d_brier": 0.01,
+      "d_brier_ci": [
+       0.0,
+       0.021
+      ]
+     },
+     "full": {
+      "auc": 0.959,
+      "auc_ci": [
+       0.922,
+       0.987
+      ],
+      "brier": 0.044,
+      "mean_p": 0.068,
+      "d_auc": 0.009,
+      "d_auc_ci": [
+       -0.011,
+       0.032
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.007,
+       0.003
+      ]
+     },
+     "memory": {
+      "auc": 0.954,
+      "auc_ci": [
+       0.921,
+       0.98
+      ],
+      "brier": 0.045,
+      "mean_p": 0.076,
+      "d_auc": 0.004,
+      "d_auc_ci": [
+       -0.003,
+       0.014
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.006,
+       0.002
+      ]
+     },
+     "nolens": {
+      "auc": 0.956,
+      "auc_ci": [
+       0.919,
+       0.983
+      ],
+      "brier": 0.046,
+      "mean_p": 0.063,
+      "d_auc": 0.006,
+      "d_auc_ci": [
+       -0.012,
+       0.027
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.005,
+       0.005
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.005,
+      "d_auc_ci": [
+       -0.016,
+       0.029
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.006,
+       0.006
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.003,
+      "d_auc_ci": [
+       -0.006,
+       0.013
+      ],
+      "d_brier": -0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.001
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": 0.002,
+      "d_auc_ci": [
+       -0.017,
+       0.023
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.004,
+       0.008
+      ]
+     }
+    }
+   },
+   {
+    "cutoff": 2020,
+    "from": 2021,
+    "to": 2025,
+    "train_cutoffs": [
+     1995,
+     2000,
+     2005,
+     2010,
+     2015
+    ],
+    "n_train": 833,
+    "events_train": 66,
+    "n": 171,
+    "events": 17,
+    "ref": "persist",
+    "models": {
+     "base": {
+      "auc": 0.5,
+      "auc_ci": [
+       0.5,
+       0.5
+      ],
+      "brier": 0.09,
+      "mean_p": 0.079,
+      "d_auc": -0.423,
+      "d_auc_ci": [
+       -0.477,
+       -0.339
+      ],
+      "d_brier": 0.033,
+      "d_brier_ci": [
+       0.012,
+       0.056
+      ]
+     },
+     "persist": {
+      "auc": 0.923,
+      "auc_ci": [
+       0.839,
+       0.977
+      ],
+      "brier": 0.057,
+      "mean_p": 0.085
+     },
+     "lens": {
+      "auc": 0.898,
+      "auc_ci": [
+       0.822,
+       0.96
+      ],
+      "brier": 0.069,
+      "mean_p": 0.079,
+      "d_auc": -0.025,
+      "d_auc_ci": [
+       -0.121,
+       0.08
+      ],
+      "d_brier": 0.013,
+      "d_brier_ci": [
+       -0.001,
+       0.028
+      ]
+     },
+     "full": {
+      "auc": 0.953,
+      "auc_ci": [
+       0.914,
+       0.983
+      ],
+      "brier": 0.056,
+      "mean_p": 0.077,
+      "d_auc": 0.03,
+      "d_auc_ci": [
+       -0.014,
+       0.094
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.008,
+       0.007
+      ]
+     },
+     "memory": {
+      "auc": 0.945,
+      "auc_ci": [
+       0.9,
+       0.978
+      ],
+      "brier": 0.056,
+      "mean_p": 0.089,
+      "d_auc": 0.022,
+      "d_auc_ci": [
+       0.0,
+       0.072
+      ],
+      "d_brier": -0.0,
+      "d_brier_ci": [
+       -0.004,
+       0.003
+      ]
+     },
+     "nolens": {
+      "auc": 0.943,
+      "auc_ci": [
+       0.899,
+       0.978
+      ],
+      "brier": 0.058,
+      "mean_p": 0.076,
+      "d_auc": 0.02,
+      "d_auc_ci": [
+       -0.022,
+       0.078
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.009
+      ]
+     }
+    },
+    "contrasts": {
+     "full-memory": {
+      "d_auc": 0.009,
+      "d_auc_ci": [
+       -0.018,
+       0.034
+      ],
+      "d_brier": -0.001,
+      "d_brier_ci": [
+       -0.008,
+       0.008
+      ]
+     },
+     "full-nolens": {
+      "d_auc": 0.01,
+      "d_auc_ci": [
+       0.001,
+       0.023
+      ],
+      "d_brier": -0.003,
+      "d_brier_ci": [
+       -0.005,
+       0.0
+      ]
+     },
+     "nolens-memory": {
+      "d_auc": -0.001,
+      "d_auc_ci": [
+       -0.027,
+       0.023
+      ],
+      "d_brier": 0.002,
+      "d_brier_ci": [
+       -0.005,
+       0.01
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "verdicts": {
+  "h10.conflict.all": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": true,
+    "same_direction": true,
+    "rule_met": true
+   }
+  },
+  "h10.conflict.quiet": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": true,
+    "same_direction": false,
+    "rule_met": true
+   }
+  },
+  "h10.war.all": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   }
+  },
+  "h5.conflict.all": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": false,
+    "same_direction": true,
+    "rule_met": false
+   }
+  },
+  "h5.conflict.quiet": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": false,
+    "same_direction": true,
+    "rule_met": false
+   }
+  },
+  "h5.war.all": {
+   "lens": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   },
+   "full": {
+    "primary_ci": false,
+    "same_direction": false,
+    "rule_met": false
+   }
+  }
+ },
+ "lists": {
+  "h10.conflict.all": {
+   "persist": {
+    "k": 20,
+    "hits": 20,
+    "top": [
+     {
+      "c": "Afghanistan",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Algeria",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Colombia",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Ethiopia",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "India",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Iraq",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Myanmar",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Pakistan",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Philippines",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Russia",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Sudan",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Thailand",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Turkey",
+      "p": 0.882,
+      "y": 1
+     },
+     {
+      "c": "Uganda",
+      "p": 0.882,
+      "y": 1
+     },
+     {
+      "c": "Central African Rep.",
+      "p": 0.86,
+      "y": 1
+     },
+     {
+      "c": "Israel",
+      "p": 0.86,
+      "y": 1
+     },
+     {
+      "c": "Yemen",
+      "p": 0.86,
+      "y": 1
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.831,
+      "y": 1
+     },
+     {
+      "c": "Mali",
+      "p": 0.831,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Afghanistan",
+      "rank": 1,
+      "p": 0.899
+     },
+     {
+      "c": "Algeria",
+      "rank": 2,
+      "p": 0.899
+     },
+     {
+      "c": "Colombia",
+      "rank": 3,
+      "p": 0.899
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 4,
+      "p": 0.899
+     },
+     {
+      "c": "India",
+      "rank": 5,
+      "p": 0.899
+     },
+     {
+      "c": "Iraq",
+      "rank": 6,
+      "p": 0.899
+     },
+     {
+      "c": "Myanmar",
+      "rank": 7,
+      "p": 0.899
+     },
+     {
+      "c": "Pakistan",
+      "rank": 8,
+      "p": 0.899
+     },
+     {
+      "c": "Philippines",
+      "rank": 9,
+      "p": 0.899
+     },
+     {
+      "c": "Russia",
+      "rank": 10,
+      "p": 0.899
+     },
+     {
+      "c": "Somalia",
+      "rank": 11,
+      "p": 0.899
+     },
+     {
+      "c": "Sudan",
+      "rank": 12,
+      "p": 0.899
+     },
+     {
+      "c": "Thailand",
+      "rank": 13,
+      "p": 0.899
+     },
+     {
+      "c": "Turkey",
+      "rank": 14,
+      "p": 0.882
+     },
+     {
+      "c": "Uganda",
+      "rank": 15,
+      "p": 0.882
+     },
+     {
+      "c": "Central African Rep.",
+      "rank": 16,
+      "p": 0.86
+     },
+     {
+      "c": "Israel",
+      "rank": 17,
+      "p": 0.86
+     },
+     {
+      "c": "Yemen",
+      "rank": 18,
+      "p": 0.86
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 19,
+      "p": 0.831
+     },
+     {
+      "c": "Mali",
+      "rank": 20,
+      "p": 0.831
+     },
+     {
+      "c": "Chad",
+      "rank": 21,
+      "p": 0.793
+     },
+     {
+      "c": "Iran",
+      "rank": 22,
+      "p": 0.793
+     },
+     {
+      "c": "Nigeria",
+      "rank": 23,
+      "p": 0.793
+     },
+     {
+      "c": "Syria",
+      "rank": 24,
+      "p": 0.742
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 25,
+      "p": 0.672
+     },
+     {
+      "c": "Burundi",
+      "rank": 26,
+      "p": 0.672
+     },
+     {
+      "c": "Libya",
+      "rank": 27,
+      "p": 0.672
+     },
+     {
+      "c": "Rwanda",
+      "rank": 29,
+      "p": 0.672
+     },
+     {
+      "c": "Niger",
+      "rank": 31,
+      "p": 0.575
+     },
+     {
+      "c": "Tunisia",
+      "rank": 32,
+      "p": 0.575
+     },
+     {
+      "c": "Angola",
+      "rank": 33,
+      "p": 0.441
+     },
+     {
+      "c": "Egypt",
+      "rank": 34,
+      "p": 0.441
+     },
+     {
+      "c": "Lebanon",
+      "rank": 35,
+      "p": 0.441
+     },
+     {
+      "c": "Mozambique",
+      "rank": 36,
+      "p": 0.441
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 37,
+      "p": 0.441
+     },
+     {
+      "c": "Ukraine",
+      "rank": 38,
+      "p": 0.441
+     },
+     {
+      "c": "Bangladesh",
+      "rank": 39,
+      "p": 0.27
+     },
+     {
+      "c": "Cambodia",
+      "rank": 40,
+      "p": 0.27
+     },
+     {
+      "c": "Cameroon",
+      "rank": 41,
+      "p": 0.27
+     },
+     {
+      "c": "Kenya",
+      "rank": 46,
+      "p": 0.27
+     },
+     {
+      "c": "Benin",
+      "rank": 62,
+      "p": 0.092
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 70,
+      "p": 0.092
+     },
+     {
+      "c": "Congo",
+      "rank": 75,
+      "p": 0.092
+     },
+     {
+      "c": "Eritrea",
+      "rank": 86,
+      "p": 0.092
+     },
+     {
+      "c": "Haiti",
+      "rank": 100,
+      "p": 0.092
+     },
+     {
+      "c": "Indonesia",
+      "rank": 104,
+      "p": 0.092
+     },
+     {
+      "c": "Jordan",
+      "rank": 109,
+      "p": 0.092
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 112,
+      "p": 0.092
+     },
+     {
+      "c": "Tanzania",
+      "rank": 157,
+      "p": 0.092
+     },
+     {
+      "c": "Togo",
+      "rank": 159,
+      "p": 0.092
+     }
+    ]
+   },
+   "lens": {
+    "k": 20,
+    "hits": 15,
+    "top": [
+     {
+      "c": "Central African Rep.",
+      "p": 0.792,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.779,
+      "y": 1
+     },
+     {
+      "c": "Afghanistan",
+      "p": 0.761,
+      "y": 1
+     },
+     {
+      "c": "Eritrea",
+      "p": 0.714,
+      "y": 1
+     },
+     {
+      "c": "Sudan",
+      "p": 0.708,
+      "y": 1
+     },
+     {
+      "c": "Lesotho",
+      "p": 0.701,
+      "y": 0
+     },
+     {
+      "c": "Burundi",
+      "p": 0.695,
+      "y": 1
+     },
+     {
+      "c": "Mali",
+      "p": 0.671,
+      "y": 1
+     },
+     {
+      "c": "Malawi",
+      "p": 0.668,
+      "y": 0
+     },
+     {
+      "c": "Haiti",
+      "p": 0.659,
+      "y": 1
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.655,
+      "y": 1
+     },
+     {
+      "c": "Ethiopia",
+      "p": 0.654,
+      "y": 1
+     },
+     {
+      "c": "Syria",
+      "p": 0.64,
+      "y": 1
+     },
+     {
+      "c": "eSwatini",
+      "p": 0.639,
+      "y": 0
+     },
+     {
+      "c": "Pakistan",
+      "p": 0.637,
+      "y": 1
+     },
+     {
+      "c": "El Salvador",
+      "p": 0.633,
+      "y": 0
+     },
+     {
+      "c": "Yemen",
+      "p": 0.632,
+      "y": 1
+     },
+     {
+      "c": "Niger",
+      "p": 0.627,
+      "y": 1
+     },
+     {
+      "c": "Honduras",
+      "p": 0.626,
+      "y": 0
+     },
+     {
+      "c": "Chad",
+      "p": 0.601,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Central African Rep.",
+      "rank": 1,
+      "p": 0.792
+     },
+     {
+      "c": "Somalia",
+      "rank": 2,
+      "p": 0.779
+     },
+     {
+      "c": "Afghanistan",
+      "rank": 3,
+      "p": 0.761
+     },
+     {
+      "c": "Eritrea",
+      "rank": 4,
+      "p": 0.714
+     },
+     {
+      "c": "Sudan",
+      "rank": 5,
+      "p": 0.708
+     },
+     {
+      "c": "Burundi",
+      "rank": 7,
+      "p": 0.695
+     },
+     {
+      "c": "Mali",
+      "rank": 8,
+      "p": 0.671
+     },
+     {
+      "c": "Haiti",
+      "rank": 10,
+      "p": 0.659
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 11,
+      "p": 0.655
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 12,
+      "p": 0.654
+     },
+     {
+      "c": "Syria",
+      "rank": 13,
+      "p": 0.64
+     },
+     {
+      "c": "Pakistan",
+      "rank": 15,
+      "p": 0.637
+     },
+     {
+      "c": "Yemen",
+      "rank": 17,
+      "p": 0.632
+     },
+     {
+      "c": "Niger",
+      "rank": 18,
+      "p": 0.627
+     },
+     {
+      "c": "Chad",
+      "rank": 20,
+      "p": 0.601
+     },
+     {
+      "c": "Uganda",
+      "rank": 21,
+      "p": 0.6
+     },
+     {
+      "c": "Iraq",
+      "rank": 22,
+      "p": 0.593
+     },
+     {
+      "c": "Kenya",
+      "rank": 23,
+      "p": 0.592
+     },
+     {
+      "c": "Myanmar",
+      "rank": 24,
+      "p": 0.587
+     },
+     {
+      "c": "Nigeria",
+      "rank": 33,
+      "p": 0.534
+     },
+     {
+      "c": "Cameroon",
+      "rank": 35,
+      "p": 0.529
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 36,
+      "p": 0.527
+     },
+     {
+      "c": "Libya",
+      "rank": 38,
+      "p": 0.518
+     },
+     {
+      "c": "Mozambique",
+      "rank": 42,
+      "p": 0.496
+     },
+     {
+      "c": "Rwanda",
+      "rank": 43,
+      "p": 0.489
+     },
+     {
+      "c": "India",
+      "rank": 44,
+      "p": 0.487
+     },
+     {
+      "c": "Colombia",
+      "rank": 48,
+      "p": 0.469
+     },
+     {
+      "c": "Algeria",
+      "rank": 49,
+      "p": 0.468
+     },
+     {
+      "c": "Togo",
+      "rank": 52,
+      "p": 0.427
+     },
+     {
+      "c": "Philippines",
+      "rank": 53,
+      "p": 0.426
+     },
+     {
+      "c": "Benin",
+      "rank": 55,
+      "p": 0.423
+     },
+     {
+      "c": "Thailand",
+      "rank": 58,
+      "p": 0.396
+     },
+     {
+      "c": "Egypt",
+      "rank": 59,
+      "p": 0.391
+     },
+     {
+      "c": "Iran",
+      "rank": 60,
+      "p": 0.379
+     },
+     {
+      "c": "Tanzania",
+      "rank": 62,
+      "p": 0.352
+     },
+     {
+      "c": "Lebanon",
+      "rank": 63,
+      "p": 0.339
+     },
+     {
+      "c": "Angola",
+      "rank": 71,
+      "p": 0.308
+     },
+     {
+      "c": "Turkey",
+      "rank": 72,
+      "p": 0.308
+     },
+     {
+      "c": "Bangladesh",
+      "rank": 74,
+      "p": 0.298
+     },
+     {
+      "c": "Ukraine",
+      "rank": 76,
+      "p": 0.291
+     },
+     {
+      "c": "Russia",
+      "rank": 78,
+      "p": 0.285
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 84,
+      "p": 0.255
+     },
+     {
+      "c": "Congo",
+      "rank": 87,
+      "p": 0.229
+     },
+     {
+      "c": "Cambodia",
+      "rank": 88,
+      "p": 0.226
+     },
+     {
+      "c": "Tunisia",
+      "rank": 89,
+      "p": 0.218
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 99,
+      "p": 0.164
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 102,
+      "p": 0.151
+     },
+     {
+      "c": "Israel",
+      "rank": 104,
+      "p": 0.138
+     },
+     {
+      "c": "Jordan",
+      "rank": 115,
+      "p": 0.099
+     },
+     {
+      "c": "Indonesia",
+      "rank": 120,
+      "p": 0.087
+     }
+    ]
+   },
+   "full": {
+    "k": 20,
+    "hits": 20,
+    "top": [
+     {
+      "c": "India",
+      "p": 0.979,
+      "y": 1
+     },
+     {
+      "c": "Pakistan",
+      "p": 0.978,
+      "y": 1
+     },
+     {
+      "c": "Nigeria",
+      "p": 0.974,
+      "y": 1
+     },
+     {
+      "c": "Ethiopia",
+      "p": 0.968,
+      "y": 1
+     },
+     {
+      "c": "Sudan",
+      "p": 0.964,
+      "y": 1
+     },
+     {
+      "c": "Uganda",
+      "p": 0.963,
+      "y": 1
+     },
+     {
+      "c": "Chad",
+      "p": 0.962,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.954,
+      "y": 1
+     },
+     {
+      "c": "Afghanistan",
+      "p": 0.95,
+      "y": 1
+     },
+     {
+      "c": "Niger",
+      "p": 0.941,
+      "y": 1
+     },
+     {
+      "c": "Mali",
+      "p": 0.94,
+      "y": 1
+     },
+     {
+      "c": "Central African Rep.",
+      "p": 0.938,
+      "y": 1
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.935,
+      "y": 1
+     },
+     {
+      "c": "Myanmar",
+      "p": 0.93,
+      "y": 1
+     },
+     {
+      "c": "Burundi",
+      "p": 0.913,
+      "y": 1
+     },
+     {
+      "c": "Egypt",
+      "p": 0.91,
+      "y": 1
+     },
+     {
+      "c": "Algeria",
+      "p": 0.903,
+      "y": 1
+     },
+     {
+      "c": "Kenya",
+      "p": 0.899,
+      "y": 1
+     },
+     {
+      "c": "Iraq",
+      "p": 0.896,
+      "y": 1
+     },
+     {
+      "c": "Syria",
+      "p": 0.891,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "India",
+      "rank": 1,
+      "p": 0.979
+     },
+     {
+      "c": "Pakistan",
+      "rank": 2,
+      "p": 0.978
+     },
+     {
+      "c": "Nigeria",
+      "rank": 3,
+      "p": 0.974
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 4,
+      "p": 0.968
+     },
+     {
+      "c": "Sudan",
+      "rank": 5,
+      "p": 0.964
+     },
+     {
+      "c": "Uganda",
+      "rank": 6,
+      "p": 0.963
+     },
+     {
+      "c": "Chad",
+      "rank": 7,
+      "p": 0.962
+     },
+     {
+      "c": "Somalia",
+      "rank": 8,
+      "p": 0.954
+     },
+     {
+      "c": "Afghanistan",
+      "rank": 9,
+      "p": 0.95
+     },
+     {
+      "c": "Niger",
+      "rank": 10,
+      "p": 0.941
+     },
+     {
+      "c": "Mali",
+      "rank": 11,
+      "p": 0.94
+     },
+     {
+      "c": "Central African Rep.",
+      "rank": 12,
+      "p": 0.938
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 13,
+      "p": 0.935
+     },
+     {
+      "c": "Myanmar",
+      "rank": 14,
+      "p": 0.93
+     },
+     {
+      "c": "Burundi",
+      "rank": 15,
+      "p": 0.913
+     },
+     {
+      "c": "Egypt",
+      "rank": 16,
+      "p": 0.91
+     },
+     {
+      "c": "Algeria",
+      "rank": 17,
+      "p": 0.903
+     },
+     {
+      "c": "Kenya",
+      "rank": 18,
+      "p": 0.899
+     },
+     {
+      "c": "Iraq",
+      "rank": 19,
+      "p": 0.896
+     },
+     {
+      "c": "Syria",
+      "rank": 20,
+      "p": 0.891
+     },
+     {
+      "c": "Thailand",
+      "rank": 21,
+      "p": 0.888
+     },
+     {
+      "c": "Yemen",
+      "rank": 22,
+      "p": 0.87
+     },
+     {
+      "c": "Turkey",
+      "rank": 23,
+      "p": 0.864
+     },
+     {
+      "c": "Philippines",
+      "rank": 24,
+      "p": 0.858
+     },
+     {
+      "c": "Cameroon",
+      "rank": 25,
+      "p": 0.856
+     },
+     {
+      "c": "Tunisia",
+      "rank": 26,
+      "p": 0.839
+     },
+     {
+      "c": "Bangladesh",
+      "rank": 27,
+      "p": 0.791
+     },
+     {
+      "c": "Russia",
+      "rank": 28,
+      "p": 0.786
+     },
+     {
+      "c": "Libya",
+      "rank": 29,
+      "p": 0.773
+     },
+     {
+      "c": "Rwanda",
+      "rank": 30,
+      "p": 0.771
+     },
+     {
+      "c": "Colombia",
+      "rank": 31,
+      "p": 0.765
+     },
+     {
+      "c": "Mozambique",
+      "rank": 32,
+      "p": 0.754
+     },
+     {
+      "c": "Iran",
+      "rank": 33,
+      "p": 0.751
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 34,
+      "p": 0.724
+     },
+     {
+      "c": "Lebanon",
+      "rank": 35,
+      "p": 0.693
+     },
+     {
+      "c": "Ukraine",
+      "rank": 36,
+      "p": 0.67
+     },
+     {
+      "c": "Angola",
+      "rank": 38,
+      "p": 0.555
+     },
+     {
+      "c": "Indonesia",
+      "rank": 41,
+      "p": 0.498
+     },
+     {
+      "c": "Cambodia",
+      "rank": 43,
+      "p": 0.492
+     },
+     {
+      "c": "Israel",
+      "rank": 46,
+      "p": 0.417
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 47,
+      "p": 0.4
+     },
+     {
+      "c": "Tanzania",
+      "rank": 50,
+      "p": 0.326
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 51,
+      "p": 0.283
+     },
+     {
+      "c": "Congo",
+      "rank": 55,
+      "p": 0.222
+     },
+     {
+      "c": "Eritrea",
+      "rank": 57,
+      "p": 0.217
+     },
+     {
+      "c": "Haiti",
+      "rank": 64,
+      "p": 0.179
+     },
+     {
+      "c": "Benin",
+      "rank": 68,
+      "p": 0.135
+     },
+     {
+      "c": "Togo",
+      "rank": 71,
+      "p": 0.112
+     },
+     {
+      "c": "Jordan",
+      "rank": 83,
+      "p": 0.06
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 100,
+      "p": 0.033
+     }
+    ]
+   }
+  },
+  "h10.conflict.quiet": {
+   "lens": {
+    "k": 20,
+    "hits": 7,
+    "top": [
+     {
+      "c": "Guinea-Bissau",
+      "p": 0.32,
+      "y": 0
+     },
+     {
+      "c": "Gambia",
+      "p": 0.317,
+      "y": 0
+     },
+     {
+      "c": "Sierra Leone",
+      "p": 0.296,
+      "y": 0
+     },
+     {
+      "c": "Comoros",
+      "p": 0.288,
+      "y": 0
+     },
+     {
+      "c": "Malawi",
+      "p": 0.288,
+      "y": 0
+     },
+     {
+      "c": "Liberia",
+      "p": 0.278,
+      "y": 0
+     },
+     {
+      "c": "Burkina Faso",
+      "p": 0.275,
+      "y": 1
+     },
+     {
+      "c": "Eritrea",
+      "p": 0.275,
+      "y": 1
+     },
+     {
+      "c": "Guinea",
+      "p": 0.273,
+      "y": 0
+     },
+     {
+      "c": "Solomon Is.",
+      "p": 0.266,
+      "y": 0
+     },
+     {
+      "c": "Madagascar",
+      "p": 0.265,
+      "y": 0
+     },
+     {
+      "c": "Timor-Leste",
+      "p": 0.265,
+      "y": 0
+     },
+     {
+      "c": "Benin",
+      "p": 0.262,
+      "y": 1
+     },
+     {
+      "c": "Togo",
+      "p": 0.258,
+      "y": 1
+     },
+     {
+      "c": "Vanuatu",
+      "p": 0.232,
+      "y": 0
+     },
+     {
+      "c": "Bhutan",
+      "p": 0.2,
+      "y": 0
+     },
+     {
+      "c": "Papua New Guinea",
+      "p": 0.197,
+      "y": 0
+     },
+     {
+      "c": "Tanzania",
+      "p": 0.194,
+      "y": 1
+     },
+     {
+      "c": "Haiti",
+      "p": 0.192,
+      "y": 1
+     },
+     {
+      "c": "Congo",
+      "p": 0.17,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Burkina Faso",
+      "rank": 7,
+      "p": 0.275
+     },
+     {
+      "c": "Eritrea",
+      "rank": 8,
+      "p": 0.275
+     },
+     {
+      "c": "Benin",
+      "rank": 13,
+      "p": 0.262
+     },
+     {
+      "c": "Togo",
+      "rank": 14,
+      "p": 0.258
+     },
+     {
+      "c": "Tanzania",
+      "rank": 18,
+      "p": 0.194
+     },
+     {
+      "c": "Haiti",
+      "rank": 19,
+      "p": 0.192
+     },
+     {
+      "c": "Congo",
+      "rank": 20,
+      "p": 0.17
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 36,
+      "p": 0.107
+     },
+     {
+      "c": "Indonesia",
+      "rank": 42,
+      "p": 0.094
+     },
+     {
+      "c": "Jordan",
+      "rank": 60,
+      "p": 0.064
+     }
+    ]
+   },
+   "full": {
+    "k": 20,
+    "hits": 6,
+    "top": [
+     {
+      "c": "Tanzania",
+      "p": 0.498,
+      "y": 1
+     },
+     {
+      "c": "Indonesia",
+      "p": 0.478,
+      "y": 1
+     },
+     {
+      "c": "Guinea",
+      "p": 0.396,
+      "y": 0
+     },
+     {
+      "c": "Burkina Faso",
+      "p": 0.375,
+      "y": 1
+     },
+     {
+      "c": "Gambia",
+      "p": 0.338,
+      "y": 0
+     },
+     {
+      "c": "Benin",
+      "p": 0.253,
+      "y": 1
+     },
+     {
+      "c": "Morocco",
+      "p": 0.251,
+      "y": 0
+     },
+     {
+      "c": "Liberia",
+      "p": 0.251,
+      "y": 0
+     },
+     {
+      "c": "Congo",
+      "p": 0.231,
+      "y": 1
+     },
+     {
+      "c": "Ghana",
+      "p": 0.229,
+      "y": 0
+     },
+     {
+      "c": "Laos",
+      "p": 0.208,
+      "y": 0
+     },
+     {
+      "c": "Vietnam",
+      "p": 0.202,
+      "y": 0
+     },
+     {
+      "c": "Eritrea",
+      "p": 0.193,
+      "y": 1
+     },
+     {
+      "c": "Uzbekistan",
+      "p": 0.19,
+      "y": 0
+     },
+     {
+      "c": "Sierra Leone",
+      "p": 0.183,
+      "y": 0
+     },
+     {
+      "c": "Guinea-Bissau",
+      "p": 0.181,
+      "y": 0
+     },
+     {
+      "c": "Malawi",
+      "p": 0.167,
+      "y": 0
+     },
+     {
+      "c": "Madagascar",
+      "p": 0.161,
+      "y": 0
+     },
+     {
+      "c": "Turkmenistan",
+      "p": 0.126,
+      "y": 0
+     },
+     {
+      "c": "Zambia",
+      "p": 0.122,
+      "y": 0
+     }
+    ],
+    "events": [
+     {
+      "c": "Tanzania",
+      "rank": 1,
+      "p": 0.498
+     },
+     {
+      "c": "Indonesia",
+      "rank": 2,
+      "p": 0.478
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 4,
+      "p": 0.375
+     },
+     {
+      "c": "Benin",
+      "rank": 6,
+      "p": 0.253
+     },
+     {
+      "c": "Congo",
+      "rank": 9,
+      "p": 0.231
+     },
+     {
+      "c": "Eritrea",
+      "rank": 13,
+      "p": 0.193
+     },
+     {
+      "c": "Haiti",
+      "rank": 22,
+      "p": 0.114
+     },
+     {
+      "c": "Togo",
+      "rank": 24,
+      "p": 0.104
+     },
+     {
+      "c": "Jordan",
+      "rank": 28,
+      "p": 0.088
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 43,
+      "p": 0.043
+     }
+    ]
+   }
+  },
+  "h5.conflict.all": {
+   "persist": {
+    "k": 20,
+    "hits": 18,
+    "top": [
+     {
+      "c": "Afghanistan",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Colombia",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "India",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Iraq",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Myanmar",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Nigeria",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Pakistan",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Philippines",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Russia",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Syria",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Thailand",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Yemen",
+      "p": 0.9,
+      "y": 1
+     },
+     {
+      "c": "Algeria",
+      "p": 0.881,
+      "y": 0
+     },
+     {
+      "c": "Central African Rep.",
+      "p": 0.881,
+      "y": 1
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.881,
+      "y": 1
+     },
+     {
+      "c": "Libya",
+      "p": 0.881,
+      "y": 0
+     },
+     {
+      "c": "Mali",
+      "p": 0.881,
+      "y": 1
+     },
+     {
+      "c": "Sudan",
+      "p": 0.881,
+      "y": 1
+     },
+     {
+      "c": "Turkey",
+      "p": 0.881,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Afghanistan",
+      "rank": 1,
+      "p": 0.9
+     },
+     {
+      "c": "Colombia",
+      "rank": 2,
+      "p": 0.9
+     },
+     {
+      "c": "India",
+      "rank": 3,
+      "p": 0.9
+     },
+     {
+      "c": "Iraq",
+      "rank": 4,
+      "p": 0.9
+     },
+     {
+      "c": "Myanmar",
+      "rank": 5,
+      "p": 0.9
+     },
+     {
+      "c": "Nigeria",
+      "rank": 6,
+      "p": 0.9
+     },
+     {
+      "c": "Pakistan",
+      "rank": 7,
+      "p": 0.9
+     },
+     {
+      "c": "Philippines",
+      "rank": 8,
+      "p": 0.9
+     },
+     {
+      "c": "Russia",
+      "rank": 9,
+      "p": 0.9
+     },
+     {
+      "c": "Somalia",
+      "rank": 10,
+      "p": 0.9
+     },
+     {
+      "c": "Syria",
+      "rank": 11,
+      "p": 0.9
+     },
+     {
+      "c": "Thailand",
+      "rank": 12,
+      "p": 0.9
+     },
+     {
+      "c": "Yemen",
+      "rank": 13,
+      "p": 0.9
+     },
+     {
+      "c": "Central African Rep.",
+      "rank": 15,
+      "p": 0.881
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 16,
+      "p": 0.881
+     },
+     {
+      "c": "Mali",
+      "rank": 18,
+      "p": 0.881
+     },
+     {
+      "c": "Sudan",
+      "rank": 19,
+      "p": 0.881
+     },
+     {
+      "c": "Turkey",
+      "rank": 20,
+      "p": 0.881
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 21,
+      "p": 0.856
+     },
+     {
+      "c": "Egypt",
+      "rank": 22,
+      "p": 0.823
+     },
+     {
+      "c": "Ukraine",
+      "rank": 23,
+      "p": 0.823
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 24,
+      "p": 0.779
+     },
+     {
+      "c": "Cameroon",
+      "rank": 25,
+      "p": 0.779
+     },
+     {
+      "c": "Iran",
+      "rank": 26,
+      "p": 0.779
+     },
+     {
+      "c": "Israel",
+      "rank": 27,
+      "p": 0.779
+     },
+     {
+      "c": "Kenya",
+      "rank": 28,
+      "p": 0.779
+     },
+     {
+      "c": "Mozambique",
+      "rank": 29,
+      "p": 0.779
+     },
+     {
+      "c": "Niger",
+      "rank": 30,
+      "p": 0.779
+     },
+     {
+      "c": "Uganda",
+      "rank": 31,
+      "p": 0.779
+     },
+     {
+      "c": "Chad",
+      "rank": 32,
+      "p": 0.72
+     },
+     {
+      "c": "Rwanda",
+      "rank": 33,
+      "p": 0.72
+     },
+     {
+      "c": "Angola",
+      "rank": 34,
+      "p": 0.638
+     },
+     {
+      "c": "Burundi",
+      "rank": 35,
+      "p": 0.638
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 37,
+      "p": 0.527
+     },
+     {
+      "c": "Indonesia",
+      "rank": 38,
+      "p": 0.527
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 40,
+      "p": 0.527
+     },
+     {
+      "c": "Cambodia",
+      "rank": 42,
+      "p": 0.21
+     },
+     {
+      "c": "Benin",
+      "rank": 61,
+      "p": 0.06
+     },
+     {
+      "c": "Haiti",
+      "rank": 99,
+      "p": 0.06
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 109,
+      "p": 0.06
+     },
+     {
+      "c": "Togo",
+      "rank": 158,
+      "p": 0.06
+     }
+    ]
+   },
+   "lens": {
+    "k": 20,
+    "hits": 14,
+    "top": [
+     {
+      "c": "Central African Rep.",
+      "p": 0.713,
+      "y": 1
+     },
+     {
+      "c": "Afghanistan",
+      "p": 0.688,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.677,
+      "y": 1
+     },
+     {
+      "c": "Eritrea",
+      "p": 0.666,
+      "y": 0
+     },
+     {
+      "c": "Syria",
+      "p": 0.653,
+      "y": 1
+     },
+     {
+      "c": "Yemen",
+      "p": 0.639,
+      "y": 1
+     },
+     {
+      "c": "Mali",
+      "p": 0.635,
+      "y": 1
+     },
+     {
+      "c": "Haiti",
+      "p": 0.624,
+      "y": 1
+     },
+     {
+      "c": "Ethiopia",
+      "p": 0.622,
+      "y": 1
+     },
+     {
+      "c": "Lesotho",
+      "p": 0.619,
+      "y": 0
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.608,
+      "y": 1
+     },
+     {
+      "c": "eSwatini",
+      "p": 0.598,
+      "y": 0
+     },
+     {
+      "c": "Burkina Faso",
+      "p": 0.597,
+      "y": 1
+     },
+     {
+      "c": "El Salvador",
+      "p": 0.589,
+      "y": 0
+     },
+     {
+      "c": "Sudan",
+      "p": 0.58,
+      "y": 1
+     },
+     {
+      "c": "Burundi",
+      "p": 0.56,
+      "y": 1
+     },
+     {
+      "c": "Nigeria",
+      "p": 0.556,
+      "y": 1
+     },
+     {
+      "c": "Venezuela",
+      "p": 0.556,
+      "y": 0
+     },
+     {
+      "c": "Malawi",
+      "p": 0.556,
+      "y": 0
+     },
+     {
+      "c": "Mozambique",
+      "p": 0.549,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Central African Rep.",
+      "rank": 1,
+      "p": 0.713
+     },
+     {
+      "c": "Afghanistan",
+      "rank": 2,
+      "p": 0.688
+     },
+     {
+      "c": "Somalia",
+      "rank": 3,
+      "p": 0.677
+     },
+     {
+      "c": "Syria",
+      "rank": 5,
+      "p": 0.653
+     },
+     {
+      "c": "Yemen",
+      "rank": 6,
+      "p": 0.639
+     },
+     {
+      "c": "Mali",
+      "rank": 7,
+      "p": 0.635
+     },
+     {
+      "c": "Haiti",
+      "rank": 8,
+      "p": 0.624
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 9,
+      "p": 0.622
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 11,
+      "p": 0.608
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 13,
+      "p": 0.597
+     },
+     {
+      "c": "Sudan",
+      "rank": 15,
+      "p": 0.58
+     },
+     {
+      "c": "Burundi",
+      "rank": 16,
+      "p": 0.56
+     },
+     {
+      "c": "Nigeria",
+      "rank": 17,
+      "p": 0.556
+     },
+     {
+      "c": "Mozambique",
+      "rank": 20,
+      "p": 0.549
+     },
+     {
+      "c": "Kenya",
+      "rank": 21,
+      "p": 0.548
+     },
+     {
+      "c": "Pakistan",
+      "rank": 23,
+      "p": 0.544
+     },
+     {
+      "c": "Cameroon",
+      "rank": 24,
+      "p": 0.541
+     },
+     {
+      "c": "Niger",
+      "rank": 25,
+      "p": 0.539
+     },
+     {
+      "c": "Iraq",
+      "rank": 26,
+      "p": 0.526
+     },
+     {
+      "c": "Chad",
+      "rank": 27,
+      "p": 0.524
+     },
+     {
+      "c": "Myanmar",
+      "rank": 28,
+      "p": 0.516
+     },
+     {
+      "c": "Rwanda",
+      "rank": 30,
+      "p": 0.499
+     },
+     {
+      "c": "Uganda",
+      "rank": 34,
+      "p": 0.473
+     },
+     {
+      "c": "Colombia",
+      "rank": 38,
+      "p": 0.444
+     },
+     {
+      "c": "India",
+      "rank": 42,
+      "p": 0.403
+     },
+     {
+      "c": "Philippines",
+      "rank": 45,
+      "p": 0.377
+     },
+     {
+      "c": "Egypt",
+      "rank": 47,
+      "p": 0.361
+     },
+     {
+      "c": "Togo",
+      "rank": 54,
+      "p": 0.322
+     },
+     {
+      "c": "Thailand",
+      "rank": 56,
+      "p": 0.317
+     },
+     {
+      "c": "Iran",
+      "rank": 59,
+      "p": 0.31
+     },
+     {
+      "c": "Benin",
+      "rank": 62,
+      "p": 0.288
+     },
+     {
+      "c": "Turkey",
+      "rank": 64,
+      "p": 0.274
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 65,
+      "p": 0.274
+     },
+     {
+      "c": "Russia",
+      "rank": 66,
+      "p": 0.274
+     },
+     {
+      "c": "Angola",
+      "rank": 69,
+      "p": 0.26
+     },
+     {
+      "c": "Ukraine",
+      "rank": 73,
+      "p": 0.24
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 91,
+      "p": 0.151
+     },
+     {
+      "c": "Indonesia",
+      "rank": 94,
+      "p": 0.139
+     },
+     {
+      "c": "Cambodia",
+      "rank": 95,
+      "p": 0.123
+     },
+     {
+      "c": "Israel",
+      "rank": 99,
+      "p": 0.119
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 103,
+      "p": 0.097
+     }
+    ]
+   },
+   "full": {
+    "k": 20,
+    "hits": 19,
+    "top": [
+     {
+      "c": "Nigeria",
+      "p": 0.975,
+      "y": 1
+     },
+     {
+      "c": "India",
+      "p": 0.973,
+      "y": 1
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "p": 0.971,
+      "y": 1
+     },
+     {
+      "c": "Pakistan",
+      "p": 0.968,
+      "y": 1
+     },
+     {
+      "c": "Ethiopia",
+      "p": 0.964,
+      "y": 1
+     },
+     {
+      "c": "Sudan",
+      "p": 0.964,
+      "y": 1
+     },
+     {
+      "c": "Chad",
+      "p": 0.96,
+      "y": 1
+     },
+     {
+      "c": "Kenya",
+      "p": 0.96,
+      "y": 1
+     },
+     {
+      "c": "Niger",
+      "p": 0.958,
+      "y": 1
+     },
+     {
+      "c": "Central African Rep.",
+      "p": 0.943,
+      "y": 1
+     },
+     {
+      "c": "Burundi",
+      "p": 0.942,
+      "y": 1
+     },
+     {
+      "c": "Egypt",
+      "p": 0.94,
+      "y": 1
+     },
+     {
+      "c": "Syria",
+      "p": 0.939,
+      "y": 1
+     },
+     {
+      "c": "Afghanistan",
+      "p": 0.937,
+      "y": 1
+     },
+     {
+      "c": "Somalia",
+      "p": 0.935,
+      "y": 1
+     },
+     {
+      "c": "Rwanda",
+      "p": 0.932,
+      "y": 1
+     },
+     {
+      "c": "Tanzania",
+      "p": 0.927,
+      "y": 0
+     },
+     {
+      "c": "Cameroon",
+      "p": 0.923,
+      "y": 1
+     },
+     {
+      "c": "Myanmar",
+      "p": 0.92,
+      "y": 1
+     },
+     {
+      "c": "Iran",
+      "p": 0.913,
+      "y": 1
+     }
+    ],
+    "events": [
+     {
+      "c": "Nigeria",
+      "rank": 1,
+      "p": 0.975
+     },
+     {
+      "c": "India",
+      "rank": 2,
+      "p": 0.973
+     },
+     {
+      "c": "Dem. Rep. Congo",
+      "rank": 3,
+      "p": 0.971
+     },
+     {
+      "c": "Pakistan",
+      "rank": 4,
+      "p": 0.968
+     },
+     {
+      "c": "Ethiopia",
+      "rank": 5,
+      "p": 0.964
+     },
+     {
+      "c": "Sudan",
+      "rank": 6,
+      "p": 0.964
+     },
+     {
+      "c": "Chad",
+      "rank": 7,
+      "p": 0.96
+     },
+     {
+      "c": "Kenya",
+      "rank": 8,
+      "p": 0.96
+     },
+     {
+      "c": "Niger",
+      "rank": 9,
+      "p": 0.958
+     },
+     {
+      "c": "Central African Rep.",
+      "rank": 10,
+      "p": 0.943
+     },
+     {
+      "c": "Burundi",
+      "rank": 11,
+      "p": 0.942
+     },
+     {
+      "c": "Egypt",
+      "rank": 12,
+      "p": 0.94
+     },
+     {
+      "c": "Syria",
+      "rank": 13,
+      "p": 0.939
+     },
+     {
+      "c": "Afghanistan",
+      "rank": 14,
+      "p": 0.937
+     },
+     {
+      "c": "Somalia",
+      "rank": 15,
+      "p": 0.935
+     },
+     {
+      "c": "Rwanda",
+      "rank": 16,
+      "p": 0.932
+     },
+     {
+      "c": "Cameroon",
+      "rank": 18,
+      "p": 0.923
+     },
+     {
+      "c": "Myanmar",
+      "rank": 19,
+      "p": 0.92
+     },
+     {
+      "c": "Iran",
+      "rank": 20,
+      "p": 0.913
+     },
+     {
+      "c": "Mali",
+      "rank": 21,
+      "p": 0.907
+     },
+     {
+      "c": "Angola",
+      "rank": 22,
+      "p": 0.904
+     },
+     {
+      "c": "Iraq",
+      "rank": 23,
+      "p": 0.903
+     },
+     {
+      "c": "Burkina Faso",
+      "rank": 26,
+      "p": 0.872
+     },
+     {
+      "c": "Mozambique",
+      "rank": 27,
+      "p": 0.869
+     },
+     {
+      "c": "Indonesia",
+      "rank": 28,
+      "p": 0.865
+     },
+     {
+      "c": "Yemen",
+      "rank": 29,
+      "p": 0.863
+     },
+     {
+      "c": "Uganda",
+      "rank": 30,
+      "p": 0.86
+     },
+     {
+      "c": "Turkey",
+      "rank": 31,
+      "p": 0.852
+     },
+     {
+      "c": "Philippines",
+      "rank": 33,
+      "p": 0.825
+     },
+     {
+      "c": "Thailand",
+      "rank": 34,
+      "p": 0.806
+     },
+     {
+      "c": "Russia",
+      "rank": 35,
+      "p": 0.79
+     },
+     {
+      "c": "Ukraine",
+      "rank": 36,
+      "p": 0.774
+     },
+     {
+      "c": "Azerbaijan",
+      "rank": 37,
+      "p": 0.769
+     },
+     {
+      "c": "Colombia",
+      "rank": 38,
+      "p": 0.749
+     },
+     {
+      "c": "Israel",
+      "rank": 39,
+      "p": 0.712
+     },
+     {
+      "c": "Tajikistan",
+      "rank": 40,
+      "p": 0.666
+     },
+     {
+      "c": "Cambodia",
+      "rank": 51,
+      "p": 0.231
+     },
+     {
+      "c": "Benin",
+      "rank": 64,
+      "p": 0.072
+     },
+     {
+      "c": "Haiti",
+      "rank": 65,
+      "p": 0.069
+     },
+     {
+      "c": "Togo",
+      "rank": 66,
+      "p": 0.068
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 99,
+      "p": 0.018
+     }
+    ]
+   }
+  },
+  "h5.conflict.quiet": {
+   "lens": {
+    "k": 20,
+    "hits": 3,
+    "top": [
+     {
+      "c": "Gambia",
+      "p": 0.226,
+      "y": 0
+     },
+     {
+      "c": "Liberia",
+      "p": 0.198,
+      "y": 0
+     },
+     {
+      "c": "Madagascar",
+      "p": 0.196,
+      "y": 0
+     },
+     {
+      "c": "Guinea-Bissau",
+      "p": 0.194,
+      "y": 0
+     },
+     {
+      "c": "Vanuatu",
+      "p": 0.185,
+      "y": 0
+     },
+     {
+      "c": "Solomon Is.",
+      "p": 0.185,
+      "y": 0
+     },
+     {
+      "c": "Timor-Leste",
+      "p": 0.178,
+      "y": 0
+     },
+     {
+      "c": "Comoros",
+      "p": 0.178,
+      "y": 0
+     },
+     {
+      "c": "Sierra Leone",
+      "p": 0.177,
+      "y": 0
+     },
+     {
+      "c": "Benin",
+      "p": 0.164,
+      "y": 1
+     },
+     {
+      "c": "Nepal",
+      "p": 0.158,
+      "y": 0
+     },
+     {
+      "c": "Togo",
+      "p": 0.156,
+      "y": 1
+     },
+     {
+      "c": "Malawi",
+      "p": 0.155,
+      "y": 0
+     },
+     {
+      "c": "Mauritania",
+      "p": 0.147,
+      "y": 0
+     },
+     {
+      "c": "Turkmenistan",
+      "p": 0.145,
+      "y": 0
+     },
+     {
+      "c": "Guinea",
+      "p": 0.13,
+      "y": 0
+     },
+     {
+      "c": "Papua New Guinea",
+      "p": 0.125,
+      "y": 0
+     },
+     {
+      "c": "Bhutan",
+      "p": 0.119,
+      "y": 0
+     },
+     {
+      "c": "Haiti",
+      "p": 0.104,
+      "y": 1
+     },
+     {
+      "c": "Eq. Guinea",
+      "p": 0.099,
+      "y": 0
+     }
+    ],
+    "events": [
+     {
+      "c": "Benin",
+      "rank": 10,
+      "p": 0.164
+     },
+     {
+      "c": "Togo",
+      "rank": 12,
+      "p": 0.156
+     },
+     {
+      "c": "Haiti",
+      "rank": 19,
+      "p": 0.104
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 22,
+      "p": 0.092
+     }
+    ]
+   },
+   "full": {
+    "k": 20,
+    "hits": 2,
+    "top": [
+     {
+      "c": "Papua New Guinea",
+      "p": 0.457,
+      "y": 0
+     },
+     {
+      "c": "China",
+      "p": 0.427,
+      "y": 0
+     },
+     {
+      "c": "Nepal",
+      "p": 0.366,
+      "y": 0
+     },
+     {
+      "c": "Benin",
+      "p": 0.271,
+      "y": 1
+     },
+     {
+      "c": "Mauritania",
+      "p": 0.202,
+      "y": 0
+     },
+     {
+      "c": "Malawi",
+      "p": 0.198,
+      "y": 0
+     },
+     {
+      "c": "Timor-Leste",
+      "p": 0.178,
+      "y": 0
+     },
+     {
+      "c": "Morocco",
+      "p": 0.171,
+      "y": 0
+     },
+     {
+      "c": "Ghana",
+      "p": 0.133,
+      "y": 0
+     },
+     {
+      "c": "Guinea",
+      "p": 0.131,
+      "y": 0
+     },
+     {
+      "c": "Zambia",
+      "p": 0.126,
+      "y": 0
+     },
+     {
+      "c": "Togo",
+      "p": 0.115,
+      "y": 1
+     },
+     {
+      "c": "Uzbekistan",
+      "p": 0.114,
+      "y": 0
+     },
+     {
+      "c": "Peru",
+      "p": 0.099,
+      "y": 0
+     },
+     {
+      "c": "Madagascar",
+      "p": 0.097,
+      "y": 0
+     },
+     {
+      "c": "Turkmenistan",
+      "p": 0.095,
+      "y": 0
+     },
+     {
+      "c": "Georgia",
+      "p": 0.093,
+      "y": 0
+     },
+     {
+      "c": "Laos",
+      "p": 0.093,
+      "y": 0
+     },
+     {
+      "c": "Sierra Leone",
+      "p": 0.086,
+      "y": 0
+     },
+     {
+      "c": "Djibouti",
+      "p": 0.084,
+      "y": 0
+     }
+    ],
+    "events": [
+     {
+      "c": "Benin",
+      "rank": 4,
+      "p": 0.271
+     },
+     {
+      "c": "Togo",
+      "rank": 12,
+      "p": 0.115
+     },
+     {
+      "c": "Haiti",
+      "rank": 26,
+      "p": 0.057
+     },
+     {
+      "c": "Kyrgyzstan",
+      "rank": 40,
+      "p": 0.027
+     }
+    ]
+   }
+  }
+ },
+ "quadrants": {
+  "h10": {
+   "2005": {
+    "eroded+connected": {
+     "n": 36,
+     "events": 11,
+     "rate": 0.306
+    },
+    "eroded+connected|quiet": {
+     "n": 21,
+     "events": 1,
+     "rate": 0.048
+    },
+    "eroded+fragmented": {
+     "n": 66,
+     "events": 32,
+     "rate": 0.485
+    },
+    "eroded+fragmented|quiet": {
+     "n": 27,
+     "events": 4,
+     "rate": 0.148
+    },
+    "held+connected": {
+     "n": 51,
+     "events": 3,
+     "rate": 0.059
+    },
+    "held+connected|quiet": {
+     "n": 51,
+     "events": 3,
+     "rate": 0.059
+    },
+    "held+fragmented": {
+     "n": 17,
+     "events": 4,
+     "rate": 0.235
+    },
+    "held+fragmented|quiet": {
+     "n": 17,
+     "events": 4,
+     "rate": 0.235
+    }
+   },
+   "2010": {
+    "eroded+connected": {
+     "n": 30,
+     "events": 8,
+     "rate": 0.267
+    },
+    "eroded+connected|quiet": {
+     "n": 19,
+     "events": 1,
+     "rate": 0.053
+    },
+    "eroded+fragmented": {
+     "n": 70,
+     "events": 33,
+     "rate": 0.471
+    },
+    "eroded+fragmented|quiet": {
+     "n": 33,
+     "events": 5,
+     "rate": 0.152
+    },
+    "held+connected": {
+     "n": 57,
+     "events": 5,
+     "rate": 0.088
+    },
+    "held+connected|quiet": {
+     "n": 57,
+     "events": 5,
+     "rate": 0.088
+    },
+    "held+fragmented": {
+     "n": 14,
+     "events": 3,
+     "rate": 0.214
+    },
+    "held+fragmented|quiet": {
+     "n": 14,
+     "events": 3,
+     "rate": 0.214
+    }
+   },
+   "2015": {
+    "eroded+connected": {
+     "n": 30,
+     "events": 9,
+     "rate": 0.3
+    },
+    "eroded+connected|quiet": {
+     "n": 17,
+     "events": 0,
+     "rate": 0.0
+    },
+    "eroded+fragmented": {
+     "n": 67,
+     "events": 36,
+     "rate": 0.537
+    },
+    "eroded+fragmented|quiet": {
+     "n": 31,
+     "events": 6,
+     "rate": 0.194
+    },
+    "held+connected": {
+     "n": 60,
+     "events": 2,
+     "rate": 0.033
+    },
+    "held+connected|quiet": {
+     "n": 60,
+     "events": 2,
+     "rate": 0.033
+    },
+    "held+fragmented": {
+     "n": 15,
+     "events": 3,
+     "rate": 0.2
+    },
+    "held+fragmented|quiet": {
+     "n": 14,
+     "events": 2,
+     "rate": 0.143
+    }
+   }
+  },
+  "h5": {
+   "2005": {
+    "eroded+connected": {
+     "n": 36,
+     "events": 10,
+     "rate": 0.278
+    },
+    "eroded+connected|quiet": {
+     "n": 21,
+     "events": 0,
+     "rate": 0.0
+    },
+    "eroded+fragmented": {
+     "n": 66,
+     "events": 25,
+     "rate": 0.379
+    },
+    "eroded+fragmented|quiet": {
+     "n": 27,
+     "events": 2,
+     "rate": 0.074
+    },
+    "held+connected": {
+     "n": 51,
+     "events": 1,
+     "rate": 0.02
+    },
+    "held+connected|quiet": {
+     "n": 51,
+     "events": 1,
+     "rate": 0.02
+    },
+    "held+fragmented": {
+     "n": 17,
+     "events": 1,
+     "rate": 0.059
+    },
+    "held+fragmented|quiet": {
+     "n": 17,
+     "events": 1,
+     "rate": 0.059
+    }
+   },
+   "2010": {
+    "eroded+connected": {
+     "n": 30,
+     "events": 8,
+     "rate": 0.267
+    },
+    "eroded+connected|quiet": {
+     "n": 19,
+     "events": 1,
+     "rate": 0.053
+    },
+    "eroded+fragmented": {
+     "n": 70,
+     "events": 26,
+     "rate": 0.371
+    },
+    "eroded+fragmented|quiet": {
+     "n": 33,
+     "events": 3,
+     "rate": 0.091
+    },
+    "held+connected": {
+     "n": 57,
+     "events": 4,
+     "rate": 0.07
+    },
+    "held+connected|quiet": {
+     "n": 57,
+     "events": 4,
+     "rate": 0.07
+    },
+    "held+fragmented": {
+     "n": 14,
+     "events": 3,
+     "rate": 0.214
+    },
+    "held+fragmented|quiet": {
+     "n": 14,
+     "events": 3,
+     "rate": 0.214
+    }
+   },
+   "2015": {
+    "eroded+connected": {
+     "n": 30,
+     "events": 9,
+     "rate": 0.3
+    },
+    "eroded+connected|quiet": {
+     "n": 17,
+     "events": 0,
+     "rate": 0.0
+    },
+    "eroded+fragmented": {
+     "n": 67,
+     "events": 33,
+     "rate": 0.493
+    },
+    "eroded+fragmented|quiet": {
+     "n": 31,
+     "events": 3,
+     "rate": 0.097
+    },
+    "held+connected": {
+     "n": 60,
+     "events": 2,
+     "rate": 0.033
+    },
+    "held+connected|quiet": {
+     "n": 60,
+     "events": 2,
+     "rate": 0.033
+    },
+    "held+fragmented": {
+     "n": 15,
+     "events": 1,
+     "rate": 0.067
+    },
+    "held+fragmented|quiet": {
+     "n": 14,
+     "events": 1,
+     "rate": 0.071
+    }
+   },
+   "2020": {
+    "eroded+connected": {
+     "n": 28,
+     "events": 10,
+     "rate": 0.357
+    },
+    "eroded+connected|quiet": {
+     "n": 14,
+     "events": 0,
+     "rate": 0.0
+    },
+    "eroded+fragmented": {
+     "n": 66,
+     "events": 29,
+     "rate": 0.439
+    },
+    "eroded+fragmented|quiet": {
+     "n": 32,
+     "events": 3,
+     "rate": 0.094
+    },
+    "held+connected": {
+     "n": 60,
+     "events": 0,
+     "rate": 0.0
+    },
+    "held+connected|quiet": {
+     "n": 60,
+     "events": 0,
+     "rate": 0.0
+    },
+    "held+fragmented": {
+     "n": 17,
+     "events": 2,
+     "rate": 0.118
+    },
+    "held+fragmented|quiet": {
+     "n": 16,
+     "events": 1,
+     "rate": 0.062
+    }
+   }
+  }
+ }
+}
